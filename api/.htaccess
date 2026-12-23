@@ -1,0 +1,6 @@
+# Protect Kiss Quiet API directory from directory listing and direct log access
+Options -Indexes
+
+<FilesMatch "\.(jsonl|log|bak|env)$">
+  Require all denied
+</FilesMatch>

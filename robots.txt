@@ -1,0 +1,34 @@
+# Kiss Quiet 凱斯克照明與電源官方網站 robots.txt
+# Allow all standard search engines and AI search / GEO crawlers
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+Sitemap: https://www.kissquiet.com.tw/sitemap.xml

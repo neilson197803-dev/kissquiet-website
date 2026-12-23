@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>即時庫存管理後台 | Kiss Quiet 凱斯克官方商城</title>
+  <!-- SEO/GEO-PHASE1-START -->
+  <meta name="description" content="Kiss Quiet 內部庫存管理系統。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://www.kissquiet.com.tw/admin-stock.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kiss Quiet 凱斯克" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="即時庫存管理後台 | Kiss Quiet 凱斯克官方商城" />
+  <meta property="og:description" content="Kiss Quiet 內部庫存管理系統。" />
+  <meta property="og:url" content="https://www.kissquiet.com.tw/admin-stock.html" />
+  <meta property="og:image" content="https://www.kissquiet.com.tw/assets/composites/banner-platinum-1300-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="即時庫存管理後台 | Kiss Quiet 凱斯克官方商城" />
+  <meta name="twitter:description" content="Kiss Quiet 內部庫存管理系統。" />
+  <meta name="twitter:image" content="https://www.kissquiet.com.tw/assets/composites/banner-platinum-1300-hero.jpg" />
+  <!-- SEO/GEO-PHASE1-END -->
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; background: #090b10; color: #f4f4f5; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 64px; }
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid #27272a; margin-bottom: 22px; }
+    .top h1 { margin: 0; font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .btn { border: 1px solid #3f3f46; background: #18181b; color: #fff; padding: 8px 14px; border-radius: 9px; cursor: pointer; font-size: 0.88rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { border-color: #71717a; }
+    .btn-primary { background: #2563eb; border-color: #2563eb; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+    .btn-ok { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+    .login-box { max-width: 420px; margin: 72px auto; background: #11131a; border: 1px solid #27272a; border-radius: 16px; padding: 28px; }
+    .login-box h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .login-box p { margin: 0 0 18px; color: #a1a1aa; font-size: 0.86rem; line-height: 1.6; }
+    .inp { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid #3f3f46; background: #090b10; color: #fff; font-size: 0.95rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .bar input[type="search"] { flex: 1; min-width: 220px; }
+    .table { width: 100%; border-collapse: collapse; background: #11131a; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; }
+    .table th, .table td { padding: 11px 12px; border-bottom: 1px solid #1f222c; text-align: left; font-size: 0.86rem; }
+    .table th { background: #161923; color: #a1a1aa; font-weight: 600; }
+    .qty-inp { width: 76px; padding: 6px 8px; border-radius: 7px; border: 1px solid #3f3f46; background: #090b10; color: #fff; text-align: center; font-weight: 700; font-size: 0.92rem; }
+    .pill-zero { color: #fca5a5; font-weight: 700; }
+    .pill-ok { color: #6ee7b7; font-weight: 700; }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: #18181b; border: 1px solid #38bdf8; color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 0.88rem; display: none; z-index: 99; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+    .notice { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd; padding: 10px 14px; border-radius: 10px; font-size: 0.83rem; margin-bottom: 16px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="loginPanel" class="login-box">
+      <h2>🔐 Kiss Quiet 庫存管理後台</h2>
+      <p>請輸入管理密碼以調整官方商城即時庫存（支援遠振與任何 PHP 主機，免資料庫直接存檔）。</p>
+      <form id="loginForm">
+        <input id="pwInput" class="inp" type="password" placeholder="請輸入管理密碼" autocomplete="current-password" required />
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px;">登入庫存後台</button>
+      </form>
+      <p id="loginErr" style="color:#fca5a5;margin-top:10px;display:none;"></p>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+      <div class="top">
+        <h1>📦 Kiss Quiet 官方商城 — 即時庫存管理後台</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="shop.html" target="_blank" class="btn">🛒 開啟官方商城預覽</a>
+          <button type="button" id="saveAllBtn" class="btn btn-primary">💾 儲存全部庫存</button>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>使用說明：</strong>直接輸入數字或按「歸零 / +10」，修改完成後按右上角 <strong>「儲存全部庫存」</strong>，官方商城前台即會同步顯示「現貨庫存」或「暫無庫存 · 補貨中」並自動鎖定缺貨下單。<br/>
+        <span id="envNote"></span>
+      </div>
+
+      <div class="bar">
+        <input id="searchBox" class="inp" type="search" placeholder="搜尋商品名稱或規格（例如：AIBARZA、ARES、MEGA、ELITE、T5、T8）..." />
+        <select id="catFilter" class="inp" style="width:auto;min-width:140px;">
+          <option value="all">全部商品</option>
+          <option value="psu">電源供應器 PSU</option>
+          <option value="led">LED 照明</option>
+          <option value="oos">僅看缺貨 (0)</option>
+        </select>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>商品名稱 / 規格</th>
+            <th style="width:110px;">狀態</th>
+            <th style="width:110px;">即時庫存</th>
+            <th style="width:170px;">快速調整</th>
+          </tr>
+        </thead>
+        <tbody id="stockTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/shop.js?v=135"></script>
+  <script>
+    let adminPw = "";
+    let stockData = { defaultStock: 20, products: {} };
+    const rows = [];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => { t.style.display = "none"; }, 3200);
+    }
+
+    function buildRows() {
+      rows.length = 0;
+      const prods = window.KQ_SHOP_PRODUCTS || [];
+      prods.forEach((p) => {
+        if (p.variants && p.variants.length > 1) {
+          p.variants.forEach((v, idx) => {
+            rows.push({
+              key: `${p.id}:${idx}`,
+              fallbackKey: p.id,
+              cat: p.cat,
+              name: p.name,
+              variant: v.label
+            });
+          });
+        } else {
+          rows.push({
+            key: p.id,
+            fallbackKey: p.id,
+            cat: p.cat,
+            name: p.name,
+            variant: (p.variants && p.variants[0] && p.variants[0].label) || "標準"
+          });
+        }
+      });
+    }
+
+    function getQty(r) {
+      if (Object.prototype.hasOwnProperty.call(stockData.products, r.key)) return Number(stockData.products[r.key]) || 0;
+      if (Object.prototype.hasOwnProperty.call(stockData.products, r.fallbackKey)) return Number(stockData.products[r.fallbackKey]) || 0;
+      return Number(stockData.defaultStock) || 20;
+    }
+
+    function renderTable() {
+      const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+      const cf = document.getElementById("catFilter").value;
+      const tb = document.getElementById("stockTbody");
+      tb.innerHTML = rows.filter((r) => {
+        const qty = getQty(r);
+        if (cf === "oos" && qty > 0) return false;
+        if ((cf === "psu" || cf === "led") && r.cat !== cf) return false;
+        if (q && !`${r.name} ${r.variant} ${r.key}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).map((r) => {
+        const qty = getQty(r);
+        const st = qty <= 0 ? '<span class="pill-zero">● 缺貨中 (0)</span>' : `<span class="pill-ok">● 現貨 (${qty})</span>`;
+        return `
+          <tr>
+            <td><strong>${r.name}</strong><div style="color:#a1a1aa;font-size:0.78rem;margin-top:2px;">規格：${r.variant}</div></td>
+            <td>${st}</td>
+            <td><input type="number" min="0" class="qty-inp" data-k="${r.key}" value="${qty}" /></td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-danger" data-zero="${r.key}" style="padding:5px 10px;font-size:0.78rem;">歸零</button>
+              <button type="button" class="btn btn-ok" data-add10="${r.key}" style="padding:5px 10px;font-size:0.78rem;">+10</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadStock() {
+      try {
+        const r = await fetch(`api/stock.json?t=${Date.now()}`, { cache: "no-store" });
+        if (r.ok) stockData = await r.json();
+      } catch (_) {}
+      try {
+        const ov = JSON.parse(localStorage.getItem("kq_stock_override") || "null");
+        if (ov && ov.products) stockData.products = { ...stockData.products, ...ov.products };
+      } catch (_) {}
+      buildRows();
+      renderTable();
+      const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      document.getElementById("envNote").textContent = isLocal
+        ? "目前為本機預覽模式：儲存後會立即同步至本機官方商城分頁；上傳至遠振／PHP 主機後即自動寫入伺服器 stock.json 全網即時生效。"
+        : "已連線正式伺服器：儲存後會直接寫入 api/stock.json，全球訪客即時同步生效。";
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById("pwInput").value.trim();
+      const err = document.getElementById("loginErr");
+      err.style.display = "none";
+      const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      if (isLocal) {
+        if (pw !== "kq8970") { err.textContent = "管理密碼錯誤"; err.style.display = "block"; return; }
+      }
+      adminPw = pw;
+      document.getElementById("loginPanel").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+      await loadStock();
+    });
+
+    document.getElementById("searchBox").addEventListener("input", renderTable);
+    document.getElementById("catFilter").addEventListener("change", renderTable);
+
+    document.getElementById("stockTbody").addEventListener("input", (e) => {
+      const k = e.target.getAttribute("data-k");
+      if (k) {
+        stockData.products[k] = Math.max(0, parseInt(e.target.value, 10) || 0);
+      }
+    });
+    document.getElementById("stockTbody").addEventListener("click", (e) => {
+      const z = e.target.getAttribute("data-zero");
+      if (z) { stockData.products[z] = 0; renderTable(); return; }
+      const a = e.target.getAttribute("data-add10");
+      if (a) {
+        const row = rows.find((r) => r.key === a);
+        stockData.products[a] = (row ? getQty(row) : 0) + 10;
+        renderTable();
+      }
+    });
+
+    document.getElementById("saveAllBtn").addEventListener("click", async () => {
+      const payload = { password: adminPw, defaultStock: stockData.defaultStock || 20, products: stockData.products };
+      try { localStorage.setItem("kq_stock_override", JSON.stringify({ defaultStock: payload.defaultStock, products: payload.products })); } catch (_) {}
+      try {
+        const res = await fetch("api/stock.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const j = await res.json();
+          if (j.ok) { showToast("✅ 已儲存至伺服器！官方商城前台已即時同步更新"); return; }
+          showToast("❌ 儲存失敗：" + (j.error || "未知錯誤"));
+          return;
+        }
+        if (res.status === 403) { showToast("❌ 管理密碼錯誤，請重新整理登入"); return; }
+      } catch (_) {}
+      showToast("✅ 已儲存至本機預覽！回官方商城重新整理即可看到最新庫存");
+    });
+  </script>
+</body>
+</html>
