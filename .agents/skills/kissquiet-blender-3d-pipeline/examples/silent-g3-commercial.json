@@ -1,0 +1,34 @@
+{
+  "jobName": "kissquiet-silent-g3-hero-commercial",
+  "productCategory": "psu",
+  "productModel": "SILENT G3 850W (ATX 3.1 / PCIe 5.1)",
+  "bsmiCode": "R38256",
+  "mode": "exploded-animation",
+  "outputs": ["still-hero", "interactive-glb", "animation-frames"],
+  "blender": {
+    "version": "5.2 LTS",
+    "engine": "CYCLES",
+    "samples": 64,
+    "useDenoising": true,
+    "colorManagement": "AgX",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSeconds": 6
+  },
+  "scene": {
+    "infinigenBlend": "",
+    "fallbackStage": "rog-obsidian-mirror",
+    "polyHavenHdri": "studio_small_09",
+    "hdriResolution": "2k",
+    "hdriStrength": 0.9
+  },
+  "productAsset": "",
+  "camera": {
+    "lensMm": 50,
+    "orbitRadius": 4.0,
+    "startAngleDeg": -35,
+    "endAngleDeg": 35,
+    "height": 1.55
+  }
+}
