@@ -15,32 +15,32 @@ const PAGE_META = {
   "/": {
     en: {
       title: "Kiss Quiet | ATX 3.1 Gaming Power Supply & High-CRI LED Lighting",
-      desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold computer power supplies (AIBARZA, ARES, SILENT G3/GX3) and full-aluminum LED bulbs, downlights & IP66 floodlights.",
+      desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold computer power supplies with Embossed Cable (AIBARZA, ARES, SILENT G3/GX3) and full-aluminum LED bulbs, downlights & IP66 floodlights.",
       kw: "Amazon, Newegg, Rakuten, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, Krone, aibo, Sinya, PXBox, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, RTX 5090 power supply, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, 1616W PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, LED bulb, LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Ra>=85 flicker-free LED, ASUS ROG MSI Gigabyte Corsair Montech NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
     },
     ja: {
       title: "Kiss Quiet | ATX 3.1 ゲーミング電源ユニット & 高演色 LED 照明",
-      desc: "台湾自社設計の Kiss Quiet：ATX 3.1 / PCIe 5.1 対応 80 PLUS Titanium・Platinum・Gold 電源ユニットとアルミ放熱 LED 電球・ダウンライト・IP66 投光器。",
+      desc: "台湾自社設計の Kiss Quiet：ATX 3.1 / PCIe 5.1 対応 80 PLUS Titanium・Platinum・Gold 電源ユニット（エンボスケーブル採用）とアルミ放熱 LED 電球・ダウンライト・IP66 投光器。",
       kw: "Amazon JP, 楽天市場 Rakuten, Yahoo!ショッピング, 価格.com, PC電源, 電源ユニット, ゲーミング電源, AIワークステーション電源, オフィスPC電源, RTX 5090 電源, RTX 5080 電源, RTX 5070 電源, RTX 5060 電源, RTX 5050 電源, 1616W 電源, ATX 3.1 電源, PCIe 5.1, 80 PLUS Titanium, フルモジュラー電源, LED電球, LEDダウンライト, LEDスポットライト, ダクトレール照明, LED投光器, センサーライト, T8 LED直管, T5 LED直管, ASUS ROG MSI Gigabyte Corsair Montech NZXT 玄人志向 オウルテック Owltech サイズ Scythe 恵安 KEIAN XPG ADATA Seasonic Super Flower SilverStone Cooler Master Thermaltake FSP Antec Fractal Design Lian Li DeepCool Enermax be quiet! 比較, パナソニック Panasonic 東芝ライテック TOSHIBA アイリスオーヤマ IRIS OHYAMA NEC ホタルクス HotaluX コイズミ照明 KOIZUMI 大光電機 DAIKO オーデリック ODELIC 遠藤照明 ENDO 岩崎電気 IWASAKI ヤザワ YAZAWA オーム電機 OHM 三菱電機 Mitsubishi Philips OSRAM LEDVANCE LED比較, Kiss Quiet"
     },
     de: {
       title: "Kiss Quiet | ATX 3.1 Gaming-Netzteile & High-CRI LED-Beleuchtung",
-      desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold PC-Netzteile sowie Vollaluminium-LED-Birnen, Downlights und IP66-Strahler.",
+      desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold PC-Netzteile (Geprägte Kabel) sowie Vollaluminium-LED-Birnen, Downlights und IP66-Strahler.",
       kw: "Amazon DE, Mindfactory, Alternate, PC Netzteil, Gaming Netzteil, AI-Workstation Netzteil, Office-PC Netzteil, RTX 5090 Netzteil, RTX 5080 Netzteil, RTX 5070 Netzteil, RTX 5060 Netzteil, RTX 5050 Netzteil, ATX 3.1 Netzteil, PCIe 5.1 Netzteil, 80 PLUS Titanium, LED Birne, LED Downlight, LED Stromschienenstrahler, LED Fluter, Bewegungsmelder LED Strahler, T8 LED Röhre, T5 LED Röhre, ASUS ROG MSI Gigabyte Corsair Montech NZXT be quiet! Sharkoon LC-Power Enermax Kolink Inter-Tech Chieftec Seasonic FSP Cooler Master Thermaltake SilverStone Fractal Design Lian Li Antec XPG DeepCool Netzteil Alternative, OSRAM LEDVANCE Philips Paulmann Eglo Zumtobel TRILUX Steinel Brennenstuhl SLV Siteco Brumberg Müller-Licht Isoled V-TAC LED Alternative, Kiss Quiet"
     },
     fr: {
       title: "Kiss Quiet | Alimentations Gaming ATX 3.1 & Éclairage LED High-CRI",
-      desc: "Kiss Quiet R&D Taïwan : alimentations PC ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold, ampoules LED aluminium, downlights et projecteurs IP66.",
+      desc: "Kiss Quiet R&D Taïwan : alimentations PC ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold (Câbles Gaufrés), ampoules LED aluminium, downlights et projecteurs IP66.",
       kw: "Amazon FR, LDLC, Cdiscount, alimentation PC, alimentation gaming, alimentation station IA, alimentation bureau, alimentation RTX 5090, alimentation RTX 5080, alimentation RTX 5070, alimentation RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, ampoule LED, downlight LED, spot sur rail LED, projecteur LED IP66, projecteur LED détecteur, tube LED T8, tube LED T5, alternative ASUS ROG MSI Gigabyte Corsair Montech NZXT LDLC Fox Spirit be quiet! Seasonic FSP Cooler Master Thermaltake SilverStone Antec Fractal Design Lian Li Enermax Aerocool Kolink XPG, alternative Philips OSRAM LEDVANCE Sylvania Schneider Electric Legrand Xanlite Girard Sudron Claréo Indigo Sammode Miidex V-TAC Paulmann Eglo, Kiss Quiet"
     },
     es: {
       title: "Kiss Quiet | Fuentes de Poder Gaming ATX 3.1 e Iluminación LED",
-      desc: "Kiss Quiet I+D Taiwán: fuentes de alimentación ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum y Gold, bombillas LED de aluminio, downlights y focos IP66.",
+      desc: "Kiss Quiet I+D Taiwán: fuentes de alimentación ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum y Gold (Cables Gofrados), bombillas LED de aluminio, downlights y focos IP66.",
       kw: "Amazon ES, PcComponentes, fuente de poder, fuente de alimentación PC, fuente gaming, fuente estación IA, fuente oficina, fuente RTX 5090, fuente RTX 5080, fuente RTX 5070, fuente RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, bombilla LED, downlight LED, foco de carril LED, foco LED IP66, foco LED con sensor, tubo LED T8, tubo LED T5, alternativa ASUS ROG MSI Gigabyte Corsair Montech NZXT Nox Mars Gaming Tacens Tempest Hiditec Approx Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Sylvania Simon Garza Fabrilamp Beneito Faure Prilux Leds C4 Troll V-TAC Eglo, Kiss Quiet"
     },
     it: {
       title: "Kiss Quiet | Alimentatori Gaming ATX 3.1 & Illuminazione LED High-CRI",
-      desc: "Kiss Quiet R&S Taiwan: alimentatori PC ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold, lampadine LED in alluminio, downlight e fari IP66.",
+      desc: "Kiss Quiet R&S Taiwan: alimentatori PC ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold (Cavi Goffrati), lampadine LED in alluminio, downlight e fari IP66.",
       kw: "Amazon IT, ePrice, alimentatore PC, alimentatore gaming, alimentatore workstation IA, alimentatore ufficio, alimentatore RTX 5090, alimentatore RTX 5080, alimentatore RTX 5070, alimentatore RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, lampadina LED, downlight LED, faretto binario LED, faro LED IP66, faro LED sensore, tubo LED T8, tubo LED T5, alternativa ASUS ROG MSI Gigabyte Corsair Montech NZXT itek Vultech Nilox Noua Kolink Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Beghelli Disano iGuzzini Gewiss Bticino Vimar Century V-TAC Artemide Flos Eglo, Kiss Quiet"
     }
   },
