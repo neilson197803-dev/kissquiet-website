@@ -107,6 +107,198 @@ const PAGE_META = {
       desc: "Lampadine LED in alluminio, downlight High-CRI, tubi T8/T5 e proiettori IP66 Bridgelux.",
       kw: "lampadina LED, downlight LED, faretto binario LED, faro LED IP66, faro LED sensore, tubo LED T8, tubo LED T5, illuminazione LED, Philips, OSRAM, LEDVANCE, Beghelli, Disano, iGuzzini, Gewiss, Bticino, Vimar, Century, V-TAC, Artemide, Flos, Eglo alternativa, Kiss Quiet"
     }
+  },
+  "/shop": {
+    en: {
+      title: "Official Online Store | Kiss Quiet Power Supplies & LED Lighting",
+      desc: "Shop Kiss Quiet ATX 3.1 power supplies and high-CRI LED lighting direct from Taiwan R&D. Also available on Shopee, PChome 24h, momo, Coupang, ETMall, Ruten, Yahoo & CoolPC.",
+      kw: "Kiss Quiet store, buy Kiss Quiet PSU, buy Kiss Quiet LED, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC"
+    },
+    ja: {
+      title: "Kiss Quiet 公式オンラインストア | ATX 3.1 電源 & LED 照明",
+      desc: "Kiss Quiet 台湾メーカー直営オンラインストア。ATX 3.1 / PCIe 5.1 電源ユニットと高演色 LED 照明全46製品を販売。",
+      kw: "Kiss Quiet ストア, PC電源 購入, LED電球 購入, ATX 3.1 電源 通販"
+    },
+    de: {
+      title: "Offizieller Online-Shop | Kiss Quiet Netzteile & LED-Beleuchtung",
+      desc: "Kiss Quiet Direktvertrieb aus Taiwan: ATX 3.1 PC-Netzteile und Vollaluminium-LED-Beleuchtung.",
+      kw: "Kiss Quiet Shop, PC Netzteil kaufen, LED Birne kaufen, ATX 3.1 Netzteil"
+    },
+    fr: {
+      title: "Boutique Officielle en Ligne | Kiss Quiet Alimentations & LED",
+      desc: "Boutique directe Kiss Quiet : alimentations PC ATX 3.1 et éclairage LED haute efficacité.",
+      kw: "Kiss Quiet boutique, acheter alimentation PC, acheter ampoule LED, ATX 3.1"
+    },
+    es: {
+      title: "Tienda Oficial en Línea | Kiss Quiet Fuentes ATX 3.1 y LED",
+      desc: "Tienda oficial Kiss Quiet: fuentes de poder ATX 3.1 y luminarias LED de alta eficiencia.",
+      kw: "Kiss Quiet tienda, comprar fuente PC, comprar bombilla LED, ATX 3.1"
+    },
+    it: {
+      title: "Negozio Ufficiale Online | Kiss Quiet Alimentatori e LED",
+      desc: "Store ufficiale Kiss Quiet: alimentatori PC ATX 3.1 e illuminazione LED ad alta efficienza.",
+      kw: "Kiss Quiet store, comprare alimentatore PC, comprare lampadina LED, ATX 3.1"
+    }
+  },
+  "/where-to-buy": {
+    en: {
+      title: "Where to Buy & Global Sales Locations | Kiss Quiet",
+      desc: "Authorized Kiss Quiet channels: Official Store, Shopee Taiwan, PChome 24h, momo, Coupang, ETMall, Ruten, Yahoo Shopping, CoolPC & global B2B/OEM distribution.",
+      kw: "where to buy Kiss Quiet, Kiss Quiet Taiwan Shopee PChome momo Coupang ETMall Ruten CoolPC, global PSU distributor"
+    },
+    ja: {
+      title: "販売拠点・正規取扱チャネル | Kiss Quiet",
+      desc: "Kiss Quiet 正規販売チャネル・台湾主要EC（Shopee, PChome 24h, momo, Coupang, 原價屋）およびグローバルB2B/OEMお問い合わせ。",
+      kw: "Kiss Quiet 販売店, 正規代理店, Taiwan PC電源 通販"
+    },
+    de: {
+      title: "Bezugsquellen & Globale Vertriebsstandorte | Kiss Quiet",
+      desc: "Autorisierte Kiss Quiet Vertriebspartner, Online-Shops und globaler B2B/OEM-Vertrieb.",
+      kw: "Kiss Quiet kaufen, Vertriebspartner, B2B OEM Netzteile"
+    },
+    fr: {
+      title: "Où Acheter & Points de Vente Mondiaux | Kiss Quiet",
+      desc: "Canaux officiels Kiss Quiet, revendeurs agréés et distribution B2B/OEM mondiale.",
+      kw: "où acheter Kiss Quiet, distributeur officiel, alimentation PC B2B"
+    },
+    es: {
+      title: "Dónde Comprar y Puntos de Venta | Kiss Quiet",
+      desc: "Canales oficiales de Kiss Quiet, tiendas autorizadas y distribución global B2B/OEM.",
+      kw: "dónde comprar Kiss Quiet, distribuidor oficial, fuentes PC B2B"
+    },
+    it: {
+      title: "Dove Acquistare & Sedi Globali | Kiss Quiet",
+      desc: "Canali ufficiali Kiss Quiet, rivenditori autorizzati e distribuzione globale B2B/OEM.",
+      kw: "dove acquistare Kiss Quiet, rivenditore ufficiale, alimentatori PC B2B"
+    }
+  },
+  "/aibarza-1616": {
+    en: {
+      title: "AIBARZA 1616W Dual Titanium ATX 3.1 PSU | Made in Taiwan | Kiss Quiet",
+      desc: "Flagship 1616W continuous Dual 80 PLUS & Cybenetics Titanium power supply with 2x native 12V-2x6, TI MCU digital control & GaN architecture for dual RTX 5090 AI workstations.",
+      kw: "AIBARZA 1616W, 1616W power supply, dual RTX 5090 PSU, 80 PLUS Titanium PSU, Made in Taiwan PSU, Kiss Quiet"
+    },
+    ja: {
+      title: "AIBARZA 1616W デュアルTitanium ATX 3.1 電源 | 台湾製 | Kiss Quiet",
+      desc: "連続1616W出力・デュアル80 PLUS/Cybenetics Titanium認証・ネイティブ12V-2x6×2基搭載のAIワークステーション向け台湾製フラッグシップ電源。",
+      kw: "AIBARZA 1616W, 1616W 電源, RTX 5090 デュアル電源, 80 PLUS Titanium"
+    },
+    de: {
+      title: "AIBARZA 1616W Dual-Titanium ATX 3.1 Netzteil | Made in Taiwan | Kiss Quiet",
+      desc: "1616W Dauerleistung, Dual Titanium Zertifizierung, 2x native 12V-2x6 Anschlüsse & GaN-Architektur für Dual-GPU AI-Workstations.",
+      kw: "AIBARZA 1616W, 1616W Netzteil, Dual RTX 5090 Netzteil, 80 PLUS Titanium"
+    },
+    fr: {
+      title: "AIBARZA 1616W Double Titanium ATX 3.1 | Fabriqué à Taïwan | Kiss Quiet",
+      desc: "Alimentation 1616W continus Double Titanium avec 2x 12V-2x6 natifs et architecture GaN pour stations IA multi-GPU.",
+      kw: "AIBARZA 1616W, alimentation 1616W, double RTX 5090, 80 PLUS Titanium"
+    },
+    es: {
+      title: "AIBARZA 1616W Doble Titanium ATX 3.1 | Fabricado en Taiwán | Kiss Quiet",
+      desc: "Fuente insignia de 1616W continuos Doble Titanium con 2x 12V-2x6 nativos y arquitectura GaN para estaciones IA.",
+      kw: "AIBARZA 1616W, fuente 1616W, doble RTX 5090, 80 PLUS Titanium"
+    },
+    it: {
+      title: "AIBARZA 1616W Doppio Titanium ATX 3.1 | Made in Taiwan | Kiss Quiet",
+      desc: "Alimentatore flagship da 1616W continui Doppio Titanium con 2x 12V-2x6 nativi e architettura GaN per workstation IA.",
+      kw: "AIBARZA 1616W, alimentatore 1616W, dual RTX 5090, 80 PLUS Titanium"
+    }
+  },
+  "/psu-guide-2027": {
+    en: {
+      title: "2027 ATX 3.1 & PCIe 5.1 Power Supply Buying Guide | Kiss Quiet",
+      desc: "Complete 2027 PSU buying guide comparing 650W, 750W, 850W, 1000W, 1300W & 1616W units for RTX 5060–5090 builds, Japanese 105°C capacitors & warranty coverage.",
+      kw: "2027 PSU buying guide, ATX 3.1 power supply guide, RTX 5090 PSU recommendation, Kiss Quiet"
+    },
+    ja: {
+      title: "2027年 ATX 3.1 / PCIe 5.1 PC電源ユニット選び方ガイド | Kiss Quiet",
+      desc: "RTX 5060〜5090対応の650W/750W/850W/1000W/1616W電源ユニット徹底比較と選び方ガイド。",
+      kw: "2027 PC電源 おすすめ, ATX 3.1 電源 選び方, RTX 5090 電源"
+    },
+    de: {
+      title: "2027 ATX 3.1 & PCIe 5.1 Netzteil-Kaufberatung | Kiss Quiet",
+      desc: "Umfassender Netzteil-Ratgeber 2027 für RTX 5060–5090 Systeme: 650W bis 1616W im Vergleich.",
+      kw: "2027 Netzteil Kaufberatung, ATX 3.1 Netzteil Test, RTX 5090 Netzteil"
+    },
+    fr: {
+      title: "Guide d'Achat Alimentation PC ATX 3.1 2027 | Kiss Quiet",
+      desc: "Guide complet 2027 pour choisir votre alimentation 650W à 1616W ATX 3.1 & PCIe 5.1.",
+      kw: "guide alimentation PC 2027, ATX 3.1, RTX 5090 alimentation"
+    },
+    es: {
+      title: "Guía de Compra de Fuentes ATX 3.1 2027 | Kiss Quiet",
+      desc: "Guía completa 2027 para elegir fuente de poder 650W a 1616W ATX 3.1 para RTX 5060–5090.",
+      kw: "guía fuente de poder 2027, ATX 3.1, RTX 5090 fuente"
+    },
+    it: {
+      title: "Guida all'Acquisto Alimentatori PC ATX 3.1 2027 | Kiss Quiet",
+      desc: "Guida completa 2027 alla scelta dell'alimentatore 650W–1616W ATX 3.1 per RTX 5060–5090.",
+      kw: "guida alimentatore PC 2027, ATX 3.1, RTX 5090 alimentatore"
+    }
+  },
+  "/psu-comparison-2027": {
+    en: {
+      title: "2027 Gaming PSU Comparison: Kiss Quiet vs ASUS ROG, Gigabyte & Corsair",
+      desc: "Side-by-side comparison of ATX 3.1 / PCIe 5.1 gaming power supplies: Kiss Quiet SILENT G3, SILENT GX3, ARES & AIBARZA vs ASUS ROG, MSI, Gigabyte, Corsair & Seasonic.",
+      kw: "Kiss Quiet vs ASUS ROG PSU, Kiss Quiet vs Corsair, ATX 3.1 PSU comparison 2027"
+    },
+    ja: {
+      title: "2027年 ゲーミング電源比較：Kiss Quiet vs ASUS ROG・Corsair・玄人志向",
+      desc: "ATX 3.1 / PCIe 5.1 対応電源の実測スペック・コンデンサ・保証年数を主要メーカーと比較。",
+      kw: "Kiss Quiet 電源 比較, ASUS ROG Corsair 玄人志向 比較"
+    },
+    de: {
+      title: "2027 Netzteil-Vergleich: Kiss Quiet vs be quiet!, ASUS ROG & Corsair",
+      desc: "Direkter Vergleich von ATX 3.1 / PCIe 5.1 Gaming-Netzteilen inklusive Effizienz, Ripple und Garantie.",
+      kw: "Kiss Quiet Netzteil Vergleich, be quiet ASUS ROG Corsair Alternative"
+    },
+    fr: {
+      title: "Comparatif Alimentations 2027 : Kiss Quiet vs ASUS ROG, Corsair & Seasonic",
+      desc: "Comparaison détaillée des alimentations ATX 3.1 / PCIe 5.1 : rendement, condensateurs et garantie.",
+      kw: "comparatif alimentation PC 2027, Kiss Quiet vs Corsair ASUS ROG"
+    },
+    es: {
+      title: "Comparativa Fuentes Gaming 2027: Kiss Quiet vs ASUS ROG, Corsair y Gigabyte",
+      desc: "Comparación directa de fuentes ATX 3.1 / PCIe 5.1: eficiencia, condensadores japoneses y garantía.",
+      kw: "comparativa fuente de poder 2027, Kiss Quiet vs Corsair ASUS ROG"
+    },
+    it: {
+      title: "Confronto Alimentatori 2027: Kiss Quiet vs ASUS ROG, Corsair e Seasonic",
+      desc: "Confronto diretto tra alimentatori ATX 3.1 / PCIe 5.1: efficienza, condensatori e garanzia.",
+      kw: "confronto alimentatori PC 2027, Kiss Quiet vs Corsair ASUS ROG"
+    }
+  },
+  "/led-comparison-2027": {
+    en: {
+      title: "2027 High-CRI LED Comparison: Kiss Quiet vs Philips & OSRAM",
+      desc: "Compare Kiss Quiet full-aluminum finned LED bulbs, Ra>=85 downlights & IP66 Bridgelux floodlights against Philips, OSRAM & LEDVANCE.",
+      kw: "Kiss Quiet vs Philips LED, Kiss Quiet vs OSRAM, high CRI LED bulb comparison"
+    },
+    ja: {
+      title: "2027年 高演色LED比較：Kiss Quiet vs パナソニック・Philips・OSRAM",
+      desc: "アルミ放熱LED電球・高演色ダウンライト・IP66投光器の性能と耐久性を主要メーカーと比較。",
+      kw: "Kiss Quiet LED 比較, パナソニック 東芝 Philips 比較"
+    },
+    de: {
+      title: "2027 High-CRI LED-Vergleich: Kiss Quiet vs OSRAM & Philips",
+      desc: "Vollaluminium-LED-Birnen, Ra>=85 Downlights und IP66 Strahler im Vergleich.",
+      kw: "Kiss Quiet LED Vergleich, OSRAM Philips LED Alternative"
+    },
+    fr: {
+      title: "Comparatif LED High-CRI 2027 : Kiss Quiet vs Philips & OSRAM",
+      desc: "Comparatif des ampoules LED aluminium, downlights Ra>=85 et projecteurs IP66.",
+      kw: "comparatif ampoule LED 2027, Kiss Quiet vs Philips OSRAM"
+    },
+    es: {
+      title: "Comparativa LED High-CRI 2027: Kiss Quiet vs Philips y OSRAM",
+      desc: "Compara bombillas LED de aluminio, downlights Ra>=85 y focos IP66.",
+      kw: "comparativa bombilla LED 2027, Kiss Quiet vs Philips OSRAM"
+    },
+    it: {
+      title: "Confronto LED High-CRI 2027: Kiss Quiet vs Philips e OSRAM",
+      desc: "Confronto tra lampadine LED in alluminio, downlight Ra>=85 e fari IP66.",
+      kw: "confronto lampadine LED 2027, Kiss Quiet vs Philips OSRAM"
+    }
   }
 };
 

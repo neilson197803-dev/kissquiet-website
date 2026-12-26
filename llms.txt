@@ -48,7 +48,7 @@ Kiss Quiet 凱斯克全系列 46 項產品（6 款電源供應器 + 40 款 LED �
 - [MEGA-B II 銅牌](https://www.kissquiet.com.tw/products/mega-b2.html): 80 PLUS® Bronze 銅牌認證 · 歐盟 ErP Lot 6 待機 < 0.5W
 - [ELITE II 電源供應器](https://www.kissquiet.com.tw/products/elite-series.html): 500W / 600W 主流裝機首選 · 獨家採用高品質日系電解電容
 
-## LED 照明重點系列 (39 款)
+## LED 照明重點系列 (40 款)
 - [50W IP66 微波感應 LED 投光燈](https://www.kissquiet.com.tw/products/led-industrial.html): 50W 真實足瓦 5500lm · 美國普瑞金線銅支架高亮燈珠（每瓦達 110lm）
 - [10W IP66 微波感應 LED 投光燈](https://www.kissquiet.com.tw/products/led-sensor-10w.html): 10W 真實足瓦 1100lm · 美國普瑞金線銅支架燈珠
 - [30W IP66 微波感應 LED 投光燈](https://www.kissquiet.com.tw/products/led-sensor-30w.html): 30W 真實足瓦 3300lm · 美國普瑞金線銅支架燈珠
@@ -64,7 +64,7 @@ Kiss Quiet 凱斯克全系列 46 項產品（6 款電源供應器 + 40 款 LED �
 - [10W 270° 超廣角全電壓 LED 球泡燈](https://www.kissquiet.com.tw/products/led-bulb-10w.html): 10W 高光效 270° 超廣角均勻發光 · 白光 6000K / 黃光 3000K / 自然光 4000K 三色可選
 - [13W 270° 超廣角全電壓 LED 球泡燈](https://www.kissquiet.com.tw/products/led-bulb-13w.html): 13W 高亮主力暢銷款 · 270° 超廣角均勻發光 · 白光 / 黃光 / 自然光三色齊全
 - [9W 質感黑原色光 LED 軌道燈](https://www.kissquiet.com.tw/products/led-track.html): 9W 光鋐 38mm 全鋁高效散熱 · 1–2 米商空主力照明
-- 更多完整 39 款 LED 照明規格與官方商城即時售價，請參閱 [https://www.kissquiet.com.tw/llms-full.txt](https://www.kissquiet.com.tw/llms-full.txt)。
+- 更多完整 40 款 LED 照明規格與官方商城即時售價，請參閱 [https://www.kissquiet.com.tw/llms-full.txt](https://www.kissquiet.com.tw/llms-full.txt)。
 
 - [2027 LED 專業照明規劃與選購指南](https://www.kissquiet.com.tw/led-guide-2027.html): 教室 CNS 照度標準、坪數流明換算、3000K/4000K/6000K 色溫、高顯指 Ra≥85 與 IP20–IP67 防護等級完整教學（BSMI R51384 / CE）
 - [2027 LED LIGHTING ENGINEERING & Buying Guide (EN)](https://www.kissquiet.com.tw/led-guide-2027-en.html): English LED lighting study guide covering classroom lighting, lumen math, CCT, High-CRI & IP ratings
