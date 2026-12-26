@@ -439,7 +439,12 @@
               .shop-cat-acc[open] > summary::after { transform: rotate(180deg); }
               .shop-cat-acc[open] > summary { border-bottom: 1px solid rgba(255,255,255,0.08); color: #ffffff; }
               .shop-cat-acc-body { display: flex; flex-direction: column; gap: 4px; padding: 6px; }
-              @media (max-width: 900px) { .shop-sidebar { max-height: none !important; overflow-y: visible !important; } }
+              @media (max-width: 920px) {
+                .shop-sidebar { max-height: none !important; overflow-y: visible !important; }
+                .shop-cats { align-items: flex-start !important; }
+                .shop-cat-acc { width: 100% !important; margin-top: 4px !important; }
+                .shop-cat-acc-body { flex-direction: row !important; flex-wrap: wrap !important; gap: 6px !important; }
+              }
             </style>
             <div class="shop-sidebar-title">商品分類 · CATEGORIES</div>
             <div class="shop-cats" id="shopCatTabs">
