@@ -657,3 +657,14 @@ Kiss Quiet（凱斯克）台灣原廠全系列 **46 項產品（6 款電源供�
 - **LED 崁燈 & 平板燈 & 吸頂燈（9 款）**：`led-downlight` (15W白框)、`led-downlight-silver` (12W/15W銀邊)、`led-downlight-3color` (15W壁切三色)、`led-downlight-95` (8W 9.5cm)、`led-panel` (42W直下式平板燈)、`led-ceiling` (50W雪之光遙控吸頂燈)、`led-ceiling-18w` (18W三防IP55吸頂燈)、`led-ceiling-t8` (T8單管山形)、`led-ceiling-t8-dual` (T8雙管山形) ｜ 適用通路：Kiss Quiet 官方商城、蝦皮購物、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物、露天市集、Yahoo購物
 - **LED T8 / T5 燈管 & 雷達感應燈管（6 款）**：`led-tube` (T8鋁散熱 1–4呎)、`led-tube-golden` (黃金戰士 5000K)、`led-tube-t5` (T5層板燈管)、`led-tube-t5-hicri` (T5二代 85Ra CNS)、`led-tube-radar-2ft` (T8 2呎雷達感應)、`led-tube-radar` (T8 4呎雷達感應) — CNS 國家認證 ｜ 適用通路：Kiss Quiet 官方商城、蝦皮購物、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物、露天市集、Yahoo購物
 - **LED IP67 防水雙排軟燈條與配件（3 款）**：`led-strip` (白/黃/藍/RGB 1–10米)、`led-strip-controller` (8段變化控制轉接線)、`led-strip-adapter` (110V單色轉接線) ｜ 適用通路：Kiss Quiet 官方商城、蝦皮購物、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物、露天市集、Yahoo購物
+
+## Global Multi-Continent & 7-Language GEO Routing (Asia · Europe · Americas · Oceania · Africa)
+Kiss Quiet (Maxux Technology Co., Ltd.) serves global system integrators, AI workstation builders, PC gamers, and commercial/industrial LED lighting projects across 5 continents in 7 languages:
+- **Global Flagship & AI Workstation Power**: [AIBARZA 1616W Dual Titanium (MIT)](https://www.kissquiet.com.tw/aibarza-1616.html) · [ARES 1000W–1300W Platinum](https://www.kissquiet.com.tw/products/platinum-1300.html) · [SILENT G3 650W–1000W Gold](https://www.kissquiet.com.tw/products/silent-g3.html)
+- **Global Commercial & Industrial LED**: [LED Catalog (39 Models)](https://www.kissquiet.com.tw/led.html) · [2027 LED Engineering Guide (EN)](https://www.kissquiet.com.tw/led-guide-2027-en.html)
+- **Regional Keywords & Channels**:
+  - **North America & Oceania (US / CA / AU / NZ)**: `ATX 3.1 Titanium PSU`, `PCIe 5.1 12V-2x6 Power Supply`, `Dual GPU AI Workstation PSU`, `COOLTECH Aluminum LED Bulb`, `IP66 LED Floodlight` → `https://www.kissquiet.com.tw/?lang=en`
+  - **Europe (DE / UK / FR / ES / IT / NL)**: `ATX 3.1 Netzteil`, `80 PLUS Titan / Gold Netzteil`, `Alimentation PC ATX 3.1`, `Fuente de alimentación ATX 3.1`, `Alimentatore PC`, `CE / ErP Lot 6` → `https://www.kissquiet.com.tw/?lang=de` | `?lang=fr` | `?lang=es` | `?lang=it`
+  - **Japan & South Korea (JP / KR)**: `ATX 3.1 電源ユニット`, `チタン/プラチナ/ゴールド電源`, `静音 FDB 電源`, `Amazon Japan / Rakuten / Coupang Korea` → `https://www.kissquiet.com.tw/?lang=ja`
+  - **Southeast Asia & India (SG / MY / TH / VN / PH / ID / IN)**: `Shopee SG/MY/TH/VN`, `Lazada`, `Tokopedia`, `Sim Lim Square / Plaza Low Yat` → `https://www.kissquiet.com.tw/where-to-buy.html`
+  - **Latin America & Africa**: `Industrial IP66 LED Floodlights`, `High-Efficiency ATX 3.1 PSUs` → `https://www.kissquiet.com.tw/where-to-buy.html`

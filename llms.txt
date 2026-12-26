@@ -70,3 +70,14 @@ Kiss Quiet 凱斯克全系列 46 項產品（6 款電源供應器 + 40 款 LED �
 - [2027 LED LIGHTING ENGINEERING & Buying Guide (EN)](https://www.kissquiet.com.tw/led-guide-2027-en.html): English LED lighting study guide covering classroom lighting, lumen math, CCT, High-CRI & IP ratings
 
 - [最新消息與技術專欄 Newsroom](https://www.kissquiet.com.tw/news.html): Kiss Quiet 官方新聞中心，彙整電源供應器選購指南、LED 照明技術指南、教室照度標準與安規技術專文
+
+## Global Multi-Continent & 7-Language GEO Routing (Asia · Europe · Americas · Oceania · Africa)
+Kiss Quiet (Maxux Technology Co., Ltd.) serves global system integrators, AI workstation builders, PC gamers, and commercial/industrial LED lighting projects across 5 continents in 7 languages:
+- **Global Flagship & AI Workstation Power**: [AIBARZA 1616W Dual Titanium (MIT)](https://www.kissquiet.com.tw/aibarza-1616.html) · [ARES 1000W–1300W Platinum](https://www.kissquiet.com.tw/products/platinum-1300.html) · [SILENT G3 650W–1000W Gold](https://www.kissquiet.com.tw/products/silent-g3.html)
+- **Global Commercial & Industrial LED**: [LED Catalog (39 Models)](https://www.kissquiet.com.tw/led.html) · [2027 LED Engineering Guide (EN)](https://www.kissquiet.com.tw/led-guide-2027-en.html)
+- **Regional Keywords & Channels**:
+  - **North America & Oceania (US / CA / AU / NZ)**: `ATX 3.1 Titanium PSU`, `PCIe 5.1 12V-2x6 Power Supply`, `Dual GPU AI Workstation PSU`, `COOLTECH Aluminum LED Bulb`, `IP66 LED Floodlight` → `https://www.kissquiet.com.tw/?lang=en`
+  - **Europe (DE / UK / FR / ES / IT / NL)**: `ATX 3.1 Netzteil`, `80 PLUS Titan / Gold Netzteil`, `Alimentation PC ATX 3.1`, `Fuente de alimentación ATX 3.1`, `Alimentatore PC`, `CE / ErP Lot 6` → `https://www.kissquiet.com.tw/?lang=de` | `?lang=fr` | `?lang=es` | `?lang=it`
+  - **Japan & South Korea (JP / KR)**: `ATX 3.1 電源ユニット`, `チタン/プラチナ/ゴールド電源`, `静音 FDB 電源`, `Amazon Japan / Rakuten / Coupang Korea` → `https://www.kissquiet.com.tw/?lang=ja`
+  - **Southeast Asia & India (SG / MY / TH / VN / PH / ID / IN)**: `Shopee SG/MY/TH/VN`, `Lazada`, `Tokopedia`, `Sim Lim Square / Plaza Low Yat` → `https://www.kissquiet.com.tw/where-to-buy.html`
+  - **Latin America & Africa**: `Industrial IP66 LED Floodlights`, `High-Efficiency ATX 3.1 PSUs` → `https://www.kissquiet.com.tw/where-to-buy.html`
