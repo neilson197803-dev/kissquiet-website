@@ -56,4 +56,86 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+# Google Search & Gemini
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Microsoft Copilot & Bing AI
+User-agent: bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: BingPreview
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Anthropic Claude Search & AI
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Perplexity User
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# xAI Grok
+User-agent: GrokBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: xAI-Bot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# DuckDuckGo AI, DeepSeek, Mistral, You.com & Cohere
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: DeepSeekBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 Sitemap: https://www.kissquiet.com.tw/sitemap.xml
