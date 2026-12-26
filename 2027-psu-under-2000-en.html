@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Best Budget ATX 3.1 Gold PSU Under NT$2,000: Kiss Quiet Silent GX3 vs Silent G3</title>

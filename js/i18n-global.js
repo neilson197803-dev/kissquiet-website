@@ -133,7 +133,7 @@
       es: "Fuentes ATX 3.1 de nueva generación e iluminación LED ECO de un vistazo.",
       it: "Alimentatori ATX 3.1 di nuova generazione e illuminazione LED ECO a colpo d'occhio."
     },
-    "AI 裝機瓦數試算": { en: "AI PSU Wattage Calculator", ja: "AI 電源容量シミュレーター", de: "AI Netzteil-Rechner", fr: "Calculateur PSU IA", es: "Calculadora PSU IA", it: "Calcolatore PSU IA" },
+    "裝機瓦數試算": { en: "PSU Wattage Calculator", ja: "電源容量シミュレーター", de: "Netzteil-Rechner", fr: "Calculateur PSU", es: "Calculadora PSU", it: "Calcolatore PSU" },
     "KISS QUIET 焦點產品": { en: "KISS QUIET HIGHLIGHTS", ja: "KISS QUIET 注目製品", de: "KISS QUIET HIGHLIGHTS", fr: "PRODUITS PHARES KISS QUIET", es: "DESTACADOS KISS QUIET", it: "IN EVIDENZA KISS QUIET" },
     "探索更多 ›": { en: "Explore More ›", ja: "詳しく見る ›", de: "MEHR ERFAHREN ›", fr: "EN SAVOIR PLUS ›", es: "EXPLORAR MÁS ›", it: "SCOPRI DI PIÙ ›" },
     "查看全部產品總覽 ›": { en: "VIEW ALL PRODUCTS ›", ja: "すべての製品を見る ›", de: "ALLE PRODUKTE ANSEHEN ›", fr: "VOIR TOUS LES PRODUITS ›", es: "VER TODOS LOS PRODUCTOS ›", it: "VEDI TUTTI I PRODOTTI ›" },
@@ -453,6 +453,7 @@
       if (el.hasAttribute("data-i18n") || el.hasAttribute("data-i18n-html") || el.hasAttribute("data-ab")) return;
       if (el.children.length > 0) return; // leaf text nodes only so we never break nested markup
       if (!el.dataset.kqOrigZh) el.dataset.kqOrigZh = el.textContent.trim();
+      if (!el.dataset.origZh) el.dataset.origZh = el.dataset.kqOrigZh;
       const orig = el.dataset.kqOrigZh;
       if (!orig) return;
       if (lang === "zh") {
@@ -583,4 +584,297 @@
     if (e && e.preventDefault) e.preventDefault();
     window.open("https://line.me/ti/p/~maxux550", "_blank", "noopener,noreferrer");
   };
+
+  // Global 7-Language Cookie Consent Card (NZXT-style bottom floating card)
+  const COOKIE_I18N = {
+    zh: {
+      brand: "KISS QUIET · 隱私與 Cookie 偏好",
+      title: "Cookie 設定",
+      desc: "我們使用 Cookie 來提升您的瀏覽體驗、分析流量並記憶語系偏好。您可以選擇「接受」全部 Cookie，或選擇「不接受」非必要項目。",
+      policy: "隱私權政策",
+      accept: "接受",
+      decline: "不接受",
+      prefs: "偏好設定",
+      save: "儲存偏好設定",
+      req: "必要 Cookie（永遠啟用）",
+      ana: "流量分析與效能統計",
+      mkt: "個人化內容與語系偏好記憶"
+    },
+    en: {
+      brand: "KISS QUIET · PRIVACY & COOKIES",
+      title: "Cookie Settings",
+      desc: "We use cookies to enhance your browsing experience, analyze traffic, and remember your language preference. You may choose Accept or Decline for non-essential cookies.",
+      policy: "Privacy Policy",
+      accept: "Accept",
+      decline: "Decline",
+      prefs: "Preferences",
+      save: "Save Preferences",
+      req: "Essential Cookies (Always Active)",
+      ana: "Analytics & Performance",
+      mkt: "Personalization & Language Memory"
+    },
+    ja: {
+      brand: "KISS QUIET · プライバシーと Cookie",
+      title: "Cookie 設定",
+      desc: "閲覧体験の向上、トラフィック分析、言語設定の保持のために Cookie を使用しています。「同意する」または「同意しない」を選択してください。",
+      policy: "プライバシーポリシー",
+      accept: "同意する",
+      decline: "同意しない",
+      prefs: "詳細設定",
+      save: "設定を保存",
+      req: "必須 Cookie（常時有効）",
+      ana: "アクセス解析・パフォーマンス",
+      mkt: "パーソナライズ・言語設定の保持"
+    },
+    de: {
+      brand: "KISS QUIET · DATENSCHUTZ & COOKIES",
+      title: "Cookie-Einstellungen",
+      desc: "Wir verwenden Cookies zur Verbesserung Ihres Erlebnisses, zur Verkehrsanalyse und zur Speicherung Ihrer Sprache. Sie können nicht notwendige Cookies akzeptieren oder ablehnen.",
+      policy: "Datenschutzrichtlinie",
+      accept: "Akzeptieren",
+      decline: "Ablehnen",
+      prefs: "Präferenzen",
+      save: "Auswahl speichern",
+      req: "Erforderliche Cookies (Immer aktiv)",
+      ana: "Analyse & Leistung",
+      mkt: "Personalisierung & Sprachspeicher"
+    },
+    fr: {
+      brand: "KISS QUIET · CONFIDENTIALITÉ",
+      title: "Paramètres des cookies",
+      desc: "Nous utilisons des cookies pour améliorer votre expérience, analyser le trafic et mémoriser votre langue. Vous pouvez accepter ou refuser les cookies non essentiels.",
+      policy: "Politique de confidentialité",
+      accept: "Accepter",
+      decline: "Refuser",
+      prefs: "Préférences",
+      save: "Enregistrer",
+      req: "Cookies essentiels (Toujours actifs)",
+      ana: "Analyse et performance",
+      mkt: "Personnalisation et langue"
+    },
+    es: {
+      brand: "KISS QUIET · PRIVACIDAD Y COOKIES",
+      title: "Configuración de cookies",
+      desc: "Usamos cookies para mejorar tu experiencia, analizar el tráfico y recordar tu idioma. Puedes aceptar o rechazar las cookies no esenciales.",
+      policy: "Política de privacidad",
+      accept: "Aceptar",
+      decline: "Rechazar",
+      prefs: "Preferencias",
+      save: "Guardar preferencias",
+      req: "Cookies esenciales (Siempre activas)",
+      ana: "Análisis y rendimiento",
+      mkt: "Personalización e idioma"
+    },
+    it: {
+      brand: "KISS QUIET · PRIVACY E COOKIE",
+      title: "Impostazioni cookie",
+      desc: "Utilizziamo i cookie per migliorare la tua esperienza, analizzare il traffico e ricordare la lingua. Puoi accettare o rifiutare i cookie non essenziali.",
+      policy: "Informativa sulla privacy",
+      accept: "Accetta",
+      decline: "Rifiuta",
+      prefs: "Preferenze",
+      save: "Salva preferenze",
+      req: "Cookie essenziali (Sempre attivi)",
+      ana: "Analisi e prestazioni",
+      mkt: "Personalizzazione e lingua"
+    }
+  };
+
+  function getSavedConsent() {
+    try {
+      const raw = localStorage.getItem("kq_cookie_consent");
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return null;
+  }
+
+  // GA4 (Google Analytics 4) + Google Consent Mode v2 + Meta Pixel Consent-Gated Loader
+  // Fill in your real GA4 Measurement ID ("G-XXXXXXXXXX") and Meta Pixel ID ("123456789012345") below:
+  window.KQ_ANALYTICS_CONFIG = window.KQ_ANALYTICS_CONFIG || {
+    ga4Id: "GTM-NSRT6ZTB",
+    metaPixelId: ""
+  };
+
+  function applyTrackingConsent(prefs) {
+    const ana = !!(prefs && prefs.analytics);
+    const mkt = !!(prefs && prefs.personalization);
+    const cfg = window.KQ_ANALYTICS_CONFIG || {};
+
+    // 1. Google Analytics 4 + Consent Mode v2 (supports G- and GTM- tag IDs)
+    if (cfg.ga4Id && /^G(TM)?-[A-Z0-9]+$/i.test(cfg.ga4Id)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]') && !window.__kqGa4Loaded) {
+        window.__kqGa4Loaded = true;
+        window.gtag("consent", "default", {
+          analytics_storage: ana ? "granted" : "denied",
+          ad_storage: mkt ? "granted" : "denied",
+          ad_user_data: mkt ? "granted" : "denied",
+          ad_personalization: mkt ? "granted" : "denied"
+        });
+        window.gtag("js", new Date());
+        window.gtag("config", cfg.ga4Id, { anonymize_ip: true });
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.ga4Id);
+        document.head.appendChild(s);
+      } else {
+        window.gtag("consent", "update", {
+          analytics_storage: ana ? "granted" : "denied",
+          ad_storage: mkt ? "granted" : "denied",
+          ad_user_data: mkt ? "granted" : "denied",
+          ad_personalization: mkt ? "granted" : "denied"
+        });
+      }
+    }
+
+    // 2. Meta Pixel (Facebook / Instagram)
+    if (cfg.metaPixelId && /^\d{8,20}$/.test(String(cfg.metaPixelId).trim())) {
+      const pxId = String(cfg.metaPixelId).trim();
+      if (!window.fbq) {
+        !function (f, b, e, v, n, t, s) {
+          if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+          t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      }
+      window.fbq("consent", mkt ? "grant" : "revoke");
+      if (!window.__kqMetaInit && mkt) {
+        window.__kqMetaInit = true;
+        window.fbq("init", pxId);
+        window.fbq("track", "PageView");
+      }
+    }
+  }
+
+  function saveConsent(prefs) {
+    const data = { essential: true, analytics: !!prefs.analytics, personalization: !!prefs.personalization, updatedAt: new Date().toISOString() };
+    try { localStorage.setItem("kq_cookie_consent", JSON.stringify(data)); } catch (_) {}
+    document.cookie = "kq_consent=" + encodeURIComponent(JSON.stringify(data)) + "; path=/; max-age=31536000; SameSite=Lax";
+    applyTrackingConsent(data);
+    const card = document.getElementById("kqCookieCard");
+    if (card) card.style.display = "none";
+  }
+
+  window.kqOpenCookieBanner = function () {
+    const lang = (localStorage.getItem("kq_lang") || "zh").toLowerCase().slice(0, 2);
+    const t = COOKIE_I18N[lang] || COOKIE_I18N.en;
+    let card = document.getElementById("kqCookieCard");
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "kqCookieCard";
+      card.style.cssText = "position:fixed;bottom:18px;right:18px;z-index:9999;width:min(410px,calc(100vw - 24px));background:linear-gradient(160deg,#111319 0%,#090a0e 100%);color:#f4f4f5;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,0.72),0 0 0 1px rgba(255,0,51,0.38);padding:20px 22px;font-family:'Inter','Noto Sans TC',sans-serif;border-top:2px solid #ff0033;";
+      document.body.appendChild(card);
+    }
+    const saved = getSavedConsent() || { analytics: true, personalization: true };
+    card.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.12em;color:#38bdf8;">${t.brand}</span>
+          <strong style="font-size:1.05rem;font-weight:700;color:#ffffff;">${t.title}</strong>
+        </div>
+        <button type="button" id="kqCookieClose" aria-label="Close" style="background:transparent;border:none;font-size:1.3rem;line-height:1;color:#a1a1aa;cursor:pointer;padding:2px 6px;">×</button>
+      </div>
+      <p style="font-size:0.84rem;line-height:1.62;color:#cbd5e1;margin:0 0 14px;">
+        ${t.desc} <a href="returns.html" style="color:#38bdf8;text-decoration:none;font-weight:600;">${t.policy}</a>
+      </p>
+      <div id="kqCookiePrefsPanel" style="display:none;margin-bottom:14px;padding:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:8px;font-size:0.8rem;color:#e4e4e7;gap:8px;flex-direction:column;">
+        <label style="display:flex;align-items:center;gap:8px;opacity:0.75;"><input type="checkbox" checked disabled /> <span>${t.req}</span></label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="kqCkAna" ${saved.analytics ? "checked" : ""} /> <span>${t.ana}</span></label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="kqCkMkt" ${saved.personalization ? "checked" : ""} /> <span>${t.mkt}</span></label>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button type="button" id="kqCookieAccept" style="padding:10px 14px;border-radius:4px;border:none;background:linear-gradient(90deg,#d9001b 0%,#990014 100%);color:#ffffff;font-size:0.88rem;font-weight:700;cursor:pointer;letter-spacing:0.04em;">${t.accept}</button>
+        <button type="button" id="kqCookieDecline" style="padding:10px 14px;border-radius:4px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.05);color:#e4e4e7;font-size:0.88rem;font-weight:600;cursor:pointer;letter-spacing:0.04em;">${t.decline}</button>
+      </div>
+      <div style="margin-top:10px;text-align:center;">
+        <button type="button" id="kqCookiePrefsBtn" style="background:transparent;border:none;color:#94a3b8;font-size:0.78rem;text-decoration:underline;cursor:pointer;">${t.prefs}</button>
+      </div>
+    `;
+    card.style.display = "block";
+    document.getElementById("kqCookieClose")?.addEventListener("click", () => { card.style.display = "none"; });
+    document.getElementById("kqCookieAccept")?.addEventListener("click", () => saveConsent({ analytics: true, personalization: true }));
+    document.getElementById("kqCookieDecline")?.addEventListener("click", () => saveConsent({ analytics: false, personalization: false }));
+    const prefsBtn = document.getElementById("kqCookiePrefsBtn");
+    const panel = document.getElementById("kqCookiePrefsPanel");
+    prefsBtn?.addEventListener("click", () => {
+      if (panel.style.display === "none") {
+        panel.style.display = "flex";
+        prefsBtn.textContent = t.save;
+        prefsBtn.style.color = "#38bdf8";
+      } else {
+        saveConsent({
+          analytics: document.getElementById("kqCkAna")?.checked,
+          personalization: document.getElementById("kqCkMkt")?.checked
+        });
+      }
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      const saved = getSavedConsent();
+      if (saved) applyTrackingConsent(saved);
+      else window.kqOpenCookieBanner();
+    });
+  } else {
+    const saved = getSavedConsent();
+    if (saved) applyTrackingConsent(saved);
+    else window.kqOpenCookieBanner();
+  }
+  // Footer Newsletter Subscription -> /api/contact (D1 + Email notification)
+  document.addEventListener("submit", async (ev) => {
+    const form = ev.target && ev.target.closest ? ev.target.closest("form.rog-newsletter") : null;
+    if (!form) return;
+    ev.preventDefault();
+    const input = form.querySelector("input[type='email']");
+    const btn = form.querySelector("button[type='submit'], button");
+    const email = (input && input.value ? input.value.trim() : "");
+    if (!email || !btn) return;
+    const lang = (localStorage.getItem("kq_lang") || document.documentElement.lang || "zh").toLowerCase().slice(0, 2);
+    const doneLbl = { zh: "已訂閱 ✓", en: "Subscribed ✓", ja: "登録完了 ✓", de: "Abonniert ✓", fr: "Inscrit ✓", es: "Suscrito ✓", it: "Iscritto ✓" }[lang] || "Subscribed ✓";
+    const errLbl = { zh: "請重試", en: "Retry", ja: "再試行", de: "Fehler", fr: "Erreur", es: "Reintentar", it: "Riprova" }[lang] || "Retry";
+    const prevTxt = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "...";
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "newsletter",
+          name: "Newsletter Subscriber",
+          email,
+          subject: "頁尾電子報訂閱 Newsletter Subscription",
+          message: `Footer newsletter signup (${lang}) from ${window.location.pathname}`,
+          lang
+        })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      btn.textContent = doneLbl;
+      if (input) input.value = "";
+      if (typeof gtag === "function") {
+        gtag("event", "generate_lead", { form_type: "newsletter", page_path: window.location.pathname });
+      }
+    } catch (_) {
+      btn.textContent = errLbl;
+      btn.disabled = false;
+      setTimeout(() => { btn.textContent = prevTxt; }, 2200);
+    }
+  });
+  // Kiss Quiet Floating Back-to-Top Button
+  if (!document.getElementById("kqBackToTop")) {
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.id = "kqBackToTop";
+    topBtn.setAttribute("aria-label", "Back to top");
+    topBtn.innerHTML = "↑";
+    topBtn.style.cssText = "position:fixed;right:18px;bottom:84px;z-index:9980;width:40px;height:40px;border-radius:999px;border:1px solid rgba(56,189,248,0.42);background:rgba(10,16,28,0.88);backdrop-filter:blur(12px);color:#38bdf8;font-size:1.1rem;font-weight:800;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.45);transition:transform 0.15s,opacity 0.2s;";
+    document.body.appendChild(topBtn);
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 360 ? "flex" : "none";
+    }, { passive: true });
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
 })();

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>找不到頁面 404 | Kiss Quiet 凱斯克</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+JP:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/rog.css?v=35" />
+  <style>
+    .kq-404-wrap { min-height: calc(100vh - 140px); display: flex; align-items: center; justify-content: center; padding: 110px 20px 70px; background: radial-gradient(circle at 50% 25%, rgba(217,0,27,0.14), #08090d 62%); text-align: center; color: #f8fafc; }
+    .kq-404-box { max-width: 640px; width: 100%; background: rgba(15,17,24,0.88); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: clamp(28px,5vw,52px) clamp(20px,4vw,42px); box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+    .kq-404-code { font-family: var(--font-display); font-size: clamp(3.5rem, 10vw, 5.5rem); font-weight: 900; line-height: 1; background: linear-gradient(90deg, #ffffff 0%, #38bdf8 55%, #ef4444 100%); -webkit-background-clip: text; color: transparent; margin-bottom: 14px; }
+    .kq-404-title { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; margin: 0 0 12px; color: #ffffff; }
+    .kq-404-desc { font-size: 0.95rem; color: #94a3b8; line-height: 1.65; margin: 0 0 28px; }
+    .kq-404-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .kq-404-btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 22px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; text-decoration: none; transition: transform 0.15s ease, filter 0.15s ease; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #ffffff; }
+    .kq-404-btn.primary { background: linear-gradient(90deg, #4f46e5 0%, #d9001b 100%); border-color: transparent; }
+    .kq-404-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  </style>
+</head>
+<body class="rog-body">
+  <header class="rog-header">
+    <div class="rog-header-inner">
+      <div class="rog-nav-left">
+        <a href="index.html" class="rog-logo">
+          <img src="assets/official/kissquiet-new-logo-white.png" alt="Kiss Quiet 凱斯克" />
+        </a>
+      </div>
+      <div class="rog-nav-right">
+        <select id="langSelect" class="lang-toggle" aria-label="Language" style="background:#141418;color:#ffffff;border:1px solid rgba(255,255,255,0.28);border-radius:999px;padding:5px 10px;font-size:0.78rem;font-weight:700;cursor:pointer;"><option value="zh">CH 中文</option><option value="en">EN English</option><option value="ja">JA 日本語</option><option value="de">DE Deutsch</option><option value="fr">FR Français</option><option value="es">ES Español</option><option value="it">IT Italiano</option></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="kq-404-wrap">
+    <div class="kq-404-box">
+      <div class="kq-404-code">404</div>
+      <h1 class="kq-404-title" id="kq404Title">找不到您要造訪的頁面</h1>
+      <p class="kq-404-desc" id="kq404Desc">此連結可能已移動或輸入有誤。您可以直接前往 Kiss Quiet 凱斯克官方首頁、電源供應器、LED 節能照明或官方線上商城瀏覽最新產品。</p>
+      <div class="kq-404-links">
+        <a href="index.html" class="kq-404-btn primary" id="kq404Home">返回官網首頁</a>
+        <a href="kissquiet-psu.html" class="kq-404-btn" id="kq404Psu">電源供應器全系列</a>
+        <a href="kissquiet-led.html" class="kq-404-btn" id="kq404Led">LED 節能照明</a>
+        <a href="shop.html" class="kq-404-btn" id="kq404Shop">官方線上商城</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/i18n-global.js?v=103"></script>
+  <script>
+    (function () {
+      const T = {
+        zh: { t: "找不到您要造訪的頁面", d: "此連結可能已移動或輸入有誤。您可以直接前往 Kiss Quiet 凱斯克官方首頁、電源供應器、LED 節能照明或官方線上商城瀏覽最新產品。", h: "返回官網首頁", p: "電源供應器全系列", l: "LED 節能照明", s: "官方線上商城" },
+        en: { t: "Page Not Found", d: "The link you followed may have moved or is incorrect. Explore Kiss Quiet Power Supplies, LED Lighting, or our Official Store below.", h: "Back to Home", p: "Power Supplies", l: "LED Lighting", s: "Official Store" },
+        ja: { t: "ページが見つかりません", d: "お探しのページは移動または削除された可能性があります。以下のリンクから Kiss Quiet の製品情報をご覧ください。", h: "ホームへ戻る", p: "PC電源ユニット", l: "LED 照明", s: "公式ストア" },
+        de: { t: "Seite nicht gefunden", d: "Der angeforderte Link wurde möglicherweise verschoben. Entdecken Sie unsere Netzteile, LED-Beleuchtung oder den offiziellen Shop.", h: "Zur Startseite", p: "Netzteile", l: "LED-Beleuchtung", s: "Offizieller Shop" },
+        fr: { t: "Page introuvable", d: "Le lien demandé a peut-être été déplacé. Découvrez nos alimentations PC, éclairages LED ou notre boutique officielle.", h: "Accueil", p: "Alimentations PC", l: "Éclairage LED", s: "Boutique officielle" },
+        es: { t: "Página no encontrada", d: "Es posible que el enlace haya cambiado. Explore nuestras fuentes de poder, iluminación LED o la tienda oficial.", h: "Ir al inicio", p: "Fuentes de Poder", l: "Iluminación LED", s: "Tienda Oficial" },
+        it: { t: "Pagina non trovata", d: "Il link potrebbe essere stato spostato. Esplora gli alimentatori PC, l'illuminazione LED o lo store ufficiale Kiss Quiet.", h: "Torna alla Home", p: "Alimentatori PC", l: "Illuminazione LED", s: "Store Ufficiale" }
+      };
+      function sync() {
+        const l = (localStorage.getItem("kq_lang") || document.documentElement.lang || "zh").toLowerCase().slice(0, 2);
+        const m = T[l] || T.en;
+        document.getElementById("kq404Title").textContent = m.t;
+        document.getElementById("kq404Desc").textContent = m.d;
+        document.getElementById("kq404Home").textContent = m.h;
+        document.getElementById("kq404Psu").textContent = m.p;
+        document.getElementById("kq404Led").textContent = m.l;
+        document.getElementById("kq404Shop").textContent = m.s;
+      }
+      sync();
+      document.getElementById("langSelect")?.addEventListener("change", () => setTimeout(sync, 20));
+    })();
+  </script>
+</body>
+</html>

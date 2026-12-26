@@ -292,7 +292,6 @@ const PRODUCTS = [
     gallery: [
       "assets/composites/aibarza-desk.jpg?v=33",
       "assets/official/aibarza-dual-black-whitebg.jpg",
-      "assets/composites/white/aibarza-desk.jpg?v=33",
       "assets/official/pdp/aibarza/4.jpg",
       "assets/official/pdp/aibarza/7.jpg",
       "assets/official/pdp/aibarza/11.jpg",
@@ -615,8 +614,8 @@ const PRODUCTS = [
       "assets/official/pdp/silent-gx3-en/7.jpg",
       "assets/official/pdp/silent-gx3-en/2.jpg",
       "assets/official/pdp/silent-gx3-en/1.jpg",
-      "assets/official/pdp/silent-gx3-en/8.jpg?v=3",
-      "assets/official/pdp/silent-gx3-en/9.jpg?v=4",
+      "assets/official/pdp/silent-gx3-en/8.jpg?v=5",
+      "assets/official/pdp/silent-gx3-en/9.jpg?v=5",
     ],
     pdpBannersJa: [
       "assets/official/pdp/silent-gx3-ja/3.jpg",
@@ -626,8 +625,8 @@ const PRODUCTS = [
       "assets/official/pdp/silent-gx3-ja/7.jpg",
       "assets/official/pdp/silent-gx3-ja/2.jpg",
       "assets/official/pdp/silent-gx3-ja/1.jpg",
-      "assets/official/pdp/silent-gx3-ja/8.jpg?v=3",
-      "assets/official/pdp/silent-gx3-ja/9.jpg?v=4",
+      "assets/official/pdp/silent-gx3-ja/8.jpg?v=5",
+      "assets/official/pdp/silent-gx3-ja/9.jpg?v=5",
     ],
     pdpBannersDe: [
       "assets/official/pdp/silent-gx3-de/3.jpg",
@@ -637,8 +636,8 @@ const PRODUCTS = [
       "assets/official/pdp/silent-gx3-de/7.jpg",
       "assets/official/pdp/silent-gx3-de/2.jpg",
       "assets/official/pdp/silent-gx3-de/1.jpg",
-      "assets/official/pdp/silent-gx3-de/8.jpg?v=3",
-      "assets/official/pdp/silent-gx3-de/9.jpg?v=4",
+      "assets/official/pdp/silent-gx3-de/8.jpg?v=5",
+      "assets/official/pdp/silent-gx3-de/9.jpg?v=5",
     ],
     pdpBannersFr: [
       "assets/official/pdp/silent-gx3-fr/3.jpg",
@@ -648,8 +647,8 @@ const PRODUCTS = [
       "assets/official/pdp/silent-gx3-fr/7.jpg",
       "assets/official/pdp/silent-gx3-fr/2.jpg",
       "assets/official/pdp/silent-gx3-fr/1.jpg",
-      "assets/official/pdp/silent-gx3-fr/8.jpg?v=3",
-      "assets/official/pdp/silent-gx3-fr/9.jpg?v=4",
+      "assets/official/pdp/silent-gx3-fr/8.jpg?v=5",
+      "assets/official/pdp/silent-gx3-fr/9.jpg?v=5",
     ],
     pdpBannersEs: [
       "assets/official/pdp/silent-gx3-es/3.jpg",
@@ -659,8 +658,8 @@ const PRODUCTS = [
       "assets/official/pdp/silent-gx3-es/7.jpg",
       "assets/official/pdp/silent-gx3-es/2.jpg",
       "assets/official/pdp/silent-gx3-es/1.jpg",
-      "assets/official/pdp/silent-gx3-es/8.jpg?v=3",
-      "assets/official/pdp/silent-gx3-es/9.jpg?v=4",
+      "assets/official/pdp/silent-gx3-es/8.jpg?v=5",
+      "assets/official/pdp/silent-gx3-es/9.jpg?v=5",
     ],
     pdpBannersIt: [
       "assets/official/pdp/silent-gx3-it/3.jpg",
@@ -670,8 +669,8 @@ const PRODUCTS = [
       "assets/official/pdp/silent-gx3-it/7.jpg",
       "assets/official/pdp/silent-gx3-it/2.jpg",
       "assets/official/pdp/silent-gx3-it/1.jpg",
-      "assets/official/pdp/silent-gx3-it/8.jpg?v=3",
-      "assets/official/pdp/silent-gx3-it/9.jpg?v=4",
+      "assets/official/pdp/silent-gx3-it/8.jpg?v=5",
+      "assets/official/pdp/silent-gx3-it/9.jpg?v=5",
     ],
     pdpBanners: [
       "assets/official/pdp/silent-gx3/3.jpg",
@@ -681,8 +680,8 @@ const PRODUCTS = [
       "assets/official/pdp/silent-gx3/7.jpg",
       "assets/official/pdp/silent-gx3/2.jpg",
       "assets/official/pdp/silent-gx3/1.jpg",
-      "assets/official/pdp/silent-gx3/8.jpg?v=3",
-      "assets/official/pdp/silent-gx3/9.jpg?v=4",
+      "assets/official/pdp/silent-gx3/8.jpg?v=5",
+      "assets/official/pdp/silent-gx3/9.jpg?v=5",
     ],
     specs: [
       { label: "系列瓦數", value: "650W / 750W / 850W" },
@@ -710,18 +709,13 @@ const PRODUCTS = [
     gallery: (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("from") === "shop") ? [
       "assets/official/pdp/mega-b2/1.jpg?v=9",
       "assets/official/shop/psu-megab2-650-black.jpg?v=4",
-      "assets/official/shop/psu-megab2-550-black.jpg?v=4",
       "assets/official/shop/psu-megab2-650-black-angle.jpg?v=3",
-      "assets/official/shop/psu-megab2-550-black-angle.jpg?v=3",
     ] : [
       "assets/composites/white/mega-b2-desk.jpg?v=6",
       "assets/official/pdp/mega-b2/1-dual.jpg?v=1",
       "assets/official/shop/psu-megab2-650-white.jpg?v=5",
       "assets/official/shop/psu-megab2-650-black.jpg?v=4",
       "assets/official/shop/psu-megab2-650-black-angle.jpg?v=3",
-      "assets/official/shop/psu-megab2-550-white.jpg?v=5",
-      "assets/official/shop/psu-megab2-550-black.jpg?v=4",
-      "assets/official/shop/psu-megab2-550-black-angle.jpg?v=3",
     ],
     highlights: [
       (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("from") === "shop")
@@ -792,12 +786,12 @@ const PRODUCTS = [
       "assets/official/pdp/mega-b2-it/8.jpg",
     ],
     pdpBanners: [
-      (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("from") === "shop" ? "assets/official/pdp/mega-b2/1.jpg?v=9" : "assets/official/pdp/mega-b2/1-dual.jpg?v=1"),
+      (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("from") === "shop" ? "assets/official/pdp/mega-b2/1.jpg?v=10" : "assets/official/pdp/mega-b2/1-dual.jpg?v=1"),
       "assets/official/pdp/mega-b2/2.jpg?v=9",
       "assets/official/pdp/mega-b2/3.jpg?v=9",
       "assets/official/pdp/mega-b2/4.jpg?v=9",
       "assets/official/pdp/mega-b2/5.jpg?v=9",
-      "assets/official/pdp/mega-b2/6.jpg?v=9",
+      "assets/official/pdp/mega-b2/6.jpg?v=10",
       "assets/official/pdp/mega-b2/7.jpg?v=9",
       "assets/official/pdp/mega-b2/8.jpg?v=9",
     ],
@@ -1710,7 +1704,6 @@ const PRODUCTS = [
     gallery: [
       "assets/composites/led-bulb-desk.jpg?v=67",
       "assets/official/led-bulb-18w-white.jpg?v=2",
-      "assets/composites/led-bulb-desk.jpg?v=67",
       "assets/official/pdp/led-bulb/1.jpg?v=35",
       "assets/official/pdp/led-bulb/3.jpg?v=35",
       "assets/official/pdp/led-bulb/11.jpg?v=35",
@@ -3423,7 +3416,7 @@ function getCardImage(p) {
 
 function getDetailHref(id) {
   const isRog = document.body.classList.contains("rog-edition");
-  return isRog ? `rog-product.html?id=${id}` : `product.html?id=${id}`;
+  return isRog ? `kissquiet-product.html?id=${id}` : `product.html?id=${id}`;
 }
 
 function applyLanguage() {
@@ -3443,6 +3436,9 @@ function applyLanguage() {
       hero5Title: "ARES 白金牌旗艦<br/>1000W – 1300W",
       hero5Desc: "立體雙面蜂巢高風流網孔 · 全模組壓紋扁線 · 全日系 105°C 電容",
       hero5Cta: "探索 ARES 白金牌 →",
+      heroLedTitle: "LED 節能照明全系列<br/>燈泡 · 崁燈 · IP66 投光燈",
+      heroLedDesc: "全鋁散熱燈泡 · 高顯指 Ra≥85 崁燈 · 軌道燈 · T8/T5 燈管 · Bridgelux IP66 防水投光燈",
+      heroLedCta: "探索 LED 照明全系列 →",
     },
     en: {
       hero1Cta: "Explore AIBARZA 1616W →",
@@ -3458,6 +3454,9 @@ function applyLanguage() {
       hero5Title: "ARES Platinum Flagship<br/>1000W – 1300W",
       hero5Desc: "3D Dual-Sided Honeycomb Airflow · Full-Modular Embossed · 105°C Japanese Caps",
       hero5Cta: "Explore ARES Platinum →",
+      heroLedTitle: "Full LED Lighting Lineup<br/>LED Bulb · Downlight · IP66 Floodlight",
+      heroLedDesc: "Aluminum-Fin LED Bulbs · High-CRI Recessed Downlights · Track Lights · T8/T5 Tubes · Bridgelux IP66",
+      heroLedCta: "Explore All LED Lighting →",
     },
     ja: {
       hero1Cta: "AIBARZA 1616W を見る →",
@@ -3473,6 +3472,9 @@ function applyLanguage() {
       hero5Title: "ARES Platinum フラッグシップ<br/>1000W – 1300W",
       hero5Desc: "立体ハニカム通気メッシュ・フルモジュラー・日本製105°Cコンデンサ",
       hero5Cta: "ARES Platinum を見る →",
+      heroLedTitle: "LED 照明フルラインナップ<br/>電球・ダウンライト・IP66 投光器",
+      heroLedDesc: "アルミ放熱LED電球・高演色Ra≥85ダウンライト・ダクトレール・T8/T5直管・IP66防水投光器",
+      heroLedCta: "すべての LED 照明を見る →",
     },
     de: {
       hero1Cta: "AIBARZA 1616W entdecken →",
@@ -3488,6 +3490,9 @@ function applyLanguage() {
       hero5Title: "ARES Platinum Flaggschiff<br/>1000W – 1300W",
       hero5Desc: "3D-Waben-Luftstrom · Vollmodular · 105°C Japan-Kondensatoren",
       hero5Cta: "ARES Platinum entdecken →",
+      heroLedTitle: "Komplette LED-Beleuchtungsserie<br/>LED-Birne · Downlight · IP66 Strahler",
+      heroLedDesc: "Alu-Kühlkörper LED-Birnen · High-CRI Einbau-Downlights · Stromschienenstrahler · T8/T5 · IP66",
+      heroLedCta: "Alle LED-Produkte entdecken →",
     },
     fr: {
       hero1Cta: "Découvrir AIBARZA 1616W →",
@@ -3503,6 +3508,9 @@ function applyLanguage() {
       hero5Title: "ARES Platinum Fleuron<br/>1000W – 1300W",
       hero5Desc: "Grille Nid d'Abeille 3D · Full-Modulaire · Condensateurs 105°C",
       hero5Cta: "Découvrir ARES Platinum →",
+      heroLedTitle: "Gamme Complète d'Éclairage LED<br/>Ampoule · Spot Encastré · Projecteur IP66",
+      heroLedDesc: "Ampoules LED alu · Downlights High-CRI · Spots sur rail · Tubes T8/T5 · Projecteurs Bridgelux IP66",
+      heroLedCta: "Découvrir toute la gamme LED →",
     },
     es: {
       hero1Cta: "Explorar AIBARZA 1616W →",
@@ -3518,6 +3526,9 @@ function applyLanguage() {
       hero5Title: "ARES Platinum Buque Insignia<br/>1000W – 1300W",
       hero5Desc: "Flujo Panal 3D · Modular · Condensadores Japoneses 105°C",
       hero5Cta: "Explorar ARES Platinum →",
+      heroLedTitle: "Línea Completa de Iluminación LED<br/>Bombilla · Downlight · Foco IP66",
+      heroLedDesc: "Bombillas LED aluminio · Downlights High-CRI · Focos de carril · Tubos T8/T5 · Proyectores IP66",
+      heroLedCta: "Explorar toda la línea LED →",
     },
     it: {
       hero1Cta: "Scopri AIBARZA 1616W →",
@@ -3533,6 +3544,9 @@ function applyLanguage() {
       hero5Title: "ARES Platinum Top di Gamma<br/>1000W – 1300W",
       hero5Desc: "Flusso Nido d'Ape 3D · Modulare · Condensatori 105°C Giapponesi",
       hero5Cta: "Scopri ARES Platinum →",
+      heroLedTitle: "Gamma Completa Illuminazione LED<br/>Lampadina · Downlight · Faro IP66",
+      heroLedDesc: "Lampadine LED alluminio · Downlight High-CRI · Faretti binario · Tubi T8/T5 · Proiettori IP66",
+      heroLedCta: "Scopri tutta la gamma LED →",
     },
   };
   const hDict = HERO_I18N[currentLang] || HERO_I18N.en;
@@ -3609,11 +3623,12 @@ function applyLanguage() {
         "全系列 LED 照明燈具": "Full-Series LED Lighting",
         "吸頂燈 · 平板燈 · 投光燈 · 軌道燈 · 燈泡 · 燈管": "Ceiling · Panel · Floodlight · Track · Bulb · Tube",
         "全面融合電競光影、頂部打光與鏡面反射，全系列產品": "Engineered for next-gen esports rigs and industrial precision — explore the complete lineup",
-        "AI 裝機瓦數試算": "AI PSU Wattage Calculator",
+        "裝機瓦數試算": "PSU Wattage Calculator",
         "焦點產品": "HIGHLIGHTS",
       },
       ja: {
         "探索我們的產品": "製品ラインナップを見る",
+        "裝機瓦數試算": "電源容量シミュレーター",
         "KISS QUIET 焦點產品": "KISS QUIET 注目製品",
         "探索更多 ›": "詳しく見る ›",
         "查看全部產品總覽 ›": "すべての製品を見る ›",
@@ -3629,6 +3644,7 @@ function applyLanguage() {
       },
       de: {
         "探索我們的產品": "UNSERE PRODUKTE ENTDECKEN",
+        "裝機瓦數試算": "Netzteil-Rechner",
         "KISS QUIET 焦點產品": "KISS QUIET HIGHLIGHTS",
         "探索更多 ›": "MEHR ERFAHREN ›",
         "查看全部產品總覽 ›": "ALLE PRODUKTE ANSEHEN ›",
@@ -3644,6 +3660,7 @@ function applyLanguage() {
       },
       fr: {
         "探索我們的產品": "DÉCOUVRIR NOS PRODUITS",
+        "裝機瓦數試算": "Calculateur PSU",
         "KISS QUIET 焦點產品": "PRODUITS PHARES KISS QUIET",
         "探索更多 ›": "EN SAVOIR PLUS ›",
         "查看全部產品總覽 ›": "VOIR TOUS LES PRODUITS ›",
@@ -3659,6 +3676,7 @@ function applyLanguage() {
       },
       es: {
         "探索我們的產品": "EXPLORA NUESTROS PRODUCTOS",
+        "裝機瓦數試算": "Calculadora PSU",
         "KISS QUIET 焦點產品": "DESTACADOS KISS QUIET",
         "探索更多 ›": "EXPLORAR MÁS ›",
         "查看全部產品總覽 ›": "VER TODOS LOS PRODUCTOS ›",
@@ -3674,6 +3692,7 @@ function applyLanguage() {
       },
       it: {
         "探索我們的產品": "ESPLORA I NOSTRI PRODOTTI",
+        "裝機瓦數試算": "Calcolatore PSU",
         "KISS QUIET 焦點產品": "IN EVIDENZA KISS QUIET",
         "探索更多 ›": "SCOPRI DI PIÙ ›",
         "查看全部產品總覽 ›": "VEDI TUTTI I PRODOTTI ›",
@@ -3690,9 +3709,9 @@ function applyLanguage() {
     };
     const rMap = ROG_TXT[currentLang] || (currentLang === "zh" ? null : ROG_TXT.en);
     document.querySelectorAll(".rog-section-title, .rog-explore-white h2, .rog-explore-white > .container > p, .rog-explore-white .btn-rog-grad, .rog-highlights-title span, .rog-series-body h3, .rog-series-body span, .rog-article-body .rog-cat-slash, .rog-article-body h3, .rog-view-all a, .rog-newsletter button").forEach((el) => {
-      if (!el.dataset.origZh) el.dataset.origZh = el.textContent.trim();
+      if (!el.dataset.origZh) el.dataset.origZh = el.dataset.kqOrigZh || el.textContent.trim();
       if (currentLang === "zh") {
-        el.textContent = el.dataset.origZh;
+        el.textContent = el.dataset.kqOrigZh || el.dataset.origZh;
       } else {
         const mapped = (rMap && rMap[el.dataset.origZh]) || ROG_TXT.en[el.dataset.origZh];
         if (mapped) el.textContent = mapped;
@@ -3779,8 +3798,7 @@ function getPsuSubcat(id) {
   const s = (id || "").toLowerCase();
   if (s.includes("aibarza")) return "titanium";
   if (s.includes("ares") || s.includes("platinum")) return "platinum";
-  if (s.includes("silent-g3")) return "gold-mod";
-  if (s.includes("silent-gx3")) return "gold-std";
+  if (s.includes("silent-g3") || s.includes("silent-gx3")) return "gold";
   if (s.includes("mega-b")) return "bronze";
   if (s.includes("elite")) return "entry";
   return "bronze";
@@ -3910,7 +3928,10 @@ function renderCatalog() {
             <h3>${dispName}</h3>
             <p>${dispSub}</p>
           </div>
-          <div class="rog-dense-actions"><a href="rog-product.html?id=${p.id}" class="btn-rog-sharp" style="padding:8px 16px;">${viewSpecLabel}</a></div>
+          <div class="rog-dense-actions" style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;">
+            <a href="kissquiet-product.html?id=${p.id}" class="btn-rog-sharp" style="padding:8px 16px;">${viewSpecLabel}</a>
+            <button type="button" class="kq-cmp-btn" data-kq-cmp="${p.id}" style="padding:7px 13px;border-radius:999px;border:1px solid rgba(56,189,248,0.42);background:rgba(56,189,248,0.08);color:#38bdf8;font-size:0.78rem;font-weight:700;cursor:pointer;">⚖️ ${currentLang === "zh" ? "比較" : "Compare"}</button>
+          </div>
         </article>
       `;
         })
@@ -3949,7 +3970,10 @@ function renderCatalog() {
             <h3>${dispName}</h3>
             <p>${dispSub}</p>
           </div>
-          <div class="rog-dense-actions"><a href="rog-product.html?id=${p.id}" class="btn-rog-sharp" style="padding:8px 16px;">${viewSpecLabel}</a></div>
+          <div class="rog-dense-actions" style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;">
+            <a href="kissquiet-product.html?id=${p.id}" class="btn-rog-sharp" style="padding:8px 16px;">${viewSpecLabel}</a>
+            <button type="button" class="kq-cmp-btn" data-kq-cmp="${p.id}" style="padding:7px 13px;border-radius:999px;border:1px solid rgba(56,189,248,0.42);background:rgba(56,189,248,0.08);color:#38bdf8;font-size:0.78rem;font-weight:700;cursor:pointer;">⚖️ ${currentLang === "zh" ? "比較" : "Compare"}</button>
+          </div>
         </article>
       `;
           }
@@ -4307,7 +4331,7 @@ function renderProductDetailPage() {
       document.head.appendChild(ldEl);
     }
     const imgPath = (p.imageWhite || p.imageDark || "").replace(/\?.*$/, "");
-    ldEl.textContent = JSON.stringify({
+    const jsonLdObj = {
       "@context": "https://schema.org",
       "@type": "Product",
       "name": p.name,
@@ -4317,7 +4341,28 @@ function renderProductDetailPage() {
       "brand": { "@type": "Brand", "name": "Kiss Quiet 凱斯克" },
       "category": p.category === "psu" ? "Power Supply Unit" : "LED Lighting",
       "url": prodUrl
-    });
+    };
+    if (currentLang === "zh") {
+      jsonLdObj.offers = {
+        "@type": "Offer",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.kissquiet.com.tw/shop.html",
+        "areaServed": { "@type": "Country", "name": "TW" },
+        "seller": {
+          "@type": "Organization",
+          "name": "Kiss Quiet 凱斯克台灣官方商城（授權通路：蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物、原價屋）"
+        }
+      };
+      jsonLdObj.additionalProperty = [
+        {
+          "@type": "PropertyValue",
+          "name": "台灣官方授權購買通路",
+          "value": "Kiss Quiet 官方商城、蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物、原價屋"
+        }
+      ];
+    }
+    ldEl.textContent = JSON.stringify(jsonLdObj);
   } catch (e) {}
   const subEl = document.getElementById("pdpSubtitle");
   if (subEl) {
@@ -4370,8 +4415,8 @@ function renderProductDetailPage() {
   {
     const isRogPage = window.location.pathname.includes("rog-");
     const isLightHero = document.body.classList.contains("rog-edition") || document.body.getAttribute("data-stage-tone") === "white";
-    const listLed = isRogPage ? "rog-led.html" : "led.html";
-    const detPage = isRogPage ? "rog-product.html" : "product.html";
+    const listLed = isRogPage ? "kissquiet-led.html" : "led.html";
+    const detPage = isRogPage ? "kissquiet-product.html" : "product.html";
     const qNav = document.createElement("div");
     qNav.id = "kqPdpQuickNav";
     qNav.style.cssText = isLightHero
@@ -4604,6 +4649,261 @@ function renderProductDetailPage() {
           <video src="${pv.src}" poster="${pv.poster}" controls playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;display:block;background:#000000;object-fit:contain;"></video>
         </div>
       ` : "";
+      const getPsuSpecTablesHtml = (pid, langCode) => {
+        const L = {
+          zh: { cable: "線材規格 Cable Specification", tech: "AC/DC 技術規格 Technical Specification", detail: "詳細規格 Detailed Specification", ac: "交流輸入", dc: "直流輸出", acVal: "輸入電壓：100-240Vac ｜ 輸入電流：{cur} ｜ 頻率：50Hz-60Hz", model: "型號 Model No.", fan: "風扇規格", intel: "Intel 規格", dim: "實體尺寸", eff: "效率等級", prot: "保護功能", conn: "接頭規格 Connector Spec", total: "總額定功率", yr3: "3 年原廠保固" },
+          en: { cable: "Cable Specification", tech: "AC/DC Technical Specification", detail: "Detailed Specification", ac: "AC Input", dc: "DC Output", acVal: "Input Voltage: 100-240Vac | Input Current: {cur} | Frequency: 50Hz-60Hz", model: "Model No.", fan: "Fan Specification", intel: "Intel Specification", dim: "Dimensions", eff: "Efficiency Level", prot: "Protection", conn: "Connector Specifications", total: "Max Output Wattage", yr3: "3-Year Warranty" },
+          ja: { cable: "ケーブル仕様 Cable Specification", tech: "AC/DC 技術仕様 Technical Specification", detail: "詳細仕様 Detailed Specification", ac: "AC 入力", dc: "DC 出力", acVal: "入力電圧：100-240Vac ｜ 入力電流：{cur} ｜ 周波数：50Hz-60Hz", model: "型番 Model No.", fan: "ファン仕様", intel: "Intel 規格", dim: "本体サイズ", eff: "効率認証", prot: "保護機能", conn: "コネクタ仕様", total: "最大総出力", yr3: "3年保証" },
+          de: { cable: "Kabelspezifikation", tech: "AC/DC Technische Spezifikation", detail: "Detaillierte Spezifikation", ac: "AC-Eingang", dc: "DC-Ausgang", acVal: "Eingangsspannung: 100-240Vac | Eingangsstrom: {cur} | Frequenz: 50Hz-60Hz", model: "Modell-Nr.", fan: "Lüfter", intel: "Intel-Standard", dim: "Abmessungen", eff: "Effizienz", prot: "Schutzschaltungen", conn: "Anschlüsse", total: "Gesamtleistung", yr3: "3 Jahre Garantie" },
+          fr: { cable: "Spécifications des câbles", tech: "Spécifications techniques AC/DC", detail: "Spécifications détaillées", ac: "Entrée CA", dc: "Sortie CC", acVal: "Tension : 100-240Vac | Courant : {cur} | Fréquence : 50Hz-60Hz", model: "Modèle", fan: "Ventilateur", intel: "Norme Intel", dim: "Dimensions", eff: "Rendement", prot: "Protections", conn: "Connecteurs", total: "Puissance totale", yr3: "Garantie 3 ans" },
+          es: { cable: "Especificación de cables", tech: "Especificación técnica AC/DC", detail: "Especificación detallada", ac: "Entrada CA", dc: "Salida CC", acVal: "Voltaje: 100-240Vac | Corriente: {cur} | Frecuencia: 50Hz-60Hz", model: "Modelo", fan: "Ventilador", intel: "Estándar Intel", dim: "Dimensiones", eff: "Eficiencia", prot: "Protección", conn: "Conectores", total: "Potencia total", yr3: "Garantía 3 años" },
+          it: { cable: "Specifiche dei cavi", tech: "Specifiche tecniche AC/DC", detail: "Specifiche dettagliate", ac: "Ingresso CA", dc: "Uscita CC", acVal: "Tensione: 100-240Vac | Corrente: {cur} | Frequenza: 50Hz-60Hz", model: "Modello", fan: "Ventola", intel: "Standard Intel", dim: "Dimensioni", eff: "Efficienza", prot: "Protezioni", conn: "Connettori", total: "Potenza totale", yr3: "Garanzia 3 anni" },
+        }[langCode] || { cable: "Cable Specification", tech: "AC/DC Technical Specification", detail: "Detailed Specification", ac: "AC Input", dc: "DC Output", acVal: "Input Voltage: 100-240Vac | Input Current: {cur} | Frequency: 50Hz-60Hz", model: "Model No.", fan: "Fan Specification", intel: "Intel Specification", dim: "Dimensions", eff: "Efficiency Level", prot: "Protection", conn: "Connector Specifications", total: "Max Output Wattage", yr3: "3-Year Warranty" };
+
+        if (pid === "aibarza-1616") {
+          const rows = [
+            [L.model, "ATX-PSU-T1616 (BSMI: KS-1650TM)"],
+            [L.fan, "135mm Two-Ball Bearing Fan"],
+            [L.intel, "Intel ATX 3.1 / ATX12V / EPS 12V · PCIe 5.1"],
+            [L.dim, "165mm (L) × 150mm (W) × 86mm (H)"],
+            [L.eff, "80 PLUS® Titanium & Cybenetics Titanium"],
+            [L.prot, "OPP / OVP / UVP / SCP / OCP / OTP"],
+            [L.ac, "100 - 240 Vac, 10 - 20A, 50 - 60 Hz"],
+          ];
+          const conns = [
+            ["M/B 20+4pin", "1 (600mm)"],
+            ["CPU 8pin", "2 (1000mm)"],
+            ["PCIe 6+2pin", "4 (675mm)"],
+            ["12V-2x6pin", "4 (750mm)"],
+            ["Molex", "3 (450+120mm)"],
+            ["SATA", "3 (400+120+120+120mm)"],
+          ];
+          return `
+            <div class="kq-crisp-spec-wrap" style="width:100%;max-width:960px;margin:20px auto 8px;padding:clamp(18px,3vw,34px);background:#080a0f;border:1px solid rgba(255,255,255,0.14);border-radius:16px;color:#f8fafc;box-sizing:border-box;">
+              <div style="border-left:4px solid #38bdf8;padding:10px 16px;background:rgba(255,255,255,0.05);font-size:clamp(1rem,2vw,1.28rem);font-weight:800;letter-spacing:0.03em;margin-bottom:18px;border-radius:4px;">${L.detail}</div>
+              <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+                <table style="width:100%;min-width:560px;border-collapse:collapse;border:1px solid rgba(203,213,225,0.45);text-align:center;font-size:0.9rem;background:#04060b;">
+                  ${rows.map((r) => `<tr><th style="width:210px;padding:11px 12px;background:#141923;color:#f8fafc;border:1px solid rgba(148,163,184,0.3);font-weight:700;">${r[0]}</th><td colspan="5" style="padding:11px 14px;color:#e2e8f0;border:1px solid rgba(148,163,184,0.28);">${r[1]}</td></tr>`).join("")}
+                  <tr>
+                    <th rowspan="3" style="padding:11px 12px;background:#141923;color:#f8fafc;border:1px solid rgba(148,163,184,0.3);">${L.dc}</th>
+                    <th style="padding:9px 6px;background:#0a0f1a;color:#fff;border:1px solid rgba(148,163,184,0.28);">+3.3V</th>
+                    <th style="padding:9px 6px;background:#0a0f1a;color:#fff;border:1px solid rgba(148,163,184,0.28);">+5V</th>
+                    <th style="padding:9px 6px;background:#0a0f1a;color:#38bdf8;border:1px solid rgba(148,163,184,0.28);">+12V1</th>
+                    <th style="padding:9px 6px;background:#0a0f1a;color:#fff;border:1px solid rgba(148,163,184,0.28);">-12V</th>
+                    <th style="padding:9px 6px;background:#0a0f1a;color:#fff;border:1px solid rgba(148,163,184,0.28);">+5VSB</th>
+                  </tr>
+                  <tr>
+                    <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">20A</td>
+                    <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">20A</td>
+                    <td style="padding:9px 6px;font-weight:800;color:#38bdf8;border:1px solid rgba(148,163,184,0.25);">134.7A</td>
+                    <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">0.3A</td>
+                    <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">3A</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">120W</td>
+                    <td style="padding:9px 6px;font-weight:800;color:#38bdf8;border:1px solid rgba(148,163,184,0.25);">1616W</td>
+                    <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">3.6W</td>
+                    <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">15W</td>
+                  </tr>
+                  <tr><th style="padding:11px 12px;background:#141923;color:#f8fafc;border:1px solid rgba(148,163,184,0.3);">${L.total}</th><td colspan="5" style="padding:11px 12px;font-weight:900;font-size:1.08rem;color:#ffffff;background:#070a12;border:1px solid rgba(148,163,184,0.3);">1616W</td></tr>
+                  <tr><th colspan="6" style="padding:11px 12px;background:#111827;color:#38bdf8;border:1px solid rgba(148,163,184,0.3);">${L.conn}</th></tr>
+                  ${conns.map((c) => `<tr><th style="padding:10px 12px;background:#141923;color:#f8fafc;border:1px solid rgba(148,163,184,0.28);">${c[0]}</th><td colspan="5" style="padding:10px 14px;color:#e2e8f0;border:1px solid rgba(148,163,184,0.28);">${c[1]}</td></tr>`).join("")}
+                </table>
+              </div>
+            </div>
+          `;
+        }
+
+        if (pid === "mega-b2") {
+          const models = [
+            { w: "YL8881-550W", ac: "100V-240V, 3.3A-7A, 50-60Hz", a12: "47A", w12: "564W", tot: "550W" },
+            { w: "YL8881-650W", ac: "100V-240V, 3.5A-7A, 50-60Hz", a12: "55A", w12: "660W", tot: "650W" },
+            { w: "YL8881-750W", ac: "100V-240V, 4A-8A, 50-60Hz", a12: "62.5A", w12: "750W", tot: "750W" },
+          ];
+          return `
+            <div class="kq-crisp-spec-wrap" style="width:100%;max-width:960px;margin:20px auto 8px;padding:clamp(18px,3vw,34px);background:#080a0f;border:1px solid rgba(255,255,255,0.14);border-radius:16px;color:#f8fafc;box-sizing:border-box;">
+              <div style="border-left:4px solid #38bdf8;padding:10px 16px;background:rgba(255,255,255,0.05);font-size:clamp(1rem,2vw,1.28rem);font-weight:800;letter-spacing:0.03em;margin-bottom:18px;border-radius:4px;">MEGA-B II · ${L.tech}</div>
+              <div style="display:flex;flex-direction:column;gap:18px;">
+                ${models.map((m) => `
+                  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+                    <div style="font-size:1.05rem;font-weight:800;color:#38bdf8;margin-bottom:8px;">${m.w}</div>
+                    <table style="width:100%;min-width:520px;border-collapse:collapse;border:1px solid rgba(203,213,225,0.45);text-align:center;font-size:0.88rem;background:#04060b;">
+                      <tr>
+                        <th style="width:130px;padding:10px 8px;background:#141923;color:#f8fafc;border:1px solid rgba(148,163,184,0.3);">${L.ac}</th>
+                        <td colspan="5" style="padding:10px 12px;color:#cbd5e1;background:#0b101b;border:1px solid rgba(148,163,184,0.3);">${m.ac}</td>
+                      </tr>
+                      <tr>
+                        <th rowspan="4" style="padding:10px 8px;background:#141923;color:#f8fafc;border:1px solid rgba(148,163,184,0.3);">${L.dc}</th>
+                        <th style="padding:9px 6px;background:#0a0f1a;color:#fff;border:1px solid rgba(148,163,184,0.28);">+3.3V</th>
+                        <th style="padding:9px 6px;background:#0a0f1a;color:#fff;border:1px solid rgba(148,163,184,0.28);">+5V</th>
+                        <th style="padding:9px 6px;background:#0a0f1a;color:#fbbf24;border:1px solid rgba(148,163,184,0.28);">+12V</th>
+                        <th style="padding:9px 6px;background:#0a0f1a;color:#fff;border:1px solid rgba(148,163,184,0.28);">-12V</th>
+                        <th style="padding:9px 6px;background:#0a0f1a;color:#fff;border:1px solid rgba(148,163,184,0.28);">+5VSB</th>
+                      </tr>
+                      <tr>
+                        <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">20A</td>
+                        <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">20A</td>
+                        <td style="padding:9px 6px;font-weight:800;color:#fbbf24;border:1px solid rgba(148,163,184,0.25);">${m.a12}</td>
+                        <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">0.3A</td>
+                        <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">2.5A</td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">100W</td>
+                        <td style="padding:9px 6px;font-weight:800;color:#fbbf24;border:1px solid rgba(148,163,184,0.25);">${m.w12}</td>
+                        <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">3.6W</td>
+                        <td style="padding:9px 6px;border:1px solid rgba(148,163,184,0.25);">12.5W</td>
+                      </tr>
+                      <tr>
+                        <td colspan="5" style="padding:10px 8px;font-weight:900;font-size:1rem;color:#ffffff;background:#070a12;border:1px solid rgba(148,163,184,0.3);">${L.total}: ${m.tot}</td>
+                      </tr>
+                    </table>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        if (pid === "elite-series") {
+          return `
+            <div class="kq-crisp-spec-wrap" style="width:100%;max-width:960px;margin:20px auto 8px;padding:clamp(18px,3vw,34px);background:#080a0f;border:1px solid rgba(255,255,255,0.14);border-radius:16px;color:#f8fafc;box-sizing:border-box;">
+              <div style="border-left:4px solid #a855f7;padding:10px 16px;background:rgba(255,255,255,0.05);font-size:clamp(1rem,2vw,1.28rem);font-weight:800;letter-spacing:0.03em;margin-bottom:18px;border-radius:4px;">ELITE II · ${L.cable} &amp; ${L.dc}</div>
+              <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+                <table style="width:100%;min-width:580px;border-collapse:collapse;border:1px solid rgba(203,213,225,0.45);text-align:center;font-size:0.88rem;background:#04060b;">
+                  <thead>
+                    <tr>
+                      <th style="padding:10px;background:#141923;border:1px solid rgba(148,163,184,0.3);">ELITE II</th>
+                      <th style="padding:10px;background:#141923;border:1px solid rgba(148,163,184,0.3);">${L.dc} (Max Current)</th>
+                      <th style="padding:10px;background:#141923;border:1px solid rgba(148,163,184,0.3);">MB 20+4pin</th>
+                      <th style="padding:10px;background:#141923;border:1px solid rgba(148,163,184,0.3);">CPU 4+4pin</th>
+                      <th style="padding:10px;background:#141923;border:1px solid rgba(148,163,184,0.3);">PCIe 6+2pin</th>
+                      <th style="padding:10px;background:#141923;border:1px solid rgba(148,163,184,0.3);">PATA</th>
+                      <th style="padding:10px;background:#141923;border:1px solid rgba(148,163,184,0.3);">SATA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="padding:12px 10px;font-weight:900;color:#38bdf8;border:1px solid rgba(148,163,184,0.28);">500W</td>
+                      <td style="padding:12px 10px;color:#cbd5e1;border:1px solid rgba(148,163,184,0.28);">+3.3V: 18A / +5V: 22A / +12V: 18A / -12V: 0.5A / +5VSB: 2A</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">1</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">1</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">1</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">2</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">4</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:12px 10px;font-weight:900;color:#38bdf8;border:1px solid rgba(148,163,184,0.28);">600W</td>
+                      <td style="padding:12px 10px;color:#cbd5e1;border:1px solid rgba(148,163,184,0.28);">+3.3V: 18A / +5V: 22A / +12V1/V2: 18A/18A / -12V: 0.5A / +5VSB: 2A</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">1</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">1</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">2</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">3</td>
+                      <td style="padding:12px;font-weight:700;border:1px solid rgba(148,163,184,0.28);">5</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+
+        if (pid !== "silent-g3" && pid !== "silent-gx3") return "";
+
+        const isG3 = pid === "silent-g3";
+        const conns = [
+          { img: "assets/official/pdp/connectors/c1.png", label: "MB 20+4PIN" },
+          { img: "assets/official/pdp/connectors/c2.png", label: "CPU 4+4PIN" },
+          { img: "assets/official/pdp/connectors/c3.png", label: "PCIe 6+2PIN" },
+          { img: "assets/official/pdp/connectors/c4.png", label: "SATA" },
+          { img: "assets/official/pdp/connectors/c5.png", label: "MOLEX (PERIPHERAL)" },
+          { img: "assets/official/pdp/connectors/c6.png", label: isG3 ? "90° H++ 12V-2X6" : "H++ 12V-2X6", accent: isG3 },
+        ];
+        const cableRows = isG3
+          ? [
+              ["650W", 1, 2, 2, 6, 6, 1],
+              ["750W", 1, 2, 4, 8, 6, 1],
+              ["850W", 1, 2, 4, 8, 6, 1],
+              ["1000W", 1, 2, 6, 10, 8, 1],
+            ]
+          : [
+              ["650W", 1, 2, 2, 4, 2, 1],
+              ["750W", 1, 2, 2, 6, 3, 1],
+              ["850W", 1, 2, 4, 6, 3, 1],
+            ];
+        const wattSpecs = isG3
+          ? [
+              { w: "650W", cur: "10A Max.", a12: "51.4A", w12: "649.2W" },
+              { w: "750W", cur: "10A Max.", a12: "62.5A", w12: "750W" },
+              { w: "850W", cur: "10A Max.", a12: "70.8A", w12: "850W" },
+              { w: "1000W", cur: "16A Max.", a12: "83.3A", w12: "1000W" },
+            ]
+          : [
+              { w: "650W", cur: "10A Max.", a12: "51.4A", w12: "649.2W" },
+              { w: "750W", cur: "10A Max.", a12: "62.5A", w12: "750W" },
+              { w: "850W", cur: "10A Max.", a12: "70.8A", w12: "850W" },
+            ];
+
+        return `
+          <div class="kq-crisp-spec-wrap" style="width:100%;max-width:960px;margin:20px auto 8px;padding:clamp(18px,3vw,34px);background:#080a0f;border:1px solid rgba(255,255,255,0.14);border-radius:16px;color:#f8fafc;box-sizing:border-box;">
+            <div style="border-left:4px solid #f59e0b;padding:10px 16px;background:rgba(255,255,255,0.05);font-size:clamp(1rem,2vw,1.28rem);font-weight:800;letter-spacing:0.03em;margin-bottom:18px;border-radius:4px;">${L.cable}</div>
+            <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:28px;">
+              <table style="width:100%;min-width:620px;border-collapse:collapse;text-align:center;font-size:0.92rem;">
+                <thead>
+                  <tr>
+                    <th style="width:92px;padding:8px;"></th>
+                    ${conns.map((c) => `<th style="padding:8px 6px 12px;vertical-align:bottom;border-bottom:2px solid rgba(255,255,255,0.22);"><div style="background:#000;border:1px solid ${c.accent ? "#f59e0b" : "rgba(255,255,255,0.2)"};border-radius:8px;padding:4px;margin-bottom:8px;height:68px;display:flex;align-items:center;justify-content:center;"><img src="${c.img}" alt="${c.label}" style="max-width:100%;max-height:60px;object-fit:contain;" /></div><span style="display:block;font-size:0.75rem;font-weight:700;color:${c.accent ? "#fbbf24" : "#e2e8f0"};line-height:1.25;">${c.label}</span></th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${cableRows.map((r) => `<tr><td style="text-align:left;padding:12px 10px;font-weight:800;color:#ffffff;border-bottom:1px solid rgba(255,255,255,0.12);">${r[0]}</td>${r.slice(1).map((v, idx) => `<td style="padding:12px 8px;font-weight:700;font-size:1rem;color:${idx === 5 && isG3 ? "#fbbf24" : "#f8fafc"};border-bottom:1px solid rgba(255,255,255,0.12);">${v}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <div style="border-left:4px solid #f59e0b;padding:10px 16px;background:rgba(255,255,255,0.05);font-size:clamp(1rem,2vw,1.28rem);font-weight:800;letter-spacing:0.03em;margin-bottom:18px;border-radius:4px;">${L.tech}</div>
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              ${wattSpecs.map((s) => `
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);">
+                  <div style="min-width:88px;font-size:1.35rem;font-weight:900;color:#ffffff;">${s.w}</div>
+                  <div style="flex:1;min-width:280px;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+                    <table style="width:100%;min-width:520px;border-collapse:collapse;border:1px solid rgba(203,213,225,0.45);border-radius:10px;overflow:hidden;text-align:center;font-size:0.86rem;background:#04060b;">
+                      <tr>
+                        <td style="width:110px;padding:10px 8px;background:#141923;font-weight:700;color:#f8fafc;border-right:1px solid rgba(148,163,184,0.35);border-bottom:1px solid rgba(148,163,184,0.35);">${L.ac}</td>
+                        <td colspan="5" style="padding:10px 12px;color:#cbd5e1;background:#0b101b;border-bottom:1px solid rgba(148,163,184,0.35);">${L.acVal.replace("{cur}", s.cur)}</td>
+                      </tr>
+                      <tr>
+                        <td rowspan="4" style="padding:10px 8px;background:#141923;font-weight:700;color:#f8fafc;border-right:1px solid rgba(148,163,184,0.35);">${L.dc}</td>
+                        <th style="padding:9px 6px;color:#ffffff;background:#0a0f1a;border-right:1px solid rgba(148,163,184,0.28);border-bottom:1px solid rgba(148,163,184,0.28);">+3.3V</th>
+                        <th style="padding:9px 6px;color:#ffffff;background:#0a0f1a;border-right:1px solid rgba(148,163,184,0.28);border-bottom:1px solid rgba(148,163,184,0.28);">+5V</th>
+                        <th style="padding:9px 6px;color:#fbbf24;background:#0a0f1a;border-right:1px solid rgba(148,163,184,0.28);border-bottom:1px solid rgba(148,163,184,0.28);">+12V</th>
+                        <th style="padding:9px 6px;color:#ffffff;background:#0a0f1a;border-right:1px solid rgba(148,163,184,0.28);border-bottom:1px solid rgba(148,163,184,0.28);">-12V</th>
+                        <th style="padding:9px 6px;color:#ffffff;background:#0a0f1a;border-bottom:1px solid rgba(148,163,184,0.28);">+5VSB</th>
+                      </tr>
+                      <tr>
+                        <td style="padding:9px 6px;border-right:1px solid rgba(148,163,184,0.25);border-bottom:1px solid rgba(148,163,184,0.25);">20A</td>
+                        <td style="padding:9px 6px;border-right:1px solid rgba(148,163,184,0.25);border-bottom:1px solid rgba(148,163,184,0.25);">20A</td>
+                        <td style="padding:9px 6px;font-weight:800;color:#fbbf24;border-right:1px solid rgba(148,163,184,0.25);border-bottom:1px solid rgba(148,163,184,0.25);">${s.a12}</td>
+                        <td style="padding:9px 6px;border-right:1px solid rgba(148,163,184,0.25);border-bottom:1px solid rgba(148,163,184,0.25);">0.3A</td>
+                        <td style="padding:9px 6px;border-bottom:1px solid rgba(148,163,184,0.25);">3A</td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="padding:9px 6px;border-right:1px solid rgba(148,163,184,0.25);border-bottom:1px solid rgba(148,163,184,0.25);">100W</td>
+                        <td style="padding:9px 6px;font-weight:800;color:#fbbf24;border-right:1px solid rgba(148,163,184,0.25);border-bottom:1px solid rgba(148,163,184,0.25);">${s.w12}</td>
+                        <td style="padding:9px 6px;border-right:1px solid rgba(148,163,184,0.25);border-bottom:1px solid rgba(148,163,184,0.25);">3.6W</td>
+                        <td style="padding:9px 6px;border-bottom:1px solid rgba(148,163,184,0.25);">15W</td>
+                      </tr>
+                      <tr>
+                        <td colspan="5" style="padding:10px 8px;font-weight:900;font-size:1rem;color:#ffffff;background:#070a12;">${s.w}</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      };
+      const filterPsuSpecImg = (list) => list;
       const langBannerMap = { en: p.pdpBannersEn, ja: p.pdpBannersJa, de: p.pdpBannersDe, fr: p.pdpBannersFr, es: p.pdpBannersEs, it: p.pdpBannersIt };
       const locBanners = langBannerMap[currentLang] || (currentLang !== "zh" ? p.pdpBannersEn : null);
       if (locBanners && locBanners.length) {
@@ -4628,7 +4928,7 @@ function renderProductDetailPage() {
             </div>
           `;
         }
-        bannersEl.innerHTML = promoVideoHtml + locBanners
+        bannersEl.innerHTML = promoVideoHtml + filterPsuSpecImg(locBanners)
           .map((src, i) => { const u = src.includes("?") ? `${src}&nc=10` : `${src}?nc=10`; return `<img src="${u}" alt="${p.name} Official Feature ${i + 1}" loading="lazy" style="width:100%;max-width:960px;height:auto;display:block;margin:0 auto;" />`; })
           .join("") + locManualEmbed;
         return;
@@ -4727,7 +5027,7 @@ function renderProductDetailPage() {
           </div>
         `;
       }
-      bannersEl.innerHTML = promoVideoHtml + filteredBanners
+      bannersEl.innerHTML = promoVideoHtml + filterPsuSpecImg(filteredBanners)
         .map((src, i) => { const u = src.includes("?") ? `${src}&nc=12` : `${src}?nc=12`; return `<img src="${u}" alt="${p.name} Banner ${i + 1}" loading="lazy" />`; })
         .join("") + extraManualBanner;
     };
@@ -4942,7 +5242,7 @@ function renderProductDetailPage() {
   const crossBtn = document.getElementById("crossEditionLink");
   if (crossBtn) {
     const isRog = document.body.classList.contains("rog-edition");
-    crossBtn.href = isRog ? `product.html?id=${p.id}` : `rog-product.html?id=${p.id}`;
+    crossBtn.href = isRog ? `product.html?id=${p.id}` : `kissquiet-product.html?id=${p.id}`;
   }
   if (window.kqLocalizeDom) window.kqLocalizeDom(currentLang);
   if (window.kqLocalizeLedUi) window.kqLocalizeLedUi(currentLang);
@@ -4998,13 +5298,28 @@ document.addEventListener("DOMContentLoaded", () => {
     dot.addEventListener("click", () => { goToSlide(idx); startCarousel(); });
   });
   startCarousel();
+  const heroCarouselEl = document.querySelector(".rog-hero-carousel");
+  if (heroCarouselEl) {
+    let touchStartX = 0;
+    heroCarouselEl.addEventListener("touchstart", (e) => {
+      if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    heroCarouselEl.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 42) {
+        goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+        startCarousel();
+      }
+    }, { passive: true });
+  }
 
   // Unified International Flagship Top-Navbar Mega Menu (Cooler Master + ROG)
   (function initUnifiedMegaMenu() {
     const isRog = document.body.classList.contains("rog-edition");
-    const prodPage = isRog ? "rog-product.html" : "product.html";
-    const ledPage = isRog ? "rog-led.html" : "led.html";
-    const psuPage = isRog ? "rog-psu.html" : "psu.html";
+    const prodPage = isRog ? "kissquiet-product.html" : "product.html";
+    const ledPage = isRog ? "kissquiet-led.html" : "led.html";
+    const psuPage = isRog ? "kissquiet-psu.html" : "psu.html";
     const accent = isRog ? "#e11d48" : "#9333ea";
     const borderCol = isRog ? "rgba(225,29,72,0.42)" : "rgba(147,51,234,0.4)";
 
@@ -5145,7 +5460,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </a>
           <a href="${psuPage}" class="kq-mega-card">
             <img src="assets/composites/banner-silent-g3-hero.jpg?v=1" alt="全部 PSU 總覽" class="kq-mega-thumb" />
-            <div class="kq-mega-info"><em>ALL POWER SUPPLIES</em><strong>檢視全部電源與瓦數試算</strong><span>全系列 PSU 規格比較 · AI 裝機瓦數試算工具</span></div>
+            <div class="kq-mega-info"><em>ALL POWER SUPPLIES</em><strong>檢視全部電源與瓦數試算</strong><span>全系列 PSU 規格比較 · 裝機瓦數試算工具</span></div>
           </a>
         </div>
         <div class="kq-mega-grid" id="kqMegaLedGrid" style="display:none;">
@@ -5315,8 +5630,151 @@ document.addEventListener("DOMContentLoaded", () => {
     langSel.addEventListener("change", (e) => {
       currentLang = e.target.value;
       localStorage.setItem("kq_lang", currentLang);
+      if (currentLang === "zh" && new URLSearchParams(window.location.search).has("lang")) {
+        const u = new URL(window.location.href);
+        u.searchParams.delete("lang");
+        history.replaceState({}, "", u.toString());
+      }
       applyLanguage();
-      renderProductDetailPage();
+      // Kiss Quiet Signature Glassmorphic Global Search + Side-by-Side Product Compare
+  (function initKissQuietSearchAndCompare() {
+    const tr = (s) => (window.kqTranslateText ? window.kqTranslateText(s, currentLang) : s);
+    const getProdHref = (id) => `kissquiet-product.html?id=${encodeURIComponent(id)}`;
+    const navRight = document.querySelector(".rog-nav-right");
+    if (navRight && !document.getElementById("kqGlobalSearchBtn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "kqGlobalSearchBtn";
+      btn.setAttribute("aria-label", "Search Kiss Quiet");
+      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`;
+      btn.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;border:1px solid rgba(56,189,248,0.38);background:rgba(15,23,42,0.75);color:#38bdf8;cursor:pointer;margin-right:8px;transition:transform 0.15s,background 0.15s;";
+      navRight.insertBefore(btn, navRight.firstChild);
+
+      const modal = document.createElement("div");
+      modal.id = "kqGlobalSearchModal";
+      modal.style.cssText = "position:fixed;inset:0;z-index:9998;display:none;align-items:flex-start;justify-content:center;padding:86px 16px 24px;background:rgba(4,7,14,0.78);backdrop-filter:blur(14px);";
+      modal.innerHTML = `
+        <div style="width:min(680px,100%);background:rgba(12,16,26,0.96);border:1px solid rgba(56,189,248,0.32);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,0.7);overflow:hidden;">
+          <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <span style="color:#38bdf8;font-size:1.05rem;">🔍</span>
+            <input id="kqGlobalSearchInput" type="search" placeholder="搜尋 Kiss Quiet 型號、瓦數、LED 流明或規格（如 850W、12V-2x6、IP66、18W）..." style="flex:1;background:transparent;border:none;outline:none;color:#ffffff;font-size:0.98rem;" />
+            <button type="button" id="kqGlobalSearchClose" style="border:none;background:rgba(255,255,255,0.08);color:#cbd5e1;width:30px;height:30px;border-radius:999px;cursor:pointer;font-weight:700;">✕</button>
+          </div>
+          <div id="kqGlobalSearchResults" style="max-height:58vh;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const input = document.getElementById("kqGlobalSearchInput");
+      const resEl = document.getElementById("kqGlobalSearchResults");
+      const renderResults = (q) => {
+        const term = (q || "").trim().toLowerCase();
+        const pool = PRODUCTS.filter((p) => !p.shopOnly);
+        const hits = term
+          ? pool.filter((p) => {
+              const hay = [p.id, p.name, p.subtitle?.zh, p.subtitle?.en, ...(p.highlights || []), ...((p.specs || []).map((s) => `${s.label} ${s.value}`))].join(" ").toLowerCase();
+              return hay.includes(term);
+            })
+          : pool.slice(0, 8);
+        if (!hits.length) {
+          resEl.innerHTML = `<div style="padding:26px;text-align:center;color:#94a3b8;font-size:0.9rem;">${currentLang === "zh" ? "找不到相符產品，試試輸入 850W、1616W、IP66 或 18W" : "No matching products found."}</div>`;
+          return;
+        }
+        resEl.innerHTML = hits.slice(0, 14).map((p) => {
+          const dispName = tr(p.name);
+          const dispSub = (p.subtitle && p.subtitle[currentLang]) || tr((p.subtitle && p.subtitle.zh) || "");
+          const thumb = p.imageWhite || p.imageRog || p.imageDark;
+          return `
+            <a href="${getProdHref(p.id)}" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);text-decoration:none;color:#f8fafc;transition:border-color 0.15s;">
+              <img src="${thumb}" alt="${dispName}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;background:#000;flex-shrink:0;" />
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:0.92rem;font-weight:700;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${dispName}</div>
+                <div style="font-size:0.78rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${dispSub}</div>
+              </div>
+              <span style="font-size:0.74rem;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;font-weight:700;flex-shrink:0;">${p.category.toUpperCase()}</span>
+            </a>
+          `;
+        }).join("");
+      };
+      btn.addEventListener("click", () => {
+        modal.style.display = "flex";
+        renderResults(input.value);
+        setTimeout(() => input.focus(), 40);
+      });
+      document.getElementById("kqGlobalSearchClose")?.addEventListener("click", () => { modal.style.display = "none"; });
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+      input.addEventListener("input", () => renderResults(input.value));
+    }
+
+    // Side-by-Side Product Compare Drawer + Modal
+    window._kqCompareIds = window._kqCompareIds || [];
+    const bar = document.createElement("div");
+    bar.id = "kqCompareBar";
+    bar.style.cssText = "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9990;display:none;align-items:center;gap:12px;padding:10px 18px;border-radius:999px;background:rgba(10,16,28,0.94);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,0.45);box-shadow:0 14px 36px rgba(0,0,0,0.65);color:#f8fafc;max-width:94vw;flex-wrap:wrap;justify-content:center;";
+    document.body.appendChild(bar);
+
+    const cmpModal = document.createElement("div");
+    cmpModal.id = "kqCompareModal";
+    cmpModal.style.cssText = "position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,7,14,0.82);backdrop-filter:blur(14px);";
+    cmpModal.innerHTML = `<div id="kqCompareBox" style="width:min(980px,100%);max-height:86vh;overflow-y:auto;background:#0b101b;border:1px solid rgba(56,189,248,0.35);border-radius:20px;padding:22px;color:#f8fafc;"></div>`;
+    document.body.appendChild(cmpModal);
+    cmpModal.addEventListener("click", (e) => { if (e.target === cmpModal) cmpModal.style.display = "none"; });
+
+    const syncCompareUI = () => {
+      const ids = window._kqCompareIds;
+      document.querySelectorAll(".kq-cmp-btn").forEach((b) => {
+        const on = ids.includes(b.getAttribute("data-kq-cmp"));
+        b.style.background = on ? "linear-gradient(90deg,#0ea5e9,#10b981)" : "rgba(56,189,248,0.08)";
+        b.style.color = on ? "#041019" : "#38bdf8";
+      });
+      if (!ids.length) { bar.style.display = "none"; return; }
+      bar.style.display = "flex";
+      const items = ids.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+      bar.innerHTML = `
+        <span style="font-size:0.82rem;font-weight:700;color:#38bdf8;">⚖️ ${items.map((p) => tr(p.name)).join(" vs ")} (${items.length}/3)</span>
+        <button type="button" id="kqOpenCompareBtn" style="padding:7px 16px;border-radius:999px;border:none;background:linear-gradient(90deg,#0ea5e9,#10b981);color:#041019;font-size:0.82rem;font-weight:800;cursor:pointer;">${currentLang === "zh" ? "開始並排比較" : "Compare Now"}</button>
+        <button type="button" id="kqClearCompareBtn" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#cbd5e1;font-size:0.78rem;cursor:pointer;">✕</button>
+      `;
+      document.getElementById("kqClearCompareBtn")?.addEventListener("click", () => { window._kqCompareIds = []; syncCompareUI(); });
+      document.getElementById("kqOpenCompareBtn")?.addEventListener("click", () => {
+        const box = document.getElementById("kqCompareBox");
+        const labels = [...new Set(items.flatMap((p) => (p.specs || []).map((s) => s.label)))];
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="margin:0;font-size:1.2rem;color:#38bdf8;">⚖️ Kiss Quiet ${currentLang === "zh" ? "產品規格並排比較" : "Product Comparison"}</h3>
+            <button type="button" id="kqCloseCompareModal" style="border:none;background:rgba(255,255,255,0.1);color:#fff;width:32px;height:32px;border-radius:999px;cursor:pointer;font-weight:700;">✕</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;min-width:560px;border-collapse:collapse;font-size:0.86rem;">
+              <tr>
+                <th style="width:140px;padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.12);color:#94a3b8;">${currentLang === "zh" ? "型號" : "Model"}</th>
+                ${items.map((p) => `<td style="padding:12px;border-bottom:1px solid rgba(255,255,255,0.12);text-align:center;"><img src="${p.imageWhite || p.imageRog || p.imageDark}" style="width:88px;height:88px;object-fit:contain;border-radius:10px;background:#05070b;margin-bottom:8px;" /><div style="font-weight:800;color:#fff;">${tr(p.name)}</div><a href="${getProdHref(p.id)}" style="display:inline-block;margin-top:6px;font-size:0.76rem;color:#38bdf8;">${currentLang === "zh" ? "查看詳情 →" : "View →"}</a></td>`).join("")}
+              </tr>
+              ${labels.map((lbl) => `<tr><th style="padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.08);color:#cbd5e1;">${tr(lbl)}</th>${items.map((p) => { const found = (p.specs || []).find((s) => s.label === lbl); return `<td style="padding:10px;border-bottom:1px solid rgba(255,255,255,0.08);color:#e2e8f0;text-align:center;">${found ? tr(found.value) : "—"}</td>`; }).join("")}</tr>`).join("")}
+            </table>
+          </div>
+        `;
+        document.getElementById("kqCloseCompareModal")?.addEventListener("click", () => { cmpModal.style.display = "none"; });
+        cmpModal.style.display = "flex";
+      });
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(".kq-cmp-btn") : null;
+      if (!btn) return;
+      const id = btn.getAttribute("data-kq-cmp");
+      if (!id) return;
+      const idx = window._kqCompareIds.indexOf(id);
+      if (idx >= 0) window._kqCompareIds.splice(idx, 1);
+      else {
+        if (window._kqCompareIds.length >= 3) window._kqCompareIds.shift();
+        window._kqCompareIds.push(id);
+      }
+      syncCompareUI();
+    });
+  })();
+
+  renderProductDetailPage();
       if (typeof window.kqSyncShowroomI18n === "function") {
         window.kqSyncShowroomI18n();
         setTimeout(() => window.kqSyncShowroomI18n(), 80);
@@ -5331,7 +5789,145 @@ document.addEventListener("DOMContentLoaded", () => {
       currentLang = order[(order.indexOf(currentLang) + 1) % order.length];
       localStorage.setItem("kq_lang", currentLang);
       applyLanguage();
-      renderProductDetailPage();
+      // Kiss Quiet Signature Glassmorphic Global Search + Side-by-Side Product Compare
+  (function initKissQuietSearchAndCompare() {
+    const tr = (s) => (window.kqTranslateText ? window.kqTranslateText(s, currentLang) : s);
+    const getProdHref = (id) => `kissquiet-product.html?id=${encodeURIComponent(id)}`;
+    const navRight = document.querySelector(".rog-nav-right");
+    if (navRight && !document.getElementById("kqGlobalSearchBtn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "kqGlobalSearchBtn";
+      btn.setAttribute("aria-label", "Search Kiss Quiet");
+      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`;
+      btn.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;border:1px solid rgba(56,189,248,0.38);background:rgba(15,23,42,0.75);color:#38bdf8;cursor:pointer;margin-right:8px;transition:transform 0.15s,background 0.15s;";
+      navRight.insertBefore(btn, navRight.firstChild);
+
+      const modal = document.createElement("div");
+      modal.id = "kqGlobalSearchModal";
+      modal.style.cssText = "position:fixed;inset:0;z-index:9998;display:none;align-items:flex-start;justify-content:center;padding:86px 16px 24px;background:rgba(4,7,14,0.78);backdrop-filter:blur(14px);";
+      modal.innerHTML = `
+        <div style="width:min(680px,100%);background:rgba(12,16,26,0.96);border:1px solid rgba(56,189,248,0.32);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,0.7);overflow:hidden;">
+          <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <span style="color:#38bdf8;font-size:1.05rem;">🔍</span>
+            <input id="kqGlobalSearchInput" type="search" placeholder="搜尋 Kiss Quiet 型號、瓦數、LED 流明或規格（如 850W、12V-2x6、IP66、18W）..." style="flex:1;background:transparent;border:none;outline:none;color:#ffffff;font-size:0.98rem;" />
+            <button type="button" id="kqGlobalSearchClose" style="border:none;background:rgba(255,255,255,0.08);color:#cbd5e1;width:30px;height:30px;border-radius:999px;cursor:pointer;font-weight:700;">✕</button>
+          </div>
+          <div id="kqGlobalSearchResults" style="max-height:58vh;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const input = document.getElementById("kqGlobalSearchInput");
+      const resEl = document.getElementById("kqGlobalSearchResults");
+      const renderResults = (q) => {
+        const term = (q || "").trim().toLowerCase();
+        const pool = PRODUCTS.filter((p) => !p.shopOnly);
+        const hits = term
+          ? pool.filter((p) => {
+              const hay = [p.id, p.name, p.subtitle?.zh, p.subtitle?.en, ...(p.highlights || []), ...((p.specs || []).map((s) => `${s.label} ${s.value}`))].join(" ").toLowerCase();
+              return hay.includes(term);
+            })
+          : pool.slice(0, 8);
+        if (!hits.length) {
+          resEl.innerHTML = `<div style="padding:26px;text-align:center;color:#94a3b8;font-size:0.9rem;">${currentLang === "zh" ? "找不到相符產品，試試輸入 850W、1616W、IP66 或 18W" : "No matching products found."}</div>`;
+          return;
+        }
+        resEl.innerHTML = hits.slice(0, 14).map((p) => {
+          const dispName = tr(p.name);
+          const dispSub = (p.subtitle && p.subtitle[currentLang]) || tr((p.subtitle && p.subtitle.zh) || "");
+          const thumb = p.imageWhite || p.imageRog || p.imageDark;
+          return `
+            <a href="${getProdHref(p.id)}" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);text-decoration:none;color:#f8fafc;transition:border-color 0.15s;">
+              <img src="${thumb}" alt="${dispName}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;background:#000;flex-shrink:0;" />
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:0.92rem;font-weight:700;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${dispName}</div>
+                <div style="font-size:0.78rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${dispSub}</div>
+              </div>
+              <span style="font-size:0.74rem;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;font-weight:700;flex-shrink:0;">${p.category.toUpperCase()}</span>
+            </a>
+          `;
+        }).join("");
+      };
+      btn.addEventListener("click", () => {
+        modal.style.display = "flex";
+        renderResults(input.value);
+        setTimeout(() => input.focus(), 40);
+      });
+      document.getElementById("kqGlobalSearchClose")?.addEventListener("click", () => { modal.style.display = "none"; });
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+      input.addEventListener("input", () => renderResults(input.value));
+    }
+
+    // Side-by-Side Product Compare Drawer + Modal
+    window._kqCompareIds = window._kqCompareIds || [];
+    const bar = document.createElement("div");
+    bar.id = "kqCompareBar";
+    bar.style.cssText = "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9990;display:none;align-items:center;gap:12px;padding:10px 18px;border-radius:999px;background:rgba(10,16,28,0.94);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,0.45);box-shadow:0 14px 36px rgba(0,0,0,0.65);color:#f8fafc;max-width:94vw;flex-wrap:wrap;justify-content:center;";
+    document.body.appendChild(bar);
+
+    const cmpModal = document.createElement("div");
+    cmpModal.id = "kqCompareModal";
+    cmpModal.style.cssText = "position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,7,14,0.82);backdrop-filter:blur(14px);";
+    cmpModal.innerHTML = `<div id="kqCompareBox" style="width:min(980px,100%);max-height:86vh;overflow-y:auto;background:#0b101b;border:1px solid rgba(56,189,248,0.35);border-radius:20px;padding:22px;color:#f8fafc;"></div>`;
+    document.body.appendChild(cmpModal);
+    cmpModal.addEventListener("click", (e) => { if (e.target === cmpModal) cmpModal.style.display = "none"; });
+
+    const syncCompareUI = () => {
+      const ids = window._kqCompareIds;
+      document.querySelectorAll(".kq-cmp-btn").forEach((b) => {
+        const on = ids.includes(b.getAttribute("data-kq-cmp"));
+        b.style.background = on ? "linear-gradient(90deg,#0ea5e9,#10b981)" : "rgba(56,189,248,0.08)";
+        b.style.color = on ? "#041019" : "#38bdf8";
+      });
+      if (!ids.length) { bar.style.display = "none"; return; }
+      bar.style.display = "flex";
+      const items = ids.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+      bar.innerHTML = `
+        <span style="font-size:0.82rem;font-weight:700;color:#38bdf8;">⚖️ ${items.map((p) => tr(p.name)).join(" vs ")} (${items.length}/3)</span>
+        <button type="button" id="kqOpenCompareBtn" style="padding:7px 16px;border-radius:999px;border:none;background:linear-gradient(90deg,#0ea5e9,#10b981);color:#041019;font-size:0.82rem;font-weight:800;cursor:pointer;">${currentLang === "zh" ? "開始並排比較" : "Compare Now"}</button>
+        <button type="button" id="kqClearCompareBtn" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#cbd5e1;font-size:0.78rem;cursor:pointer;">✕</button>
+      `;
+      document.getElementById("kqClearCompareBtn")?.addEventListener("click", () => { window._kqCompareIds = []; syncCompareUI(); });
+      document.getElementById("kqOpenCompareBtn")?.addEventListener("click", () => {
+        const box = document.getElementById("kqCompareBox");
+        const labels = [...new Set(items.flatMap((p) => (p.specs || []).map((s) => s.label)))];
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="margin:0;font-size:1.2rem;color:#38bdf8;">⚖️ Kiss Quiet ${currentLang === "zh" ? "產品規格並排比較" : "Product Comparison"}</h3>
+            <button type="button" id="kqCloseCompareModal" style="border:none;background:rgba(255,255,255,0.1);color:#fff;width:32px;height:32px;border-radius:999px;cursor:pointer;font-weight:700;">✕</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;min-width:560px;border-collapse:collapse;font-size:0.86rem;">
+              <tr>
+                <th style="width:140px;padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.12);color:#94a3b8;">${currentLang === "zh" ? "型號" : "Model"}</th>
+                ${items.map((p) => `<td style="padding:12px;border-bottom:1px solid rgba(255,255,255,0.12);text-align:center;"><img src="${p.imageWhite || p.imageRog || p.imageDark}" style="width:88px;height:88px;object-fit:contain;border-radius:10px;background:#05070b;margin-bottom:8px;" /><div style="font-weight:800;color:#fff;">${tr(p.name)}</div><a href="${getProdHref(p.id)}" style="display:inline-block;margin-top:6px;font-size:0.76rem;color:#38bdf8;">${currentLang === "zh" ? "查看詳情 →" : "View →"}</a></td>`).join("")}
+              </tr>
+              ${labels.map((lbl) => `<tr><th style="padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.08);color:#cbd5e1;">${tr(lbl)}</th>${items.map((p) => { const found = (p.specs || []).find((s) => s.label === lbl); return `<td style="padding:10px;border-bottom:1px solid rgba(255,255,255,0.08);color:#e2e8f0;text-align:center;">${found ? tr(found.value) : "—"}</td>`; }).join("")}</tr>`).join("")}
+            </table>
+          </div>
+        `;
+        document.getElementById("kqCloseCompareModal")?.addEventListener("click", () => { cmpModal.style.display = "none"; });
+        cmpModal.style.display = "flex";
+      });
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(".kq-cmp-btn") : null;
+      if (!btn) return;
+      const id = btn.getAttribute("data-kq-cmp");
+      if (!id) return;
+      const idx = window._kqCompareIds.indexOf(id);
+      if (idx >= 0) window._kqCompareIds.splice(idx, 1);
+      else {
+        if (window._kqCompareIds.length >= 3) window._kqCompareIds.shift();
+        window._kqCompareIds.push(id);
+      }
+      syncCompareUI();
+    });
+  })();
+
+  renderProductDetailPage();
     });
   }
 
@@ -5531,15 +6127,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const bc = document.getElementById("ledBreadcrumbCurrent");
     if (!sub || sub === "all" || !LED_SUBCAT_BANNERS[sub]) {
+      const valid = ["zh", "en", "ja", "de", "fr", "es", "it"];
+      const code = valid.includes(lang) ? lang : "en";
       card.setAttribute("data-mode", "all");
       overlay.style.display = "none";
-      const ecoLang = ["zh", "en", "ja", "de", "fr", "es", "it"].includes(lang) ? lang : "zh";
-      img.src = `assets/official/banner-led-eco-life-${ecoLang}.jpg?v=5`;
+      img.src = `assets/composites/banner-led-lineup-${code}.jpg?v=2`;
       img.alt = t.allLabel;
       if (bc) bc.textContent = t.allLabel;
     } else {
       const cfg = LED_SUBCAT_BANNERS[sub];
-      const copy = lang === "zh" ? cfg.zh : cfg.en;
+      const copy = cfg[lang] || (lang === "zh" ? cfg.zh : cfg.en);
       const localizedTitle = lang === "zh" ? cfg.zh.title : (t.cats[sub] || cfg.en.title);
       if (cfg.hideOverlay) {
         card.setAttribute("data-mode", "all");
@@ -5634,7 +6231,7 @@ document.addEventListener("DOMContentLoaded", () => {
     zh: {
       eyebrow: "CATEGORY", title: "電源供應器", calc: "PSU 瓦數計算機 ↓", guide: "電源選購指南 →",
       bcHome: "首頁", bcPsu: "電源供應器",
-      cats: { all: "全部電源系列", titanium: "鈦金牌 · AIBARZA", platinum: "白金牌 · ARES", "gold-mod": "金牌全模組 · SILENT G3", "gold-std": "金牌直出 · SILENT GX3", bronze: "銅牌 · MEGA-B II", entry: "基礎文書 · ELITE II" },
+      cats: { all: "全部電源系列", titanium: "鈦金牌 · AIBARZA", platinum: "白金牌 · ARES", gold: "金牌 · SILENT G3 / GX3", bronze: "銅牌 · MEGA-B II", entry: "基礎文書 · ELITE II" },
       fWatt: "輸出瓦數", fFeat: "模組化設計", reset: "清除篩選 ✕",
       opts: { w400: "400W – 650W", w750: "750W – 850W", w1000: "1000W – 1300W", w1600: "1600W+", atx31: "ATX 3.1 / PCIe 5.1", modular: "全模組 (Full Modular)", nonmod: "非模組直出 (Direct)" },
       sort: { latest: "預設推薦排序", oldest: "經典款優先", az: "名稱排序 (A-Z)", za: "名稱排序 (Z-A)" },
@@ -5643,7 +6240,7 @@ document.addEventListener("DOMContentLoaded", () => {
     en: {
       eyebrow: "CATEGORY", title: "Power Supplies", calc: "PSU Wattage Calculator ↓", guide: "PSU Buying Guide →",
       bcHome: "Home", bcPsu: "Power Supplies",
-      cats: { all: "All Power Supplies", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", "gold-mod": "Gold Modular · SILENT G3", "gold-std": "Gold Direct · SILENT GX3", bronze: "Bronze · MEGA-B II", entry: "Essential · ELITE II" },
+      cats: { all: "All Power Supplies", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", gold: "Gold · SILENT G3 / GX3", bronze: "Bronze · MEGA-B II", entry: "Essential · ELITE II" },
       fWatt: "Wattage", fFeat: "Modularity", reset: "Clear Filters ✕",
       opts: { w400: "400W – 650W", w750: "750W – 850W", w1000: "1000W – 1300W", w1600: "1600W+", atx31: "ATX 3.1 / PCIe 5.1", modular: "Full Modular", nonmod: "Non-Modular (Direct)" },
       sort: { latest: "Featured", oldest: "Classic First", az: "Name (A-Z)", za: "Name (Z-A)" },
@@ -5652,7 +6249,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ja: {
       eyebrow: "CATEGORY", title: "PC電源ユニット", calc: "電源容量計算機 ↓", guide: "電源選び方ガイド →",
       bcHome: "ホーム", bcPsu: "PC電源ユニット",
-      cats: { all: "すべての電源ユニット", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", "gold-mod": "Gold フルモジュラー · SILENT G3", "gold-std": "Gold 直出し · SILENT GX3", bronze: "Bronze · MEGA-B II", entry: "スタンダード · ELITE II" },
+      cats: { all: "すべての電源ユニット", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", gold: "Gold · SILENT G3 / GX3", bronze: "Bronze · MEGA-B II", entry: "スタンダード · ELITE II" },
       fWatt: "出力容量", fFeat: "モジュラー", reset: "クリア ✕",
       opts: { w400: "400W – 650W", w750: "750W – 850W", w1000: "1000W – 1300W", w1600: "1600W+", atx31: "ATX 3.1 / PCIe 5.1", modular: "フルモジュラー", nonmod: "直出しケーブル" },
       sort: { latest: "おすすめ順", oldest: "定番順", az: "名前順 (A-Z)", za: "名前順 (Z-A)" },
@@ -5661,7 +6258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     de: {
       eyebrow: "KATEGORIE", title: "Netzteile", calc: "Netzteil-Rechner ↓", guide: "PSU-Kaufberatung →",
       bcHome: "Startseite", bcPsu: "Netzteile",
-      cats: { all: "Alle Netzteile", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", "gold-mod": "Gold Modular · SILENT G3", "gold-std": "Gold Direkt · SILENT GX3", bronze: "Bronze · MEGA-B II", entry: "Basis · ELITE II" },
+      cats: { all: "Alle Netzteile", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", gold: "Gold · SILENT G3 / GX3", bronze: "Bronze · MEGA-B II", entry: "Basis · ELITE II" },
       fWatt: "Leistung", fFeat: "Modularität", reset: "Zurücksetzen ✕",
       opts: { w400: "400W – 650W", w750: "750W – 850W", w1000: "1000W – 1300W", w1600: "1600W+", atx31: "ATX 3.1 / PCIe 5.1", modular: "Vollmodular", nonmod: "Nicht-Modular (Direkt)" },
       sort: { latest: "Empfohlen", oldest: "Klassiker zuerst", az: "Name (A-Z)", za: "Name (Z-A)" },
@@ -5670,7 +6267,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fr: {
       eyebrow: "CATÉGORIE", title: "Alimentations PC", calc: "Calculateur PSU ↓", guide: "Guide d'achat PSU →",
       bcHome: "Accueil", bcPsu: "Alimentations PC",
-      cats: { all: "Toutes les alimentations", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", "gold-mod": "Gold Modulaire · SILENT G3", "gold-std": "Gold Direct · SILENT GX3", bronze: "Bronze · MEGA-B II", entry: "Essentiel · ELITE II" },
+      cats: { all: "Toutes les alimentations", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", gold: "Gold · SILENT G3 / GX3", bronze: "Bronze · MEGA-B II", entry: "Essentiel · ELITE II" },
       fWatt: "Puissance", fFeat: "Modularité", reset: "Réinitialiser ✕",
       opts: { w400: "400W – 650W", w750: "750W – 850W", w1000: "1000W – 1300W", w1600: "1600W+", atx31: "ATX 3.1 / PCIe 5.1", modular: "Entièrement modulaire", nonmod: "Non modulaire (Direct)" },
       sort: { latest: "Recommandé", oldest: "Classiques", az: "Nom (A-Z)", za: "Nom (Z-A)" },
@@ -5679,7 +6276,7 @@ document.addEventListener("DOMContentLoaded", () => {
     es: {
       eyebrow: "CATEGORÍA", title: "Fuentes de Poder", calc: "Calculadora PSU ↓", guide: "Guía de compra PSU →",
       bcHome: "Inicio", bcPsu: "Fuentes de Poder",
-      cats: { all: "Todas las fuentes", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", "gold-mod": "Gold Modular · SILENT G3", "gold-std": "Gold Directa · SILENT GX3", bronze: "Bronze · MEGA-B II", entry: "Esencial · ELITE II" },
+      cats: { all: "Todas las fuentes", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", gold: "Gold · SILENT G3 / GX3", bronze: "Bronze · MEGA-B II", entry: "Esencial · ELITE II" },
       fWatt: "Potencia", fFeat: "Modularidad", reset: "Limpiar ✕",
       opts: { w400: "400W – 650W", w750: "750W – 850W", w1000: "1000W – 1300W", w1600: "1600W+", atx31: "ATX 3.1 / PCIe 5.1", modular: "Full Modular", nonmod: "No Modular (Directa)" },
       sort: { latest: "Destacados", oldest: "Clásicos", az: "Nombre (A-Z)", za: "Nombre (Z-A)" },
@@ -5688,7 +6285,7 @@ document.addEventListener("DOMContentLoaded", () => {
     it: {
       eyebrow: "CATEGORIA", title: "Alimentatori PC", calc: "Calcolatore PSU ↓", guide: "Guida PSU →",
       bcHome: "Home", bcPsu: "Alimentatori PC",
-      cats: { all: "Tutti gli alimentatori", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", "gold-mod": "Gold Modulare · SILENT G3", "gold-std": "Gold Diretto · SILENT GX3", bronze: "Bronze · MEGA-B II", entry: "Base · ELITE II" },
+      cats: { all: "Tutti gli alimentatori", titanium: "Titanium · AIBARZA", platinum: "Platinum · ARES", gold: "Gold · SILENT G3 / GX3", bronze: "Bronze · MEGA-B II", entry: "Base · ELITE II" },
       fWatt: "Potenza", fFeat: "Modularità", reset: "Azzera ✕",
       opts: { w400: "400W – 650W", w750: "750W – 850W", w1000: "1000W – 1300W", w1600: "1600W+", atx31: "ATX 3.1 / PCIe 5.1", modular: "Full Modular", nonmod: "Non Modulare (Diretto)" },
       sort: { latest: "Consigliati", oldest: "Classici", az: "Nome (A-Z)", za: "Nome (Z-A)" },
@@ -5697,13 +6294,47 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const PSU_SUBCAT_BANNERS = {
-    all: { img: "assets/composites/banner-psu-lineup-global.jpg?v=4", eyebrow: "ATX 3.1 / PCIE 5.1 POWER SUPPLIES", zh: { title: "Kiss Quiet 電源供應器全系列", sub: "台灣研發 × 日系電容 × 台灣 BSMI 安全認證 — 從文書基礎裝機到 1616W 雙鈦金 AI 工作站。", tags: ["ATX 3.1 / PCIe 5.1", "80 PLUS 鈦金至銅牌", "台灣 BSMI 認證", "最長 10 年保固"] }, en: { title: "Kiss Quiet Power Supply Lineup", sub: "Taiwan R&D · Japanese Capacitors · BSMI Certified — from essential builds to 1616W Dual-Titanium AI workstations.", tags: ["ATX 3.1 / PCIe 5.1", "80 PLUS Titanium to Bronze", "Japanese Capacitors", "Up to 10-Yr Warranty"] } },
-    titanium: { img: "assets/composites/banner-aibarza-ares.jpg", eyebrow: "80 PLUS & CYBENETICS DUAL TITANIUM", zh: { title: "AIBARZA 1616W 雙鈦金旗艦系列", sub: "TI ARM 雙核數位控制 × 日本 Renesas 雙 GaN 交錯供電 × 2× 原生 12V-2x6 直驅雙旗艦顯卡。", tags: ["1616W 雙鈦金", "2× 原生 12V-2x6", "雙 GaN 數位架構", "10 年原廠保固"] }, en: { title: "AIBARZA 1616W Dual Titanium Flagship", sub: "Dual-core TI ARM digital control · Renesas Dual-GaN interleaved PFC · 2× Native 12V-2x6 for AI workstations.", tags: ["1616W Titanium", "2× Native 12V-2x6", "Dual-GaN Digital", "10-Yr Warranty"] } },
-    platinum: { img: "assets/composites/banner-platinum-1300-hero.jpg", eyebrow: "80 PLUS PLATINUM FULL MODULAR", zh: { title: "ARES 白金牌全模組系列", sub: "1000W / 1200W / 1300W 極致轉換效率 · 105°C 全日系電容 × LLC + DC-DC 低紋波穩定輸出。", tags: ["1000W – 1300W", "80 PLUS 白金牌", "原生 ATX 3.1", "10 年原廠保固"] }, en: { title: "ARES 80 PLUS Platinum Full Modular", sub: "1000W / 1200W / 1300W ultra-high efficiency with 105°C Japanese capacitors and LLC + DC-DC regulation.", tags: ["1000W – 1300W", "80 PLUS Platinum", "Native ATX 3.1", "10-Yr Warranty"] } },
-    "gold-mod": { img: "assets/composites/banner-silent-g3-hero.jpg", eyebrow: "80 PLUS GOLD FULL MODULAR · 14CM FDB", zh: { title: "SILENT G3 金牌全模組靜音系列", sub: "750W / 850W / 1000W · 搭載 14 公分 FDB 大風扇與一鍵 ECO 停轉，黑／白雙色同價。", tags: ["750W – 1000W", "14cm FDB + ECO", "黑 / 白雙色同價", "10 年原廠保固"] }, en: { title: "SILENT G3 Gold Full Modular Series", sub: "750W / 850W / 1000W featuring a 14cm FDB silent fan, one-touch ECO zero-RPM mode, and Black/White editions.", tags: ["750W – 1000W", "14cm FDB + ECO", "Black / White", "10-Yr Warranty"] } },
-    "gold-std": { img: "assets/composites/banner-silent-gx3-ares.jpg", eyebrow: "80 PLUS GOLD DIRECT · ATX 3.1", zh: { title: "SILENT GX3 金牌直出壓紋線系列", sub: "650W / 750W / 850W · 12 公分 FDB 靜音溫控風扇、原生 12V-2x6 壓紋柔線，黑／白雙色同價。", tags: ["650W – 850W", "12cm FDB 靜音", "壓紋柔線直出", "7 年原廠保固"] }, en: { title: "SILENT GX3 Gold Direct Embossed-Cable Series", sub: "650W / 750W / 850W with 12cm FDB silent fan, native 12V-2x6 embossed cables, and Black/White editions.", tags: ["650W – 850W", "12cm FDB Silent", "Native ATX 3.1", "7-Yr Warranty"] } },
-    bronze: { img: "assets/composites/banner-megab-ares.jpg?v=3", eyebrow: "80 PLUS BRONZE · HIGH VALUE", zh: { title: "MEGA-B II 銅牌高性價比系列", sub: "550W / 650W / 750W · 堅持導入高品質日系主電容與 12 公分 FDB 靜音風扇，主流裝機首選。", tags: ["550W / 650W / 750W", "80 PLUS 銅牌", "日系主電容", "6 年原廠保固"] }, en: { title: "MEGA-B II 80 PLUS Bronze Series", sub: "550W / 650W / 750W with Japanese primary capacitor and 12cm FDB silent fan for mainstream value builds.", tags: ["550W – 750W", "80 PLUS Bronze", "Japanese Primary Cap", "6-Yr Warranty"] } },
-    entry: { img: "assets/composites/banner-psu-lineup-global.jpg?v=4", eyebrow: "ESSENTIAL & OFFICE POWER", zh: { title: "ELITE II 基礎文書足瓦系列", sub: "400W / 500W · 擺脫虛標機殼牌，提供真實足瓦、FDB 靜音風扇、多重安全保護與台灣 BSMI 認證。", tags: ["400W / 500W", "真實足瓦不虛標", "BSMI 安全認證", "3 年原廠保固"] }, en: { title: "ELITE II Essential Power Series", sub: "400W / 500W true-rated power with silent FDB fan, multi-layer safety protections, and BSMI certification.", tags: ["400W / 500W", "True-Rated Power", "BSMI Certified", "3-Yr Warranty"] } },
+    all: { img: "assets/composites/banner-psu-lineup-global.jpg?v=4", eyebrow: "ATX 3.1 / PCIE 5.1 POWER SUPPLIES", zh: { title: "Kiss Quiet 電源供應器全系列", sub: "台灣研發 × 日系電容 × 台灣 BSMI 安全認證 — 從文書基礎裝機到 1616W 雙鈦金 AI 工作站。", tags: ["ATX 3.1 / PCIe 5.1", "80 PLUS 鈦金至銅牌", "台灣 BSMI 認證", "最長 10 年保固"] }, en: { title: "Kiss Quiet Power Supply Lineup", sub: "Taiwan R&D · Japanese Capacitors · Safety Certified — from essential builds to 1616W Dual-Titanium AI workstations.", tags: ["ATX 3.1 / PCIe 5.1", "80 PLUS Titanium to Bronze", "Japanese Capacitors", "Up to 10-Yr Warranty"] }, ja: { title: "Kiss Quiet 電源ユニット全ラインナップ", sub: "台湾自社設計 × 日本製コンデンサ × 国際安全認証取得 — オフィス向けから 1616W デュアルチタン AI ワークステーションまで。", tags: ["ATX 3.1 / PCIe 5.1", "80 PLUS Titanium〜Bronze", "日本製コンデンサ", "最長10年保証"] }, de: { title: "Kiss Quiet Netzteil-Serie", sub: "Taiwan R&D · Japanische Kondensatoren · Sicherheitszertifiziert — vom Office-PC bis zur 1616W Dual-Titanium AI-Workstation.", tags: ["ATX 3.1 / PCIe 5.1", "80 PLUS Titanium bis Bronze", "Japanische Kondensatoren", "Bis zu 10 Jahre Garantie"] }, fr: { title: "Gamme d'alimentations Kiss Quiet", sub: "R&D Taïwan · Condensateurs japonais · Certifié Sécurité — des PC bureautiques aux stations IA 1616W Dual-Titanium.", tags: ["ATX 3.1 / PCIe 5.1", "80 PLUS Titanium à Bronze", "Condensateurs japonais", "Garantie jusqu'à 10 ans"] }, es: { title: "Línea de Fuentes Kiss Quiet", sub: "I+D Taiwán · Condensadores japoneses · Certificado de Seguridad — desde equipos esenciales hasta estaciones IA 1616W Dual-Titanium.", tags: ["ATX 3.1 / PCIe 5.1", "80 PLUS Titanium a Bronze", "Condensadores japoneses", "Hasta 10 años de garantía"] }, it: { title: "Gamma Alimentatori Kiss Quiet", sub: "R&S Taiwan · Condensatori giapponesi · Certificato Sicurezza — dai PC essenziali alle workstation IA 1616W Dual-Titanium.", tags: ["ATX 3.1 / PCIe 5.1", "80 PLUS Titanium a Bronze", "Condensatori giapponesi", "Fino a 10 anni di garanzia"] } },
+    titanium: { img: "assets/composites/banner-aibarza-ares.jpg", eyebrow: "80 PLUS & CYBENETICS DUAL TITANIUM",
+      zh: { title: "AIBARZA 1616W 雙鈦金旗艦系列", sub: "TI ARM 雙核數位控制 × 日本 Renesas 雙 GaN 交錯供電 × 2× 原生 12V-2x6 直驅雙旗艦顯卡。", tags: ["1616W 雙鈦金", "2× 原生 12V-2x6", "雙 GaN 數位架構", "10 年原廠保固"] },
+      en: { title: "AIBARZA 1616W Dual Titanium Flagship", sub: "Dual-core TI ARM digital control · Renesas Dual-GaN interleaved PFC · 2× Native 12V-2x6 for AI workstations.", tags: ["1616W Titanium", "2× Native 12V-2x6", "Dual-GaN Digital", "10-Yr Warranty"] },
+      ja: { title: "AIBARZA 1616W デュアルチタン", sub: "TI ARM デュアルコア制御・Renesas Dual-GaN PFC・2× ネイティブ 12V-2x6 搭載 AI ワークステーション向け。", tags: ["1616W チタン認証", "2× ネイティブ 12V-2x6", "Dual-GaN デジタル", "10年保証"] },
+      de: { title: "AIBARZA 1616W Dual-Titanium", sub: "Dual-Core TI ARM Digitalsteuerung · Renesas Dual-GaN PFC · 2× Native 12V-2x6 für AI-Workstations.", tags: ["1616W Titanium", "2× Native 12V-2x6", "Dual-GaN Digital", "10 Jahre Garantie"] },
+      fr: { title: "AIBARZA 1616W Dual-Titanium", sub: "Contrôle numérique TI ARM · Renesas Dual-GaN PFC · 2× 12V-2x6 natifs pour stations IA.", tags: ["1616W Titanium", "2× 12V-2x6 natifs", "Dual-GaN Numérique", "Garantie 10 ans"] },
+      es: { title: "AIBARZA 1616W Dual-Titanium", sub: "Control digital TI ARM · Renesas Dual-GaN PFC · 2× 12V-2x6 nativos para estaciones IA.", tags: ["1616W Titanium", "2× 12V-2x6 nativos", "Dual-GaN Digital", "Garantía 10 años"] },
+      it: { title: "AIBARZA 1616W Dual-Titanium", sub: "Controllo digitale TI ARM · Renesas Dual-GaN PFC · 2× 12V-2x6 nativi per workstation IA.", tags: ["1616W Titanium", "2× 12V-2x6 nativi", "Dual-GaN Digitale", "Garanzia 10 anni"] } },
+    platinum: { img: "assets/composites/banner-platinum-1300-hero.jpg", eyebrow: "80 PLUS PLATINUM FULL MODULAR",
+      zh: { title: "ARES 白金牌全模組系列", sub: "1000W / 1200W / 1300W 極致轉換效率 · 105°C 全日系電容 × LLC + DC-DC 低紋波穩定輸出。", tags: ["1000W – 1300W", "80 PLUS 白金牌", "原生 ATX 3.1", "10 年原廠保固"] },
+      en: { title: "ARES 80 PLUS Platinum Full Modular", sub: "1000W / 1200W / 1300W ultra-high efficiency with 105°C Japanese capacitors and LLC + DC-DC regulation.", tags: ["1000W – 1300W", "80 PLUS Platinum", "Native ATX 3.1", "10-Yr Warranty"] },
+      ja: { title: "ARES 80 PLUS Platinum フルモジュラー", sub: "1000W / 1200W / 1300W 高変換効率・105°C 日本製コンデンサ × LLC + DC-DC 低リップル安定出力。", tags: ["1000W – 1300W", "80 PLUS Platinum", "ATX 3.1 対応", "10年保証"] },
+      de: { title: "ARES 80 PLUS Platinum Vollmodular", sub: "1000W / 1200W / 1300W Höchsteffizienz mit 105°C Japan-Kondensatoren und LLC + DC-DC.", tags: ["1000W – 1300W", "80 PLUS Platinum", "Native ATX 3.1", "10 Jahre Garantie"] },
+      fr: { title: "ARES 80 PLUS Platinum Modulaire", sub: "1000W / 1200W / 1300W très haut rendement avec condensateurs japonais 105°C et LLC + DC-DC.", tags: ["1000W – 1300W", "80 PLUS Platinum", "ATX 3.1 Natif", "Garantie 10 ans"] },
+      es: { title: "ARES 80 PLUS Platinum Modular", sub: "1000W / 1200W / 1300W máxima eficiencia con condensadores japoneses 105°C y LLC + DC-DC.", tags: ["1000W – 1300W", "80 PLUS Platinum", "ATX 3.1 Nativo", "Garantía 10 años"] },
+      it: { title: "ARES 80 PLUS Platinum Modulare", sub: "1000W / 1200W / 1300W altissima efficienza con condensatori giapponesi 105°C e LLC + DC-DC.", tags: ["1000W – 1300W", "80 PLUS Platinum", "ATX 3.1 Nativo", "Garanzia 10 anni"] } },
+    gold: { img: "assets/composites/banner-silent-g3-hero.jpg", eyebrow: "80 PLUS GOLD SERIES · ATX 3.1 / PCIE 5.1",
+      zh: { title: "金牌電源供應器系列 · SILENT G3 / GX3", sub: "650W – 1000W · 包含全模組旗艦 SILENT G3 與直出壓紋線 SILENT GX3，黑／白雙色同價，日系電容靜音首選。", tags: ["650W – 1000W", "SILENT G3 全模組", "SILENT GX3 直出壓紋", "黑 / 白雙色同價"] },
+      en: { title: "80 PLUS Gold Series · SILENT G3 / GX3", sub: "650W – 1000W featuring Full-Modular SILENT G3 and Embossed Direct-Cable SILENT GX3 in Black & White editions.", tags: ["650W – 1000W", "SILENT G3 Modular", "SILENT GX3 Direct", "Black / White"] },
+      ja: { title: "80 PLUS Gold シリーズ · SILENT G3 / GX3", sub: "650W – 1000W・フルモジュラー SILENT G3 とエンボス直出し SILENT GX3 の白黒2色ラインナップ。", tags: ["650W – 1000W", "SILENT G3 モジュラー", "SILENT GX3 直出し", "白黒2色展開"] },
+      de: { title: "80 PLUS Gold Serie · SILENT G3 / GX3", sub: "650W – 1000W: Vollmodulares SILENT G3 und Direktkabel-SILENT GX3 in Schwarz & Weiß.", tags: ["650W – 1000W", "SILENT G3 Modular", "SILENT GX3 Direkt", "Schwarz / Weiß"] },
+      fr: { title: "Série 80 PLUS Gold · SILENT G3 / GX3", sub: "650W – 1000W : SILENT G3 modulaire et SILENT GX3 câbles embossés en Noir et Blanc.", tags: ["650W – 1000W", "SILENT G3 Modulaire", "SILENT GX3 Direct", "Noir / Blanc"] },
+      es: { title: "Serie 80 PLUS Gold · SILENT G3 / GX3", sub: "650W – 1000W: SILENT G3 modular y SILENT GX3 cables texturizados en Negro y Blanco.", tags: ["650W – 1000W", "SILENT G3 Modular", "SILENT GX3 Directa", "Negro / Blanco"] },
+      it: { title: "Serie 80 PLUS Gold · SILENT G3 / GX3", sub: "650W – 1000W: SILENT G3 modulare e SILENT GX3 cavi goffrati in Nero e Bianco.", tags: ["650W – 1000W", "SILENT G3 Modulare", "SILENT GX3 Diretto", "Nero / Bianco"] } },
+    bronze: { img: "assets/composites/banner-megab-ares.jpg?v=3", eyebrow: "80 PLUS BRONZE · HIGH VALUE",
+      zh: { title: "MEGA-B II 銅牌高性價比系列", sub: "550W / 650W / 750W · 堅持導入高品質日系主電容與 12 公分 FDB 靜音風扇，主流裝機首選。", tags: ["550W / 650W / 750W", "80 PLUS 銅牌", "日系主電容", "5 年原廠保固"] },
+      en: { title: "MEGA-B II 80 PLUS Bronze Series", sub: "550W / 650W / 750W with Japanese primary capacitor and 12cm FDB silent fan for mainstream value builds.", tags: ["550W – 750W", "80 PLUS Bronze", "Japanese Primary Cap", "5-Yr Warranty"] },
+      ja: { title: "MEGA-B II 80 PLUS Bronze シリーズ", sub: "550W / 650W / 750W・日本製メインコンデンサ＆12cm FDB 静音ファン搭載のメインストリーム定番。", tags: ["550W – 750W", "80 PLUS Bronze", "日本製コンデンサ", "5年保証"] },
+      de: { title: "MEGA-B II 80 PLUS Bronze Serie", sub: "550W / 650W / 750W mit japanischem Primärkondensator und 12-cm-FDB-Lüfter.", tags: ["550W – 750W", "80 PLUS Bronze", "Japan-Kondensator", "5 Jahre Garantie"] },
+      fr: { title: "Série MEGA-B II 80 PLUS Bronze", sub: "550W / 650W / 750W avec condensateur primaire japonais et ventilateur FDB 12 cm.", tags: ["550W – 750W", "80 PLUS Bronze", "Condensateur Japonais", "Garantie 5 ans"] },
+      es: { title: "Serie MEGA-B II 80 PLUS Bronze", sub: "550W / 650W / 750W con condensador primario japonés y ventilador FDB silencioso de 12 cm.", tags: ["550W – 750W", "80 PLUS Bronze", "Condensador Japonés", "Garantía 5 años"] },
+      it: { title: "Serie MEGA-B II 80 PLUS Bronze", sub: "550W / 650W / 750W con condensatore primario giapponese e ventola FDB silenziosa da 12 cm.", tags: ["550W – 750W", "80 PLUS Bronze", "Condensatore Giapponese", "Garanzia 5 anni"] } },
+    entry: { img: "assets/composites/banner-psu-lineup-global.jpg?v=4", eyebrow: "ESSENTIAL & OFFICE POWER",
+      zh: { title: "ELITE II 基礎文書足瓦系列", sub: "400W / 500W · 擺脫虛標機殼牌，提供真實足瓦、FDB 靜音風扇、多重安全保護與台灣 BSMI 認證。", tags: ["400W / 500W", "真實足瓦不虛標", "BSMI 安全認證", "3 年原廠保固"] },
+      en: { title: "ELITE II Essential Power Series", sub: "400W / 500W true-rated power with silent FDB fan, multi-layer safety protections, and Safety Certification.", tags: ["400W / 500W", "True-Rated Power", "Safety Certified", "3-Yr Warranty"] },
+      ja: { title: "ELITE II エッセンシャルシリーズ", sub: "400W / 500W 実出力保証・静音 FDB ファン・多重安全保護・国際安全認証取得。", tags: ["400W / 500W", "実出力保証", "安全認証取得", "3年保証"] },
+      de: { title: "ELITE II Essential Netzteilserie", sub: "400W / 500W echte Nennleistung mit leisem FDB-Lüfter und Sicherheitszertifizierung.", tags: ["400W / 500W", "Echte Nennleistung", "Sicherheitszertifiziert", "3 Jahre Garantie"] },
+      fr: { title: "Série ELITE II Essential", sub: "400W / 500W puissance réelle garantie avec ventilateur FDB silencieux et certification sécurité.", tags: ["400W / 500W", "Puissance Réelle", "Certifié Sécurité", "Garantie 3 ans"] },
+      es: { title: "Serie ELITE II Essential", sub: "400W / 500W potencia real garantizada con ventilador FDB silencioso y certificación de seguridad.", tags: ["400W / 500W", "Potencia Real", "Certificado Seguridad", "Garantía 3 años"] },
+      it: { title: "Serie ELITE II Essential", sub: "400W / 500W potenza reale garantita con ventola FDB silenziosa e certificazione di sicurezza.", tags: ["400W / 500W", "Potenza Reale", "Certificato Sicurezza", "Garanzia 3 anni"] } },
   };
 
   const updatePsuCategoryBanner = (sub) => {
@@ -5714,7 +6345,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const t = PSU_SHOWROOM_I18N[lang] || PSU_SHOWROOM_I18N.en;
     const key = PSU_SUBCAT_BANNERS[sub] ? sub : "all";
     const cfg = PSU_SUBCAT_BANNERS[key];
-    const copy = lang === "zh" ? cfg.zh : cfg.en;
+    const copy = cfg[lang] || (lang === "zh" ? cfg.zh : cfg.en);
     const localizedTitle = lang === "zh" ? cfg.zh.title : (key === "all" ? cfg.en.title : (t.cats[key] || cfg.en.title));
 
     const sideEb = document.querySelector(".psu-sidebar-eyebrow");
@@ -5809,6 +6440,144 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.getElementById("ledDynamicCatHero") && document.getElementById("ledCatHeroImg")) updateLedCategoryBanner(currentLedSubcat);
     if (document.getElementById("psuDynamicCatHero")) updatePsuCategoryBanner(currentPsuSubcat);
   };
+
+  // Kiss Quiet Signature Glassmorphic Global Search + Side-by-Side Product Compare
+  (function initKissQuietSearchAndCompare() {
+    const tr = (s) => (window.kqTranslateText ? window.kqTranslateText(s, currentLang) : s);
+    const getProdHref = (id) => `kissquiet-product.html?id=${encodeURIComponent(id)}`;
+    const navRight = document.querySelector(".rog-nav-right");
+    if (navRight && !document.getElementById("kqGlobalSearchBtn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "kqGlobalSearchBtn";
+      btn.setAttribute("aria-label", "Search Kiss Quiet");
+      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`;
+      btn.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;border:1px solid rgba(56,189,248,0.38);background:rgba(15,23,42,0.75);color:#38bdf8;cursor:pointer;margin-right:8px;transition:transform 0.15s,background 0.15s;";
+      navRight.insertBefore(btn, navRight.firstChild);
+
+      const modal = document.createElement("div");
+      modal.id = "kqGlobalSearchModal";
+      modal.style.cssText = "position:fixed;inset:0;z-index:9998;display:none;align-items:flex-start;justify-content:center;padding:86px 16px 24px;background:rgba(4,7,14,0.78);backdrop-filter:blur(14px);";
+      modal.innerHTML = `
+        <div style="width:min(680px,100%);background:rgba(12,16,26,0.96);border:1px solid rgba(56,189,248,0.32);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,0.7);overflow:hidden;">
+          <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <span style="color:#38bdf8;font-size:1.05rem;">🔍</span>
+            <input id="kqGlobalSearchInput" type="search" placeholder="搜尋 Kiss Quiet 型號、瓦數、LED 流明或規格（如 850W、12V-2x6、IP66、18W）..." style="flex:1;background:transparent;border:none;outline:none;color:#ffffff;font-size:0.98rem;" />
+            <button type="button" id="kqGlobalSearchClose" style="border:none;background:rgba(255,255,255,0.08);color:#cbd5e1;width:30px;height:30px;border-radius:999px;cursor:pointer;font-weight:700;">✕</button>
+          </div>
+          <div id="kqGlobalSearchResults" style="max-height:58vh;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const input = document.getElementById("kqGlobalSearchInput");
+      const resEl = document.getElementById("kqGlobalSearchResults");
+      const renderResults = (q) => {
+        const term = (q || "").trim().toLowerCase();
+        const pool = PRODUCTS.filter((p) => !p.shopOnly);
+        const hits = term
+          ? pool.filter((p) => {
+              const hay = [p.id, p.name, p.subtitle?.zh, p.subtitle?.en, ...(p.highlights || []), ...((p.specs || []).map((s) => `${s.label} ${s.value}`))].join(" ").toLowerCase();
+              return hay.includes(term);
+            })
+          : pool.slice(0, 8);
+        if (!hits.length) {
+          resEl.innerHTML = `<div style="padding:26px;text-align:center;color:#94a3b8;font-size:0.9rem;">${currentLang === "zh" ? "找不到相符產品，試試輸入 850W、1616W、IP66 或 18W" : "No matching products found."}</div>`;
+          return;
+        }
+        resEl.innerHTML = hits.slice(0, 14).map((p) => {
+          const dispName = tr(p.name);
+          const dispSub = (p.subtitle && p.subtitle[currentLang]) || tr((p.subtitle && p.subtitle.zh) || "");
+          const thumb = p.imageWhite || p.imageRog || p.imageDark;
+          return `
+            <a href="${getProdHref(p.id)}" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);text-decoration:none;color:#f8fafc;transition:border-color 0.15s;">
+              <img src="${thumb}" alt="${dispName}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;background:#000;flex-shrink:0;" />
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:0.92rem;font-weight:700;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${dispName}</div>
+                <div style="font-size:0.78rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${dispSub}</div>
+              </div>
+              <span style="font-size:0.74rem;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;font-weight:700;flex-shrink:0;">${p.category.toUpperCase()}</span>
+            </a>
+          `;
+        }).join("");
+      };
+      btn.addEventListener("click", () => {
+        modal.style.display = "flex";
+        renderResults(input.value);
+        setTimeout(() => input.focus(), 40);
+      });
+      document.getElementById("kqGlobalSearchClose")?.addEventListener("click", () => { modal.style.display = "none"; });
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+      input.addEventListener("input", () => renderResults(input.value));
+    }
+
+    // Side-by-Side Product Compare Drawer + Modal
+    window._kqCompareIds = window._kqCompareIds || [];
+    const bar = document.createElement("div");
+    bar.id = "kqCompareBar";
+    bar.style.cssText = "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9990;display:none;align-items:center;gap:12px;padding:10px 18px;border-radius:999px;background:rgba(10,16,28,0.94);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,0.45);box-shadow:0 14px 36px rgba(0,0,0,0.65);color:#f8fafc;max-width:94vw;flex-wrap:wrap;justify-content:center;";
+    document.body.appendChild(bar);
+
+    const cmpModal = document.createElement("div");
+    cmpModal.id = "kqCompareModal";
+    cmpModal.style.cssText = "position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,7,14,0.82);backdrop-filter:blur(14px);";
+    cmpModal.innerHTML = `<div id="kqCompareBox" style="width:min(980px,100%);max-height:86vh;overflow-y:auto;background:#0b101b;border:1px solid rgba(56,189,248,0.35);border-radius:20px;padding:22px;color:#f8fafc;"></div>`;
+    document.body.appendChild(cmpModal);
+    cmpModal.addEventListener("click", (e) => { if (e.target === cmpModal) cmpModal.style.display = "none"; });
+
+    const syncCompareUI = () => {
+      const ids = window._kqCompareIds;
+      document.querySelectorAll(".kq-cmp-btn").forEach((b) => {
+        const on = ids.includes(b.getAttribute("data-kq-cmp"));
+        b.style.background = on ? "linear-gradient(90deg,#0ea5e9,#10b981)" : "rgba(56,189,248,0.08)";
+        b.style.color = on ? "#041019" : "#38bdf8";
+      });
+      if (!ids.length) { bar.style.display = "none"; return; }
+      bar.style.display = "flex";
+      const items = ids.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+      bar.innerHTML = `
+        <span style="font-size:0.82rem;font-weight:700;color:#38bdf8;">⚖️ ${items.map((p) => tr(p.name)).join(" vs ")} (${items.length}/3)</span>
+        <button type="button" id="kqOpenCompareBtn" style="padding:7px 16px;border-radius:999px;border:none;background:linear-gradient(90deg,#0ea5e9,#10b981);color:#041019;font-size:0.82rem;font-weight:800;cursor:pointer;">${currentLang === "zh" ? "開始並排比較" : "Compare Now"}</button>
+        <button type="button" id="kqClearCompareBtn" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#cbd5e1;font-size:0.78rem;cursor:pointer;">✕</button>
+      `;
+      document.getElementById("kqClearCompareBtn")?.addEventListener("click", () => { window._kqCompareIds = []; syncCompareUI(); });
+      document.getElementById("kqOpenCompareBtn")?.addEventListener("click", () => {
+        const box = document.getElementById("kqCompareBox");
+        const labels = [...new Set(items.flatMap((p) => (p.specs || []).map((s) => s.label)))];
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="margin:0;font-size:1.2rem;color:#38bdf8;">⚖️ Kiss Quiet ${currentLang === "zh" ? "產品規格並排比較" : "Product Comparison"}</h3>
+            <button type="button" id="kqCloseCompareModal" style="border:none;background:rgba(255,255,255,0.1);color:#fff;width:32px;height:32px;border-radius:999px;cursor:pointer;font-weight:700;">✕</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;min-width:560px;border-collapse:collapse;font-size:0.86rem;">
+              <tr>
+                <th style="width:140px;padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.12);color:#94a3b8;">${currentLang === "zh" ? "型號" : "Model"}</th>
+                ${items.map((p) => `<td style="padding:12px;border-bottom:1px solid rgba(255,255,255,0.12);text-align:center;"><img src="${p.imageWhite || p.imageRog || p.imageDark}" style="width:88px;height:88px;object-fit:contain;border-radius:10px;background:#05070b;margin-bottom:8px;" /><div style="font-weight:800;color:#fff;">${tr(p.name)}</div><a href="${getProdHref(p.id)}" style="display:inline-block;margin-top:6px;font-size:0.76rem;color:#38bdf8;">${currentLang === "zh" ? "查看詳情 →" : "View →"}</a></td>`).join("")}
+              </tr>
+              ${labels.map((lbl) => `<tr><th style="padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.08);color:#cbd5e1;">${tr(lbl)}</th>${items.map((p) => { const found = (p.specs || []).find((s) => s.label === lbl); return `<td style="padding:10px;border-bottom:1px solid rgba(255,255,255,0.08);color:#e2e8f0;text-align:center;">${found ? tr(found.value) : "—"}</td>`; }).join("")}</tr>`).join("")}
+            </table>
+          </div>
+        `;
+        document.getElementById("kqCloseCompareModal")?.addEventListener("click", () => { cmpModal.style.display = "none"; });
+        cmpModal.style.display = "flex";
+      });
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(".kq-cmp-btn") : null;
+      if (!btn) return;
+      const id = btn.getAttribute("data-kq-cmp");
+      if (!id) return;
+      const idx = window._kqCompareIds.indexOf(id);
+      if (idx >= 0) window._kqCompareIds.splice(idx, 1);
+      else {
+        if (window._kqCompareIds.length >= 3) window._kqCompareIds.shift();
+        window._kqCompareIds.push(id);
+      }
+      syncCompareUI();
+    });
+  })();
 
   renderProductDetailPage();
   applyLanguage();

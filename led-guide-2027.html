@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LED 專業照明規劃與選購指南｜教室照明、色溫、流明換算、IP防護等級完整教學｜Kiss Quiet 凱斯克</title>
@@ -318,6 +338,7 @@
   <footer class="guide-footer">
     © 2026 Kiss Quiet 凱斯克 · LED 專業照明規劃與選購指南 · BSMI · 台灣專業照明與電源品牌
   </footer>
-  <script src="js/guide-articles-i18n.js?v=1"></script>
+  <script src="js/guide-articles-i18n.js?v=2"></script>
+  <script src="js/led-guide-i18n.js?v=1"></script>
 </body>
 </html>

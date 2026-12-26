@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AIBARZA 1616W TITANIUM 旗艦雙鈦金電源 | Kiss Quiet 凱斯克</title>
@@ -254,21 +274,17 @@
   <header class="rog-header">
     <div class="container rog-nav-inner">
       <div class="rog-nav-left">
-        <a href="rog.html" id="navHomeLogo"><img src="assets/kissquiet-logo-dark.png" alt="Kiss Quiet" class="rog-logo-img" /></a>
+        <a href="index.html" id="navHomeLogo"><img src="assets/kissquiet-logo-dark.png" alt="Kiss Quiet" class="rog-logo-img" /></a>
         <ul class="rog-nav-links">
-          <li><a href="rog.html" id="navHomeLink" class="rog-nav-link">首頁</a></li>
-          <li><a href="rog-psu.html" id="navPsuLink" class="rog-nav-link active">電源供應器</a></li>
-          <li><a href="rog-led.html" id="navLedLink" class="rog-nav-link">LED 照明</a></li>
+          <li><a href="index.html" id="navHomeLink" class="rog-nav-link">首頁</a></li>
+          <li><a href="kissquiet-psu.html" id="navPsuLink" class="rog-nav-link active">電源供應器</a></li>
+          <li><a href="kissquiet-led.html" id="navLedLink" class="rog-nav-link">LED 照明</a></li>
           <li><a href="#pillars" class="rog-nav-link">核心架構</a></li>
           <li><a href="#specs" class="rog-nav-link">詳細規格</a></li>
           <li><a href="contact.html" class="rog-nav-link">支援</a></li>
         </ul>
       </div>
       <div class="rog-nav-right">
-        <div class="edition-switch" aria-label="Style Comparison Switcher">
-          <a href="aibarza-1616.html?edition=cm" id="switchCmBtn" class="ed-pill">Cooler Master 版</a>
-          <a href="aibarza-1616.html?edition=rog" id="switchRogBtn" class="ed-pill active-rog">電競旗艦版</a>
-        </div>
       </div>
     </div>
   </header>
@@ -491,9 +507,9 @@
       <div class="rog-footer-top">
         <div class="rog-footer-links">
           <a href="about.html">關於 KISS QUIET</a>
-          <a href="rog.html">首頁</a>
-          <a href="rog-psu.html">電源供應器</a>
-          <a href="rog-led.html">LED 照明</a>
+          <a href="index.html">首頁</a>
+          <a href="kissquiet-psu.html">電源供應器</a>
+          <a href="kissquiet-led.html">LED 照明</a>
           <a href="contact.html">聯絡我們</a>
         </div>
         <div class="rog-social-row">

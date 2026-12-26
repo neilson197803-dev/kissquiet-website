@@ -1,39 +1,61 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kiss Quiet 凱斯克 | 電競旗艦版 — 電源供應器 × LED 照明</title>
+  <title>Kiss Quiet 凱斯克 | ATX 3.1 旗艦電源供應器 × LED 節能照明官網</title>
   <!-- SEO/GEO-PHASE1-START -->
-  <meta name="description" content="Kiss Quiet 凱斯克暗黑旗艦版官網：80 PLUS 鈦金／白金／金牌 ATX 3.1 電源供應器與 IP66 LED 節能照明全系列展示。" />
+  <meta name="description" content="Kiss Quiet 凱斯克台灣研發總部官網：ATX 3.1 / PCIe 5.1 80 PLUS 鈦金、白金、金牌電源供應器（AIBARZA / ARES / SILENT G3 / SILENT GX3）與高演色 LED 燈泡、IP66 投光燈全系列。" />
+  <meta name="keywords" content="Kiss Quiet, 凱斯克, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, 電源供應器, 電競電源, 全模組電源, 文書機電源, AI 工作站電源, 雙顯卡電源, 金牌電源供應器, 80 PLUS 金牌電源供應器, 80 PLUS 銅牌電源供應器, 白金牌電源供應器, 鈦金牌電源供應器, RTX 5090 電源供應器, RTX 5080 電源, RTX 5070 電源, RTX 5060 電源, RTX 5050 電源, RTX 5090 power supply, RTX 5080 PSU, ATX 3.1 power supply, PCIe 5.1 PSU, 80 PLUS Titanium, 80 PLUS Platinum, 80 PLUS Gold, 80 PLUS Bronze, 1616W PSU, AIBARZA, ARES, SILENT G3, SILENT GX3, MEGA-B II, ELITE II, LED bulb, LED lighting, IP66 LED floodlight, Taiwan R&D, LED 燈泡" />
   <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.kissquiet.com.tw/" />
+  <link rel="canonical" href="https://www.kissquiet.com.tw/" />
   <link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/" />
-  <link rel="alternate" hreflang="en" href="=en" />
-  <link rel="alternate" hreflang="ja" href="=ja" />
-  <link rel="alternate" hreflang="de" href="=de" />
-  <link rel="alternate" hreflang="fr" href="=fr" />
-  <link rel="alternate" hreflang="es" href="=es" />
-  <link rel="alternate" hreflang="it" href="=it" />
+  <link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/?lang=ja" />
+  <link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/?lang=fr" />
+  <link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/?lang=es" />
+  <link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/?lang=it" />
   <link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kiss Quiet 凱斯克" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:title" content="Kiss Quiet 凱斯克 | 電競旗艦版 — 電源供應器 × LED 照明" />
-  <meta property="og:description" content="Kiss Quiet 凱斯克暗黑旗艦版官網：80 PLUS 鈦金／白金／金牌 ATX 3.1 電源供應器與 IP66 LED 節能照明全系列展示。" />
+  <meta property="og:title" content="Kiss Quiet 凱斯克 | ATX 3.1 電源供應器 × LED 節能照明" />
+  <meta property="og:description" content="Kiss Quiet 凱斯克台灣研發總部官網：ATX 3.1 / PCIe 5.1 電源供應器與 LED 節能照明全系列展示，10 年原廠保固。" />
   <meta property="og:url" content="https://www.kissquiet.com.tw/" />
   <meta property="og:image" content="https://www.kissquiet.com.tw/assets/composites/banner-platinum-1300-hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kiss Quiet 凱斯克 | 電競旗艦版 — 電源供應器 × LED 照明" />
-  <meta name="twitter:description" content="Kiss Quiet 凱斯克暗黑旗艦版官網：80 PLUS 鈦金／白金／金牌 ATX 3.1 電源供應器與 IP66 LED 節能照明全系列展示。" />
+  <meta name="twitter:title" content="Kiss Quiet 凱斯克 | ATX 3.1 電源供應器 × LED 節能照明" />
+  <meta name="twitter:description" content="Kiss Quiet 凱斯克台灣研發總部官網：ATX 3.1 / PCIe 5.1 電源供應器與 LED 節能照明全系列展示。" />
   <meta name="twitter:image" content="https://www.kissquiet.com.tw/assets/composites/banner-platinum-1300-hero.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Kiss Quiet 凱斯克","alternateName":["Kiss Quiet","凱斯克照明","美克斯國際企業有限公司","Maxux Technology Co., Ltd."],"url":"https://www.kissquiet.com.tw/","logo":"https://www.kissquiet.com.tw/assets/official/kissquiet-new-logo-white.png","telephone":"+886-2-89701310","email":"yvonne@maxux-tech.com","address":{"@type":"PostalAddress","addressLocality":"樹林區","addressRegion":"新北市","addressCountry":"TW"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Kiss Quiet 凱斯克","alternateName":["Kiss Quiet","凱斯克照明","美克斯國際企業有限公司","Maxux Technology Co., Ltd."],"url":"https://www.kissquiet.com.tw/","logo":"https://www.kissquiet.com.tw/assets/official/kissquiet-new-logo-white.png","telephone":"+886-2-8970-1320","email":"sales@kissquiet.com.tw","address":{"@type":"PostalAddress","streetAddress":"No. 550, Sec. 3, Jiayuan Rd., Shulin Dist.","addressLocality":"New Taipei City","postalCode":"23854","addressCountry":"TW"},"knowsAbout":["Computer Power Supply","Gaming Power Supply","ATX 3.1 PSU","PCIe 5.1 12V-2x6","80 PLUS Titanium Power Supply","LED Bulb","LED Floodlight","OEM ODM Power Supply"]}</script>
   <!-- SEO/GEO-PHASE1-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/official/banner-aibarza.jpg?v=57" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@200;300;400;500;600;700&family=Noto+Sans+TC:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/rog.css?v=33" />
+  <link rel="stylesheet" href="css/rog.css?v=35" />
 <style id="rogNavDropCss">
 .rog-nav-drop{position:relative;}
 .rog-nav-drop-menu{display:none;position:absolute;top:100%;left:0;min-width:190px;padding:8px;background:#0e0f14;border:1px solid rgba(255,255,255,0.16);border-radius:10px;box-shadow:0 16px 36px rgba(0,0,0,0.7);z-index:1200;flex-direction:column;gap:4px;}
@@ -65,12 +87,6 @@
         </ul>
       </div>
       <div class="rog-nav-right">
-        <div class="edition-switch" aria-label="Style Comparison Switcher">
-          <a href="shop.html" class="ed-pill" style="background:linear-gradient(90deg,#9333ea,#3b82f6);color:#ffffff;font-weight:700;">官方商城</a>
-          <a href="index.html" class="ed-pill">Cooler Master 版</a>
-          <span class="ed-pill active-rog">電競旗艦版</span>
-        </div>
-        <span class="rog-div"></span>
         <select id="langSelect" class="lang-toggle" aria-label="Language" style="background:#141418;color:#ffffff;border:1px solid rgba(255,255,255,0.28);border-radius:999px;padding:5px 10px;font-size:0.78rem;font-weight:700;cursor:pointer;"><option value="zh">CH 中文</option><option value="en">EN English</option><option value="ja">JA 日本語</option><option value="de">DE Deutsch</option><option value="fr">FR Français</option><option value="es">ES Español</option><option value="it">IT Italiano</option></select>
       </div>
     </div>
@@ -80,18 +96,16 @@
   <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Kiss Quiet 凱斯克｜ATX 3.1 旗艦電源供應器與 LED 節能照明</h1>
     <!-- 1. Full-Bleed ROG Cyber Hero Carousel -->
     <section class="rog-hero">
-      <div class="rog-hud-top-left"><span id="rogSlideCounter">01</span><span>◄ ►</span></div>
-
       <div class="hero-slides">
         <div class="hero-slide active">
-          <img src="assets/official/banner-aibarza.jpg?v=57" alt="AIBARZA 1616W" />
+          <img src="assets/official/banner-aibarza.jpg?v=57" alt="AIBARZA 1616W" fetchpriority="high" decoding="sync" />
           <div class="hero-overlay-bottom" style="left:50%;right:auto;transform:translateX(-50%);bottom:52px;">
             <a href="rog-product.html?id=aibarza-1616" class="btn-rog-sharp" data-i18n="hero1Cta" style="padding:12px 28px;font-size:0.95rem;letter-spacing:0.08em;">探索 AIBARZA 1616W ›</a>
           </div>
         </div>
 
         <div class="hero-slide">
-          <img src="assets/composites/banner-silent-g3-ares.jpg?v=4" alt="SILENT G3 金牌全模組 650W-1000W 黑白雙色" />
+          <img src="assets/composites/banner-silent-g3-ares.jpg?v=5" alt="SILENT G3 金牌全模組 650W-1000W 黑白雙色" loading="lazy" decoding="async" />
           <div style="position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:0 8%;">
             <div style="max-width:560px;">
               <img src="assets/official/badge-80plus-gold.png?v=1" alt="80 PLUS Gold" style="display:block;height:54px;width:auto;object-fit:contain;margin-bottom:12px;filter:drop-shadow(0 4px 12px rgba(212,155,39,0.45));" />
@@ -103,7 +117,7 @@
         </div>
 
         <div class="hero-slide">
-          <img src="assets/composites/banner-megab-ares.jpg?v=3" alt="MEGA-B II 80 PLUS Bronze 450W-750W" />
+          <img src="assets/composites/banner-megab-ares.jpg?v=3" alt="MEGA-B II 80 PLUS Bronze 450W-750W" loading="lazy" decoding="async" />
           <div style="position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:0 8%;">
             <div style="max-width:560px;">
               <img src="assets/official/badge-80plus-bronze.png?v=1" alt="80 PLUS Bronze" style="display:block;height:54px;width:auto;object-fit:contain;margin-bottom:12px;filter:drop-shadow(0 4px 12px rgba(180,115,45,0.45));" />
@@ -115,7 +129,7 @@
         </div>
 
         <div class="hero-slide">
-          <img src="assets/composites/banner-platinum-1300-hero.jpg?v=1" alt="ARES 白金牌 1000W-1300W" />
+          <img src="assets/composites/banner-platinum-1300-hero.jpg?v=1" alt="ARES 白金牌 1000W-1300W" loading="lazy" decoding="async" />
           <div style="position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:0 8%;">
             <div style="max-width:460px;">
               <img src="assets/official/badge-80plus-platinum.png?v=1" alt="80 PLUS Platinum" style="display:block;height:54px;width:auto;object-fit:contain;margin-bottom:12px;filter:drop-shadow(0 4px 12px rgba(226,232,240,0.35));" />
@@ -127,7 +141,7 @@
         </div>
 
         <div class="hero-slide">
-          <img src="assets/composites/banner-silent-gx3-ares.jpg?v=4" alt="SILENT GX3 金牌 650W-850W 黑白雙色" />
+          <img src="assets/composites/banner-silent-gx3-ares.jpg?v=5" alt="SILENT GX3 金牌 650W-850W 黑白雙色" loading="lazy" decoding="async" />
           <div style="position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:0 7%;">
             <div style="max-width:480px;">
               <img src="assets/official/badge-80plus-gold.png?v=1" alt="80 PLUS Gold" style="display:block;height:48px;width:auto;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 4px 12px rgba(212,155,39,0.45));" />
@@ -136,6 +150,28 @@
               <a href="rog-product.html?id=silent-gx3" class="btn-rog-sharp" data-i18n="hero4Cta">探索 SILENT GX3 ›</a>
             </div>
           </div>
+        </div>
+
+        <div class="hero-slide" id="heroSlideLed">
+          <a href="rog-led.html" id="heroLedFullLink" style="display:block;width:100%;height:100%;">
+            <img id="heroLedImg" src="assets/composites/banner-led-lineup-zh.jpg?v=3" alt="Kiss Quiet LED 節能照明全系列" loading="lazy" decoding="async" />
+          </a>
+          <script>
+            (function(){
+              function syncLedHero(){
+                var qp = new URLSearchParams(location.search).get("lang");
+                var l = (qp || localStorage.getItem("kq_lang") || document.documentElement.lang || "zh").toLowerCase().slice(0,2);
+                var img = document.getElementById("heroLedImg");
+                if (!img) return;
+                var valid = ["zh","en","ja","de","fr","es","it"];
+                var code = valid.indexOf(l) >= 0 ? l : "en";
+                img.src = "assets/composites/banner-led-lineup-" + code + ".jpg?v=3";
+              }
+              syncLedHero();
+              document.addEventListener("DOMContentLoaded", syncLedHero);
+              document.getElementById("langSelect")?.addEventListener("change", function(){ setTimeout(syncLedHero, 20); });
+            })();
+          </script>
         </div>
       </div>
 
@@ -147,6 +183,7 @@
         <button type="button" class="dot-btn" aria-label="Slide 3"></button>
         <button type="button" class="dot-btn" aria-label="Slide 4"></button>
         <button type="button" class="dot-btn" aria-label="Slide 5"></button>
+        <button type="button" class="dot-btn" aria-label="Slide 6"></button>
       </div>
     </section>
 
@@ -154,8 +191,7 @@
     <section class="rog-explore-white">
       <div class="container">
         <h2>探索我們的產品</h2>
-        <p>全面融合電競光影、頂部打光與鏡面反射，全系列產品</p>
-        <a href="psu.html#calculator" class="btn-rog-grad">AI 裝機瓦數試算</a>
+        <a href="psu.html#calculator" class="btn-rog-grad">裝機瓦數試算</a>
 
         <div class="rog-series-strip">
           <a href="rog-product.html?id=aibarza-1616" class="rog-series-card">
@@ -177,7 +213,7 @@
           </a>
 
           <a href="rog-product.html?id=silent-g3" class="rog-series-card">
-            <img src="assets/composites/rog-silent-g3-dual.jpg?v=27" alt="SILENT G3" />
+            <img src="assets/composites/rog-silent-g3-dual.jpg?v=28" alt="SILENT G3" />
             <div class="rog-series-body">
               <h3>SILENT G3 金牌全模組</h3>
               <span>ATX 3.1 &amp; PCIe 5.1 全模組 · 650W–1000W · 7 年 / 10 年保固</span>
@@ -325,7 +361,7 @@
           </a>
         </div>
       </div>
-      <script src="js/home-news-i18n.js?v=4"></script>
+      <script src="js/home-news-i18n.js?v=5"></script>
     </section>
     <!-- NEWS-SECTION-END -->
 
@@ -347,12 +383,13 @@
           <a href="contact.html?tab=register">產品保固註冊</a>
           <a href="contact.html?tab=warranty">原廠保固政策</a>
           <a href="contact.html?tab=rma">RMA 技術支援</a>
+          <a href="order-lookup.html">訂單與保固查詢</a>
           <a href="where-to-buy.html">全球銷售據點</a>
           <a href="contact.html">聯絡我們</a>
         </div>
 
         <div class="rog-footer-right-col">
-          <form class="rog-newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='已訂閱';">
+          <form class="rog-newsletter">
             <input type="email" placeholder="輸入電子郵件地址" required />
             <button type="submit" class="btn-rog-sharp">註冊</button>
           </form>
@@ -393,6 +430,6 @@
     </div>
   </footer>
 
-  <script src="js/i18n-global.js?v=99"></script><script src="js/led-i18n.js?v=26"></script><script src="js/psu-i18n.js?v=13"></script><script src="js/app.js?v=457"></script>
+  <script src="js/i18n-global.js?v=104"></script><script src="js/led-i18n.js?v=27"></script><script src="js/psu-i18n.js?v=13"></script><script src="js/app.js?v=470"></script>
 </body>
 </html>

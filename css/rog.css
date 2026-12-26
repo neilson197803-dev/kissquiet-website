@@ -126,9 +126,7 @@ img { max-width: 100%; display: block; }
 .rog-hero-scrim {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(125deg, rgba(217, 0, 27, 0.28) 0%, transparent 45%, rgba(79, 70, 229, 0.25) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.48) 54%, rgba(0, 0, 0, 0.16) 100%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.22) 38%, transparent 62%);
 }
 
 .rog-hud-top-left { position: absolute; top: 22px; left: 32px; z-index: 6; background: rgba(0,0,0,0.74); border: 1px solid rgba(255,255,255,0.22); padding: 5px 12px; font-family: var(--font-mono); font-size: 0.78rem; display: flex; gap: 8px; }
@@ -185,8 +183,8 @@ img { max-width: 100%; display: block; }
 .carousel-arrow.next { right: 16px; }
 
 /* 4. White "Explore Our Products" Strip (Homepage & Category Pages) */
-.rog-explore-white { background: #ffffff; color: #111827; padding: 62px 0; text-align: center; }
-.rog-explore-white h1, .rog-explore-white h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3vw, 2.35rem); font-weight: 400; letter-spacing: 0.04em; margin-bottom: 8px; color: #09090b; }
+.rog-explore-white { background: #ffffff; color: #111827; padding: 48px 0 62px; text-align: center; }
+.rog-explore-white h1, .rog-explore-white h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3vw, 2.35rem); font-weight: 400; letter-spacing: 0.04em; margin-bottom: 24px; color: #09090b; }
 .rog-explore-white p { color: #52525b; font-size: 0.92rem; margin-bottom: 18px; }
 
 .btn-rog-grad { display: inline-block; padding: 12px 40px; background: linear-gradient(90deg, #4f46e5 0%, #d9001b 100%); color: #ffffff; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.16em; margin-bottom: 36px; }
@@ -595,7 +593,7 @@ img { max-width: 100%; display: block; }
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  filter: brightness(0.95) contrast(1.06);
+  filter: brightness(1.02) contrast(1.06);
 }
 
 .kq-lux-grid {
@@ -642,7 +640,7 @@ img { max-width: 100%; display: block; }
 }
 .kq-lux-card-img img {
   border-radius: 10px;
-  filter: brightness(0.92) contrast(1.05);
+  filter: brightness(1.02) contrast(1.05);
   transition: filter 0.25s ease;
 }
 .kq-lux-card:hover .kq-lux-card-img img {

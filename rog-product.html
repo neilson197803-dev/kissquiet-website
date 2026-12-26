@@ -1,6 +1,26 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>技術規格詳情 | 電競旗艦版 — Kiss Quiet 凱斯克</title>
@@ -57,11 +77,6 @@
         </ul>
       </div>
       <div class="rog-nav-right">
-        <div class="edition-switch" aria-label="Style Comparison Switcher">
-          <a href="shop.html" class="ed-pill" style="background:linear-gradient(90deg,#9333ea,#3b82f6);color:#ffffff;font-weight:700;">官方商城</a>
-          <a href="product.html" id="crossEditionLink" class="ed-pill">Cooler Master 版</a>
-          <span class="ed-pill active-rog">電競旗艦版</span>
-        </div>
         <select id="langSelect" class="lang-toggle" aria-label="Language" style="background:#141418;color:#ffffff;border:1px solid rgba(255,255,255,0.28);border-radius:999px;padding:5px 10px;font-size:0.78rem;font-weight:700;cursor:pointer;"><option value="zh">CH 中文</option><option value="en">EN English</option><option value="ja">JA 日本語</option><option value="de">DE Deutsch</option><option value="fr">FR Français</option><option value="es">ES Español</option><option value="it">IT Italiano</option></select>
       </div>
     </div>
@@ -71,7 +86,12 @@
     <div class="container">
       <div class="rog-subbar-top">
         <strong id="rogStickyTitle" style="font-size:1.05rem;"></strong>
-        <a href="contact.html" class="btn-rog-sharp" style="padding:7px 20px;font-size:0.82rem;">聯絡採購 / 詢價</a>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="pdpLivePrice" style="display:none;font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:800;color:#fbbf24;margin-right:4px;"></span>
+          <button type="button" id="pdpAddCartBtn" class="btn-rog-sharp" style="padding:7px 18px;font-size:0.82rem;background:#18181b;border:1px solid #ff0033;color:#fff;cursor:pointer;display:none;">🛒 加入購物車</button>
+          <button type="button" id="pdpBuyNowBtn" class="btn-rog-sharp" style="padding:7px 18px;font-size:0.82rem;background:linear-gradient(90deg,#d9001b,#990014);color:#fff;cursor:pointer;display:none;">⚡ 立即結帳</button>
+          <a href="contact.html" class="btn-rog-sharp" style="padding:7px 20px;font-size:0.82rem;">聯絡採購 / 詢價</a>
+        </div>
       </div>
       <div class="rog-subbar-tabs">
         <a href="#overview" class="rog-subtab">功能特色</a>
@@ -92,8 +112,38 @@
 
         <div>
           <p id="pdpSubtitle" style="color:var(--rog-crimson);font-weight:700;font-size:0.9rem;margin-bottom:8px;"></p>
-          <h1 id="pdpTitle" style="font-family:var(--font-display);font-size:clamp(1.85rem,3vw,2.5rem);color:#09090b;margin-bottom:20px;"></h1>
+          <h1 id="pdpTitle" style="font-family:var(--font-display);font-size:clamp(1.85rem,3vw,2.5rem);color:#09090b;margin-bottom:12px;"></h1>
+          <div id="pdpHeroPrice" style="display:none;font-family:'JetBrains Mono',monospace;font-size:1.55rem;font-weight:800;color:#d9001b;margin-bottom:16px;"></div>
           <div id="pdpBullets" style="display:grid;gap:10px;color:#374151;font-size:0.95rem;"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+            <button type="button" id="pdpDatasheetBtnTop" onclick="window.print()" style="padding:8px 16px;border-radius:999px;border:1px solid #0284c7;background:#0ea5e9;color:#ffffff;font-size:0.82rem;font-weight:700;cursor:pointer;">📄 下載規格書 PDF</button>
+            <button type="button" id="pdpShareBtn" style="padding:8px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:0.82rem;font-weight:700;cursor:pointer;">🔗 複製分享連結</button>
+            <a id="pdpB2bBtn" href="contact.html" style="padding:8px 16px;border-radius:999px;border:1px solid #0ea5e9;background:rgba(14,165,233,0.08);color:#0369a1;font-size:0.82rem;font-weight:700;text-decoration:none;">🏢 專案／經銷詢價 →</a>
+          </div>
+          <script>
+            (function () {
+              const sBtn = document.getElementById("pdpShareBtn");
+              const bBtn = document.getElementById("pdpB2bBtn");
+              const pid = new URLSearchParams(window.location.search).get("id") || "";
+              if (bBtn && pid) bBtn.href = "contact.html?tab=oem&product=" + encodeURIComponent(pid);
+              const SL = { zh: "🔗 複製分享連結", en: "🔗 Copy Share Link", ja: "🔗 リンクをコピー", de: "🔗 Link kopieren", fr: "🔗 Copier le lien", es: "🔗 Copiar enlace", it: "🔗 Copia link" };
+              const OK = { zh: "✓ 已複製連結", en: "✓ Link Copied", ja: "✓ コピー完了", de: "✓ Kopiert", fr: "✓ Copié", es: "✓ Copiado", it: "✓ Copiato" };
+              const BL = { zh: "🏢 專案／經銷詢價 →", en: "🏢 B2B / Bulk Inquiry →", ja: "🏢 法人・代理店お問い合わせ →", de: "🏢 B2B-Anfrage →", fr: "🏢 Demande Pro / B2B →", es: "🏢 Consulta B2B →", it: "🏢 Richiesta B2B →" };
+              const sync = () => {
+                const l = (localStorage.getItem("kq_lang") || document.documentElement.lang || "zh").toLowerCase().slice(0, 2);
+                if (sBtn) sBtn.textContent = SL[l] || SL.en;
+                if (bBtn) bBtn.textContent = BL[l] || BL.en;
+              };
+              sync();
+              document.getElementById("langSelect")?.addEventListener("change", () => setTimeout(sync, 20));
+              sBtn?.addEventListener("click", async () => {
+                const l = (localStorage.getItem("kq_lang") || "zh").toLowerCase().slice(0, 2);
+                try { await navigator.clipboard.writeText(window.location.href); } catch (_) {}
+                sBtn.textContent = OK[l] || OK.en;
+                setTimeout(sync, 1800);
+              });
+            })();
+          </script>
         </div>
       </div>
     </section>
@@ -103,13 +153,17 @@
       <div class="rog-hud-rail-right">KISS QUIET ENGINEERING</div>
       <div class="container">
         <h2 class="rog-highlights-title">// 官方規格與架構詳情</h2>
-        <div id="pdpBannersStack" style="display:grid;max-width:1100px;margin:0 auto;border:1px solid rgba(255,0,51,0.35);"></div>
+        <style>#pdpBannersStack img{width:100% !important;height:auto !important;max-width:100% !important;display:block;image-rendering:auto;}</style>
+        <div id="pdpBannersStack" style="display:block;width:100%;max-width:1240px;margin:0 auto;overflow-x:hidden;box-sizing:border-box;border:1px solid rgba(255,0,51,0.35);"></div>
       </div>
     </section>
 
     <section class="rog-spec-white-section" id="specs">
       <div class="container">
-        <h2 style="font-family:var(--font-display);font-size:1.85rem;color:#09090b;">技術規格</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+          <h2 style="font-family:var(--font-display);font-size:1.85rem;color:#09090b;margin:0;">技術規格</h2>
+          <button type="button" id="pdpDatasheetBtn" style="padding:9px 20px;border-radius:999px;border:1px solid #0284c7;background:#0ea5e9;color:#ffffff;font-size:0.86rem;font-weight:700;cursor:pointer;">📄 下載規格書 PDF</button>
+        </div>
         <table class="rog-spec-table">
           <tbody id="rogSpecRows"></tbody>
         </table>
@@ -132,12 +186,13 @@
           <a href="contact.html?tab=register">產品保固註冊</a>
           <a href="contact.html?tab=warranty">原廠保固政策</a>
           <a href="contact.html?tab=rma">RMA 技術支援</a>
+          <a href="order-lookup.html">訂單與保固查詢</a>
           <a href="where-to-buy.html">全球銷售據點</a>
           <a href="contact.html">聯絡我們</a>
         </div>
 
         <div class="rog-footer-right-col">
-          <form class="rog-newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='已訂閱';">
+          <form class="rog-newsletter">
             <input type="email" placeholder="輸入電子郵件地址" required />
             <button type="submit" class="btn-rog-sharp">註冊</button>
           </form>
@@ -178,6 +233,202 @@
     </div>
   </footer>
 
-  <script src="js/i18n-global.js?v=99"></script><script src="js/led-i18n.js?v=26"></script><script src="js/psu-i18n.js?v=13"></script><script src="js/app.js?v=457"></script>
+  <script src="js/i18n-global.js?v=104"></script><script src="js/led-i18n.js?v=27"></script><script src="js/psu-i18n.js?v=13"></script><script src="js/product-full-i18n.js?v=4"></script><script src="js/app.js?v=470"></script>
+  <script>
+    (function () {
+      const qs = new URLSearchParams(window.location.search);
+      const lang = (localStorage.getItem("kq_lang") || "zh").toLowerCase().slice(0, 2);
+      const addBtn = document.getElementById("pdpAddCartBtn");
+      const buyBtn = document.getElementById("pdpBuyNowBtn");
+      if (lang === "zh" && addBtn && buyBtn) { addBtn.style.display = "inline-flex"; buyBtn.style.display = "inline-flex"; }
+      const PDP_PRICE_MAP = {
+        "aibarza-1616": 12900, "platinum-1300": 6690, "platinum-1200": 5990, "platinum-1000": 4990,
+        "silent-g3-850": 2590, "silent-g3-750": 2190, "silent-g3-650": 1890, "silent-g3": 2190,
+        "silent-gx3-850": 2290, "silent-gx3-750": 1990, "silent-gx3-650": 1690, "silent-gx3": 1690,
+        "mega-b2-750": 1890, "mega-b2-650": 1590, "mega-b2-550": 1390, "mega-b2": 1390,
+                "elite-series-600": 1090, "elite-series-500": 899, "elite-series": 899,
+        "led-industrial": 998, "led-sensor-50w": 998, "led-sensor-30w": 625, "led-sensor-10w": 459,
+        "led-flood-sensor-50w": 998, "led-flood-sensor-30w": 625, "led-flood-sensor-10w": 459,
+        "led-flood-std": 218, "led-flood-std-10w": 218, "led-flood-20w": 299, "led-flood-std-20w": 299,
+        "led-flood-30w": 399, "led-flood-std-30w": 399, "led-flood-50w": 499, "led-flood-std-50w": 499,
+        "led-flood-100w": 899, "led-flood-std-100w": 899, "led-flood-150w": 1798, "led-flood-std-150w": 1798,
+        "led-flood-200w": 2858, "led-flood-std-200w": 2858,
+        "led-commercial": 219, "led-bulb-18w": 219, "led-bulb-13w": 95, "led-bulb-10w": 85, "led-bulb-5w": 105,
+        "led-bulb-par16-5w": 175, "led-candle": 119, "led-candle-10pk": 119,
+        "led-ceiling": 990, "led-ceiling-50w": 990, "led-ceiling-18w": 299,
+        "led-ceiling-t8-single": 499, "led-ceiling-t8-dual": 568, "led-panel": 490, "led-panel-6pk": 490,
+        "led-downlight": 415, "led-downlight-15": 415, "led-downlight-8w": 415, "led-downlight-95": 425,
+        "led-downlight-silver": 548, "led-downlight-silver-12w": 548, "led-downlight-silver-15w": 615,
+        "led-downlight-3color": 568, "led-downlight-3color-72": 1208,
+        "led-track": 249, "led-track-9w": 249, "led-track-5w": 239, "led-track-11w": 259, "led-track-13w": 269,
+        "led-spot": 379, "led-spot-5w": 379, "led-spot-4w": 546, "led-spot-6w": 356,
+        "led-mr16-4w": 546, "led-mr16-5w": 379, "led-mr16-6w": 356,
+        "led-tube": 569, "led-tube-t8-4ft": 569, "led-tube-t8-3ft": 569, "led-tube-t8-2ft": 559, "led-tube-t8-1ft": 499,
+        "led-tube-t5": 529, "led-tube-t5-4ft": 529, "led-tube-t5-3ft": 529, "led-tube-t5-2ft": 519, "led-tube-t5-1ft": 459,
+        "led-tube-golden": 1390, "led-tube-t8-golden-4ft": 1390,
+        "led-tube-t8-hicri": 1168, "led-tube-t8-hicri-4ft": 1168, "led-tube-t8-hicri-2ft": 528,
+        "led-tube-t5-hicri": 1167, "led-tube-t5-hicri-4ft": 1167, "led-tube-t5-hicri-2ft": 528,
+        "led-tube-radar": 748, "led-tube-radar-2ft": 692, "led-radar-t8-4ft": 748, "led-radar-t8-2ft": 692,
+        "led-strip": 255, "led-strip-white": 255, "led-strip-warm": 258, "led-strip-blue": 255,
+        "led-strip-rgb": 362, "led-strip-adapter": 60, "led-strip-controller": 160
+      };
+      const pidLookup = (qs.get("sid") || qs.get("id") || "").toLowerCase();
+      const wParam = (qs.get("w") || "").toLowerCase();
+      let matchedPriceKey = Object.keys(PDP_PRICE_MAP).find((k) => pidLookup === k || pidLookup.startsWith(k + "-"));
+      if (!matchedPriceKey && pidLookup && wParam) {
+        const wNum = (wParam.match(/(\d{3,4})w/) || [])[1];
+        if (wNum && PDP_PRICE_MAP[pidLookup + "-" + wNum]) matchedPriceKey = pidLookup + "-" + wNum;
+      }
+      if (!matchedPriceKey) matchedPriceKey = Object.keys(PDP_PRICE_MAP).find((k) => pidLookup.startsWith(k));
+      if (matchedPriceKey && PDP_PRICE_MAP[matchedPriceKey]) {
+        const twd = Number(PDP_PRICE_MAP[matchedPriceKey]);
+        const MSRP_LBL = { zh: "建議售價", en: "MSRP", ja: "希望小売価格", de: "UVP", fr: "Prix conseillé", es: "PVP", it: "Prezzo consigliato" };
+        const ADD_LBL = { zh: "🛒 加入購物車", en: "🛒 Add to Cart", ja: "🛒 カートに追加", de: "🛒 In den Warenkorb", fr: "🛒 Ajouter au panier", es: "🛒 Añadir al carrito", it: "🛒 Aggiungi al carrello" };
+        const BUY_LBL = { zh: "立即購買", en: "Buy Now", ja: "今すぐ購入", de: "Jetzt kaufen", fr: "Acheter", es: "Comprar", it: "Acquista ora" };
+        const fmtPdpPrice = (val, l) => {
+          if (l === "en") return "$" + Math.round(val / 32).toLocaleString("en-US") + " USD";
+          if (l === "ja") return "¥" + (Math.round((val * 4.8) / 100) * 100).toLocaleString("ja-JP") + " JPY";
+          if (["de", "fr", "es", "it"].includes(l)) return "€" + Math.round(val / 34.5).toLocaleString("de-DE") + " EUR";
+          return "NT$ " + val.toLocaleString("zh-TW");
+        };
+        const syncPdpMsrp = () => {
+          const l = (new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("kq_lang") || document.documentElement.lang || "zh").toLowerCase().slice(0, 2);
+          const priceStr = fmtPdpPrice(twd, l);
+          const barEl = document.getElementById("pdpLivePrice");
+          const heroEl = document.getElementById("pdpHeroPrice");
+          if (barEl) { barEl.textContent = priceStr; barEl.style.display = "inline-block"; }
+          if (heroEl) { heroEl.textContent = (MSRP_LBL[l] || MSRP_LBL.en) + " " + priceStr; heroEl.style.display = "block"; }
+          if (addBtn) addBtn.textContent = ADD_LBL[l] || ADD_LBL.en;
+          if (buyBtn) buyBtn.textContent = BUY_LBL[l] || BUY_LBL.en;
+        };
+        syncPdpMsrp();
+        document.getElementById("langSelect")?.addEventListener("change", () => setTimeout(syncPdpMsrp, 20));
+      }
+      function pushToShopCart(goCheckout) {
+        const pid = qs.get("sid") || qs.get("id") || "silent-g3";
+        const variant = qs.get("w") || document.getElementById("pdpSubtitle")?.textContent?.trim() || "標準規格";
+        const title = document.getElementById("pdpTitle")?.textContent?.trim() || pid;
+        const img = document.getElementById("pdpMainImg")?.getAttribute("src") || "";
+        let cart = [];
+        try { cart = JSON.parse(localStorage.getItem("kq_shop_cart") || "[]"); } catch (_) {}
+        const key = pid + "::" + variant;
+        const ex = cart.find((c) => c.key === key || c.id === pid);
+        if (ex) { ex.qty = (ex.qty || 1) + 1; }
+        else { cart.push({ key, id: pid, name: title, variant, price: 0, image: img, qty: 1 }); }
+        try { localStorage.setItem("kq_shop_cart", JSON.stringify(cart)); } catch (_) {}
+        if (goCheckout) {
+          window.location.href = "shop.html?checkout=1&sid=" + encodeURIComponent(pid);
+        } else {
+          addBtn.textContent = "✓ 已加入購物車";
+          setTimeout(() => { addBtn.textContent = "🛒 加入購物車"; }, 1800);
+        }
+      }
+      addBtn.addEventListener("click", () => pushToShopCart(false));
+      buyBtn.addEventListener("click", () => pushToShopCart(true));
+    })();
+  </script>
+  <style>
+    @media print {
+      .rog-header, .rog-subbar-sticky, .rog-footer, #kqCookieCard, .rog-hud-rail-left, .rog-hud-rail-right { display: none !important; }
+      body, main, .rog-pdp-white-hero, .rog-spec-white-section { background: #ffffff !important; color: #000000 !important; margin: 0 !important; padding: 10px 0 !important; }
+      .rog-pdp-split { grid-template-columns: 240px 1fr !important; gap: 20px !important; }
+      #pdpThumbs { display: none !important; }
+      #official-banners { page-break-before: always; background: #ffffff !important; }
+      #official-banners h2 { color: #000000 !important; }
+    }
+  </style>
+  <script>
+    (function () {
+      const dsLabels = { zh: "📄 下載規格書 PDF", en: "📄 Datasheet PDF", ja: "📄 仕様書 PDF", de: "📄 Datenblatt PDF", fr: "📄 Fiche PDF", es: "📄 Ficha PDF", it: "📄 Scheda PDF" };
+      const dsBtn = document.getElementById("pdpDatasheetBtn");
+      const dsBtnTop = document.getElementById("pdpDatasheetBtnTop");
+      function syncDsLabel() {
+        const l = (localStorage.getItem("kq_lang") || "zh").toLowerCase().slice(0, 2);
+        const txt = dsLabels[l] || dsLabels.en;
+        if (dsBtn) dsBtn.textContent = txt;
+        if (dsBtnTop) dsBtnTop.textContent = txt;
+      }
+      syncDsLabel();
+      document.getElementById("langSelect")?.addEventListener("change", () => setTimeout(syncDsLabel, 20));
+      dsBtn?.addEventListener("click", () => window.print());
+
+      // Inject dynamic Product + Offer + Warranty JSON-LD for Google Rich Results & AI engines
+      setTimeout(() => {
+        const qs = new URLSearchParams(window.location.search);
+        const pid = (qs.get("sid") || qs.get("id") || "silent-g3").toLowerCase();
+        const title = document.getElementById("pdpTitle")?.textContent?.trim();
+        const sub = document.getElementById("pdpSubtitle")?.textContent?.trim() || "";
+        const img = document.getElementById("pdpMainImg")?.src || "https://www.kissquiet.com.tw/assets/composites/rog-silent-g3-dual.jpg";
+        const priceTxt = document.getElementById("pdpLivePrice")?.textContent || "";
+        const priceNum = Number(priceTxt.replace(/[^\d]/g, "")) || undefined;
+        if (!title) return;
+        const prodObj = {
+          "@type": "Product",
+          name: title,
+          description: sub || title,
+          image: img,
+          sku: pid.toUpperCase(),
+          brand: { "@type": "Brand", name: "Kiss Quiet 凱斯克" },
+          manufacturer: { "@type": "Organization", name: "Maxux Technology Co., Ltd." }
+        };
+        if (priceNum) {
+          prodObj.offers = {
+            "@type": "Offer",
+            priceCurrency: "TWD",
+            price: String(priceNum),
+            availability: "https://schema.org/InStock",
+            url: window.location.href
+          };
+        }
+        const isLed = pid.startsWith("led-");
+        const catUrl = isLed ? "https://www.kissquiet.com.tw/kissquiet-led.html" : "https://www.kissquiet.com.tw/kissquiet-psu.html";
+        const catName = isLed ? "LED 節能照明" : "電源供應器 PSU";
+        const schema = {
+          "@context": "https://schema.org",
+          "@graph": [
+            prodObj,
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Kiss Quiet 凱斯克", item: "https://www.kissquiet.com.tw/" },
+                { "@type": "ListItem", position: 2, name: catName, item: catUrl },
+                { "@type": "ListItem", position: 3, name: title, item: window.location.href }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: title + " 提供幾年原廠保固？",
+                  acceptedAnswer: { "@type": "Answer", text: "Kiss Quiet 凱斯克台灣原廠直營提供完整原廠保固服務（電源系列依型號提供 3 至 10 年保固，LED 系列提供原廠保固），並可於官網或官方商城線上一鍵保固登錄與報修。" }
+                },
+                {
+                  "@type": "Question",
+                  name: title + " 是否支援 RTX 50 系列顯示卡或具備台灣安規認證？",
+                  acceptedAnswer: { "@type": "Answer", text: isLed ? "Kiss Quiet LED 全系列通過台灣 BSMI / CNS 認證，採用高顯色 Ra>=85 無頻閃光源，提供居家與商空工程穩定照明。" : "Kiss Quiet 電源供應器通過台灣 BSMI 與 80 PLUS / Cybenetics 認證，SILENT G3 / GX3 / ARES / AIBARZA 系列支援最新 Intel ATX 3.1 與 PCIe 5.1 (12V-2x6) 標準，完整對應 RTX 5050 至 RTX 5090 顯示卡。" }
+                }
+              ]
+            }
+          ]
+        };
+        if (typeof gtag === "function") {
+          gtag("event", "view_item", {
+            currency: "TWD",
+            value: priceNum || 0,
+            items: [{ item_id: pid, item_name: title, price: priceNum || 0, quantity: 1 }]
+          });
+        }
+        let sc = document.getElementById("pdpDynamicSchema");
+        if (!sc) {
+          sc = document.createElement("script");
+          sc.type = "application/ld+json";
+          sc.id = "pdpDynamicSchema";
+          document.head.appendChild(sc);
+        }
+        sc.textContent = JSON.stringify(schema);
+      }, 350);
+    })();
+  </script>
 </body>
 </html>

@@ -1,11 +1,32 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>官方購物商城 Online Store | Kiss Quiet 凱斯克</title>
   <!-- SEO/GEO-PHASE1-START -->
-  <meta name="description" content="Kiss Quiet 凱斯克官方線上商城：原廠直營全系列電源供應器（鈦金／白金／金／銅牌／文書機）與 LED 投光燈、燈泡、燈管、崁燈、軌道燈，支援線上付款、信用卡刷卡、ATM 與貨到付款結帳。" />
+  <meta name="description" content="Kiss Quiet 凱斯克官方線上商城：原廠直營全系列電源供應器（鈦金／白金／金／銅牌／文書機）與 LED 投光燈、燈泡、燈管、崁燈、軌道燈，同步供應蝦皮購物、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物、露天市集、Yahoo購物與原價屋。" />
+  <meta name="keywords" content="Kiss Quiet, 凱斯克, 官方商城, 蝦皮購物, Shopee, PChome 24h購物, momo購物網, 酷澎, Coupang, 東森購物, ETMall, 露天市集, Ruten, Yahoo購物, 原價屋, CoolPC, 電源供應器, ATX 3.1, PCIe 5.1, LED 燈泡, LED 投光燈, LED 崁燈, LED 燈管" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kissquiet.com.tw/shop.html" />
   <meta property="og:type" content="website" />
@@ -19,7 +40,7 @@
   <meta name="twitter:title" content="官方購物商城 Online Store | Kiss Quiet 凱斯克" />
   <meta name="twitter:description" content="Kiss Quiet 凱斯克官方線上商城：原廠直營全系列電源供應器（鈦金／白金／金／銅牌／文書機）與 LED 投光燈、燈泡、燈管、崁燈、軌道燈，支援線上付款、信用卡刷卡、ATM 與貨到付款結帳。" />
   <meta name="twitter:image" content="https://www.kissquiet.com.tw/assets/composites/banner-platinum-1300-hero.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Kiss Quiet 凱斯克官方線上商城","url":"https://www.kissquiet.com.tw/shop.html","telephone":"+886-2-89701310","priceRange":"NT$60 - NT$18,900"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Kiss Quiet 凱斯克官方線上商城","url":"https://www.kissquiet.com.tw/shop.html","telephone":"+886-2-89701310","priceRange":"NT$60 - NT$18,900","areaServed":{"@type":"Country","name":"TW"},"knowsAbout":["Kiss Quiet 官方商城","蝦皮購物 Shopee","PChome 24h購物","momo購物網","酷澎 Coupang","東森購物 ETMall","露天市集 Ruten","Yahoo購物","原價屋 CoolPC"]}</script>
   <!-- SEO/GEO-PHASE1-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -312,6 +333,7 @@
           <li><a href="#psu" class="nav-trigger" onclick="event.preventDefault();document.querySelector('[data-shop-cat=psu]')?.click();" data-i18n="navPsu">電源供應器</a></li>
           <li><a href="#led" class="nav-trigger" onclick="event.preventDefault();document.querySelector('[data-shop-cat=led]')?.click();" data-i18n="navLed">LED 照明</a></li>
           <li><a href="returns.html" class="nav-trigger">保固與退換貨政策</a></li>
+          <li><a href="order-lookup.html" class="nav-trigger">訂單與保固查詢</a></li>
           <li><a href="index.html" class="nav-trigger" style="color:#a1a1aa;">← 返回品牌官網</a></li>
         </ul>
       </div>
@@ -450,6 +472,25 @@
                   <button type="button" class="shop-cat-btn" data-shop-cat="led-strip">LED 防水軟燈條</button>
                   <button type="button" class="shop-cat-btn" data-shop-cat="led-track">LED 軌道燈</button>
                   <button type="button" class="shop-cat-btn" data-shop-cat="led-mr16">MR16 杯燈</button>
+                </div>
+              </details>
+              <details class="shop-cat-acc" open>
+                <summary>💰 價格區間篩選</summary>
+                <div class="shop-cat-acc-body" id="shopPriceTabs">
+                  <button type="button" class="shop-cat-btn active" data-shop-price="all">不限價格</button>
+                  <button type="button" class="shop-cat-btn" data-shop-price="u1000">NT$ 1,000 以下</button>
+                  <button type="button" class="shop-cat-btn" data-shop-price="1000-3000">NT$ 1,000 – 3,000</button>
+                  <button type="button" class="shop-cat-btn" data-shop-price="3000-6000">NT$ 3,000 – 6,000</button>
+                  <button type="button" class="shop-cat-btn" data-shop-price="6000p">NT$ 6,000 以上</button>
+                </div>
+              </details>
+              <details class="shop-cat-acc" open>
+                <summary>⚙ 電源瓦數篩選</summary>
+                <div class="shop-cat-acc-body" id="shopWattTabs">
+                  <button type="button" class="shop-cat-btn active" data-shop-watt="all">全部瓦數</button>
+                  <button type="button" class="shop-cat-btn" data-shop-watt="400-650">400W – 650W</button>
+                  <button type="button" class="shop-cat-btn" data-shop-watt="750-850">750W – 850W</button>
+                  <button type="button" class="shop-cat-btn" data-shop-watt="1000p">1000W – 1616W</button>
                 </div>
               </details>
             </div>
@@ -610,6 +651,7 @@
     </div>
   </footer>
 
-  <script src="js/shop.js?v=144"></script>
+  <script src="js/shop-banners.js?v=1"></script>
+  <script src="js/shop.js?v=147"></script>
 </body>
 </html>

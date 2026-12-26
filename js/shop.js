@@ -888,7 +888,26 @@ let searchQuery = "";
 let sortBy = "featured";
 let selectedVariants = {};
 let selectedColors = {};
+let activePriceRange = "all";
+let activeWattRange = "all";
 let cart = JSON.parse(localStorage.getItem("kq_shop_cart") || "[]");
+(function normalizeCartPrices() {
+  if (!Array.isArray(cart) || !cart.length || typeof SHOP_PRODUCTS === "undefined") return;
+  let dirty = false;
+  cart.forEach((c) => {
+    if (!c || (typeof c.price === "number" && c.price > 0)) return;
+    const prod = SHOP_PRODUCTS.find((p) => p.id === c.id || (c.id && (c.id.startsWith(p.id) || p.id.startsWith(c.id))));
+    if (!prod || !prod.variants || !prod.variants.length) return;
+    const vText = String(c.variant || "").toLowerCase();
+    const matchedVar = prod.variants.find((v) => vText && vText.includes(String(v.label || "").toLowerCase().split(" ")[0])) || prod.variants[0];
+    if (matchedVar && matchedVar.price > 0) {
+      c.price = matchedVar.price;
+      if (!c.image) c.image = matchedVar.image || prod.image;
+      dirty = true;
+    }
+  });
+  if (dirty) localStorage.setItem("kq_shop_cart", JSON.stringify(cart));
+})();
 
 // Live inventory state (synced from api/stock.json + optional localhost admin preview override)
 const STOCK_STATE = {
@@ -980,14 +999,14 @@ function saveCart() {
 function fmtNT(n) {
   const twd = Number(n) || 0;
   if (shopLang === "en") {
-    return "$" + (twd / 32).toFixed(2) + " USD";
+    return "$" + Math.round(twd / 32).toLocaleString("en-US") + " USD";
   }
   if (shopLang === "ja") {
-    const jpy = Math.round((twd * 4.8) / 10) * 10;
+    const jpy = Math.round((twd * 4.8) / 100) * 100;
     return "¥" + jpy.toLocaleString("ja-JP") + " JPY";
   }
   if (["de", "fr", "es", "it"].includes(shopLang)) {
-    return "€" + (twd / 34.5).toFixed(2) + " EUR";
+    return "€" + Math.round(twd / 34.5).toLocaleString("de-DE") + " EUR";
   }
   return "NT$" + twd.toLocaleString("zh-TW");
 }
@@ -1043,7 +1062,25 @@ function renderProducts() {
     const matchCat = activeCat === "all" || p.cat === activeCat || p.subcat === activeCat;
     const q = searchQuery.trim().toLowerCase();
     const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q);
-    return matchCat && matchQ;
+    const minP = Math.min(...p.variants.map((v) => v.price || 0));
+    const maxP = Math.max(...p.variants.map((v) => v.price || 0));
+    let matchPrice = true;
+    if (activePriceRange === "u1000") matchPrice = minP < 1000;
+    else if (activePriceRange === "1000-3000") matchPrice = maxP >= 1000 && minP <= 3000;
+    else if (activePriceRange === "3000-6000") matchPrice = maxP >= 3000 && minP <= 6000;
+    else if (activePriceRange === "6000p") matchPrice = maxP >= 6000;
+    let matchWatt = true;
+    if (activeWattRange !== "all") {
+      if (p.cat !== "psu") matchWatt = false;
+      else {
+        const wMatches = (p.name + " " + p.variants.map((v) => v.label).join(" ")).match(/(\d{3,4})\s*w/gi) || [];
+        const watts = wMatches.map((m) => parseInt(m, 10));
+        if (activeWattRange === "400-650") matchWatt = watts.some((w) => w >= 400 && w <= 650);
+        else if (activeWattRange === "750-850") matchWatt = watts.some((w) => w >= 750 && w <= 850);
+        else if (activeWattRange === "1000p") matchWatt = watts.some((w) => w >= 1000);
+      }
+    }
+    return matchCat && matchQ && matchPrice && matchWatt;
   });
 
   if (sortBy === "price-asc") list = [...list].sort((a, b) => a.variants[0].price - b.variants[0].price);
@@ -1067,7 +1104,7 @@ function renderProducts() {
       <button type="button" class="shop-var-pill ${idx === vIdx ? "active" : ""}" data-pick-var="${p.id}" data-var-idx="${idx}">${trShop(v.label)}</button>
     `).join("");
 
-    const specUrl = `product.html?id=${p.specId || p.id}&w=${encodeURIComponent(activeVar.label)}&sid=${encodeURIComponent(p.id)}&from=shop`;
+    const specUrl = `#pdp-${p.id}`;
     const baseImg = activeVar.image || p.image;
     let activeImg = baseImg;
     if (shopLang !== "zh") {
@@ -1137,7 +1174,7 @@ function renderProducts() {
       : "";
     return `
       <article class="shop-card" ${isOos ? 'style="opacity:0.86;"' : ""}>
-        <a href="${specUrl}" class="shop-card-media ${p.cat === "psu" ? "is-psu" : ""}" style="text-decoration:none;">
+        <a href="${specUrl}" data-shop-pdp="${p.id}" class="shop-card-media ${p.cat === "psu" ? "is-psu" : ""}" style="text-decoration:none;">
           <img src="${activeImg}" alt="${dispName}" loading="lazy" ${isOos ? 'style="filter:grayscale(35%);"' : ""} />
           <span class="shop-tag-top">${dispTag}</span>
           ${oosCorner}
@@ -1147,10 +1184,10 @@ function renderProducts() {
             <span class="shop-card-cat">${p.cat === "psu" ? "POWER SUPPLY" : "LED LIGHTING"}</span>
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
               <button type="button" class="btn-video-pill" data-open-video="${p.id}">${videoLbl}</button>
-              <a href="${specUrl}" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#0b0c10;border:1px solid rgba(255,255,255,0.34);font-size:0.73rem;color:#ffffff;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color 0.18s;">${d.viewSpec}</a>
+              <a href="${specUrl}" data-shop-pdp="${p.id}" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#0b0c10;border:1px solid rgba(255,255,255,0.34);font-size:0.73rem;color:#ffffff;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color 0.18s;">${d.viewSpec}</a>
             </div>
           </div>
-          <h3><a href="${specUrl}" style="color:inherit;text-decoration:none;">${dispName}</a></h3>
+          <h3><a href="${specUrl}" data-shop-pdp="${p.id}" style="color:inherit;text-decoration:none;">${dispName}</a></h3>
           <p class="shop-card-desc">${dispDesc}</p>
           <div class="shop-variant-row">${pills}</div>
           ${colorRow}
@@ -1197,6 +1234,13 @@ function addToCart(prodId, openCheckoutImmediately = false) {
   }
   saveCart();
   renderCart();
+  if (typeof gtag === "function") {
+    gtag("event", "add_to_cart", {
+      currency: "TWD",
+      value: Number(v.price) || 0,
+      items: [{ item_id: prod.id, item_name: prod.name, item_variant: fullVariant, price: Number(v.price) || 0, quantity: 1 }],
+    });
+  }
   if (openCheckoutImmediately) {
     openCheckoutModal();
   } else {
@@ -1276,6 +1320,13 @@ function openCheckoutModal() {
   }
   closeCartDrawer();
   const { count, subtotal, shipping, total } = getCartTotals();
+  if (typeof gtag === "function") {
+    gtag("event", "begin_checkout", {
+      currency: "TWD",
+      value: Number(total) || 0,
+      items: cart.map((c) => ({ item_id: c.id, item_name: c.name, item_variant: c.variant, price: Number(c.price) || 0, quantity: c.qty || 1 })),
+    });
+  }
   document.getElementById("checkoutSummaryLine").innerHTML = `
     <span>共 ${count} 件商品（小計 ${fmtNT(subtotal)} ＋ 運費 ${shipping === 0 ? "免運" : fmtNT(shipping)}）</span>
     <span style="color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:1.15rem;">應付總額 ${fmtNT(total)}</span>
@@ -1601,4 +1652,122 @@ document.addEventListener("DOMContentLoaded", () => {
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origBtnText; }
     }
   });
+  // Keep Official Store 100% independent: open in-store Product Detail Modal instead of jumping to brand website
+  function openShopPdpModal(prodId) {
+    const p = SHOP_PRODUCTS.find((x) => x.id === prodId);
+    if (!p) return;
+    let modal = document.getElementById("shopPdpModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "shopPdpModal";
+      modal.style.cssText = "position:fixed;inset:0;z-index:160;background:rgba(0,0,0,0.78);display:none;align-items:center;justify-content:center;padding:18px;";
+      modal.innerHTML = `<div style="background:#121217;border:1px solid rgba(255,255,255,0.16);border-radius:18px;width:min(820px,100%);max-height:90vh;overflow-y:auto;padding:24px;position:relative;color:#fff;">
+        <button type="button" id="shopPdpClose" style="position:sticky;top:0;float:right;background:#1f1f26;border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:999px;width:34px;height:34px;font-size:1.1rem;cursor:pointer;">✕</button>
+        <div id="shopPdpBody"></div>
+      </div>`;
+      document.body.appendChild(modal);
+      modal.addEventListener("click", (ev) => {
+        if (ev.target === modal || ev.target.id === "shopPdpClose") modal.style.display = "none";
+      });
+    }
+    const vIdx = selectedVariants[p.id] || 0;
+    const activeVar = p.variants[vIdx] || p.variants[0];
+    const body = document.getElementById("shopPdpBody");
+    const specDir = p.specId || p.id;
+    const bannerImgs = (window.SHOP_PDP_BANNERS && window.SHOP_PDP_BANNERS[specDir]) || [];
+    body.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;align-items:start;">
+        <div style="background:#08080c;border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,0.08);">
+          <img src="${activeVar.image || p.image}" alt="${p.name}" style="width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:10px;" />
+        </div>
+        <div>
+          <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;font-size:0.74rem;font-weight:700;margin-bottom:8px;">${p.tag || (p.cat === "psu" ? "POWER SUPPLY" : "LED LIGHTING")}</span>
+          <h2 style="font-size:1.35rem;line-height:1.35;margin:0 0 10px;">${p.name}</h2>
+          <p style="font-size:0.9rem;color:#a1a1aa;line-height:1.6;margin:0 0 14px;">${p.desc}</p>
+          <div style="font-size:0.82rem;color:#4ade80;font-weight:600;margin-bottom:14px;">✓ ${p.warranty || "台灣原廠保固"}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.55rem;font-weight:800;color:#fbbf24;margin-bottom:14px;">${fmtNT(activeVar.price)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            ${p.variants.map((v, i) => `<button type="button" class="shop-var-pill ${i === vIdx ? "active" : ""}" data-modal-var="${i}">${v.label} · ${fmtNT(v.price)}</button>`).join("")}
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button type="button" id="modalAddCartBtn" class="btn-add-cart" style="height:44px;font-size:0.92rem;">🛒 加入購物車</button>
+            <button type="button" id="modalBuyNowBtn" class="btn-buy-now" style="height:44px;font-size:0.92rem;border-color:#38bdf8;color:#fff;">⚡ 立即結帳</button>
+          </div>
+        </div>
+      </div>
+      ${bannerImgs.length ? `<div style="margin-top:22px;display:grid;gap:10px;">${bannerImgs.map((src) => `<img src="${src}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:auto;border-radius:10px;display:block;" />`).join("")}</div>` : ""}
+    `;
+    body.querySelectorAll("[data-modal-var]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedVariants[p.id] = Number(btn.getAttribute("data-modal-var")) || 0;
+        renderProducts();
+        openShopPdpModal(p.id);
+      });
+    });
+    document.getElementById("modalAddCartBtn")?.addEventListener("click", () => {
+      modal.style.display = "none";
+      addToCart(p.id, false);
+    });
+    document.getElementById("modalBuyNowBtn")?.addEventListener("click", () => {
+      modal.style.display = "none";
+      addToCart(p.id, true);
+    });
+    modal.style.display = "flex";
+  }
+
+  document.getElementById("shopGrid")?.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-shop-pdp]");
+    if (link) {
+      e.preventDefault();
+      openShopPdpModal(link.getAttribute("data-shop-pdp"));
+    }
+  }, true);
+
+  // Store-only independent promo banner clicks (never jump to brand website)
+  const shopPromoSlideEls = document.querySelectorAll("#shopPromoSlides .shop-promo-slide");
+  const shopPromoTargets = ["aibarza-1616", "silent-g3-850-black", null];
+  shopPromoSlideEls.forEach((slide, idx) => {
+    slide.style.cursor = "pointer";
+    slide.addEventListener("click", () => {
+      const targetId = shopPromoTargets[idx];
+      if (targetId) openShopPdpModal(targetId);
+      else {
+        document.querySelector('[data-shop-cat="led"]')?.click();
+        document.getElementById("shopGrid")?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+
+  document.getElementById("shopPriceTabs")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-shop-price]");
+    if (!btn) return;
+    activePriceRange = btn.getAttribute("data-shop-price") || "all";
+    document.querySelectorAll("[data-shop-price]").forEach((b) => b.classList.toggle("active", b === btn));
+    renderProducts();
+  });
+
+  document.getElementById("shopWattTabs")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-shop-watt]");
+    if (!btn) return;
+    activeWattRange = btn.getAttribute("data-shop-watt") || "all";
+    document.querySelectorAll("[data-shop-watt]").forEach((b) => b.classList.toggle("active", b === btn));
+    renderProducts();
+  });
+
+  const shopQs = new URLSearchParams(window.location.search);
+  if (shopQs.get("checkout") === "1") {
+    const sid = shopQs.get("sid");
+    if (sid) {
+      const targetProd = SHOP_PRODUCTS.find((p) => p.id === sid || (sid.startsWith(p.id)));
+      if (targetProd) {
+        const existingInCart = cart.find((c) => c.id === targetProd.id);
+        if (!existingInCart) addToCart(targetProd.id, true);
+        else { renderCart(); openCheckoutModal(); }
+      } else if (cart.length) {
+        openCheckoutModal();
+      }
+    } else if (cart.length) {
+      openCheckoutModal();
+    }
+  }
 });

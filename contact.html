@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>聯絡我們 Contact Us | Kiss Quiet 凱斯克</title>
@@ -71,11 +91,6 @@
         </ul>
       </div>
       <div class="nav-actions">
-        <div class="edition-switch" aria-label="Style Comparison Switcher">
-          <a href="shop.html" class="ed-pill" style="background:linear-gradient(90deg,#9333ea,#3b82f6);color:#ffffff;font-weight:700;">官方商城</a>
-          <span class="ed-pill active-cm">Cooler Master 版</span>
-          <a href="rog.html" class="ed-pill">電競旗艦版</a>
-        </div>
         <select id="langSelect" class="lang-toggle" aria-label="Language" style="background:#141418;color:#ffffff;border:1px solid rgba(255,255,255,0.28);border-radius:999px;padding:5px 10px;font-size:0.78rem;font-weight:700;cursor:pointer;"><option value="zh">CH 中文</option><option value="en">EN English</option><option value="ja">JA 日本語</option><option value="de">DE Deutsch</option><option value="fr">FR Français</option><option value="es">ES Español</option><option value="it">IT Italiano</option></select>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
       </div>
@@ -88,7 +103,7 @@
       <div class="cm-full-banner-scrim"></div>
       <div class="container">
         <div class="cm-full-banner-content">
-          <h1>聯絡我們 Contact Us</h1>
+          <h1 data-c-i18n="heroTitle">聯絡我們 Contact Us</h1>
         </div>
       </div>
     </section>
@@ -97,49 +112,49 @@
       <div class="container">
         <!-- 1. Interactive Service Mode Switcher (Default: Contact Us & HQ Info) -->
         <div class="kq-tabs" role="tablist">
-          <button type="button" class="kq-tab-btn active" data-support-tab="contact">① 聯絡我們與總部資訊</button>
-          <button type="button" class="kq-tab-btn" data-support-tab="register">② 產品保固註冊</button>
-          <button type="button" class="kq-tab-btn" data-support-tab="rma">③ 線上 RMA 報修申請</button>
-          <button type="button" class="kq-tab-btn" data-support-tab="warranty">④ 原廠保固政策一覽</button>
-          <button type="button" class="kq-tab-btn" data-support-tab="buy">⑤ 全球銷售據點</button>
+          <button type="button" class="kq-tab-btn active" data-support-tab="contact" data-c-i18n="tabContact">① 聯絡我們與總部資訊</button>
+          <button type="button" class="kq-tab-btn" data-support-tab="register" data-c-i18n="tabRegister">② 產品保固註冊</button>
+          <button type="button" class="kq-tab-btn" data-support-tab="rma" data-c-i18n="tabRma">③ 線上 RMA 報修申請</button>
+          <button type="button" class="kq-tab-btn" data-support-tab="warranty" data-c-i18n="tabWarranty">④ 原廠保固政策一覽</button>
+          <button type="button" class="kq-tab-btn" data-support-tab="buy" data-c-i18n="tabBuy">⑤ 全球銷售據點</button>
         </div>
 
         <!-- Tab 4 (Moved cleanly into dedicated tab): Official Warranty Duration Matrix -->
         <div class="kq-tab-panel" id="panel-warranty">
           <div style="margin-bottom: 18px;">
-            <h2 style="font-size: 1.5rem; margin-bottom: 6px;">各產品系列原廠保固政策一覽</h2>
-            <p style="color: var(--text-secondary); font-size: 0.92rem;">凡於台灣授權經銷通路購買之 Kiss Quiet 正品，註冊序號後即啟用對應年限保固保障。</p>
+            <h2 style="font-size: 1.5rem; margin-bottom: 6px;" data-c-i18n="warTitle">各產品系列原廠保固政策一覽</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;" data-c-i18n="warSub">凡於台灣授權經銷通路購買之 Kiss Quiet 正品，註冊序號後即啟用對應年限保固保障。</p>
           </div>
           <div class="kq-warranty-strip">
             <div class="kq-tier-card" data-warranty-modal="silent-g3" role="button" tabindex="0" style="cursor:pointer;">
-              <div class="kq-tier-years">7 年 / 10 年保固</div>
-              <h3>SILENT G3 金牌 全模組系列</h3>
-              <p>650W–850W 享 7 年保固 · 1000W 升級 10 年保固 · 全系列前 2 年非人為故障免費換新。</p>
-              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;">點此查看專屬保固條款 ›</span>
+              <div class="kq-tier-years" data-c-i18n="warCard1Yr">7 年 / 10 年保固</div>
+              <h3 data-c-i18n="warCard1Title">SILENT G3 金牌 全模組系列</h3>
+              <p data-c-i18n="warCard1Desc">650W–850W 享 7 年保固 · 1000W 升級 10 年保固 · 全系列前 2 年非人為故障免費換新。</p>
+              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;" data-c-i18n="warViewTerms">點此查看專屬保固條款 ›</span>
             </div>
             <div class="kq-tier-card" data-warranty-modal="flagship-10y" role="button" tabindex="0" style="cursor:pointer;">
-              <div class="kq-tier-years">10 年旗艦保固</div>
-              <h3>AIBARZA 1616W / ARES 白金牌</h3>
-              <p>AIBARZA 雙鈦金 1616W 與 ARES 白金牌 1000W–1300W 皆享 10 年原廠旗艦保固與優先 RMA 服務。</p>
-              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;">點此查看專屬保固條款 ›</span>
+              <div class="kq-tier-years" data-c-i18n="warCard2Yr">10 年旗艦保固</div>
+              <h3 data-c-i18n="warCard2Title">AIBARZA 1616W / ARES 白金牌</h3>
+              <p data-c-i18n="warCard2Desc">AIBARZA 雙鈦金 1616W 與 ARES 白金牌 1000W–1300W 皆享 10 年原廠旗艦保固與優先 RMA 服務。</p>
+              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;" data-c-i18n="warViewTerms">點此查看專屬保固條款 ›</span>
             </div>
             <div class="kq-tier-card" data-warranty-modal="gx3-megab" role="button" tabindex="0" style="cursor:pointer;">
-              <div class="kq-tier-years">5 年保固（前 1 年換新）</div>
-              <h3>SILENT GX3 金牌 / MEGA-B II 銅牌</h3>
-              <p>SILENT GX3 雙金牌（650W–850W）與 MEGA-B II 銅牌（550W–750W）享 5 年原廠保固，前 1 年非人為故障免費換新。</p>
-              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;">點此查看專屬保固條款 ›</span>
+              <div class="kq-tier-years" data-c-i18n="warCard3Yr">5 年保固（前 1 年換新）</div>
+              <h3 data-c-i18n="warCard3Title">SILENT GX3 金牌 / MEGA-B II 銅牌</h3>
+              <p data-c-i18n="warCard3Desc">SILENT GX3 雙金牌（650W–850W）與 MEGA-B II 銅牌（550W–750W）享 5 年原廠保固，前 1 年非人為故障免費換新。</p>
+              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;" data-c-i18n="warViewTerms">點此查看專屬保固條款 ›</span>
             </div>
             <div class="kq-tier-card" data-warranty-modal="elite-3y" role="button" tabindex="0" style="cursor:pointer;">
-              <div class="kq-tier-years">3 年保固（前 1 年換新）</div>
-              <h3>ELITE II 500W / 600W 電源系列</h3>
-              <p>ELITE II 全系列享 3 年原廠保固，前 1 年非人為故障免費換新服務。</p>
-              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;">點此查看專屬保固條款 ›</span>
+              <div class="kq-tier-years" data-c-i18n="warCard4Yr">3 年保固（前 1 年換新）</div>
+              <h3 data-c-i18n="warCard4Title">ELITE II 500W / 600W 電源系列</h3>
+              <p data-c-i18n="warCard4Desc">ELITE II 全系列享 3 年原廠保固，前 1 年非人為故障免費換新服務。</p>
+              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;" data-c-i18n="warViewTerms">點此查看專屬保固條款 ›</span>
             </div>
             <div class="kq-tier-card" data-warranty-modal="led-series" role="button" tabindex="0" style="cursor:pointer;">
-              <div class="kq-tier-years">1 年 / 2 年保固</div>
-              <h3>LED 節能照明全系列</h3>
-              <p>依燈具系列享 1 年或 2 年台灣原廠保固（50W 雪之光／18W 三防吸頂燈／6W 聚光 MR16 等享 2 年保固）。</p>
-              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;">點此查看 1 年 / 2 年對照條款 ›</span>
+              <div class="kq-tier-years" data-c-i18n="warCard5Yr">1 年 / 2 年保固</div>
+              <h3 data-c-i18n="warCard5Title">LED 節能照明全系列</h3>
+              <p data-c-i18n="warCard5Desc">依燈具系列享 1 年或 2 年台灣原廠保固（50W 雪之光／18W 三防吸頂燈／6W 聚光 MR16 等享 2 年保固）。</p>
+              <span style="display:inline-block;margin-top:10px;font-size:0.8rem;color:#c084fc;font-weight:700;" data-c-i18n="warViewLedTerms">點此查看 1 年 / 2 年對照條款 ›</span>
             </div>
           </div>
 
@@ -147,11 +162,11 @@
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:24px;">
             <div class="inquiry-card" style="align-content:start;">
               <span style="display:inline-block;font-size:0.74rem;font-weight:800;letter-spacing:0.14em;color:#f43f5e;text-transform:uppercase;margin-bottom:6px;">WARRANTY EXCLUSIONS</span>
-              <h3 style="font-size:1.18rem;margin:0 0 12px;color:#ffffff;">保固除外條款（非免費保固範圍）</h3>
-              <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.82;margin:0;">
+              <h3 style="font-size:1.18rem;margin:0 0 12px;color:#ffffff;" data-c-i18n="warExclTitle">保固除外條款（非免費保固範圍）</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.82;margin:0;" data-c-i18n-html="warExclBody">
                 本保固僅適用於正常使用狀況下之故障；若屬下列情形，將不在免費保固與換新範圍內（得視料況提供自費維修報價）：<br />
                 <strong>1. 人為外力與私自拆改</strong>：受重力碰撞摔傷變形、不當安裝、自行改裝外觀或拆機，以及未經原廠授權之維修。<br />
-                <strong>2. 保固貼紙或序號受損</strong>：機身防拆保固貼紙破損、序號（S/N）貼紙遭撕毀、塗改、模糊無法辨識，或與保證卡不符。<br />
+                <strong>2. 保固貼紙或序號受損</strong>：機身防拆保固貼紙破損、序號（S/N / IMEI）貼紙遭撕毀、塗改、模糊無法辨識，或與保證卡不符。<br />
                 <strong>3. 使用非原廠線材與轉接線</strong>：混用他牌模組化線材、自行改裝線材，或使用 Y 型分接線／非原廠轉接線材導致壓降、接點過熱或燒毀。<br />
                 <strong>4. 異常電壓與天災不可抗力</strong>：輸入電壓不正確、接頭未完全插緊導致燒熔，或因雷擊、地震、水患、火災、受潮氧化、蟲害及異物侵入所致損壞。<br />
                 <strong>5. 特殊超高負載與非一般桌機用途</strong>：一般消費級電源僅適用於個人桌機與電競系統；若用於<strong>加密貨幣挖礦機</strong>、工業級伺服器或測試儀器等 24/7 超高負載環境，排除於標準保固外（<em>AIBARZA 1616W AI 工作站旗艦系列依專案規範另計</em>）。<br />
@@ -162,8 +177,8 @@
 
             <div class="inquiry-card" style="align-content:start;">
               <span style="display:inline-block;font-size:0.74rem;font-weight:800;letter-spacing:0.14em;color:#38bdf8;text-transform:uppercase;margin-bottom:6px;">RMA SHIPPING POLICY</span>
-              <h3 style="font-size:1.18rem;margin:0 0 12px;color:#ffffff;">售後 RMA 運費與退換貨負擔規範</h3>
-              <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.82;margin:0;">
+              <h3 style="font-size:1.18rem;margin:0 0 12px;color:#ffffff;" data-c-i18n="warShipTitle">售後 RMA 運費與退換貨負擔規範</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.82;margin:0;" data-c-i18n-html="warShipBody">
                 <strong>1. 新品不良（DOA）與 7 日鑑賞期</strong>：於官方商城購買且 7 日內經確認為非人為新品瑕疵，<strong>來回運費由 Kiss Quiet 凱斯克全額負擔</strong>並免費換新。<br />
                 <strong>2. 保固期內送修／免費換新（一人一趟原則）</strong>：凡於保固期內（含前 1 年／前 2 年免費換新期）發生非人為故障，<strong>寄回原廠之去程運費由消費者負擔</strong>（亦可透過原購買經銷門市協助代收），檢測完修或換新後，<strong>寄返消費者之回程運費由 Kiss Quiet 凱斯克負擔</strong>（限台灣本島地區）。<br />
                 <strong>3. 過保、人損或檢測無異常</strong>：經原廠工程師檢測屬保固除外項目、人為損壞、超過保固年限，或實測功能完全正常無故障者，相關檢測／維修費用與<strong>來回運費皆由消費者自付</strong>。<br />
@@ -177,9 +192,9 @@
         <!-- Tab 2: Product Registration -->
         <div class="kq-tab-panel" id="panel-register">
           <div class="kq-steps-bar">
-            <div class="kq-step-pill"><span>STEP 01</span><strong>填寫產品型號與 S/N 序號</strong><p>序號標示於電源機身側邊條碼或外盒貼紙上。</p></div>
-            <div class="kq-step-pill"><span>STEP 02</span><strong>登錄購買日期與通路</strong><p>保留購買發票或電商訂單編號以利日後快速核驗。</p></div>
-            <div class="kq-step-pill"><span>STEP 03</span><strong>立即取得電子保固編號</strong><p>系統即時產生註冊憑證編號，同步建檔保固起算日。</p></div>
+            <div class="kq-step-pill"><span>STEP 01</span><strong data-c-i18n="step1Title">填寫產品型號與 S/N 序號</strong><p data-c-i18n="step1Desc">序號標示於電源機身側邊條碼或外盒貼紙上。</p></div>
+            <div class="kq-step-pill"><span>STEP 02</span><strong data-c-i18n="step2Title">登錄購買日期與通路</strong><p data-c-i18n="step2Desc">保留購買發票或電商訂單編號以利日後快速核驗。</p></div>
+            <div class="kq-step-pill"><span>STEP 03</span><strong data-c-i18n="step3Title">立即取得電子保固編號</strong><p data-c-i18n="step3Desc">系統即時產生註冊憑證編號，同步建檔保固起算日。</p></div>
           </div>
 
           <div class="contact-grid">
@@ -222,7 +237,7 @@
 
             <div class="inquiry-card" style="align-content:start;">
               <h2 style="font-size:1.3rem;">保固條款與貼心提醒</h2>
-              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.85;">
+              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.85;" data-c-i18n-html="regTermsBody">
                 1. 保固期限自購買發票日起算；若未留存發票，則依產品出廠序號月份起算。<br />
                 2. <strong>SILENT G3 系列</strong>：650W–850W 享 <strong>7 年原廠保固</strong>、1000W 享 <strong>10 年原廠保固</strong>，全系列享<strong>前 2 年非人為故障免費換新</strong>。<br />
                 3. <strong>AIBARZA 1616W / ARES 白金牌 (1000W–1300W)</strong>：享 <strong>10 年旗艦原廠保固</strong>（前 2 年非人為故障免費換新）。<br />
@@ -263,7 +278,7 @@
 
             <div class="inquiry-card" style="align-content:start;">
               <h2 style="font-size:1.3rem;">RMA 送修寄件資訊</h2>
-              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;" data-c-i18n-html="rmaShipBody">
                 <strong>收件單位：Kiss Quiet 凱斯克（RMA 客服檢測部）</strong><br />
                 收件地址：23854 新北市樹林區佳園路三段550號<br />
                 聯絡電話：+886-2-8970-1320 / +886-2-8970-1310<br />
@@ -290,7 +305,7 @@
                 </p>
                 <div style="background:#ffffff;border-radius:14px;padding:12px 12px 10px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.35);flex:0 0 auto;">
                   <img src="assets/official/kissquiet-line-qr.jpg?v=1" alt="凱斯克官方 LINE QR Code" style="width:144px;height:144px;display:block;border-radius:8px;object-fit:contain;" />
-                  <span style="display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#06c755;color:#ffffff;font-size:0.75rem;font-weight:700;">掃碼加官方 LINE</span>
+                  <span style="display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#06c755;color:#ffffff;font-size:0.75rem;font-weight:700;" data-c-i18n="lineBadge">掃碼加官方 LINE</span>
                 </div>
               </div>
               <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
@@ -301,15 +316,15 @@
             </div>
 
             <form class="inquiry-card" id="inquiryForm">
-              <h2 style="font-size:1.35rem;margin-bottom:4px;">線上聯絡・經銷採購・OEM / ODM 詢價</h2>
-              <p style="font-size:0.86rem;color:#94a3b8;margin:0 0 12px;">歡迎經銷商採購、企業專案或 <strong>OEM / ODM 客製代工</strong> 詢價，送出後將即時通報 sales@kissquiet.com.tw。</p>
+              <h2 style="font-size:1.35rem;margin-bottom:4px;" data-c-i18n="inqTitle">線上聯絡・經銷採購・OEM / ODM 詢價</h2>
+              <p style="font-size:0.86rem;color:#94a3b8;margin:0 0 12px;" data-c-i18n-html="inqSub">歡迎經銷商採購、企業專案或 <strong>OEM / ODM 客製代工</strong> 詢價，送出後將即時通報 sales@kissquiet.com.tw。</p>
               <div class="form-row">
-                <div class="field"><label for="inqName">姓名 / 公司名稱 *</label><input id="inqName" type="text" required placeholder="請輸入聯絡人與公司名稱" /></div>
+                <div class="field"><label for="inqName" data-c-i18n="lblInqName">姓名 / 公司名稱 *</label><input id="inqName" type="text" required placeholder="請輸入聯絡人與公司名稱" /></div>
                 <div class="field"><label for="inqEmail">電子郵件 *</label><input id="inqEmail" type="email" required placeholder="name@company.com" /></div>
               </div>
               <div class="form-row">
                 <div class="field">
-                  <label for="inqTopic">洽詢項目 *</label>
+                  <label for="inqTopic" data-c-i18n="lblInqTopic">洽詢項目 *</label>
                   <select id="inqTopic">
                     <option value="電源供應器經銷 / 採購">電源供應器經銷 / 採購</option>
                     <option value="LED 照明專案 / 經銷採購">LED 照明專案 / 經銷採購</option>
@@ -318,18 +333,18 @@
                     <option value="產品保固 / 其他">產品保固 / 其他洽詢</option>
                   </select>
                 </div>
-                <div class="field"><label for="inqSerial">產品型號 / 預估數量</label><input id="inqSerial" type="text" placeholder="例：Silent G3 850W / 500組 或 42W 平板燈" /></div>
+                <div class="field"><label for="inqSerial" data-c-i18n="lblInqSerial">產品型號 / 預估數量</label><input id="inqSerial" type="text" placeholder="例：Silent G3 850W / 500組 或 42W 平板燈" /></div>
               </div>
 
               <!-- Structured OEM / ODM Specification Inquiry Panel (Auto-expands on OEM/ODM selection) -->
               <div id="oemStructBlock" style="display:none;background:rgba(147,51,234,0.08);border:1px solid rgba(168,85,247,0.34);border-radius:12px;padding:16px;margin:4px 0 6px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-                  <span style="font-size:0.78rem;font-weight:800;letter-spacing:0.12em;color:#c084fc;text-transform:uppercase;">OEM / ODM 客製代工詢價結構</span>
-                  <span style="font-size:0.74rem;color:#cbd5e1;">填寫越完整，工程團隊報價越快</span>
+                  <span style="font-size:0.78rem;font-weight:800;letter-spacing:0.12em;color:#c084fc;text-transform:uppercase;" data-c-i18n="oemHeader">OEM / ODM 客製代工詢價結構</span>
+                  <span style="font-size:0.74rem;color:#cbd5e1;" data-c-i18n="oemSub">填寫越完整，工程團隊報價越快</span>
                 </div>
                 <div class="form-row">
                   <div class="field">
-                    <label for="oemMode">合作模式</label>
+                    <label for="oemMode" data-c-i18n="lblOemMode">合作模式</label>
                     <select id="oemMode">
                       <option value="OEM 品牌貼牌代工">OEM 品牌貼牌代工（現有平台客製）</option>
                       <option value="ODM 規格研發客製">ODM 規格與結構聯合研發</option>
@@ -338,7 +353,7 @@
                     </select>
                   </div>
                   <div class="field">
-                    <label for="oemMoq">預估單批 / 年採購量（MOQ）</label>
+                    <label for="oemMoq" data-c-i18n="lblOemMoq">預估單批 / 年採購量（MOQ）</label>
                     <select id="oemMoq">
                       <option value="500 組以下（打樣 / 試產）">500 組以下（打樣 / 試產）</option>
                       <option value="500 – 2,000 組" selected>500 – 2,000 組</option>
@@ -349,7 +364,7 @@
                 </div>
                 <div class="form-row">
                   <div class="field">
-                    <label for="oemCert">目標市場與安規認證需求</label>
+                    <label for="oemCert" data-c-i18n="lblOemCert">目標市場與安規認證需求</label>
                     <select id="oemCert">
                       <option value="台灣 BSMI（R38256 / R51384）">台灣 BSMI（電源 R38256 / LED R51384）</option>
                       <option value="歐洲 CE / ErP / RoHS">歐洲 CE / ErP / RoHS</option>
@@ -359,7 +374,7 @@
                     </select>
                   </div>
                   <div class="field">
-                    <label for="oemLead">預計交期 / 專案時程</label>
+                    <label for="oemLead" data-c-i18n="lblOemLead">預計交期 / 專案時程</label>
                     <select id="oemLead">
                       <option value="30 天內（急件 / 現有公版）">30 天內（急件 / 現有公版）</option>
                       <option value="45 – 60 天（標準客製生產）" selected>45 – 60 天（標準客製生產）</option>
@@ -369,18 +384,18 @@
                   </div>
                 </div>
                 <div class="field" style="margin-top:6px;">
-                  <label style="margin-bottom:6px;display:block;">客製化項目（可複選）</label>
+                  <label style="margin-bottom:6px;display:block;" data-c-i18n="lblOemCustom">客製化項目（可複選）</label>
                   <div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:0.84rem;color:#e2e8f0;">
-                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="機身雷雕 / 印刷 Logo" /><span>機身 Logo 印刷</span></label>
-                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="客製彩盒與說明書" /><span>客製彩盒／說明書</span></label>
-                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="PSU 瓦數 / 80 PLUS 效率客製" /><span>PSU 瓦數／線材客製</span></label>
-                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="LED 客製色溫 (2700K–6500K) / 長度" /><span>LED 色溫／長度客製</span></label>
-                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="安規取證與檢測報告支援" /><span>安規與測試報告</span></label>
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="機身雷雕 / 印刷 Logo" /><span data-c-i18n="oemOpt1">機身 Logo 印刷</span></label>
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="客製彩盒與說明書" /><span data-c-i18n="oemOpt2">客製彩盒／說明書</span></label>
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="PSU 瓦數 / 80 PLUS 效率客製" /><span data-c-i18n="oemOpt3">PSU 瓦數／線材客製</span></label>
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="LED 客製色溫 (2700K–6500K) / 長度" /><span data-c-i18n="oemOpt4">LED 色溫／長度客製</span></label>
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="oem-opt" value="安規取證與檢測報告支援" /><span data-c-i18n="oemOpt5">安規與測試報告</span></label>
                   </div>
                 </div>
               </div>
 
-              <div class="field"><label for="inqMsg">內容說明與規格需求 *</label><textarea id="inqMsg" rows="3" required placeholder="請說明預計採購規格、通路類型或 OEM 客製細節..."></textarea></div>
+              <div class="field"><label for="inqMsg" data-c-i18n="lblInqMsg">內容說明與規格需求 *</label><textarea id="inqMsg" rows="3" required placeholder="請說明預計採購規格、通路類型或 OEM 客製細節..."></textarea></div>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
                 <button type="submit" class="btn-pill btn-pill-sm" style="justify-self:start;">送出洽詢</button>
                 <button type="button" id="toggleOemBtn" style="background:rgba(168,85,247,0.14);border:1px solid rgba(168,85,247,0.4);color:#e9d5ff;padding:8px 14px;border-radius:999px;font-size:0.82rem;font-weight:700;cursor:pointer;">+ 展開 OEM / ODM 客製詢價欄位</button>
@@ -392,19 +407,19 @@
           <!-- B2B Distributor & OEM/ODM Capabilities Strip -->
           <div class="kq-steps-bar" style="margin-top:24px;">
             <div class="kq-step-pill">
-              <span>PSU OEM / ODM · 電源代工</span>
-              <strong>ATX 3.1 / PCIe 5.1 全系列客製</strong>
-              <p>支援 400W–1616W（銅牌至雙鈦金）、全模組壓紋線客製、品牌雷雕與 BSMI R38256 / CE / 80 PLUS 取證配合。</p>
+              <span data-c-i18n="b2b1Tag">PSU OEM / ODM · 電源代工</span>
+              <strong data-c-i18n="b2b1Title">ATX 3.1 / PCIe 5.1 全系列客製</strong>
+              <p data-c-i18n="b2b1Desc">支援 400W–1616W（銅牌至雙鈦金）、全模組壓紋線客製、品牌雷雕與 BSMI R38256 / CE / 80 PLUS 取證配合。</p>
             </div>
             <div class="kq-step-pill">
-              <span>LED OEM / ODM · 照明專案</span>
-              <strong>商業工程與全鋁燈具客製</strong>
-              <p>支援 1–4 呎客製長度、2700K–6500K 專案色溫、高顯指 CRI &gt; 85 / 90 與台灣 BSMI R51384 / CE 認證文件。</p>
+              <span data-c-i18n="b2b2Tag">LED OEM / ODM · 照明專案</span>
+              <strong data-c-i18n="b2b2Title">商業工程與全鋁燈具客製</strong>
+              <p data-c-i18n="b2b2Desc">支援 1–4 呎客製長度、2700K–6500K 專案色溫、高顯指 CRI &gt; 85 / 90 與台灣 BSMI R51384 / CE 認證文件。</p>
             </div>
             <div class="kq-step-pill">
-              <span>GLOBAL DISTRIBUTOR · 經銷合作</span>
-              <strong>彈性 MOQ × 台灣原廠一條龍</strong>
-              <p>歡迎水電材料行、燈飾店、3C 門市、系統廠與海外代理商洽談批發報價、專屬彩盒印刷與穩定供貨排程。</p>
+              <span data-c-i18n="b2b3Tag">GLOBAL DISTRIBUTOR · 經銷合作</span>
+              <strong data-c-i18n="b2b3Title">彈性 MOQ × 台灣原廠一條龍</strong>
+              <p data-c-i18n="b2b3Desc">歡迎水電材料行、燈飾店、3C 門市、系統廠與海外代理商洽談批發報價、專屬彩盒印刷與穩定供貨排程。</p>
             </div>
           </div>
         </div>
@@ -413,7 +428,7 @@
         <div class="kq-tab-panel" id="panel-buy">
           <div style="margin-bottom: 20px;">
             <h2 style="font-size: 1.45rem; margin-bottom: 6px;">全球銷售據點 Global Sales &amp; Distribution</h2>
-            <p style="color: var(--text-secondary); font-size: 0.92rem;">請選擇洲別與國家／地區，瀏覽 Kiss Quiet 凱斯克官方線上通路、實體授權經銷據點與海外外銷代理合作窗口。</p>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;" data-c-i18n="buySub">請選擇洲別與國家／地區，瀏覽 Kiss Quiet 凱斯克官方線上通路、實體授權經銷據點與海外外銷代理合作窗口。</p>
           </div>
 
           <style>
@@ -442,26 +457,26 @@
             <button type="button" class="kq-country-btn active" data-country="tw">台灣 Taiwan</button>
             <button type="button" class="kq-country-btn" data-country="kr">韓國 South Korea</button>
             <button type="button" class="kq-country-btn" data-country="jp">日本 Japan</button>
-            <button type="button" class="kq-country-btn" data-country="sea">東南亞與亞太 APAC</button>
+            <button type="button" class="kq-country-btn" data-country="sea" data-c-i18n="cSea">東南亞與亞太 APAC</button>
           </div>
           <div class="kq-country-bar" data-region-countries="europe" style="display:none;">
             <button type="button" class="kq-country-btn" data-country="de">德國 Germany</button>
-            <button type="button" class="kq-country-btn" data-country="eu-west">英 / 法 / 西 / 荷 Western Europe</button>
+            <button type="button" class="kq-country-btn" data-country="eu-west" data-c-i18n="cEuWest">英 / 法 / 西 / 荷 Western Europe</button>
           </div>
           <div class="kq-country-bar" data-region-countries="americas" style="display:none;">
-            <button type="button" class="kq-country-btn" data-country="na">美國 / 加拿大 North America</button>
-            <button type="button" class="kq-country-btn" data-country="latam">中南美洲 Latin America</button>
+            <button type="button" class="kq-country-btn" data-country="na" data-c-i18n="cNa">美國 / 加拿大 North America</button>
+            <button type="button" class="kq-country-btn" data-country="latam" data-c-i18n="cLatam">中南美洲 Latin America</button>
           </div>
           <div class="kq-country-bar" data-region-countries="africa" style="display:none;">
-            <button type="button" class="kq-country-btn" data-country="af">南非 / 北非 / 東非 Africa</button>
+            <button type="button" class="kq-country-btn" data-country="af" data-c-i18n="cAf">南非 / 北非 / 東非 Africa</button>
           </div>
           <div class="kq-country-bar" data-region-countries="oceania" style="display:none;">
-            <button type="button" class="kq-country-btn" data-country="anz">澳洲 / 紐西蘭 Oceania</button>
+            <button type="button" class="kq-country-btn" data-country="anz" data-c-i18n="cAnz">澳洲 / 紐西蘭 Oceania</button>
           </div>
 
           <!-- ASIA -> TAIWAN -->
           <div class="kq-country-panel active" id="country-tw">
-            <h3 style="font-size:1.05rem;color:#c4b5fd;margin:12px 0 14px;letter-spacing:0.04em;">① 台灣授權代理商（Authorized Distributors）</h3>
+            <h3 style="font-size:1.05rem;color:#c4b5fd;margin:12px 0 14px;letter-spacing:0.04em;" data-c-i18n="twSec1">① 台灣授權代理商（Authorized Distributors）</h3>
             <div class="kq-steps-bar" style="margin-bottom: 26px;">
               <a href="https://www.krone.com.tw/index.php" target="_blank" rel="noopener" class="kq-step-pill" style="text-decoration:none;display:block;color:inherit;">
                 <span>TAIWAN DISTRIBUTOR · 授權代理商</span>
@@ -475,7 +490,7 @@
               </a>
             </div>
 
-            <h3 style="font-size:1.05rem;color:#a78bfa;margin:6px 0 14px;letter-spacing:0.04em;">② 台灣授權實體門市（Authorized Physical Retail Stores）</h3>
+            <h3 style="font-size:1.05rem;color:#a78bfa;margin:6px 0 14px;letter-spacing:0.04em;" data-c-i18n="twSec2">② 台灣授權實體門市（Authorized Physical Retail Stores）</h3>
             <div class="kq-steps-bar" style="margin-bottom: 26px;">
               <a href="https://www.sinya.com.tw/" target="_blank" rel="noopener" class="kq-step-pill" style="text-decoration:none;display:block;color:inherit;">
                 <span>PHYSICAL RETAIL · 全台連鎖門市</span>
@@ -514,7 +529,7 @@
               </div>
             </div>
 
-            <h3 style="font-size:1.05rem;color:#38bdf8;margin:6px 0 14px;letter-spacing:0.04em;">③ 台灣線上購物平台（Online Shopping Platforms）</h3>
+            <h3 style="font-size:1.05rem;color:#38bdf8;margin:6px 0 14px;letter-spacing:0.04em;" data-c-i18n="twSec3">③ 台灣線上購物平台（Online Shopping Platforms）</h3>
             <div class="kq-warranty-strip" style="margin-bottom: 12px;">
               <a href="https://shopee.tw/search?keyword=Kiss%20Quiet" target="_blank" rel="noopener" class="kq-tier-card" style="text-decoration:none; display:block;">
                 <div class="kq-tier-years" style="font-size:1.3rem;">蝦皮購物 Shopee</div>
@@ -739,7 +754,7 @@
     </div>
   </footer>
 
-  <script src="js/i18n-global.js?v=27"></script><script src="js/led-i18n.js?v=26"></script><script src="js/psu-i18n.js?v=12"></script><script src="js/app.js?v=436"></script>
+  <script src="js/i18n-global.js?v=103"></script><script src="js/contact-i18n.js?v=1"></script><script src="js/led-i18n.js?v=26"></script><script src="js/psu-i18n.js?v=12"></script><script src="js/app.js?v=436"></script>
   <script>
     function activateSupportTab(t) {
       document.querySelectorAll("[data-support-tab]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-support-tab") === t));
@@ -798,7 +813,7 @@
         detail: `購買日期：${dt} ｜ 通路：${document.getElementById("regChannel")?.value.trim() || ""} ｜ 發票：${document.getElementById("regInvoice")?.value.trim() || ""}`
       };
       if (window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
-        fetch("api/rma-notify.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => {});
+        fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => {});
       }
       const box = document.getElementById("regCertResult");
       box.innerHTML = `<strong>✓ 產品保固註冊成功！</strong><br />電子保固憑證編號：<code>${code}</code><br />登錄產品：${prod}<br />產品序號 (S/N)：${sn} ｜ 購買日期：${dt}<br />已同步通報凱斯克原廠客服信箱（sales@kissquiet.com.tw）。`;
@@ -809,7 +824,7 @@
       const rmaId = "RMA-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
       const rmaInputs = Array.from(e.target.querySelectorAll("input, select, textarea")).map((el) => `${el.id || el.name || el.placeholder}: ${el.value}`).join(" | ");
       if (window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
-        fetch("api/rma-notify.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "rma", code: rmaId, detail: rmaInputs }) }).catch(() => {});
+        fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "rma", code: rmaId, detail: rmaInputs }) }).catch(() => {});
       }
       const box = document.getElementById("rmaResult");
       box.innerHTML = `<strong>✓ 已建立 RMA 報修申請單並通知客服團隊！</strong><br />報修單號：<code>${rmaId}</code><br />官方客服信箱：sales@kissquiet.com.tw<br />請將產品連同此單號寄送至：<strong>23854 新北市樹林區佳園路三段550號 Kiss Quiet 凱斯克（RMA 部門）</strong>，收件檢測後將由專人與您聯繫。`;
@@ -821,7 +836,15 @@
     function setOemVisible(show) {
       if (!oemBlock) return;
       oemBlock.style.display = show ? "block" : "none";
-      if (toggleOemBtn) toggleOemBtn.textContent = show ? "− 收合 OEM / ODM 客製詢價欄位" : "+ 展開 OEM / ODM 客製詢價欄位";
+      const curL = (localStorage.getItem("kq_lang") || "zh").toLowerCase().slice(0, 2);
+      const t = window.kqContactText;
+      if (toggleOemBtn) {
+        if (t && t.oemToggleOpen && t.oemToggleClosed) {
+          toggleOemBtn.textContent = show ? (t.oemToggleOpen[curL] || t.oemToggleOpen.en) : (t.oemToggleClosed[curL] || t.oemToggleClosed.en);
+        } else {
+          toggleOemBtn.textContent = show ? "− 收合 OEM / ODM 客製詢價欄位" : "+ 展開 OEM / ODM 客製詢價欄位";
+        }
+      }
     }
     inqTopicEl?.addEventListener("change", () => {
       if ((inqTopicEl.value || "").includes("OEM")) setOemVisible(true);
@@ -850,7 +873,7 @@
         detail: `[${document.getElementById("inqTopic")?.value || ""}] ${document.getElementById("inqMsg")?.value.trim() || ""}${oemSummary}`
       };
       if (window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
-        fetch("api/rma-notify.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => {});
+        fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => {});
       }
       const fb = document.getElementById("formFeedback");
       if (fb) {
@@ -930,7 +953,8 @@
     document.body.appendChild(modalEl);
 
     function openWarrantyModal(key) {
-      const data = WARRANTY_DETAILS[key];
+      const curL = (localStorage.getItem("kq_lang") || "zh").toLowerCase().slice(0, 2);
+      const data = (curL !== "zh" && window.kqGetWarrantyModalData) ? window.kqGetWarrantyModalData(key, curL) : WARRANTY_DETAILS[key];
       if (!data) return;
       document.getElementById("kqWmBadge").textContent = data.badge;
       document.getElementById("kqWmTitle").textContent = data.title;

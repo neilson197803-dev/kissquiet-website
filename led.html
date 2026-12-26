@@ -1,11 +1,32 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LED 節能照明 | Kiss Quiet 凱斯克</title>
+  <title>LED Bulb & LED Downlight | Kiss Quiet 凱斯克 LED 節能照明</title>
   <!-- SEO/GEO-PHASE1-START -->
-  <meta name="description" content="Kiss Quiet 凱斯克 LED 節能照明全系列：10W–200W IP66 防水投光燈、微波感應燈、全鋁散熱燈泡、CNS 高顯指 T8/T5 燈管、LED 崁燈、軌道燈、MR16 杯燈與防水軟燈條，通過台灣 BSMI 安規認證。" />
+  <meta name="description" content="Kiss Quiet high-CRI LED bulb, LED downlight, T8/T5 LED tube, and IP66 LED floodlight lineup with full-aluminum thermal fins and Bridgelux LEDs — Taiwan-engineered commercial & residential alternative to Philips and OSRAM LED lighting." />
+  <meta name="keywords" content="LED bulb, LED downlight, LED tube, LED floodlight, high CRI LED bulb, recessed LED downlight, IP66 LED floodlight, Kiss Quiet, Philips LED alternative, OSRAM LED alternative, LED 燈泡, LED 崁燈, 節能照明, 防水投光燈" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kissquiet.com.tw/led.html" />
   <meta property="og:type" content="website" />
@@ -48,11 +69,6 @@
         </ul>
       </div>
       <div class="nav-actions">
-        <div class="edition-switch" aria-label="Style Comparison Switcher">
-          <a href="shop.html" class="ed-pill" style="background:linear-gradient(90deg,#9333ea,#3b82f6);color:#ffffff;font-weight:700;">官方商城</a>
-          <span class="ed-pill active-cm">Cooler Master 版</span>
-          <a href="rog-led.html" class="ed-pill">電競旗艦版</a>
-        </div>
         <select id="langSelect" class="lang-toggle" aria-label="Language" style="background:#141418;color:#ffffff;border:1px solid rgba(255,255,255,0.28);border-radius:999px;padding:5px 10px;font-size:0.78rem;font-weight:700;cursor:pointer;"><option value="zh">CH 中文</option><option value="en">EN English</option><option value="ja">JA 日本語</option><option value="de">DE Deutsch</option><option value="fr">FR Français</option><option value="es">ES Español</option><option value="it">IT Italiano</option></select>
         <button type="button" class="icon-btn" id="searchOpenBtn" aria-label="Search">⌕</button>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
@@ -115,7 +131,7 @@
             </div>
 
             <div id="ledDynamicCatHero" class="led-cat-hero-card" data-mode="all">
-              <img id="ledCatHeroImg" src="assets/official/banner-led-eco-life-zh.jpg?v=5" alt="Kiss Quiet LED 節能照明 點亮生活" class="led-cat-hero-img" />
+              <img id="ledCatHeroImg" src="assets/composites/banner-led-lineup-zh.jpg?v=2" alt="Kiss Quiet LED 節能照明全系列" class="led-cat-hero-img" />
               <div class="led-cat-hero-overlay" id="ledCatHeroOverlay" style="display:none;">
                 <span class="led-cat-hero-eyebrow" id="ledCatHeroEyebrow">ARCHITECTURAL LED LIGHTING</span>
                 <h2 class="led-cat-hero-title" id="ledCatHeroTitle">LED 節能照明系列</h2>
@@ -177,7 +193,8 @@
       <div class="footer-logo-row"><img src="assets/kissquiet-logo-dark.png" alt="Kiss Quiet" style="height:38px;width:auto;" /></div>
       <div class="footer-main-row">
         <div class="footer-col"><h4>關於我們</h4><ul><li><a href="about.html">品牌歷程</a></li><li><a href="about.html">ECO 節能理念</a></li><li><a href="news.html" id="ftNewsLink">最新新聞與技術知識中心</a></li><li><a href="contact.html">聯絡我們</a></li></ul></div>
-        <div class="footer-col"><h4>支援與服務</h4><ul><li><a href="psu.html#calculator">PSU 瓦數計算機</a></li><li><a href="contact.html?tab=register">產品保固註冊</a></li><li><a href="contact.html?tab=warranty">原廠保固政策</a></li><li><a href="contact.html?tab=rma">RMA 技術支援</a></li><li><a href="news.html#faq" id="ftFaqLink">常見問題 FAQ</a></li></ul></div>
+        <div class="footer-col"><h4>支援與服務</h4><ul><li><a href="psu.html#calculator">PSU 瓦數計算機</a></li><li><a href="contact.html?tab=register">產品保固註冊</a></li><li><a href="contact.html?tab=warranty">原廠保固政策</a></li><li><a href="contact.html?tab=rma">RMA 技術支援</a>
+          <a href="order-lookup.html">訂單與保固查詢</a></li><li><a href="news.html#faq" id="ftFaqLink">常見問題 FAQ</a></li></ul></div>
         <div class="footer-col"><h4>產品系列</h4><ul><li><a href="psu.html">電源供應器</a></li><li><a href="led.html">LED 節能照明</a></li></ul></div>
         <div class="footer-col"><h4>資源中心</h4><ul><li><a href="https://www.facebook.com/KissQuiet" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/channel/UCd3ulGaKFIS3UlCjyrOl7dQ" target="_blank" rel="noopener">YouTube</a></li><li><a href="#line-qr" onclick="window.kqOpenLineQr && window.kqOpenLineQr(event)" style="color:#06c755;font-weight:500;">官方 LINE 客服</a></li><li><a href="shop.html">官方商城</a></li></ul></div>
         <div class="footer-col"><h4>全球銷售據點</h4><ul><li><a href="where-to-buy.html?region=asia">亞洲 Asia</a></li><li><a href="where-to-buy.html?region=europe">歐洲 Europe</a></li><li><a href="where-to-buy.html?region=americas">美洲 Americas</a></li><li><a href="where-to-buy.html?region=africa">非洲 Africa</a></li><li><a href="where-to-buy.html?region=oceania">大洋洲 Oceania</a></li></ul></div>
@@ -187,6 +204,6 @@
     </div>
   </footer>
 
-  <script src="js/i18n-global.js?v=27"></script><script src="js/led-i18n.js?v=27"></script><script src="js/psu-i18n.js?v=12"></script><script src="js/app.js?v=436"></script>
+  <script src="js/i18n-global.js?v=104"></script><script src="js/led-i18n.js?v=27"></script><script src="js/psu-i18n.js?v=12"></script><script src="js/app.js?v=470"></script>
 </body>
 </html>

@@ -62,6 +62,10 @@
         ],
         cross: '※ Need 750W or 850W for RTX 5070 Ti / 5080? Read next: <strong><a href="2027-psu-under-3000.html">750W / 850W Silent Full-Modular Gold PSU Guide →</a></strong>',
         ctas: ["Silent GX3 650W Specs", "Silent G3 650W Specs", "Regional / B2B Inquiry"],
+        figcaps: [
+          "Kiss Quiet Silent GX3 650W Pure White — White embossed cables in panoramic glass build",
+          "Kiss Quiet Silent GX3 650W Matte Black — Clean dark ATX 3.1 PC build"
+        ],
         faqs: [
           ["Q1: Can a value-tier 650W PSU offer both Full-Modular cables and ATX 3.1 Gold?", "A: Yes. Kiss Quiet Silent G3 650W combines ATX 3.1, Dual 80 PLUS & Cybenetics Gold, full-modular embossed cables, 100% Japanese capacitors, and a 7-Year Warranty."],
           ["Q2: Is 650W enough for mainstream RTX 5050 / RTX 5060 gaming rigs?", "A: Yes. Both Silent GX3 650W and Silent G3 650W stably drive RTX 5050 / 5060 builds. If you plan to upgrade to RTX 5070 Ti or 5080, step up to Silent G3 750W / 850W / 1000W."],
@@ -100,6 +104,10 @@
         ],
         cross: '※ 750W / 850W が必要な方はこちら：<strong><a href="2027-psu-under-3000.html">750W／850W 静音フルモジュラー Gold 電源ガイド →</a></strong>',
         ctas: ["Silent GX3 650W 詳細", "Silent G3 650W 詳細", "法人・代理店お問い合わせ"],
+        figcaps: [
+          "Kiss Quiet Silent GX3 650W ピュアホワイト — 白色エンボスケーブル搭載ピラーレス構成",
+          "Kiss Quiet Silent GX3 650W マットブラック — 洗練されたATX 3.1ビルド実例"
+        ],
         faqs: [
           ["Q1：650W でもフルモジュラー＋ATX 3.1 Gold 仕様は選べますか？", "A：はい。Silent G3 650W は ATX 3.1、デュアル Gold、フルモジュラーエンボスケーブル、日本製コンデンサ100%、7年保証を備えています。"],
           ["Q2：650W で RTX 5050 / RTX 5060 は十分動きますか？", "A：十分安定動作します。将来 RTX 5070 Ti / 5080 へ強化予定の方は Silent G3 750W / 850W / 1000W をおすすめします。"],
@@ -391,6 +399,20 @@
       const cross = main.querySelector(".cross-box");
       if (cross && pack.cross) cross.innerHTML = pack.cross;
 
+      const figs = main.querySelectorAll("figcaption");
+      if (figs.length && pack.figcaps) {
+        figs.forEach((fg, i) => { if (pack.figcaps[i]) fg.textContent = pack.figcaps[i]; });
+      } else if (figs.length && code !== "zh") {
+        const fallbackFigs = {
+          de: ["Kiss Quiet Silent GX3 650W Pure White — Geprägte Kabel im Showcase-Gehäuse", "Kiss Quiet Silent GX3 650W Matte Black — Sauberes ATX 3.1 Setup"],
+          fr: ["Kiss Quiet Silent GX3 650W Pure White — Câbles gaufrés blancs", "Kiss Quiet Silent GX3 650W Matte Black — Montage ATX 3.1 épuré"],
+          es: ["Kiss Quiet Silent GX3 650W Pure White — Cables gofrados blancos", "Kiss Quiet Silent GX3 650W Matte Black — Montaje ATX 3.1"],
+          it: ["Kiss Quiet Silent GX3 650W Pure White — Cavi goffrati bianchi", "Kiss Quiet Silent GX3 650W Matte Black — Build ATX 3.1"]
+        };
+        const arr = fallbackFigs[code] || PAGE_DATA.u2000.en.figcaps;
+        figs.forEach((fg, i) => { if (arr[i]) fg.textContent = arr[i]; });
+      }
+
       const ctas = main.querySelectorAll(".cta-row a");
       if (pack.ctas) {
         ctas.forEach((a, i) => {
@@ -413,6 +435,7 @@
           if (i === 1) a.href = "contact.html";
         });
       }
+      if (window.kqApplyLedGuideDetails) window.kqApplyLedGuideDetails(code, main);
     }
   }
 

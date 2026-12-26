@@ -1,11 +1,12 @@
-# Kiss Quiet 凱斯克照明與電源官方網站 robots.txt
-# Allow all standard search engines and AI search / GEO crawlers
+# Kiss Quiet (Maxux Technology Co., Ltd.) robots.txt
+# Optimized for Google Search & Generative Engine Optimization (GEO / AI Search)
 
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+# OpenAI Search & ChatGPT
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
@@ -16,17 +17,41 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: PerplexityBot
+User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+# Anthropic Claude
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+User-agent: Claude-Web
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Google AI Overviews & Gemini
 User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Apple Intelligence & Amazon
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Amazonbot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html

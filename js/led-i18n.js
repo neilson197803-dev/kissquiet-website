@@ -73,7 +73,7 @@
       c3000: "Warm 3000K",
       bridgelux: "Bridgelux Gold-Wire High-Output LEDs",
       ip66: "IP66 Outdoor Waterproof & Dustproof",
-      bsmi: "Taiwan BSMI Certified",
+      bsmi: "Safety Certified",
       sensorSpec: "SENS 2–12m · TIME 8s–5min · LUX Day/Night · Rec. height 1.8–2.5m",
       hiPowerCraft: "Convex Reflector (+15% brightness) · IP66 Waterproof Connector · Anti-Rust Clips · Finned Heatsink",
     },

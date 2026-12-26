@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>最新新聞與技術知識中心 News &amp; Technology Center｜電源選購指南・LED 照明技術・FAQ｜Kiss Quiet 凱斯克</title>
@@ -342,7 +362,7 @@
             </div>
           </div>
           <div style="background:#11141f;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">
-            <img src="assets/composites/banner-silent-g3-hero.jpg?v=1" alt="Silent GX3 與 Silent G3 80 PLUS 金牌電源" loading="lazy" style="width:100%;height:156px;object-fit:cover;display:block;" />
+            <img src="assets/composites/rog-silent-g3-dual.jpg?v=28" alt="Silent GX3 與 Silent G3 80 PLUS 金牌電源" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center;display:block;" />
             <div style="padding:18px 20px 20px;">
               <h3 class="fq-q" data-zh="Q3：Silent G3 與 Silent GX3 金牌電源差在哪裡？保固幾年？" data-en="Q3: What is the difference between Silent G3 and Silent GX3 Gold PSUs?" style="margin:0 0 8px;font-size:1rem;color:#38bdf8;">Q3：Silent G3 與 Silent GX3 金牌電源差在哪裡？保固幾年？</h3>
               <p class="fq-a" data-zh="兩者皆支援 ATX 3.1 / PCIe 5.1 與 80 PLUS / Cybenetics 雙金牌，主要差異在「線材架構」與「風扇尺寸」：① Silent G3 為「全模組電源供應器」（全模組壓紋線、可依需求插拔），升級 14 公分（140mm）FDB 靜音大風扇＋一鍵 ECO 停轉與 105°C 全日系電容，享 7 年（650–850W）／10 年（1000W）保固（含 2 年免費換新）。② Silent GX3 為「直出壓紋線」高 CP 值款，搭載 12 公分（120mm）FDB 智慧溫控風扇與 140mm 短機身，享 5 年保固（1 年換新）。" data-en="Both are ATX 3.1 / PCIe 5.1 80 PLUS & Cybenetics Gold. The key differences are cable architecture and fan size: (1) Silent G3 is a fully modular PSU with embossed modular cables, a larger 14cm (140mm) FDB silent fan + ECO zero-RPM switch, 100% 105°C Japanese capacitors, and 7-yr (650–850W) / 10-yr (1000W) warranty. (2) Silent GX3 uses non-modular direct-out embossed cables with a 12cm (120mm) FDB smart fan, compact 140mm chassis, and 5-yr warranty." style="margin:0;font-size:0.89rem;color:#cbd5e1;">兩者皆支援 ATX 3.1 / PCIe 5.1 與 80 PLUS / Cybenetics 雙金牌，主要差異在「線材架構」與「風扇尺寸」：① Silent G3 為「全模組電源供應器」（全模組壓紋線、可依需求插拔），升級 14 公分（140mm）FDB 靜音大風扇＋一鍵 ECO 停轉與 105°C 全日系電容，享 7 年（650–850W）／10 年（1000W）保固（含 2 年免費換新）。② Silent GX3 為「直出壓紋線」高 CP 值款，搭載 12 公分（120mm）FDB 智慧溫控風扇與 140mm 短機身，享 5 年保固（1 年換新）。</p>
@@ -670,18 +690,32 @@
             footer: "© 2026 Kiss Quiet · Centro Notizie e Tecnica · PSU BSMI R38256 · LED BSMI R51384 / CE"
           }
         };
+        var TITLE_I18N = {
+          zh: "最新新聞與技術知識中心 News & Technology Center｜電源選購指南・LED 照明技術・FAQ｜Kiss Quiet 凱斯克",
+          en: "News & Technology Center | PSU Buying Guides & LED Engineering FAQ | Kiss Quiet",
+          ja: "ニュース＆技術ナレッジセンター｜電源選び方・LED照明技術・FAQ｜Kiss Quiet",
+          de: "News & Technikzentrum | PSU-Kaufberatung & LED-Lichtplanung | Kiss Quiet",
+          fr: "Actualités & Centre Technique | Guides PSU & Ingénierie LED | Kiss Quiet",
+          es: "Noticias y Centro Técnico | Guías PSU e Ingeniería LED | Kiss Quiet",
+          it: "Centro News e Tecnologia | Guide PSU e Ingegneria LED | Kiss Quiet"
+        };
+        document.title = TITLE_I18N[lang] || TITLE_I18N.en;
         var pack = !isZh ? (CARD_I18N[lang] || CARD_I18N.en) : null;
         cards.forEach(function (c, idx) {
-          c.setAttribute("href", isZh ? c.getAttribute("data-zh") : c.getAttribute("data-en"));
+          var targetHref = isZh ? c.getAttribute("data-zh") : c.getAttribute("data-en");
+          if (targetHref) c.setAttribute("href", targetHref);
           var b = c.querySelector(".nr-badge");
           var t = c.querySelector(".t-title");
           var d = c.querySelector(".t-desc");
           var m = c.querySelector(".t-more");
+          var im = c.querySelector("img");
+          if (im && !im.getAttribute("data-zh-alt")) im.setAttribute("data-zh-alt", im.getAttribute("alt") || "");
           if (isZh) {
             if (b && b.getAttribute("data-zh-orig")) b.textContent = b.getAttribute("data-zh-orig");
             if (t) t.textContent = t.getAttribute("data-zh");
             if (d) d.textContent = d.getAttribute("data-zh");
             if (m) m.textContent = m.getAttribute("data-zh");
+            if (im && im.getAttribute("data-zh-alt")) im.setAttribute("alt", im.getAttribute("data-zh-alt"));
           } else if (pack && pack.cards[idx]) {
             if (b) {
               if (!b.getAttribute("data-zh-orig")) b.setAttribute("data-zh-orig", b.textContent);
@@ -690,6 +724,7 @@
             if (t) t.textContent = pack.cards[idx][0];
             if (d) d.textContent = pack.cards[idx][1];
             if (m) m.textContent = pack.cards[idx][2];
+            if (im) im.setAttribute("alt", pack.cards[idx][0]);
           }
           if (idx === 3) {
             var cImg = c.querySelector("img");
@@ -712,6 +747,7 @@
             if (t && t.getAttribute("data-en")) t.textContent = t.getAttribute("data-en");
             if (d && d.getAttribute("data-en")) d.textContent = d.getAttribute("data-en");
             if (m && m.getAttribute("data-en")) m.textContent = m.getAttribute("data-en");
+            if (im && t && t.getAttribute("data-en")) im.setAttribute("alt", t.getAttribute("data-en"));
           }
         });
         var q5Img = document.getElementById("faqQ5Img");

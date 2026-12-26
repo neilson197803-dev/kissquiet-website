@@ -115,7 +115,7 @@
       if (hA) hA.textContent = d.heading; else hEl.textContent = d.heading;
     }
     var navNewsLabels = { zh: "新聞中心", en: "News", ja: "ニュース", de: "News", fr: "Actualités", es: "Noticias", it: "Notizie" };
-    document.querySelectorAll('[data-i18n="navNews"]').forEach(function (el) { el.textContent = navNewsLabels[l] || navNewsLabels.zh; });
+    document.querySelectorAll('[data-i18n="navNews"]').forEach(function (el) { el.textContent = navNewsLabels[code] || navNewsLabels.zh; });
     set("kqNewsAllLink", d.allLink);
     set("kqNewsFaqLink", d.faqLink);
     set("ftNewsLink", d.ftNews);

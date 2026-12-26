@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-NSRT6ZTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var kqc = JSON.parse(localStorage.getItem('kq_cookie_consent') || 'null');
+      if (kqc) {
+        gtag('consent', 'default', {
+          analytics_storage: kqc.analytics ? 'granted' : 'denied',
+          ad_storage: kqc.personalization ? 'granted' : 'denied',
+          ad_user_data: kqc.personalization ? 'granted' : 'denied',
+          ad_personalization: kqc.personalization ? 'granted' : 'denied'
+        });
+      }
+    } catch (_) {}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NSRT6ZTB');
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>各級距電源供應器推薦與選購指南 | Kiss Quiet 凱斯克</title>
@@ -595,7 +615,7 @@
   <footer class="guide-footer">
     © 2026 Kiss Quiet 凱斯克（美克斯國際企業有限公司 Maxux Technology Co., Ltd.）｜服務專線：+886-2-89701310 / 20 ｜ <a href="shop.html" style="color:#38bdf8;">官方線上商城</a> ｜ <a href="returns.html" style="color:#a1a1aa;">退換貨與保固政策</a>
   </footer>
-  <script src="js/psu-guide-i18n-ja-eu.js?v=1"></script>
+  <script src="js/psu-guide-i18n-ja-eu.js?v=2"></script>
   <script src="js/psu-guide-i18n.js?v=4"></script>
 </body>
 </html>
