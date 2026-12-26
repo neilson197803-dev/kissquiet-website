@@ -56,4 +56,16 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+# Meta AI (Llama / Meta Search)
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Microsoft Copilot & Bing
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 Sitemap: https://www.kissquiet.com.tw/sitemap.xml
