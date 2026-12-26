@@ -3,7 +3,7 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://www.kissquiet.com.tw";
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = "2026-12-27";
 const LANGS = ["en", "ja", "de", "fr", "es", "it"];
 
 const MULTI_LANG_PAGES = [
@@ -64,6 +64,15 @@ for (const p of STATIC_PAGES) {
 
 for (const id of prodIds) {
   urls.push(`  <url>\n    <loc>${xmlEscape(`${BASE}/kissquiet-product.html?id=${id}`)}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
+}
+
+// Include all static /products/*.html pages
+const prodHtmlDir = path.join(ROOT, "products");
+if (fs.existsSync(prodHtmlDir)) {
+  const prodHtmlFiles = fs.readdirSync(prodHtmlDir).filter((f) => f.endsWith(".html")).sort();
+  for (const f of prodHtmlFiles) {
+    urls.push(`  <url>\n    <loc>${xmlEscape(`${BASE}/products/${f}`)}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
+  }
 }
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;

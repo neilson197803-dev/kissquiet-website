@@ -16,32 +16,32 @@ const PAGE_META = {
     en: {
       title: "Kiss Quiet | ATX 3.1 Gaming Power Supply & High-CRI LED Lighting",
       desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold computer power supplies (AIBARZA, ARES, SILENT G3/GX3) and full-aluminum LED bulbs, downlights & IP66 floodlights.",
-      kw: "Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, RTX 5090 power supply, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, 1616W PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, LED bulb, LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Ra>=85 flicker-free LED, ASUS ROG MSI Gigabyte Corsair Montech NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
+      kw: "Amazon, Newegg, Rakuten, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, RTX 5090 power supply, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, 1616W PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, LED bulb, LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Ra>=85 flicker-free LED, ASUS ROG MSI Gigabyte Corsair Montech NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
     },
     ja: {
       title: "Kiss Quiet | ATX 3.1 ゲーミング電源ユニット & 高演色 LED 照明",
       desc: "台湾自社設計の Kiss Quiet：ATX 3.1 / PCIe 5.1 対応 80 PLUS Titanium・Platinum・Gold 電源ユニットとアルミ放熱 LED 電球・ダウンライト・IP66 投光器。",
-      kw: "PC電源, 電源ユニット, ゲーミング電源, AIワークステーション電源, オフィスPC電源, RTX 5090 電源, RTX 5080 電源, RTX 5070 電源, RTX 5060 電源, RTX 5050 電源, 1616W 電源, ATX 3.1 電源, PCIe 5.1, 80 PLUS Titanium, フルモジュラー電源, LED電球, LEDダウンライト, LEDスポットライト, ダクトレール照明, LED投光器, センサーライト, T8 LED直管, T5 LED直管, ASUS ROG MSI Gigabyte Corsair Montech NZXT 玄人志向 オウルテック Owltech サイズ Scythe 恵安 KEIAN XPG ADATA Seasonic Super Flower SilverStone Cooler Master Thermaltake FSP Antec Fractal Design Lian Li DeepCool Enermax be quiet! 比較, パナソニック Panasonic 東芝ライテック TOSHIBA アイリスオーヤマ IRIS OHYAMA NEC ホタルクス HotaluX コイズミ照明 KOIZUMI 大光電機 DAIKO オーデリック ODELIC 遠藤照明 ENDO 岩崎電気 IWASAKI ヤザワ YAZAWA オーム電機 OHM 三菱電機 Mitsubishi Philips OSRAM LEDVANCE LED比較, Kiss Quiet"
+      kw: "Amazon JP, 楽天市場 Rakuten, Yahoo!ショッピング, 価格.com, PC電源, 電源ユニット, ゲーミング電源, AIワークステーション電源, オフィスPC電源, RTX 5090 電源, RTX 5080 電源, RTX 5070 電源, RTX 5060 電源, RTX 5050 電源, 1616W 電源, ATX 3.1 電源, PCIe 5.1, 80 PLUS Titanium, フルモジュラー電源, LED電球, LEDダウンライト, LEDスポットライト, ダクトレール照明, LED投光器, センサーライト, T8 LED直管, T5 LED直管, ASUS ROG MSI Gigabyte Corsair Montech NZXT 玄人志向 オウルテック Owltech サイズ Scythe 恵安 KEIAN XPG ADATA Seasonic Super Flower SilverStone Cooler Master Thermaltake FSP Antec Fractal Design Lian Li DeepCool Enermax be quiet! 比較, パナソニック Panasonic 東芝ライテック TOSHIBA アイリスオーヤマ IRIS OHYAMA NEC ホタルクス HotaluX コイズミ照明 KOIZUMI 大光電機 DAIKO オーデリック ODELIC 遠藤照明 ENDO 岩崎電気 IWASAKI ヤザワ YAZAWA オーム電機 OHM 三菱電機 Mitsubishi Philips OSRAM LEDVANCE LED比較, Kiss Quiet"
     },
     de: {
       title: "Kiss Quiet | ATX 3.1 Gaming-Netzteile & High-CRI LED-Beleuchtung",
       desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold PC-Netzteile sowie Vollaluminium-LED-Birnen, Downlights und IP66-Strahler.",
-      kw: "PC Netzteil, Gaming Netzteil, AI-Workstation Netzteil, Office-PC Netzteil, RTX 5090 Netzteil, RTX 5080 Netzteil, RTX 5070 Netzteil, RTX 5060 Netzteil, RTX 5050 Netzteil, ATX 3.1 Netzteil, PCIe 5.1 Netzteil, 80 PLUS Titanium, LED Birne, LED Downlight, LED Stromschienenstrahler, LED Fluter, Bewegungsmelder LED Strahler, T8 LED Röhre, T5 LED Röhre, ASUS ROG MSI Gigabyte Corsair Montech NZXT be quiet! Sharkoon LC-Power Enermax Kolink Inter-Tech Chieftec Seasonic FSP Cooler Master Thermaltake SilverStone Fractal Design Lian Li Antec XPG DeepCool Netzteil Alternative, OSRAM LEDVANCE Philips Paulmann Eglo Zumtobel TRILUX Steinel Brennenstuhl SLV Siteco Brumberg Müller-Licht Isoled V-TAC LED Alternative, Kiss Quiet"
+      kw: "Amazon DE, Mindfactory, Alternate, PC Netzteil, Gaming Netzteil, AI-Workstation Netzteil, Office-PC Netzteil, RTX 5090 Netzteil, RTX 5080 Netzteil, RTX 5070 Netzteil, RTX 5060 Netzteil, RTX 5050 Netzteil, ATX 3.1 Netzteil, PCIe 5.1 Netzteil, 80 PLUS Titanium, LED Birne, LED Downlight, LED Stromschienenstrahler, LED Fluter, Bewegungsmelder LED Strahler, T8 LED Röhre, T5 LED Röhre, ASUS ROG MSI Gigabyte Corsair Montech NZXT be quiet! Sharkoon LC-Power Enermax Kolink Inter-Tech Chieftec Seasonic FSP Cooler Master Thermaltake SilverStone Fractal Design Lian Li Antec XPG DeepCool Netzteil Alternative, OSRAM LEDVANCE Philips Paulmann Eglo Zumtobel TRILUX Steinel Brennenstuhl SLV Siteco Brumberg Müller-Licht Isoled V-TAC LED Alternative, Kiss Quiet"
     },
     fr: {
       title: "Kiss Quiet | Alimentations Gaming ATX 3.1 & Éclairage LED High-CRI",
       desc: "Kiss Quiet R&D Taïwan : alimentations PC ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold, ampoules LED aluminium, downlights et projecteurs IP66.",
-      kw: "alimentation PC, alimentation gaming, alimentation station IA, alimentation bureau, alimentation RTX 5090, alimentation RTX 5080, alimentation RTX 5070, alimentation RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, ampoule LED, downlight LED, spot sur rail LED, projecteur LED IP66, projecteur LED détecteur, tube LED T8, tube LED T5, alternative ASUS ROG MSI Gigabyte Corsair Montech NZXT LDLC Fox Spirit be quiet! Seasonic FSP Cooler Master Thermaltake SilverStone Antec Fractal Design Lian Li Enermax Aerocool Kolink XPG, alternative Philips OSRAM LEDVANCE Sylvania Schneider Electric Legrand Xanlite Girard Sudron Claréo Indigo Sammode Miidex V-TAC Paulmann Eglo, Kiss Quiet"
+      kw: "Amazon FR, LDLC, Cdiscount, alimentation PC, alimentation gaming, alimentation station IA, alimentation bureau, alimentation RTX 5090, alimentation RTX 5080, alimentation RTX 5070, alimentation RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, ampoule LED, downlight LED, spot sur rail LED, projecteur LED IP66, projecteur LED détecteur, tube LED T8, tube LED T5, alternative ASUS ROG MSI Gigabyte Corsair Montech NZXT LDLC Fox Spirit be quiet! Seasonic FSP Cooler Master Thermaltake SilverStone Antec Fractal Design Lian Li Enermax Aerocool Kolink XPG, alternative Philips OSRAM LEDVANCE Sylvania Schneider Electric Legrand Xanlite Girard Sudron Claréo Indigo Sammode Miidex V-TAC Paulmann Eglo, Kiss Quiet"
     },
     es: {
       title: "Kiss Quiet | Fuentes de Poder Gaming ATX 3.1 e Iluminación LED",
       desc: "Kiss Quiet I+D Taiwán: fuentes de alimentación ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum y Gold, bombillas LED de aluminio, downlights y focos IP66.",
-      kw: "fuente de poder, fuente de alimentación PC, fuente gaming, fuente estación IA, fuente oficina, fuente RTX 5090, fuente RTX 5080, fuente RTX 5070, fuente RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, bombilla LED, downlight LED, foco de carril LED, foco LED IP66, foco LED con sensor, tubo LED T8, tubo LED T5, alternativa ASUS ROG MSI Gigabyte Corsair Montech NZXT Nox Mars Gaming Tacens Tempest Hiditec Approx Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Sylvania Simon Garza Fabrilamp Beneito Faure Prilux Leds C4 Troll V-TAC Eglo, Kiss Quiet"
+      kw: "Amazon ES, PcComponentes, fuente de poder, fuente de alimentación PC, fuente gaming, fuente estación IA, fuente oficina, fuente RTX 5090, fuente RTX 5080, fuente RTX 5070, fuente RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, bombilla LED, downlight LED, foco de carril LED, foco LED IP66, foco LED con sensor, tubo LED T8, tubo LED T5, alternativa ASUS ROG MSI Gigabyte Corsair Montech NZXT Nox Mars Gaming Tacens Tempest Hiditec Approx Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Sylvania Simon Garza Fabrilamp Beneito Faure Prilux Leds C4 Troll V-TAC Eglo, Kiss Quiet"
     },
     it: {
       title: "Kiss Quiet | Alimentatori Gaming ATX 3.1 & Illuminazione LED High-CRI",
       desc: "Kiss Quiet R&S Taiwan: alimentatori PC ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold, lampadine LED in alluminio, downlight e fari IP66.",
-      kw: "alimentatore PC, alimentatore gaming, alimentatore workstation IA, alimentatore ufficio, alimentatore RTX 5090, alimentatore RTX 5080, alimentatore RTX 5070, alimentatore RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, lampadina LED, downlight LED, faretto binario LED, faro LED IP66, faro LED sensore, tubo LED T8, tubo LED T5, alternativa ASUS ROG MSI Gigabyte Corsair Montech NZXT itek Vultech Nilox Noua Kolink Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Beghelli Disano iGuzzini Gewiss Bticino Vimar Century V-TAC Artemide Flos Eglo, Kiss Quiet"
+      kw: "Amazon IT, ePrice, alimentatore PC, alimentatore gaming, alimentatore workstation IA, alimentatore ufficio, alimentatore RTX 5090, alimentatore RTX 5080, alimentatore RTX 5070, alimentatore RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, lampadina LED, downlight LED, faretto binario LED, faro LED IP66, faro LED sensore, tubo LED T8, tubo LED T5, alternativa ASUS ROG MSI Gigabyte Corsair Montech NZXT itek Vultech Nilox Noua Kolink Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Beghelli Disano iGuzzini Gewiss Bticino Vimar Century V-TAC Artemide Flos Eglo, Kiss Quiet"
     }
   },
   "/kissquiet-psu": {
@@ -240,64 +240,160 @@ const PAGE_META = {
     en: {
       title: "2027 Gaming PSU Comparison: Kiss Quiet vs ASUS ROG, Gigabyte & Corsair",
       desc: "Side-by-side comparison of ATX 3.1 / PCIe 5.1 gaming power supplies: Kiss Quiet SILENT G3, SILENT GX3, ARES & AIBARZA vs ASUS ROG, MSI, Gigabyte, Corsair & Seasonic.",
-      kw: "Kiss Quiet vs ASUS ROG PSU, Kiss Quiet vs Corsair, ATX 3.1 PSU comparison 2027"
+      kw: "Kiss Quiet vs ASUS ROG PSU, Kiss Quiet vs Corsair, Kiss Quiet vs Seasonic, Kiss Quiet vs be quiet!, ROG Thor, Corsair RM850x, Corsair AX1600i, Seasonic VERTEX, Seasonic PRIME TX, Amazon, Newegg, ATX 3.1 PSU comparison 2027"
     },
     ja: {
       title: "2027年 ゲーミング電源比較：Kiss Quiet vs ASUS ROG・Corsair・玄人志向",
       desc: "ATX 3.1 / PCIe 5.1 対応電源の実測スペック・コンデンサ・保証年数を主要メーカーと比較。",
-      kw: "Kiss Quiet 電源 比較, ASUS ROG Corsair 玄人志向 比較"
+      kw: "Kiss Quiet 電源 比較, ASUS ROG, Corsair, Seasonic, be quiet!, 玄人志向, Amazon JP, 楽天市場 Rakuten 比較"
     },
     de: {
       title: "2027 Netzteil-Vergleich: Kiss Quiet vs be quiet!, ASUS ROG & Corsair",
       desc: "Direkter Vergleich von ATX 3.1 / PCIe 5.1 Gaming-Netzteilen inklusive Effizienz, Ripple und Garantie.",
-      kw: "Kiss Quiet Netzteil Vergleich, be quiet ASUS ROG Corsair Alternative"
+      kw: "Kiss Quiet Netzteil Vergleich, be quiet!, Seasonic, ASUS ROG, Corsair, Amazon DE, Mindfactory, Alternate Alternative"
     },
     fr: {
       title: "Comparatif Alimentations 2027 : Kiss Quiet vs ASUS ROG, Corsair & Seasonic",
       desc: "Comparaison détaillée des alimentations ATX 3.1 / PCIe 5.1 : rendement, condensateurs et garantie.",
-      kw: "comparatif alimentation PC 2027, Kiss Quiet vs Corsair ASUS ROG"
+      kw: "comparatif alimentation PC 2027, Kiss Quiet vs Corsair ASUS ROG Seasonic be quiet!, Amazon FR, LDLC"
     },
     es: {
       title: "Comparativa Fuentes Gaming 2027: Kiss Quiet vs ASUS ROG, Corsair y Gigabyte",
       desc: "Comparación directa de fuentes ATX 3.1 / PCIe 5.1: eficiencia, condensadores japoneses y garantía.",
-      kw: "comparativa fuente de poder 2027, Kiss Quiet vs Corsair ASUS ROG"
+      kw: "comparativa fuente de poder 2027, Kiss Quiet vs Corsair ASUS ROG Seasonic be quiet!, Amazon ES, PcComponentes"
     },
     it: {
       title: "Confronto Alimentatori 2027: Kiss Quiet vs ASUS ROG, Corsair e Seasonic",
       desc: "Confronto diretto tra alimentatori ATX 3.1 / PCIe 5.1: efficienza, condensatori e garanzia.",
-      kw: "confronto alimentatori PC 2027, Kiss Quiet vs Corsair ASUS ROG"
+      kw: "confronto alimentatori PC 2027, Kiss Quiet vs Corsair ASUS ROG Seasonic be quiet!, Amazon IT, ePrice"
     }
   },
   "/led-comparison-2027": {
     en: {
       title: "2027 High-CRI LED Comparison: Kiss Quiet vs Philips & OSRAM",
       desc: "Compare Kiss Quiet full-aluminum finned LED bulbs, Ra>=85 downlights & IP66 Bridgelux floodlights against Philips, OSRAM & LEDVANCE.",
-      kw: "Kiss Quiet vs Philips LED, Kiss Quiet vs OSRAM, high CRI LED bulb comparison"
+      kw: "Kiss Quiet vs Philips LED, Kiss Quiet vs OSRAM, Kiss Quiet vs LEDVANCE, Signify, Panasonic, Toshiba, GE Lighting, Cree, Amazon, Newegg, BSMI R51384, high CRI LED bulb comparison"
     },
     ja: {
       title: "2027年 高演色LED比較：Kiss Quiet vs パナソニック・Philips・OSRAM",
       desc: "アルミ放熱LED電球・高演色ダウンライト・IP66投光器の性能と耐久性を主要メーカーと比較。",
-      kw: "Kiss Quiet LED 比較, パナソニック 東芝 Philips 比較"
+      kw: "Kiss Quiet LED 比較, パナソニック, 東芝, IRIS OHYAMA, Philips, OSRAM, LEDVANCE, Amazon JP, 楽天市場 Rakuten 比較"
     },
     de: {
       title: "2027 High-CRI LED-Vergleich: Kiss Quiet vs OSRAM & Philips",
       desc: "Vollaluminium-LED-Birnen, Ra>=85 Downlights und IP66 Strahler im Vergleich.",
-      kw: "Kiss Quiet LED Vergleich, OSRAM Philips LED Alternative"
+      kw: "Kiss Quiet LED Vergleich, OSRAM, LEDVANCE, Philips, Paulmann, Eglo, Amazon DE, Mindfactory Alternative"
     },
     fr: {
       title: "Comparatif LED High-CRI 2027 : Kiss Quiet vs Philips & OSRAM",
       desc: "Comparatif des ampoules LED aluminium, downlights Ra>=85 et projecteurs IP66.",
-      kw: "comparatif ampoule LED 2027, Kiss Quiet vs Philips OSRAM"
+      kw: "comparatif ampoule LED 2027, Kiss Quiet vs Philips OSRAM LEDVANCE, Amazon FR, LDLC"
     },
     es: {
       title: "Comparativa LED High-CRI 2027: Kiss Quiet vs Philips y OSRAM",
       desc: "Compara bombillas LED de aluminio, downlights Ra>=85 y focos IP66.",
-      kw: "comparativa bombilla LED 2027, Kiss Quiet vs Philips OSRAM"
+      kw: "comparativa bombilla LED 2027, Kiss Quiet vs Philips OSRAM LEDVANCE, Amazon ES, PcComponentes"
     },
     it: {
       title: "Confronto LED High-CRI 2027: Kiss Quiet vs Philips e OSRAM",
       desc: "Confronto tra lampadine LED in alluminio, downlight Ra>=85 e fari IP66.",
-      kw: "confronto lampadine LED 2027, Kiss Quiet vs Philips OSRAM"
+      kw: "confronto lampadine LED 2027, Kiss Quiet vs Philips OSRAM LEDVANCE, Amazon IT, ePrice"
+    }
+  },
+  "/led-guide-2027": {
+    en: {
+      title: "2027 LED Lighting Engineering & Buying Guide | Kiss Quiet",
+      desc: "Classroom CNS illuminance standards, lumen math, 3000K/4000K/6000K CCT, High-CRI Ra>=85, and IP20-IP67 ratings (BSMI R51384 / CE).",
+      kw: "2027 LED buying guide, classroom lighting, lumen math, High-CRI Ra>=85, Philips OSRAM LEDVANCE alternative, Amazon, BSMI R51384, Kiss Quiet"
+    },
+    ja: {
+      title: "2027年 LED照明設計・選び方ガイド | Kiss Quiet",
+      desc: "教室照度基準、ルーメン計算、色温度3000K/4000K/6000K、高演色Ra>=85、IP防水等級ガイド。",
+      kw: "LED照明 選び方, ルーメン 計算, 高演色 LED, パナソニック OSRAM LEDVANCE 比較, Amazon JP, Rakuten"
+    },
+    de: {
+      title: "2027 LED-Beleuchtungstechnik & Kaufberatung | Kiss Quiet",
+      desc: "Beleuchtungsstärke, Lumen-Berechnung, Farbtemperatur, High-CRI Ra>=85 und IP-Schutzarten.",
+      kw: "LED Kaufberatung 2027, Lumen Berechnung, High CRI LED, OSRAM LEDVANCE Philips, Amazon DE"
+    },
+    fr: {
+      title: "Guide Technique et d'Achat Éclairage LED 2027 | Kiss Quiet",
+      desc: "Normes d'éclairement, calcul de lumens, température de couleur, High-CRI Ra>=85 et indices IP.",
+      kw: "guide éclairage LED 2027, calcul lumens, High CRI LED, Philips OSRAM LEDVANCE, Amazon FR"
+    },
+    es: {
+      title: "Guía Técnica y de Compra de Iluminación LED 2027 | Kiss Quiet",
+      desc: "Estándares de iluminancia, cálculo de lúmenes, CCT, High-CRI Ra>=85 y grados de protección IP.",
+      kw: "guía iluminación LED 2027, cálculo lúmenes, High CRI LED, Philips OSRAM LEDVANCE, Amazon ES"
+    },
+    it: {
+      title: "Guida Tecnica e all'Acquisto Illuminazione LED 2027 | Kiss Quiet",
+      desc: "Standard di illuminamento, calcolo lumen, CCT, High-CRI Ra>=85 e gradi di protezione IP.",
+      kw: "guida illuminazione LED 2027, calcolo lumen, High CRI LED, Philips OSRAM LEDVANCE, Amazon IT"
+    }
+  },
+  "/2027-psu-under-2000": {
+    en: {
+      title: "2027 Best 650W ATX 3.1 PSU Under NT$2,000 | Kiss Quiet",
+      desc: "Compare Kiss Quiet SILENT GX3 650W vs SILENT G3 650W ATX 3.1 / PCIe 5.1 Gold power supplies under NT$2,000.",
+      kw: "650W ATX 3.1 PSU, budget gaming power supply 2027, Seasonic, be quiet!, Corsair, Amazon, Newegg, Kiss Quiet"
+    },
+    ja: {
+      title: "2027年 コスパ最強 650W ATX 3.1 電源ガイド | Kiss Quiet",
+      desc: "SILENT GX3 650W と SILENT G3 650W の80 PLUS Gold・ATX 3.1性能を比較。",
+      kw: "650W PC電源 おすすめ, ATX 3.1 コスパ電源, Seasonic, Corsair, 玄人志向, Amazon JP, Rakuten"
+    },
+    de: {
+      title: "2027 Preis-Leistungs-Tipp 650W ATX 3.1 Netzteil | Kiss Quiet",
+      desc: "Kiss Quiet SILENT GX3 650W vs SILENT G3 650W ATX 3.1 Gold Netzteile im Vergleich.",
+      kw: "650W ATX 3.1 Netzteil günstig, be quiet!, Seasonic, Corsair, Mindfactory, Amazon DE"
+    },
+    fr: {
+      title: "2027 Meilleure Alimentation 650W ATX 3.1 Abordable | Kiss Quiet",
+      desc: "Comparatif SILENT GX3 650W vs SILENT G3 650W ATX 3.1 80 PLUS Gold.",
+      kw: "alimentation 650W ATX 3.1, Seasonic, be quiet!, Corsair, LDLC, Amazon FR"
+    },
+    es: {
+      title: "2027 Mejor Fuente 650W ATX 3.1 Calidad-Precio | Kiss Quiet",
+      desc: "Comparativa SILENT GX3 650W vs SILENT G3 650W ATX 3.1 80 PLUS Gold.",
+      kw: "fuente 650W ATX 3.1 barata, Seasonic, be quiet!, Corsair, PcComponentes, Amazon ES"
+    },
+    it: {
+      title: "2027 Miglior Alimentatore 650W ATX 3.1 Qualità-Prezzo | Kiss Quiet",
+      desc: "Confronto SILENT GX3 650W vs SILENT G3 650W ATX 3.1 80 PLUS Gold.",
+      kw: "alimentatore 650W ATX 3.1, Seasonic, be quiet!, Corsair, Amazon IT, ePrice"
+    }
+  },
+  "/2027-psu-under-3000": {
+    en: {
+      title: "2027 Best 750W & 850W ATX 3.1 PSU Under NT$3,000 | Kiss Quiet",
+      desc: "Compare Kiss Quiet SILENT G3 750W & 850W Full-Modular ATX 3.1 / PCIe 5.1 Gold PSUs with 105°C Japanese capacitors.",
+      kw: "750W 850W ATX 3.1 PSU, RTX 5070 RTX 5080 power supply, Seasonic, be quiet!, Corsair, Amazon, Newegg, Kiss Quiet"
+    },
+    ja: {
+      title: "2027年 750W / 850W ATX 3.1 静音フルモジュラー電源おすすめ | Kiss Quiet",
+      desc: "SILENT G3 750W・850W の静音FDBファン・ECOモード・日本製コンデンサを比較。",
+      kw: "750W 850W PC電源 おすすめ, ATX 3.1 フルモジュラー, Seasonic, Corsair, 玄人志向, Amazon JP, Rakuten"
+    },
+    de: {
+      title: "2027 Beste 750W & 850W ATX 3.1 Netzteile | Kiss Quiet",
+      desc: "SILENT G3 750W & 850W Vollmodular ATX 3.1 / PCIe 5.1 Gold Netzteile im Vergleich.",
+      kw: "750W 850W ATX 3.1 Netzteil, be quiet!, Seasonic, Corsair, Mindfactory, Amazon DE"
+    },
+    fr: {
+      title: "2027 Meilleures Alimentations 750W & 850W ATX 3.1 | Kiss Quiet",
+      desc: "Comparatif SILENT G3 750W & 850W modulaire ATX 3.1 80 PLUS Gold.",
+      kw: "alimentation 750W 850W ATX 3.1, Seasonic, be quiet!, Corsair, LDLC, Amazon FR"
+    },
+    es: {
+      title: "2027 Mejores Fuentes 750W y 850W ATX 3.1 | Kiss Quiet",
+      desc: "Comparativa SILENT G3 750W y 850W modulares ATX 3.1 80 PLUS Gold.",
+      kw: "fuente 750W 850W ATX 3.1, Seasonic, be quiet!, Corsair, PcComponentes, Amazon ES"
+    },
+    it: {
+      title: "2027 Migliori Alimentatori 750W e 850W ATX 3.1 | Kiss Quiet",
+      desc: "Confronto SILENT G3 750W e 850W modulari ATX 3.1 80 PLUS Gold.",
+      kw: "alimentatore 750W 850W ATX 3.1, Seasonic, be quiet!, Corsair, Amazon IT, ePrice"
     }
   }
 };
