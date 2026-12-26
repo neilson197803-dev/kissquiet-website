@@ -16,7 +16,7 @@ const PAGE_META = {
     en: {
       title: "Kiss Quiet | ATX 3.1 Gaming Power Supply & High-CRI LED Lighting",
       desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold computer power supplies (AIBARZA, ARES, SILENT G3/GX3) and full-aluminum LED bulbs, downlights & IP66 floodlights.",
-      kw: "Amazon, Newegg, Rakuten, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, RTX 5090 power supply, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, 1616W PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, LED bulb, LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Ra>=85 flicker-free LED, ASUS ROG MSI Gigabyte Corsair Montech NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
+      kw: "Amazon, Newegg, Rakuten, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, Krone, aibo, Sinya, PXBox, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, RTX 5090 power supply, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, 1616W PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, LED bulb, LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Ra>=85 flicker-free LED, ASUS ROG MSI Gigabyte Corsair Montech NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
     },
     ja: {
       title: "Kiss Quiet | ATX 3.1 ゲーミング電源ユニット & 高演色 LED 照明",
@@ -112,7 +112,7 @@ const PAGE_META = {
     en: {
       title: "Official Online Store | Kiss Quiet Power Supplies & LED Lighting",
       desc: "Shop Kiss Quiet ATX 3.1 power supplies and high-CRI LED lighting direct from Taiwan R&D. Also available on Shopee, PChome 24h, momo, Coupang, ETMall, Ruten, Yahoo & CoolPC.",
-      kw: "Kiss Quiet store, buy Kiss Quiet PSU, buy Kiss Quiet LED, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC"
+      kw: "Kiss Quiet store, buy Kiss Quiet PSU, buy Kiss Quiet LED, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, Krone, aibo, Sinya, PXBox"
     },
     ja: {
       title: "Kiss Quiet 公式オンラインストア | ATX 3.1 電源 & LED 照明",
@@ -144,7 +144,7 @@ const PAGE_META = {
     en: {
       title: "Where to Buy & Global Sales Locations | Kiss Quiet",
       desc: "Authorized Kiss Quiet channels: Official Store, Shopee Taiwan, PChome 24h, momo, Coupang, ETMall, Ruten, Yahoo Shopping, CoolPC & global B2B/OEM distribution.",
-      kw: "where to buy Kiss Quiet, Kiss Quiet Taiwan Shopee PChome momo Coupang ETMall Ruten CoolPC, global PSU distributor"
+      kw: "where to buy Kiss Quiet, Kiss Quiet Taiwan Shopee PChome momo Coupang ETMall Ruten CoolPC Krone aibo Sinya PXBox, global PSU distributor"
     },
     ja: {
       title: "販売拠点・正規取扱チャネル | Kiss Quiet",
