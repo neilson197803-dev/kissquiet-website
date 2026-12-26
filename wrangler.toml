@@ -1,0 +1,8 @@
+name = "kissquiet"
+pages_build_output_dir = "."
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "kissquiet_erp_db"
+database_name = "kissquiet-erp-db"
+database_id = "5de7dc0d-3f92-4137-a068-53257f96f96e"

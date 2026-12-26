@@ -1459,60 +1459,146 @@ document.addEventListener("DOMContentLoaded", () => {
   promoDots.forEach((d) => d.addEventListener("click", () => showPromo(Number(d.getAttribute("data-promo-idx")))));
   if (promoSlides.length > 1) setInterval(() => showPromo(promoIdx + 1), 5500);
 
+  const coPayEl = document.getElementById("coPayMethod");
+  const bankInfoBox = document.getElementById("bankTransferInfoBox");
+  const syncBankInfo = () => {
+    if (bankInfoBox && coPayEl) bankInfoBox.style.display = coPayEl.value === "BankTransfer" ? "block" : "none";
+  };
+  coPayEl?.addEventListener("change", syncBankInfo);
+  syncBankInfo();
+
+  let isSubmittingOrder = false;
   document.getElementById("checkoutForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const { total } = getCartTotals();
-    const orderNo = "KQ" + Date.now().toString().slice(-10);
+    if (isSubmittingOrder) return;
+    if (!cart.length) { alert("購物車內沒有商品。"); return; }
+
     const name = document.getElementById("coName").value.trim();
     const phone = document.getElementById("coPhone").value.trim();
     const email = document.getElementById("coEmail").value.trim();
     const ship = document.getElementById("coShipMethod").value;
     const pay = document.getElementById("coPayMethod").value;
     const addr = document.getElementById("coAddress").value.trim();
-    const itemNames = cart.map((i) => `${i.name}(${i.variant})x${i.qty}`).join("#");
-
+    const invoiceType = document.getElementById("coInvoice")?.value || "personal";
+    const taxId = (document.getElementById("coTaxId")?.value || "").trim();
     const confirmBox = document.getElementById("orderConfirmBox");
-    const isLocalStatic = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    const submitBtn = e.target.querySelector("button[type='submit']");
 
-    if (!isLocalStatic && pay !== "COD") {
-      // On live PHP host (e.g. Yuan-Jhen cPanel), submit signed form to api/newebpay-checkout.php
-      const form = document.createElement("form");
-      form.method = "POST";
-      form.action = "api/newebpay-checkout.php";
-      const fields = { order_no: orderNo, total_amount: total, item_name: itemNames, choose_payment: pay, customer_name: name, customer_phone: phone, customer_email: email, shipping_address: addr };
-      Object.entries(fields).forEach(([k, v]) => {
-        const inp = document.createElement("input");
-        inp.type = "hidden"; inp.name = k; inp.value = v;
-        form.appendChild(inp);
-      });
-      document.body.appendChild(form);
-      form.submit();
+    // Client-side validation
+    const cleanPhone = phone.replace(/[\s-]/g, "");
+    if (!/^09\d{8}$/.test(cleanPhone) && !/^0[2-8]\d{7,8}$/.test(cleanPhone)) {
+      alert("請輸入有效的台灣手機號碼（09xx-xxx-xxx）或市話。");
+      return;
+    }
+    if (invoiceType === "company" && !/^\d{8}$/.test(taxId)) {
+      alert("選擇三聯式公司發票時，請輸入 8 碼公司統一編號。");
       return;
     }
 
-    // Local preview / COD sandbox confirmation
+    const shipLabel = {
+      hct: "新竹物流宅配到府",
+      kerry: "嘉里大榮貨運宅配",
+      "711": "7-ELEVEN 超商取貨 / 取貨付款",
+      fami: "全家超商取貨 / 取貨付款",
+      okmart: "OK Mart 超商取貨 / 取貨付款",
+      hilife: "萊爾富超商取貨 / 取貨付款",
+    }[ship] || ship;
+
     const payLabel = {
-      Credit: "藍新金流 NewebPay 線上信用卡",
-      LINEPay: "藍新金流 LINE Pay 電子支付",
-      PayPal: "PayPal 國際跨境刷卡",
-      WeChatPay: "WeChat Pay 微信支付",
-      ATM: "藍新金流 ATM 虛擬帳號",
-      CVS: "藍新金流 超商代碼",
-      COD: "貨到付款 / 銀行匯款"
+      Credit: "線上信用卡（VISA / MasterCard / JCB）",
+      LINEPay: "LINE Pay 電子支付",
+      CVSCOM: "超商取貨付款",
+      ATM: "ATM 虛擬帳號轉帳",
+      CVS: "超商代碼繳費",
+      BankTransfer: "銀行匯款（確認入帳後出貨）",
+      COD: "宅配貨到付款",
     }[pay] || pay;
-    confirmBox.innerHTML = `
-      <strong>✓ 訂單已成立！（${isLocalStatic ? "本機測試預覽模式" : "貨到付款訂單"}）</strong><br />
-      訂單編號：<code>${orderNo}</code><br />
-      收件人：${name}（${phone}）｜ ${email}<br />
-      配送方式：${ship} ｜ 地址／門市：${addr}<br />
-      付款方式：${payLabel}<br />
-      訂購品項：${cart.map((i) => `${i.name} [${i.variant}] × ${i.qty}`).join("、")}<br />
-      <strong>應付總額：${fmtNT(total)}</strong><br />
-      <span style="font-size:0.8rem;color:#93c5fd;">提示：部署至正式 PHP + HTTPS 主機後，選擇線上付款將自動跳轉至藍新金流 NewebPay 安全付款頁。</span>
-    `;
-    confirmBox.classList.add("show");
-    cart = [];
-    saveCart();
-    renderCart();
+
+    const isLocalStatic = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    isSubmittingOrder = true;
+    const origBtnText = submitBtn ? submitBtn.textContent : "";
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "安全建立訂單中..."; }
+
+    try {
+      if (!isLocalStatic) {
+        const res = await fetch("/api/orders/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer_name: name,
+            customer_phone: phone,
+            customer_email: email,
+            shipping_method: ship,
+            payment_method: pay,
+            shipping_address: addr,
+            invoice_type: invoiceType,
+            tax_id: taxId,
+            items: cart.map((i) => ({ id: i.id, variant: i.variant, qty: i.qty })),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "訂單建立失敗，請檢查欄位後再試。");
+        }
+
+        // If payment gateway secrets are active on Cloudflare, redirect seamlessly
+        if (data.gateway && data.gateway.action_url && data.gateway.fields) {
+          const form = document.createElement("form");
+          form.method = "POST";
+          form.action = data.gateway.action_url;
+          Object.entries(data.gateway.fields).forEach(([k, v]) => {
+            const inp = document.createElement("input");
+            inp.type = "hidden"; inp.name = k; inp.value = v;
+            form.appendChild(inp);
+          });
+          document.body.appendChild(form);
+          form.submit();
+          return;
+        }
+
+        const ord = data.order;
+        const bankBlock = pay === "BankTransfer"
+          ? `<div style="margin-top:8px;padding:10px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);">🏦 <strong>匯款帳戶</strong>：玉山銀行 (808) <code>1045-940-013396</code>｜戶名：美克斯國際企業有限公司<br />匯款後請加官方 LINE <code>maxux550</code> 告知單號與帳號後五碼。</div>`
+          : "";
+        confirmBox.innerHTML = `
+          <strong>✓ 訂單已成功建立並存入雲端訂單系統！</strong><br />
+          訂單編號：<code>${ord.order_no}</code><br />
+          收件人：${ord.customer_name}（${ord.customer_phone}）｜ ${ord.customer_email}<br />
+          配送方式：${shipLabel} ｜ 地址／門市：${ord.shipping_address}<br />
+          付款方式：${payLabel}<br />
+          訂購品項：${ord.items.map((i) => `${i.product_name} [${i.variant_label}] × ${i.quantity}`).join("、")}<br />
+          商品小計：${fmtNT(ord.subtotal)} ＋ 運費：${fmtNT(ord.shipping_fee)} ＝ <strong>應付總額：${fmtNT(ord.total_amount)}</strong><br />
+          ${bankBlock}
+          <span style="font-size:0.82rem;color:#93c5fd;">${data.notice || "我們將儘速為您安排出貨。"}</span>
+        `;
+        confirmBox.classList.add("show");
+        cart = [];
+        saveCart();
+        renderCart();
+        return;
+      }
+
+      // Local localhost preview fallback
+      const { total } = getCartTotals();
+      const orderNo = "KQ" + Date.now().toString().slice(-10);
+      confirmBox.innerHTML = `
+        <strong>✓ 訂單已成立！（本機預覽模式）</strong><br />
+        訂單編號：<code>${orderNo}</code><br />
+        收件人：${name}（${phone}）｜ ${email}<br />
+        配送方式：${shipLabel} ｜ 地址／門市：${addr}<br />
+        付款方式：${payLabel}<br />
+        訂購品項：${cart.map((i) => `${i.name} [${i.variant}] × ${i.qty}`).join("、")}<br />
+        <strong>應付總額：${fmtNT(total)}</strong>
+      `;
+      confirmBox.classList.add("show");
+      cart = [];
+      saveCart();
+      renderCart();
+    } catch (err) {
+      alert(err.message || "網路連線異常，請稍後再試（您的購物車商品已完整保留）。");
+    } finally {
+      isSubmittingOrder = false;
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origBtnText; }
+    }
   });
 });
