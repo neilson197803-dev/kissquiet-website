@@ -80,32 +80,32 @@ const PAGE_META = {
     en: {
       title: "LED Bulb, LED Downlight & IP66 Floodlight Lineup | Kiss Quiet",
       desc: "Full-aluminum finned COOLTECH LED bulbs, high-CRI recessed LED downlights, T8/T5 tubes & Bridgelux IP66 floodlights — durable alternative to Philips & OSRAM.",
-      kw: "Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, LED bulb, LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, high CRI Ra>=85 flicker-free LED bulb, Kiss Quiet, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
+      kw: "Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, LED bulb, LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Bridgelux, BSMI R51384, Flicker-Free, high CRI Ra>=85 LED bulb, Kiss Quiet, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
     },
     ja: {
       title: "LED電球・ダウンライト・IP66投光器ラインナップ | Kiss Quiet",
       desc: "アルミ放熱LED電球、高演色Ra≥85ダウンライト、T8/T5直管、Bridgelux IP66防水投光器。",
-      kw: "LED電球, LEDダウンライト, LEDスポットライト, ダクトレール照明, LED投光器, センサーライト, T8 LED直管, T5 LED直管, 高演色 LED, パナソニック Panasonic, 東芝ライテック TOSHIBA, アイリスオーヤマ IRIS OHYAMA, NEC ホタルクス HotaluX, コイズミ照明 KOIZUMI, 大光電機 DAIKO, オーデリック ODELIC, 遠藤照明 ENDO, 岩崎電気 IWASAKI, ヤザワ YAZAWA, オーム電機 OHM, 三菱電機 Mitsubishi, Philips, OSRAM, LEDVANCE 比較, Kiss Quiet"
+      kw: "LED電球, LEDダウンライト, LEDスポットライト, ダクトレール照明, LED投光器, IP66, Bridgelux, BSMI R51384, フリッカーフリー, センサーライト, T8 LED直管, T5 LED直管, 高演色 Ra>=85 LED, パナソニック Panasonic, 東芝ライテック TOSHIBA, アイリスオーヤマ IRIS OHYAMA, NEC ホタルクス HotaluX, コイズミ照明 KOIZUMI, 大光電機 DAIKO, オーデリック ODELIC, 遠藤照明 ENDO, 岩崎電気 IWASAKI, ヤザワ YAZAWA, オーム電機 OHM, 三菱電機 Mitsubishi, Philips, OSRAM, LEDVANCE 比較, Kiss Quiet"
     },
     de: {
       title: "LED-Birnen, Downlights & IP66 Strahler | Kiss Quiet",
       desc: "Vollaluminium-LED-Birnen, High-CRI Einbau-Downlights, T8/T5 Röhren und Bridgelux IP66 LED-Strahler.",
-      kw: "LED Birne, LED Downlight, LED Stromschienenstrahler, LED Fluter, Bewegungsmelder LED Strahler, T8 LED Röhre, T5 LED Röhre, High CRI LED, OSRAM, LEDVANCE, Philips, Paulmann, Eglo, Zumtobel, TRILUX, Steinel, Brennenstuhl, SLV, Siteco, Brumberg, Müller-Licht, Isoled, V-TAC Alternative, Kiss Quiet"
+      kw: "LED Birne, LED Downlight, LED Stromschienenstrahler, LED Fluter, IP66, Bridgelux, BSMI R51384, Flimmerfrei, Bewegungsmelder LED Strahler, T8 LED Röhre, T5 LED Röhre, High CRI Ra>=85 LED, OSRAM, LEDVANCE, Philips, Paulmann, Eglo, Zumtobel, TRILUX, Steinel, Brennenstuhl, SLV, Siteco, Brumberg, Müller-Licht, Isoled, V-TAC Alternative, Kiss Quiet"
     },
     fr: {
       title: "Ampoules LED, Downlights & Projecteurs IP66 | Kiss Quiet",
       desc: "Ampoules LED à ailettes aluminium, downlights High-CRI, tubes T8/T5 et projecteurs IP66 Bridgelux.",
-      kw: "ampoule LED, downlight LED, spot sur rail LED, projecteur LED IP66, projecteur LED détecteur, tube LED T8, tube LED T5, éclairage LED pro, Philips, OSRAM, LEDVANCE, Sylvania, Schneider Electric, Legrand, Xanlite, Girard Sudron, Claréo, Indigo, Sammode, Miidex, V-TAC, Paulmann, Eglo alternative, Kiss Quiet"
+      kw: "ampoule LED, downlight LED, spot sur rail LED, projecteur LED IP66, Bridgelux, BSMI R51384, Sans Scintillement, Ra>=85, projecteur LED détecteur, tube LED T8, tube LED T5, éclairage LED pro, Philips, OSRAM, LEDVANCE, Sylvania, Schneider Electric, Legrand, Xanlite, Girard Sudron, Claréo, Indigo, Sammode, Miidex, V-TAC, Paulmann, Eglo alternative, Kiss Quiet"
     },
     es: {
       title: "Bombillas LED, Downlights y Focos IP66 | Kiss Quiet",
       desc: "Bombillas LED de aluminio, downlights High-CRI, tubos T8/T5 y proyectores IP66 Bridgelux.",
-      kw: "bombilla LED, downlight LED, foco de carril LED, foco LED IP66, foco LED con sensor, tubo LED T8, tubo LED T5, iluminación LED, Philips, OSRAM, LEDVANCE, Sylvania, Simon, Garza, Fabrilamp, Beneito Faure, Prilux, Leds C4, Troll, V-TAC, Eglo alternativa, Kiss Quiet"
+      kw: "bombilla LED, downlight LED, foco de carril LED, foco LED IP66, Bridgelux, BSMI R51384, Sin Parpadeo, Ra>=85, foco LED con sensor, tubo LED T8, tubo LED T5, iluminación LED, Philips, OSRAM, LEDVANCE, Sylvania, Simon, Garza, Fabrilamp, Beneito Faure, Prilux, Leds C4, Troll, V-TAC, Eglo alternativa, Kiss Quiet"
     },
     it: {
       title: "Lampadine LED, Downlight & Fari IP66 | Kiss Quiet",
       desc: "Lampadine LED in alluminio, downlight High-CRI, tubi T8/T5 e proiettori IP66 Bridgelux.",
-      kw: "lampadina LED, downlight LED, faretto binario LED, faro LED IP66, faro LED sensore, tubo LED T8, tubo LED T5, illuminazione LED, Philips, OSRAM, LEDVANCE, Beghelli, Disano, iGuzzini, Gewiss, Bticino, Vimar, Century, V-TAC, Artemide, Flos, Eglo alternativa, Kiss Quiet"
+      kw: "lampadina LED, downlight LED, faretto binario LED, faro LED IP66, Bridgelux, BSMI R51384, Senza Sfarfallio, Ra>=85, faro LED sensore, tubo LED T8, tubo LED T5, illuminazione LED, Philips, OSRAM, LEDVANCE, Beghelli, Disano, iGuzzini, Gewiss, Bticino, Vimar, Century, V-TAC, Artemide, Flos, Eglo alternativa, Kiss Quiet"
     }
   },
   "/shop": {
@@ -272,64 +272,64 @@ const PAGE_META = {
     en: {
       title: "2027 High-CRI LED Comparison: Kiss Quiet vs Philips & OSRAM",
       desc: "Compare Kiss Quiet full-aluminum finned LED bulbs, Ra>=85 downlights & IP66 Bridgelux floodlights against Philips, OSRAM & LEDVANCE.",
-      kw: "Kiss Quiet vs Philips LED, Kiss Quiet vs OSRAM, Kiss Quiet vs LEDVANCE, Signify, Panasonic, Toshiba, GE Lighting, Cree, Amazon, Newegg, BSMI R51384, high CRI LED bulb comparison"
+      kw: "Kiss Quiet vs Philips LED, Kiss Quiet vs OSRAM, Kiss Quiet vs LEDVANCE, Signify, Panasonic, Toshiba, GE Lighting, Cree, Amazon, Newegg, IP66, Bridgelux, BSMI R51384, Flicker-Free, Ra>=85, high CRI LED bulb comparison"
     },
     ja: {
       title: "2027年 高演色LED比較：Kiss Quiet vs パナソニック・Philips・OSRAM",
       desc: "アルミ放熱LED電球・高演色ダウンライト・IP66投光器の性能と耐久性を主要メーカーと比較。",
-      kw: "Kiss Quiet LED 比較, パナソニック, 東芝, IRIS OHYAMA, Philips, OSRAM, LEDVANCE, Amazon JP, 楽天市場 Rakuten 比較"
+      kw: "Kiss Quiet LED 比較, パナソニック, 東芝, IRIS OHYAMA, Philips, OSRAM, LEDVANCE, IP66, Bridgelux, BSMI R51384, フリッカーフリー, Ra>=85, Amazon JP, 楽天市場 Rakuten 比較"
     },
     de: {
       title: "2027 High-CRI LED-Vergleich: Kiss Quiet vs OSRAM & Philips",
       desc: "Vollaluminium-LED-Birnen, Ra>=85 Downlights und IP66 Strahler im Vergleich.",
-      kw: "Kiss Quiet LED Vergleich, OSRAM, LEDVANCE, Philips, Paulmann, Eglo, Amazon DE, Mindfactory Alternative"
+      kw: "Kiss Quiet LED Vergleich, OSRAM, LEDVANCE, Philips, Paulmann, Eglo, IP66, Bridgelux, BSMI R51384, Flimmerfrei, Ra>=85, Amazon DE, Mindfactory Alternative"
     },
     fr: {
       title: "Comparatif LED High-CRI 2027 : Kiss Quiet vs Philips & OSRAM",
       desc: "Comparatif des ampoules LED aluminium, downlights Ra>=85 et projecteurs IP66.",
-      kw: "comparatif ampoule LED 2027, Kiss Quiet vs Philips OSRAM LEDVANCE, Amazon FR, LDLC"
+      kw: "comparatif ampoule LED 2027, Kiss Quiet vs Philips OSRAM LEDVANCE, IP66, Bridgelux, BSMI R51384, Sans Scintillement, Ra>=85, Amazon FR, LDLC"
     },
     es: {
       title: "Comparativa LED High-CRI 2027: Kiss Quiet vs Philips y OSRAM",
       desc: "Compara bombillas LED de aluminio, downlights Ra>=85 y focos IP66.",
-      kw: "comparativa bombilla LED 2027, Kiss Quiet vs Philips OSRAM LEDVANCE, Amazon ES, PcComponentes"
+      kw: "comparativa bombilla LED 2027, Kiss Quiet vs Philips OSRAM LEDVANCE, IP66, Bridgelux, BSMI R51384, Sin Parpadeo, Ra>=85, Amazon ES, PcComponentes"
     },
     it: {
       title: "Confronto LED High-CRI 2027: Kiss Quiet vs Philips e OSRAM",
       desc: "Confronto tra lampadine LED in alluminio, downlight Ra>=85 e fari IP66.",
-      kw: "confronto lampadine LED 2027, Kiss Quiet vs Philips OSRAM LEDVANCE, Amazon IT, ePrice"
+      kw: "confronto lampadine LED 2027, Kiss Quiet vs Philips OSRAM LEDVANCE, IP66, Bridgelux, BSMI R51384, Senza Sfarfallio, Ra>=85, Amazon IT, ePrice"
     }
   },
   "/led-guide-2027": {
     en: {
       title: "2027 LED Lighting Engineering & Buying Guide | Kiss Quiet",
       desc: "Classroom CNS illuminance standards, lumen math, 3000K/4000K/6000K CCT, High-CRI Ra>=85, and IP20-IP67 ratings (BSMI R51384 / CE).",
-      kw: "2027 LED buying guide, classroom lighting, lumen math, High-CRI Ra>=85, Philips OSRAM LEDVANCE alternative, Amazon, BSMI R51384, Kiss Quiet"
+      kw: "2027 LED buying guide, classroom lighting, lumen math, High-CRI Ra>=85, IP66, Bridgelux, Flicker-Free, BSMI R51384, Philips OSRAM LEDVANCE alternative, Amazon, Kiss Quiet"
     },
     ja: {
       title: "2027年 LED照明設計・選び方ガイド | Kiss Quiet",
       desc: "教室照度基準、ルーメン計算、色温度3000K/4000K/6000K、高演色Ra>=85、IP防水等級ガイド。",
-      kw: "LED照明 選び方, ルーメン 計算, 高演色 LED, パナソニック OSRAM LEDVANCE 比較, Amazon JP, Rakuten"
+      kw: "LED照明 選び方, ルーメン 計算, 高演色 Ra>=85 LED, IP66, Bridgelux, BSMI R51384, フリッカーフリー, パナソニック OSRAM LEDVANCE 比較, Amazon JP, Rakuten"
     },
     de: {
       title: "2027 LED-Beleuchtungstechnik & Kaufberatung | Kiss Quiet",
       desc: "Beleuchtungsstärke, Lumen-Berechnung, Farbtemperatur, High-CRI Ra>=85 und IP-Schutzarten.",
-      kw: "LED Kaufberatung 2027, Lumen Berechnung, High CRI LED, OSRAM LEDVANCE Philips, Amazon DE"
+      kw: "LED Kaufberatung 2027, Lumen Berechnung, High CRI Ra>=85 LED, IP66, Bridgelux, BSMI R51384, Flimmerfrei, OSRAM LEDVANCE Philips, Amazon DE"
     },
     fr: {
       title: "Guide Technique et d'Achat Éclairage LED 2027 | Kiss Quiet",
       desc: "Normes d'éclairement, calcul de lumens, température de couleur, High-CRI Ra>=85 et indices IP.",
-      kw: "guide éclairage LED 2027, calcul lumens, High CRI LED, Philips OSRAM LEDVANCE, Amazon FR"
+      kw: "guide éclairage LED 2027, calcul lumens, High CRI Ra>=85 LED, IP66, Bridgelux, BSMI R51384, Sans Scintillement, Philips OSRAM LEDVANCE, Amazon FR"
     },
     es: {
       title: "Guía Técnica y de Compra de Iluminación LED 2027 | Kiss Quiet",
       desc: "Estándares de iluminancia, cálculo de lúmenes, CCT, High-CRI Ra>=85 y grados de protección IP.",
-      kw: "guía iluminación LED 2027, cálculo lúmenes, High CRI LED, Philips OSRAM LEDVANCE, Amazon ES"
+      kw: "guía iluminación LED 2027, cálculo lúmenes, High CRI Ra>=85 LED, IP66, Bridgelux, BSMI R51384, Sin Parpadeo, Philips OSRAM LEDVANCE, Amazon ES"
     },
     it: {
       title: "Guida Tecnica e all'Acquisto Illuminazione LED 2027 | Kiss Quiet",
       desc: "Standard di illuminamento, calcolo lumen, CCT, High-CRI Ra>=85 e gradi di protezione IP.",
-      kw: "guida illuminazione LED 2027, calcolo lumen, High CRI LED, Philips OSRAM LEDVANCE, Amazon IT"
+      kw: "guida illuminazione LED 2027, calcolo lumen, High CRI Ra>=85 LED, IP66, Bridgelux, BSMI R51384, Senza Sfarfallio, Philips OSRAM LEDVANCE, Amazon IT"
     }
   },
   "/2027-psu-under-2000": {
