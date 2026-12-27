@@ -732,13 +732,13 @@ function resolveMeta(pathname, lang) {
       return { title: tpl.ledTitle, desc: tpl.ledDesc, kw: tpl.ledKw };
     }
     if (clean === "/shop") {
-      return { title: tpl.shopTitle, desc: tpl.shopDesc, kw: tpl.psuKw };
+      return { title: tpl.shopTitle, desc: tpl.shopDesc, kw: `${tpl.psuKw}, ${tpl.ledKw}` };
     }
     if (clean === "/where-to-buy") {
-      return { title: tpl.wtbTitle, desc: tpl.wtbDesc, kw: tpl.psuKw };
+      return { title: tpl.wtbTitle, desc: tpl.wtbDesc, kw: `${tpl.psuKw}, ${tpl.ledKw}` };
     }
     if (clean === "/about" || clean === "/contact" || clean === "/news" || clean === "/returns") {
-      return { title: tpl.aboutTitle, desc: tpl.aboutDesc, kw: tpl.psuKw };
+      return { title: tpl.aboutTitle, desc: tpl.aboutDesc, kw: `${tpl.psuKw}, ${tpl.ledKw}` };
     }
   }
   if (clean.startsWith("/products/") && PAGE_META["/kissquiet-psu"] && PAGE_META["/kissquiet-psu"][lang]) {
@@ -753,6 +753,15 @@ function resolveMeta(pathname, lang) {
       desc: `${pName}${pSpec} — ${hub.desc}`,
       kw: `${pName}, ${slug}, ${hub.kw}`
     };
+  }
+  if (clean.includes("psu") && PAGE_META["/kissquiet-psu"] && PAGE_META["/kissquiet-psu"][lang]) {
+    return PAGE_META["/kissquiet-psu"][lang];
+  }
+  if (clean.includes("led") && PAGE_META["/kissquiet-led"] && PAGE_META["/kissquiet-led"][lang]) {
+    return PAGE_META["/kissquiet-led"][lang];
+  }
+  if (PAGE_META["/"] && PAGE_META["/"][lang]) {
+    return PAGE_META["/"][lang];
   }
   return null;
 }
@@ -789,8 +798,10 @@ export async function onRequest(context) {
   if (!ct.includes("text/html")) return res;
 
   const ALL_EXTRA_HREFLANGS = ["en", "ja", "de", "fr", "es", "it", "ru", "ko", "vi", "th", "id", "ms", "tl"];
+  const cleanPathname = url.pathname.replace(/\.html$/, "") || "/";
+  const basePath = url.origin + cleanPathname;
+  const escapeAttr = (v) => String(v || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const buildHreflangTags = () => {
-    const basePath = url.origin + url.pathname;
     return [
       `<link rel="alternate" hreflang="zh-Hant" href="${basePath}" />`,
       `<link rel="alternate" hreflang="zh-Hans" href="${basePath}?lang=zh-CN" />`,
@@ -802,12 +813,22 @@ export async function onRequest(context) {
     ].join("\n  ");
   };
 
-  // Default Traditional Chinese (zh-Hant): normalize 15-language hreflang alternates cleanly without duplicates
+  // Default Traditional Chinese (zh-Hant): normalize canonical, og:url & 15-language hreflang alternates cleanly without duplicates
   if (!SUPPORTED_LANGS.has(lang)) {
     return new HTMLRewriter()
       .on('link[rel="alternate"][hreflang]', {
         element(el) {
           el.remove();
+        }
+      })
+      .on('link[rel="canonical"]', {
+        element(el) {
+          el.setAttribute("href", basePath);
+        }
+      })
+      .on('meta[property="og:url"]', {
+        element(el) {
+          el.setAttribute("content", basePath);
         }
       })
       .on("head", {
@@ -819,7 +840,7 @@ export async function onRequest(context) {
   }
 
   const meta = resolveMeta(url.pathname, lang);
-  const canonicalUrl = `${url.origin}${url.pathname}?lang=${lang}`;
+  const canonicalUrl = `${basePath}?lang=${lang}`;
   const ogLocale = OG_LOCALE_MAP[lang] || "zh_TW";
   const htmlLang = lang === "zh-CN" ? "zh-Hans" : lang;
 
@@ -870,7 +891,7 @@ export async function onRequest(context) {
       })
       .on('meta[name="keywords"]', {
         element(el) {
-          if (meta.kw) el.setAttribute("content", meta.kw);
+          if (meta.kw) el.remove();
         }
       });
   }
@@ -878,6 +899,7 @@ export async function onRequest(context) {
   rewriter = rewriter.on("head", {
     element(el) {
       const tags = buildHreflangTags();
+      const kwTag = meta && meta.kw ? `\n  <meta name="keywords" content="${escapeAttr(meta.kw)}" />` : "";
       const videoLd = JSON.stringify({
         "@context": "https://schema.org",
         "@graph": [
@@ -904,7 +926,7 @@ export async function onRequest(context) {
           }
         ]
       });
-      el.append(`\n  ${tags}\n  <script type="application/ld+json">${videoLd}</script>\n`, { html: true });
+      el.append(`${kwTag}\n  ${tags}\n  <script type="application/ld+json">${videoLd}</script>\n`, { html: true });
     }
   });
 
