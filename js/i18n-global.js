@@ -909,6 +909,14 @@
       const code = validLangs.includes(lang) ? lang : "en";
       ledHeroImg.src = `assets/official/banner-led-eco-life-${code}.jpg?v=5`;
     }
+    document.querySelectorAll("img").forEach((im) => {
+      const s = im.getAttribute("src") || "";
+      if (/banner-led-lineup-(zh|en|ja|de|fr|es|it)\.jpg/.test(s)) {
+        const validLangs = ["zh", "en", "ja", "de", "fr", "es", "it"];
+        const code = validLangs.includes(lang) ? lang : "en";
+        im.src = `assets/composites/banner-led-lineup-${code}.jpg?v=3`;
+      }
+    });
 
     // Localized 7-language ELITE II card/hero image across index, rog, psu, rog-psu
     const eliteHeroMap = {
