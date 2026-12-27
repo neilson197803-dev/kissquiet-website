@@ -1,12 +1,14 @@
 ﻿# Kiss Quiet (Maxux Technology Co., Ltd.) robots.txt
-# Optimized for Google Search & Generative Engine Optimization (GEO / AI Search)
+# Optimized for Global Search Engines & Generative Engine Optimization (GEO / Mainstream + Niche AI Search)
 
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# OpenAI Search & ChatGPT
+# =====================================================================
+# Mainstream AI Search & Answer Engines
+# =====================================================================
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
@@ -22,7 +24,16 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Anthropic Claude
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
@@ -33,47 +44,6 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Perplexity AI
-User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-# Google AI Overviews & Gemini
-User-agent: Google-Extended
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-# Apple Intelligence & Amazon
-User-agent: Applebot-Extended
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: Amazonbot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-# Google Search & Gemini
-User-agent: Googlebot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-# Microsoft Copilot & Bing AI
-User-agent: bingbot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: BingPreview
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-# Anthropic Claude Search & AI
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
@@ -84,14 +54,32 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Perplexity User
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 User-agent: Perplexity-User
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# xAI Grok
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 User-agent: GrokBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Grok
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
@@ -101,7 +89,6 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Meta AI
 User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /api/
@@ -112,8 +99,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# DuckDuckGo AI, DeepSeek, Mistral, You.com & Cohere
-User-agent: DuckAssistBot
+User-agent: FacebookBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
@@ -123,125 +109,113 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: MistralAI-User
+# =====================================================================
+# Chinese AI Answer Engines (Ernie Bot, Qwen/Tongyi, Kimi, Doubao, GLM, Hunyuan, Spark, Pangu)
+# =====================================================================
+User-agent: ErnieBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: YouBot
+User-agent: ERNIE-Bot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: cohere-ai
+User-agent: Qwen
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Russia / CIS Search Engines
-User-agent: Yandex
+User-agent: QwenBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: YandexBot
+User-agent: Tongyi
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: Mail.RU_Bot
+User-agent: TongyiBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# South Korea (Naver / Kakao)
-User-agent: Yeti
+User-agent: Kimi
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: Daumoa
+User-agent: Kimi-Bot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Vietnam (C廙 C廙)
-User-agent: Coccocbot-Web
+User-agent: MoonshotBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: Coccocbot-Image
+User-agent: Doubao
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Europe Regional Search (Qwant / Seznam)
-User-agent: Qwantify
+User-agent: DoubaoBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: SeznamBot
+User-agent: ChatGLM
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# APAC / China Search Engines
-User-agent: Baiduspider
+User-agent: GLM-Bot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: Sogou web spider
+User-agent: HunyuanBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: Bytespider
+User-agent: PanguBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: PetalBot
+User-agent: SparkBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: 360Spider
+User-agent: StepBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: YisouSpider
+User-agent: MiniMaxBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Apple Search, Kagi & Phind
-User-agent: Applebot
+User-agent: BaichuanBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: KagiBot
+User-agent: 360AIBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: PhindBot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-
-# Additional Social & AI Crawlers
-User-agent: FacebookBot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: Grok
+# =====================================================================
+# Niche & Independent AI Search Engines (You.com, Exa, Tavily, Mistral, Cohere, AI2, Kagi, Phind, Brave, Duck.ai, Poe, Diffbot, Yep)
+# =====================================================================
+User-agent: DuckAssistBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
@@ -251,17 +225,6 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: CCBot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: Qwantbot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-# Mistral, Cohere, You.com, Exa, Tavily, AI2 & Emerging AI Search
 User-agent: MistralAI-User
 Allow: /
 Disallow: /api/
@@ -292,17 +255,79 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: PanguBot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
 User-agent: Diffbot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Global Regional & Alternative Search Engines (DuckDuckGo, Yahoo, Mojeek, Mail.RU, Naver, Daum, Zum)
+User-agent: KagiBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: PhindBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: QuoraBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: PoeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YepBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: MarginaliaBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# =====================================================================
+# Global Search Engines (Google, Bing, Apple, DuckDuckGo, Yahoo, Baidu, Yandex, Naver, Cốc Cốc, Qwant, Mojeek, Sogou, 360)
+# =====================================================================
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Googlebot-Video
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: BingPreview
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 User-agent: DuckDuckBot
 Allow: /
 Disallow: /api/
@@ -313,12 +338,67 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: MojeekBot
+User-agent: Baiduspider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Baiduspider-render
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Baiduspider-image
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: 360Spider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YisouSpider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: PetalBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Yandex
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YandexBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YandexImages
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
 User-agent: Mail.RU_Bot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Yeti
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
@@ -338,83 +418,32 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Baidu Render & Chinese AI Answer Engines (Ernie Bot, Qwen / Tongyi, Kimi / Moonshot, Doubao)
-User-agent: Baiduspider-render
+User-agent: Coccocbot-Web
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: ErnieBot
+User-agent: Coccocbot-Image
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: Qwen
+User-agent: Qwantify
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: Tongyi
+User-agent: Qwantbot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: Kimi
+User-agent: MojeekBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-User-agent: MoonshotBot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: Doubao
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: Baiduspider-image
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: ERNIE-Bot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: QwenBot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: TongyiBot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: Kimi-Bot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: DoubaoBot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: ChatGLM
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: GLM-Bot
-Allow: /
-Disallow: /api/
-Disallow: /admin-stock.html
-
-User-agent: HunyuanBot
+User-agent: SeznamBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html

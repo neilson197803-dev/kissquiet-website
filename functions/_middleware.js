@@ -654,6 +654,55 @@ const GLOBAL_LANG_TEMPLATES = {
   }
 };
 
+const PRODUCT_CATALOG = {
+  "aibarza-1616": { name: "AIBARZA 1616W Dual Titanium ATX 3.1 PSU", spec: "1616W, 2x 12V-2x6 PCIe 5.1, 80 PLUS & Cybenetics Titanium, MIT, 10-Yr Warranty" },
+  "platinum-1300": { name: "ARES 1000W / 1200W / 1300W Platinum ATX 3.1 PSU", spec: "80 PLUS Platinum, Embossed Modular Cable, 105°C Japanese Capacitors, 10-Yr Warranty" },
+  "silent-g3": { name: "SILENT G3 650W–1000W Gold Full-Modular ATX 3.1 PSU", spec: "80 PLUS & Cybenetics Gold, 90° H++ 12V-2x6, Black/White Embossed Cable, 140mm FDB ECO" },
+  "silent-gx3": { name: "SILENT GX3 650W–850W Gold Direct Embossed Cable ATX 3.1 PSU", spec: "80 PLUS & Cybenetics Gold, Japanese Capacitors, Direct Embossed Cable, 5-Yr Warranty" },
+  "mega-b2": { name: "MEGA-B II 450W–750W 80 PLUS Bronze PSU", spec: "80 PLUS Bronze, Japanese Capacitors, ErP Lot 6 <0.5W, 5-Yr Warranty" },
+  "elite-series": { name: "ELITE II 500W / 600W Essential PC PSU", spec: "500W/600W, Japanese Electrolytic Capacitors, 6 Protections, 3-Yr Warranty" },
+  "led-bulb-5w": { name: "5W Wide-Angle E27 LED Bulb", spec: "5W, 100-240V Full-Voltage, 6000K/3000K, Flicker-Free, BSMI R51384" },
+  "led-bulb-10w": { name: "10W 270° Wide-Angle E27 LED Bulb", spec: "10W, 270° Beam, 100-240V, 6000K/4000K/3000K, Flicker-Free, BSMI R51384" },
+  "led-bulb-13w": { name: "13W 270° Wide-Angle E27 LED Bulb", spec: "13W High-Brightness, 270° Beam, 100-240V, 6000K/4000K/3000K, BSMI R51384" },
+  "led-commercial": { name: "18W COOLTECH Full-Aluminum Fin LED Bulb", spec: "18W 1980lm (110 lm/W), Full-Aluminum Heatsink, Ra>=85, BSMI R51384" },
+  "led-candle": { name: "5W E14 Candle LED Bulb", spec: "5W, E14 Base, 3000K Warm White, >300° Beam, 100-240V, BSMI R51384" },
+  "led-tube": { name: "T8 Aluminum Heatsink LED Tube (1ft–4ft)", spec: "T8 1ft/2ft/3ft/4ft, 100-240V Full-Voltage, Aluminum Heatsink, BSMI R51384" },
+  "led-tube-golden": { name: "Golden Warrior T8 4ft 5000K High-CRI Eye-Care LED Tube", spec: "T8 4ft 5000K, PF>0.99, High-CRI Ra>=85, Low Blue Light, BSMI R51384" },
+  "led-tube-radar-2ft": { name: "T8 2ft Microwave Radar Sensor LED Tube", spec: "2ft, 9W Full / 3W Standby, 6000K, Smart Garage/Stairwell Sensor" },
+  "led-tube-radar": { name: "T8 4ft Microwave Radar Sensor LED Tube", spec: "4ft, 18W Full / 6W Standby, 6000K, 100,000h Radar Sensor" },
+  "led-tube-t5": { name: "T5 Integrated Seamless LED Batten Tube (1ft–4ft)", spec: "T5 1ft–4ft Linkable No-Dark-Spot, Cabinet & Cove Lighting, BSMI R51384" },
+  "led-tube-t5-hicri": { name: "T5 Gen-2 High-CRI 85Ra CNS Certified LED Batten Tube (1ft–4ft)", spec: "T5 120 lm/W, Ra>=85, Taiwan CNS Certified, BSMI R51384" },
+  "led-downlight": { name: "15W White-Trim Pure-Aluminum LED Downlight (15cm)", spec: "15W 1650lm, 15cm Cutout, 6000K/4000K/3000K, BSMI R51384" },
+  "led-downlight-silver": { name: "Silver-Trim Pure-Aluminum LED Downlight (12W/15W)", spec: "12cm 12W / 15cm 15W, Anti-Glare Aluminum, 6000K/4000K/3000K, BSMI R51384" },
+  "led-downlight-3color": { name: "15W 3-Color Wall-Switch Pure-Aluminum LED Downlight (15cm)", spec: "15W, 6000K/3000K/4000K Wall-Switch CCT, 15cm Cutout, BSMI R51384" },
+  "led-downlight-95": { name: "8W Compact Pure-Aluminum LED Downlight (9.5cm)", spec: "8W, 9.5cm Cutout, 6000K/3000K, Hallway & Bathroom" },
+  "led-ceiling": { name: "50W Snowlight Tri-Proof Dimmable LED Ceiling Light", spec: "50W, Remote Dimming & CCT, Dust/Insect/Moisture Proof, 6–8 Ping" },
+  "led-ceiling-18w": { name: "18W IP55 Tri-Proof Waterproof LED Ceiling Light", spec: "18W (20W Brightness), IP55 Waterproof, 6000K, Balcony & Bathroom" },
+  "led-ceiling-t8": { name: "T8 Single-Tube V-Shape LED Ceiling Fixture (2ft/4ft)", spec: "T8 Single Tube Included, 2ft/4ft, Office & Corridor" },
+  "led-ceiling-t8-dual": { name: "T8 Dual-Tube V-Shape LED Ceiling Fixture (2ft/4ft)", spec: "T8 Dual Tubes Included, 2ft/4ft, Classroom & Commercial" },
+  "led-panel": { name: "42W Ultra-Slim 3cm Backlit LED Panel Light", spec: "42W 4800lm, 3cm Slim, Ra>=85, Flicker-Free, BSMI R51384" },
+  "led-track-5w": { name: "5W Matte-Black High-CRI LED Track Light", spec: "5W Spotlight, 0.5–1m Close-Range Accent Lighting" },
+  "led-track": { name: "9W Matte-Black High-CRI LED Track Light", spec: "9W Epistar/38mm Aluminum Heatsink, 1–2m Commercial Track Lighting" },
+  "led-track-11w": { name: "11W 9-Chip Matte-Black High-CRI LED Track Light", spec: "11W 9-Chip Aluminum Bowl, 2–3m Retail & Gallery Lighting" },
+  "led-track-13w": { name: "13W 12-Chip Matte-Black High-CRI LED Track Light", spec: "13W 12-Chip Aluminum Bowl, 3–4m High-Ceiling Commercial Lighting" },
+  "led-spot-4w": { name: "4W COB Short MR16 LED Spotlight (12V)", spec: "4W 320lm, 42mm Short Body, 12V, 3000K Warm White" },
+  "led-spot": { name: "5W 4-LED MR16 Spotlight (12V)", spec: "5W 400lm, 45mm, 12V, 6000K/3000K" },
+  "led-spot-6w": { name: "6W 30° Focused MR16 LED Spotlight", spec: "6W 30° Beam, Full-Aluminum 4cm, 2-Yr Warranty" },
+  "led-flood-std": { name: "10W Matte-Black IP66 Bridgelux LED Floodlight", spec: "10W 1100lm, US Bridgelux Chips, IP66 Waterproof, AC 110-240V" },
+  "led-flood-20w": { name: "20W Matte-Black IP66 Bridgelux LED Floodlight", spec: "20W 2200lm, US Bridgelux Chips, IP66 Waterproof, AC 110-240V" },
+  "led-flood-30w": { name: "30W Matte-Black IP66 Bridgelux LED Floodlight", spec: "30W 3300lm, US Bridgelux Chips, IP66 Waterproof, AC 110-240V" },
+  "led-flood-50w": { name: "50W Matte-Black IP66 Bridgelux LED Floodlight", spec: "50W 5500lm, US Bridgelux Chips, IP66 Waterproof, AC 110-240V" },
+  "led-flood-100w": { name: "100W Matte-Black IP66 Bridgelux LED Floodlight", spec: "100W 11000lm, Dual-Chip Convex Reflector, IP66 Waterproof" },
+  "led-flood-150w": { name: "150W Matte-Black IP66 Bridgelux LED Floodlight", spec: "150W 16500lm, Triple-Chip Wide Area, IP66 Waterproof" },
+  "led-flood-200w": { name: "200W Flagship IP66 Bridgelux LED Floodlight", spec: "200W 22000lm, Quad-Chip Stadium/Plaza Floodlight, IP66 Waterproof" },
+  "led-sensor-10w": { name: "10W IP66 Microwave Motion Sensor LED Floodlight", spec: "10W 1100lm, Bridgelux, SENS/TIME/LUX Adjustable, IP66" },
+  "led-sensor-30w": { name: "30W IP66 Microwave Motion Sensor LED Floodlight", spec: "30W 3300lm, Bridgelux, SENS/TIME/LUX Adjustable, IP66" },
+  "led-industrial": { name: "50W IP66 Microwave Motion Sensor LED Floodlight", spec: "50W 5500lm, Bridgelux, SENS/TIME/LUX Adjustable, IP66" },
+  "led-strip": { name: "IP67 Waterproof Dual-Row 110V LED Strip Light (1–10m)", spec: "IP67 Silicone Waterproof, 2835 Dual-Row / RGB, 110V" },
+  "led-strip-adapter": { name: "110V Power Rectifier Adapter for Single-Color LED Strip", spec: "AC 110V Rectifier Adapter for Single-Color IP67 LED Strip" },
+  "led-strip-controller": { name: "8-Mode RGB Controller Adapter for 110V LED Strip", spec: "AC 110V 8-Mode Dynamic Controller for RGB IP67 LED Strip" }
+};
+
 function resolveMeta(pathname, lang) {
   let clean = pathname.replace(/\.html$/, "") || "/";
   if (clean === "/index" || clean === "/rog" || clean === "/kissquiet") clean = "/";
@@ -682,11 +731,13 @@ function resolveMeta(pathname, lang) {
     if (clean.startsWith("/products/")) {
       const slug = clean.replace("/products/", "");
       const isLed = slug.startsWith("led-");
-      const niceName = slug.toUpperCase().replace(/-/g, " ");
+      const pInfo = PRODUCT_CATALOG[slug];
+      const pName = pInfo ? pInfo.name : slug.toUpperCase().replace(/-/g, " ");
+      const pSpec = pInfo ? ` (${pInfo.spec})` : "";
       return {
-        title: `${niceName} | ${isLed ? tpl.ledTitle : tpl.psuTitle}`,
-        desc: isLed ? tpl.ledDesc : tpl.psuDesc,
-        kw: `${niceName}, ${isLed ? tpl.ledKw : tpl.psuKw}`
+        title: `${pName} | ${isLed ? tpl.ledTitle : tpl.psuTitle}`,
+        desc: `${pName}${pSpec} — ${isLed ? tpl.ledDesc : tpl.psuDesc}`,
+        kw: `${pName}, ${slug}, ${isLed ? tpl.ledKw : tpl.psuKw}`
       };
     }
   }
@@ -694,11 +745,13 @@ function resolveMeta(pathname, lang) {
     const slug = clean.replace("/products/", "");
     const isLed = slug.startsWith("led-");
     const hub = isLed ? PAGE_META["/kissquiet-led"][lang] : PAGE_META["/kissquiet-psu"][lang];
-    const niceName = slug.toUpperCase().replace(/-/g, " ");
+    const pInfo = PRODUCT_CATALOG[slug];
+    const pName = pInfo ? pInfo.name : slug.toUpperCase().replace(/-/g, " ");
+    const pSpec = pInfo ? ` (${pInfo.spec})` : "";
     return {
-      title: `${niceName} | ${hub.title}`,
-      desc: hub.desc,
-      kw: `${niceName}, ${hub.kw}`
+      title: `${pName} | ${hub.title}`,
+      desc: `${pName}${pSpec} — ${hub.desc}`,
+      kw: `${pName}, ${slug}, ${hub.kw}`
     };
   }
   return null;
@@ -735,23 +788,28 @@ export async function onRequest(context) {
   const ct = res.headers.get("content-type") || "";
   if (!ct.includes("text/html")) return res;
 
-  const EXTRA_HREFLANGS = ["ru", "ko", "vi", "th", "id", "ms", "tl"];
+  const ALL_EXTRA_HREFLANGS = ["en", "ja", "de", "fr", "es", "it", "ru", "ko", "vi", "th", "id", "ms", "tl"];
   const buildHreflangTags = () => {
     const basePath = url.origin + url.pathname;
-    const zhHansTags = [
+    return [
+      `<link rel="alternate" hreflang="zh-Hant" href="${basePath}" />`,
       `<link rel="alternate" hreflang="zh-Hans" href="${basePath}?lang=zh-CN" />`,
-      `<link rel="alternate" hreflang="zh-CN" href="${basePath}?lang=zh-CN" />`
-    ];
-    return zhHansTags.concat(
-      EXTRA_HREFLANGS.map(
+      `<link rel="alternate" hreflang="zh-CN" href="${basePath}?lang=zh-CN" />`,
+      ...ALL_EXTRA_HREFLANGS.map(
         (hl) => `<link rel="alternate" hreflang="${hl}" href="${basePath}?lang=${hl}" />`
-      )
-    ).join("\n  ");
+      ),
+      `<link rel="alternate" hreflang="x-default" href="${basePath}" />`
+    ].join("\n  ");
   };
 
-  // Default Traditional Chinese (zh-Hant): inject 15-language hreflang alternates before returning
+  // Default Traditional Chinese (zh-Hant): normalize 15-language hreflang alternates cleanly without duplicates
   if (!SUPPORTED_LANGS.has(lang)) {
     return new HTMLRewriter()
+      .on('link[rel="alternate"][hreflang]', {
+        element(el) {
+          el.remove();
+        }
+      })
       .on("head", {
         element(el) {
           el.append("\n  " + buildHreflangTags() + "\n", { html: true });
@@ -766,6 +824,11 @@ export async function onRequest(context) {
   const htmlLang = lang === "zh-CN" ? "zh-Hans" : lang;
 
   let rewriter = new HTMLRewriter()
+    .on('link[rel="alternate"][hreflang]', {
+      element(el) {
+        el.remove();
+      }
+    })
     .on("html", {
       element(el) {
         el.setAttribute("lang", htmlLang);
