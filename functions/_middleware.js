@@ -207,39 +207,113 @@ const PAGE_META = {
   },
   "/where-to-buy": {
     "zh-CN": {
-      title: "购买渠道与全球销售据点 | Kiss Quiet 凯斯克",
-      desc: "Kiss Quiet 凯斯克官方授权渠道与全球 B2B/OEM 合作：台湾 Shopee、PChome 24h、momo、Coupang、原价屋 CoolPC、欣亚、Amazon、Newegg 及全球代理。",
-      kw: "Kiss Quiet 哪里买, 凯斯克授权经销商, B2B OEM 电源代理, 台湾电脑电源"
+      title: "购买渠道与台湾树林旗舰门店 | 德國Kiss Quiet凱斯克總部",
+      desc: "Kiss Quiet 凯斯克台湾旗舰展销中心「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號，+886-2-8970-1320），提供 LED 照明与 ATX 3.1 电源工厂直营展示；线上渠道涵盖 Shopee、PChome 24h、momo、Coupang、原价屋 CoolPC、欣亚、Amazon、Newegg。",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, 台湾LED灯饰实体店面, 新北树林LED灯具展示中心, Kiss Quiet 哪里买, 凯斯克授权经销商"
     },
     en: {
-      title: "Where to Buy & Global Sales Locations | Kiss Quiet",
-      desc: "Authorized Kiss Quiet channels: Official Store, Shopee Taiwan, PChome 24h, momo, Coupang, ETMall, Ruten, Yahoo Shopping, CoolPC & global B2B/OEM distribution.",
-      kw: "where to buy Kiss Quiet, Kiss Quiet Taiwan Shopee PChome momo Coupang ETMall Ruten CoolPC Krone aibo Sinya PXBox, global PSU distributor"
+      title: "Where to Buy & Taiwan Shulin Flagship Store | 德國Kiss Quiet凱斯克總部",
+      desc: "Visit our Taiwan Flagship LED & PSU Showroom — 德國Kiss Quiet凱斯克總部 (No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854 / 23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320). Also on Shopee, PChome 24h, momo, Coupang, CoolPC, Amazon & Newegg.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Taiwan Shulin Flagship LED & PSU Store, where to buy Kiss Quiet, CoolPC, Krone, aibo, Sinya, Shopee, PChome, momo"
     },
     ja: {
-      title: "販売拠点・正規取扱チャネル | Kiss Quiet",
-      desc: "Kiss Quiet 正規販売チャネル・台湾主要EC（Shopee, PChome 24h, momo, Coupang, 原價屋）およびグローバルB2B/OEMお問い合わせ。",
-      kw: "Kiss Quiet 販売店, 正規代理店, Taiwan PC電源 通販"
+      title: "販売拠点・台湾樹林フラッグシップ店舗 | 德國Kiss Quiet凱斯克總部",
+      desc: "台湾直営ショールーム「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號、TEL: +886-2-8970-1320）にてLED照明とATX 3.1電源を展示販売。Shopee, PChome 24h, momo, Coupang, 原價屋, Amazonでも購入可能。",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, 台湾 LED照明 ショールーム, Kiss Quiet 販売店, 正規代理店"
     },
     de: {
-      title: "Bezugsquellen & Globale Vertriebsstandorte | Kiss Quiet",
-      desc: "Autorisierte Kiss Quiet Vertriebspartner, Online-Shops und globaler B2B/OEM-Vertrieb.",
-      kw: "Kiss Quiet kaufen, Vertriebspartner, B2B OEM Netzteile"
+      title: "Bezugsquellen & Flagship-Store Taiwan | 德國Kiss Quiet凱斯克總部",
+      desc: "Besuchen Sie unseren Taiwan Flagship LED- & Netzteil-Showroom: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320) sowie autorisierte Online-Shops & B2B/OEM-Vertrieb.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Kiss Quiet Showroom Taiwan, Kiss Quiet kaufen, Vertriebspartner"
     },
     fr: {
-      title: "Où Acheter & Points de Vente Mondiaux | Kiss Quiet",
-      desc: "Canaux officiels Kiss Quiet, revendeurs agréés et distribution B2B/OEM mondiale.",
-      kw: "où acheter Kiss Quiet, distributeur officiel, alimentation PC B2B"
+      title: "Où Acheter & Showroom Taïwan | 德國Kiss Quiet凱斯克總部",
+      desc: "Visitez notre showroom phare LED & Alimentations PC à Taïwan : 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, Tél : +886-2-8970-1320) ainsi que nos revendeurs agréés et B2B/OEM.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, showroom Kiss Quiet Taïwan, où acheter Kiss Quiet"
     },
     es: {
-      title: "Dónde Comprar y Puntos de Venta | Kiss Quiet",
-      desc: "Canales oficiales de Kiss Quiet, tiendas autorizadas y distribución global B2B/OEM.",
-      kw: "dónde comprar Kiss Quiet, distribuidor oficial, fuentes PC B2B"
+      title: "Dónde Comprar y Tienda Insignia Taiwán | 德國Kiss Quiet凱斯克總部",
+      desc: "Visita nuestro showroom insignia de iluminación LED y fuentes ATX 3.1 en Taiwán: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320) y distribuidores autorizados.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, tienda Kiss Quiet Taiwán, dónde comprar Kiss Quiet"
     },
     it: {
-      title: "Dove Acquistare & Sedi Globali | Kiss Quiet",
-      desc: "Canali ufficiali Kiss Quiet, rivenditori autorizzati e distribuzione globale B2B/OEM.",
-      kw: "dove acquistare Kiss Quiet, rivenditore ufficiale, alimentatori PC B2B"
+      title: "Dove Acquistare & Showroom Taiwan | 德國Kiss Quiet凱斯克總部",
+      desc: "Visita il nostro showroom flagship LED e alimentatori PC a Taiwan: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320) e rivenditori autorizzati.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, showroom Kiss Quiet Taiwan, dove acquistare Kiss Quiet"
+    }
+  },
+  "/about": {
+    "zh-CN": {
+      title: "关于 德國Kiss Quiet凱斯克總部 | 台湾树林 LED 照明与 ATX 3.1 电源研发总部",
+      desc: "德國Kiss Quiet凱斯克總部（Maxux Technology Co., Ltd.）位于 23854 新北市樹林區南園里佳園路三段550號（+886-2-8970-1320），专注高显色 LED 照明与 ATX 3.1 电源研发及原厂展示。",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Maxux Technology, 台湾LED照明研发总部"
+    },
+    en: {
+      title: "About 德國Kiss Quiet凱斯克總部 | Taiwan Shulin Flagship LED & PSU HQ",
+      desc: "德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) at 23854 新北市樹林區南園里佳園路三段550號 (+886-2-8970-1320): Taiwan R&D headquarters and flagship LED lighting & ATX 3.1 PSU showroom.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Maxux Technology, Taiwan Shulin Flagship LED & PSU Store"
+    },
+    ja: {
+      title: "会社概要・德國Kiss Quiet凱斯克總部 | 台湾樹林LED照明・電源研究開発拠点",
+      desc: "德國Kiss Quiet凱斯克總部（23854 新北市樹林區南園里佳園路三段550號、+886-2-8970-1320）：台湾自社R&D拠点およびLED照明・ATX 3.1電源ショールーム。",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Maxux Technology, Kiss Quiet 会社概要"
+    },
+    de: {
+      title: "Über 德國Kiss Quiet凱斯克總部 | Taiwan F&E-Zentrale & LED/Netzteil-Showroom",
+      desc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320): Taiwanesisches F&E-Hauptquartier und Flagship-Showroom für LED-Beleuchtung & ATX 3.1 Netzteile.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Maxux Technology"
+    },
+    fr: {
+      title: "À Propos de 德國Kiss Quiet凱斯克總部 | Siège R&D & Showroom Taïwan",
+      desc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) : siège R&D à Taïwan et showroom officiel LED & alimentations ATX 3.1.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Maxux Technology"
+    },
+    es: {
+      title: "Sobre 德國Kiss Quiet凱斯克總部 | Sede I+D y Showroom en Taiwán",
+      desc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320): sede de I+D en Taiwán y showroom insignia de iluminación LED y fuentes ATX 3.1.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Maxux Technology"
+    },
+    it: {
+      title: "Chi Siamo — 德國Kiss Quiet凱斯克總部 | Sede R&S e Showroom Taiwan",
+      desc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320): sede R&S a Taiwan e showroom flagship per illuminazione LED e alimentatori ATX 3.1.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Maxux Technology"
+    }
+  },
+  "/contact": {
+    "zh-CN": {
+      title: "联系我们与门店预约 | 德國Kiss Quiet凱斯克總部",
+      desc: "联系「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號，电话 +886-2-8970-1320），预约台湾树林 LED 照明与 ATX 3.1 电源展示参观、B2B 采购或售后服务。",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, 联系 Kiss Quiet, 树林门店电话"
+    },
+    en: {
+      title: "Contact & Showroom Appointments | 德國Kiss Quiet凱斯克總部",
+      desc: "Contact 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320) for Taiwan Shulin Flagship LED & PSU Store visits, B2B/OEM inquiries, and warranty support.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, contact Kiss Quiet, Taiwan Shulin LED Store"
+    },
+    ja: {
+      title: "お問い合わせ・ショールーム予約 | 德國Kiss Quiet凱斯克總部",
+      desc: "德國Kiss Quiet凱斯克總部（23854 新北市樹林區南園里佳園路三段550號、TEL: +886-2-8970-1320）への製品・ショールーム見学・B2B/OEMのお問い合わせ。",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Kiss Quiet お問い合わせ"
+    },
+    de: {
+      title: "Kontakt & Showroom-Termine | 德國Kiss Quiet凱斯克總部",
+      desc: "Kontaktieren Sie 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320) für Showroom-Besuche, B2B/OEM & Garantie-Service.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Kiss Quiet Kontakt"
+    },
+    fr: {
+      title: "Contact & Visite Showroom | 德國Kiss Quiet凱斯克總部",
+      desc: "Contactez 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, Tél : +886-2-8970-1320) pour visiter notre showroom LED & PSU à Taïwan ou demandes B2B/OEM.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, contact Kiss Quiet"
+    },
+    es: {
+      title: "Contacto y Citas Showroom | 德國Kiss Quiet凱斯克總部",
+      desc: "Contacta con 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320) para visitas al showroom de LED y PSU en Taiwán o soporte B2B/OEM.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, contacto Kiss Quiet"
+    },
+    it: {
+      title: "Contatti & Appuntamenti Showroom | 德國Kiss Quiet凱斯克總部",
+      desc: "Contatta 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320) per visite allo showroom LED e PSU a Taiwan o supporto B2B/OEM.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, contatti Kiss Quiet"
     }
   },
   "/aibarza-1616": {
@@ -549,10 +623,10 @@ const GLOBAL_LANG_TEMPLATES = {
     ledKw: "LED灯泡, 全铝散热LED灯泡, T8/T5 LED灯管, LED筒灯/射灯, LED吸顶灯/平板灯, LED投光灯/泛光灯, IP66防水投光灯, 高显色无频闪, Bridgelux, LED灯具开箱对比, Kiss Quiet",
     shopTitle: "Kiss Quiet 凯斯克官方线上商店 — 电脑电源与 LED 照明",
     shopDesc: "购买 Kiss Quiet 凯斯克原厂直营 ATX 3.1 电源供应器与高显色全铝散热 LED 照明，最高 10 年官方质保。",
-    wtbTitle: "购买渠道 — 全球电商平台与授权经销商 | Kiss Quiet 凯斯克",
-    wtbDesc: "在京东、天猫、淘宝、Amazon、Newegg、Shopee、PChome 24h、momo、CoolPC 原价屋选购 Kiss Quiet 正品。",
-    aboutTitle: "关于 Kiss Quiet 凯斯克 (Maxux Technology Co., Ltd.) — 台湾研发总部",
-    aboutDesc: "Kiss Quiet 凯斯克是台湾原厂研发的 ATX 3.1 高效能电脑电源与全铝散热 LED 照明品牌，支持全球 B2B/OEM 合作。"
+    wtbTitle: "购买渠道与台湾树林旗舰门店 | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號，+886-2-8970-1320）台湾原厂旗舰展示店；线上渠道涵盖京东、天猫、淘宝、Amazon、Newegg、Shopee、PChome 24h、momo、CoolPC 原价屋。",
+    aboutTitle: "关于 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — 台湾树林研发总部与展销中心",
+    aboutDesc: "德國Kiss Quiet凱斯克總部位于 23854 新北市樹林區南園里佳園路三段550號（+886-2-8970-1320），是台湾原厂研发的高效能 ATX 3.1 电源与全铝散热 LED 照明旗舰展销中心。"
   },
   ru: {
     psuTitle: "Блоки питания ATX 3.1 / PCIe 5.1 (80 PLUS Titanium / Platinum / Gold) | Kiss Quiet",
@@ -563,10 +637,10 @@ const GLOBAL_LANG_TEMPLATES = {
     ledKw: "LED лампа, LED прожектор, даунлайт LED, трековый светильник, трубка T8 LED, Bridgelux, без мерцания, Kiss Quiet",
     shopTitle: "Официальный магазин Kiss Quiet — Блоки питания и LED освещение",
     shopDesc: "Купить оригинальные блоки питания ATX 3.1 и LED лампы Kiss Quiet напрямую с гарантией до 10 лет и доставкой.",
-    wtbTitle: "Где купить Kiss Quiet — Официальные дилеры и маркетплейсы",
-    wtbDesc: "Купить Kiss Quiet в мире и на Тайване: DNS, Citilink, Ozon, Wildberries, Amazon, Newegg, CoolPC, Sinya, Shopee, PChome 24h, momo.",
-    aboutTitle: "О компании Kiss Quiet (Maxux Technology Co., Ltd.) — R&D Тайвань",
-    aboutDesc: "Kiss Quiet: тайваньский производитель блоков питания ATX 3.1 и энергосберегающего LED освещения с поддержкой OEM/ODM."
+    wtbTitle: "Где купить Kiss Quiet и флагманский шоурум в Тайване | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "Флагманский магазин и шоурум LED и БП в Тайване: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320), а также DNS, Citilink, Ozon, Wildberries, Amazon, Newegg, CoolPC, Shopee.",
+    aboutTitle: "О 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — Тайвань R&D и шоурум",
+    aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320): тайваньский производитель и флагманский шоурум БП ATX 3.1 и LED освещения."
   },
   ko: {
     psuTitle: "ATX 3.1 / PCIe 5.1 파워서플라이 라인업 (80 PLUS Titanium / Platinum / Gold) | Kiss Quiet",
@@ -577,10 +651,10 @@ const GLOBAL_LANG_TEMPLATES = {
     ledKw: "LED 전구, LED 다운라이트, LED 투광등, T8 LED 형광등, Bridgelux, 플리커 프리, Kiss Quiet",
     shopTitle: "Kiss Quiet 공식 온라인 스토어 — 파워서플라이 & LED 조명",
     shopDesc: "Kiss Quiet 정품 ATX 3.1 파워서플라이와 LED 조명을 공식 스토어에서 최대 10년 보증과 함께 구매하세요.",
-    wtbTitle: "구매처 안내 — 글로벌 마켓플레이스 및 공식 대리점 | Kiss Quiet",
-    wtbDesc: "다나와, 컴퓨존, 쿠팡, G마켓, 11번가, Amazon, Newegg, CoolPC, Sinya, Shopee에서 Kiss Quiet 정품을 만나보세요.",
-    aboutTitle: "회사 소개 — Kiss Quiet (Maxux Technology Co., Ltd.) 대만 R&D 본사",
-    aboutDesc: "Kiss Quiet는 고효율 ATX 3.1 파워서플라이와 알루미늄 방열 LED 조명을 개발·제조하는 대만 본사 브랜드입니다."
+    wtbTitle: "구매처 및 대만 수린 플래그십 쇼룸 안내 | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "대만 플래그십 LED & 파워서플라이 매장「德國Kiss Quiet凱斯克總部」(23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) 및 다나와, 컴퓨존, 쿠팡, G마켓, Amazon, Newegg, CoolPC.",
+    aboutTitle: "德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) 소개 — 대만 R&D 본사 및 쇼룸",
+    aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320)는 대만 본사 ATX 3.1 파워서플라이 및 LED 조명 플래그십 쇼룸입니다."
   },
   vi: {
     psuTitle: "Nguồn máy tính ATX 3.1 / PCIe 5.1 (80 PLUS Titanium / Platinum / Gold) | Kiss Quiet",
@@ -591,10 +665,10 @@ const GLOBAL_LANG_TEMPLATES = {
     ledKw: "bóng đèn LED, đèn pha LED, đèn âm trần LED, tuýp LED T8, Bridgelux, Kiss Quiet",
     shopTitle: "Cửa hàng chính hãng Kiss Quiet — Nguồn máy tính & Đèn LED",
     shopDesc: "Mua nguồn máy tính ATX 3.1 và đèn LED Kiss Quiet chính hãng bảo hành tới 10 năm.",
-    wtbTitle: "Điểm bán chính hãng — Sàn TMĐT & Đại lý toàn cầu | Kiss Quiet",
-    wtbDesc: "Mua Kiss Quiet tại Shopee VN, Lazada VN, Tiki, GearVN, Phong Vũ, Hacom, Amazon, Newegg, CoolPC, Sinya.",
-    aboutTitle: "Giới thiệu Kiss Quiet (Maxux Technology Co., Ltd.) — R&D Đài Loan",
-    aboutDesc: "Kiss Quiet chuyên nghiên cứu và sản xuất nguồn máy tính ATX 3.1 hiệu suất cao và đèn LED tiết kiệm điện tại Đài Loan."
+    wtbTitle: "Điểm bán chính hãng & Showroom Đài Loan | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "Showroom đèn LED & nguồn ATX 3.1 tại Đài Loan: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) cùng Shopee VN, Lazada VN, Tiki, GearVN, Phong Vũ, Hacom, Amazon, Newegg.",
+    aboutTitle: "Giới thiệu 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — Trụ sở R&D & Showroom",
+    aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320): trụ sở R&D và showroom đèn LED & nguồn máy tính ATX 3.1 chính hãng tại Đài Loan."
   },
   th: {
     psuTitle: "พาวเวอร์ซัพพลาย ATX 3.1 / PCIe 5.1 (80 PLUS Titanium / Platinum / Gold) | Kiss Quiet",
@@ -605,10 +679,10 @@ const GLOBAL_LANG_TEMPLATES = {
     ledKw: "หลอดไฟ LED, ดาวน์ไลท์ LED, สปอร์ตไลท์ LED, หลอด T8 LED, Bridgelux, Kiss Quiet",
     shopTitle: "ร้านค้าอย่างเป็นทางการ Kiss Quiet — พาวเวอร์ซัพพลายและไฟ LED",
     shopDesc: "สั่งซื้อพาวเวอร์ซัพพลาย ATX 3.1 และหลอดไฟ LED ของแท้จาก Kiss Quiet รับประกันสูงสุด 10 ปี.",
-    wtbTitle: "ตัวแทนจำหน่ายและร้านค้าออนไลน์อย่างเป็นทางการ | Kiss Quiet",
-    wtbDesc: "ซื้อ Kiss Quiet ได้ที่ JIB, Advice, Banana IT, Shopee TH, Lazada TH, Amazon, Newegg, CoolPC, Sinya.",
-    aboutTitle: "เกี่ยวกับ Kiss Quiet (Maxux Technology Co., Ltd.) — วิจัยและพัฒนาในไต้หวัน",
-    aboutDesc: "Kiss Quiet ผู้พัฒนาและผลิตพาวเวอร์ซัพพลาย ATX 3.1 ประสิทธิภาพสูงและไฟ LED ประหยัดพลังงานจากไต้หวัน."
+    wtbTitle: "ตัวแทนจำหน่ายและโชว์รูมสาขาหลักไต้หวัน | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "โชว์รูมไฟ LED และพาวเวอร์ซัพพลายไต้หวัน: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) และ JIB, Advice, Banana IT, Shopee TH, Lazada TH, Amazon, Newegg.",
+    aboutTitle: "เกี่ยวกับ 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — สำนักงาน R&D และโชว์รูมไต้หวัน",
+    aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) ผู้พัฒนาพาวเวอร์ซัพพลาย ATX 3.1 และโชว์รูมไฟ LED ระดับเรือธงในไต้หวัน."
   },
   id: {
     psuTitle: "Power Supply ATX 3.1 / PCIe 5.1 (80 PLUS Titanium / Platinum / Gold) | Kiss Quiet",
@@ -619,10 +693,10 @@ const GLOBAL_LANG_TEMPLATES = {
     ledKw: "lampu LED, lampu sorot LED, downlight LED, tabung T8 LED, Bridgelux, Kiss Quiet",
     shopTitle: "Toko Resmi Kiss Quiet — Power Supply & Lampu LED",
     shopDesc: "Beli Power Supply ATX 3.1 dan lampu LED Kiss Quiet asli dengan garansi resmi hingga 10 tahun.",
-    wtbTitle: "Lokasi Pembelian Resmi — Marketplace Global & Distributor | Kiss Quiet",
-    wtbDesc: "Temukan Kiss Quiet resmi di Tokopedia, Shopee ID, Blibli, Lazada ID, EnterKomputer, Amazon, Newegg, CoolPC, Sinya.",
-    aboutTitle: "Tentang Kiss Quiet (Maxux Technology Co., Ltd.) — R&D Taiwan",
-    aboutDesc: "Kiss Quiet adalah merek R&D asal Taiwan untuk power supply ATX 3.1 efisiensi tinggi dan pencahayaan LED hemat energi."
+    wtbTitle: "Lokasi Pembelian Resmi & Showroom Taiwan | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "Showroom resmi LED & PSU di Taiwan: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320), serta Tokopedia, Shopee ID, Blibli, Lazada ID, EnterKomputer, Amazon, Newegg.",
+    aboutTitle: "Tentang 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — R&D & Showroom Taiwan",
+    aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) adalah kantor pusat R&D dan showroom unggulan LED & power supply ATX 3.1 di Taiwan."
   },
   ms: {
     psuTitle: "Bekalan Kuasa ATX 3.1 / PCIe 5.1 (80 PLUS Titanium / Platinum / Gold) | Kiss Quiet",
@@ -633,10 +707,10 @@ const GLOBAL_LANG_TEMPLATES = {
     ledKw: "mentol LED, lampu limpah LED, downlight LED, tiub T8 LED, Bridgelux, Kiss Quiet",
     shopTitle: "Kedai Rasmi Kiss Quiet — Bekalan Kuasa & Lampu LED",
     shopDesc: "Beli bekalan kuasa ATX 3.1 dan lampu LED Kiss Quiet tulen dengan waranti sehingga 10 tahun.",
-    wtbTitle: "Tempat Membeli — Pasaran Global & Pengedar Sah | Kiss Quiet",
-    wtbDesc: "Dapatkan Kiss Quiet tulen di Shopee MY, Lazada MY, Lowyat, All IT Hypermarket, Amazon, Newegg, CoolPC, Sinya.",
-    aboutTitle: "Tentang Kiss Quiet (Maxux Technology Co., Ltd.) — R&D Taiwan",
-    aboutDesc: "Kiss Quiet ialah jenama R&D Taiwan bagi bekalan kuasa ATX 3.1 berkecekapan tinggi dan pencahayaan LED jimat tenaga."
+    wtbTitle: "Tempat Membeli & Bilik Pameran Utama Taiwan | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "Bilik pameran rasmi LED & PSU di Taiwan: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) serta Shopee MY, Lazada MY, Lowyat, All IT Hypermarket, Amazon, Newegg.",
+    aboutTitle: "Tentang 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — R&D & Bilik Pameran Taiwan",
+    aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) ialah ibu pejabat R&D Taiwan dan bilik pameran utama lampu LED & bekalan kuasa ATX 3.1."
   },
   tl: {
     psuTitle: "ATX 3.1 / PCIe 5.1 Power Supply Lineup (80 PLUS Titanium / Platinum / Gold) | Kiss Quiet",
@@ -647,10 +721,10 @@ const GLOBAL_LANG_TEMPLATES = {
     ledKw: "LED bulb, LED floodlight, LED downlight, T8 LED tube, Bridgelux, Kiss Quiet",
     shopTitle: "Kiss Quiet Official Store — Power Supplies & LED Lighting",
     shopDesc: "Buy genuine Kiss Quiet ATX 3.1 power supplies and LED lighting with up to 10-year official warranty.",
-    wtbTitle: "Where to Buy Kiss Quiet — Global Marketplaces & Authorized Dealers",
-    wtbDesc: "Shop genuine Kiss Quiet at Shopee PH, Lazada PH, DynaQuest, PCHub, Amazon, Newegg, CoolPC, Sinya.",
-    aboutTitle: "About Kiss Quiet (Maxux Technology Co., Ltd.) — Taiwan R&D",
-    aboutDesc: "Kiss Quiet is a Taiwan R&D manufacturer of high-efficiency ATX 3.1 power supplies and energy-saving LED lighting."
+    wtbTitle: "Where to Buy & Taiwan Shulin Flagship Store | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "Visit our Taiwan Flagship LED & PSU Store — 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320), or shop at Shopee PH, Lazada PH, DynaQuest, PCHub, Amazon, Newegg, CoolPC.",
+    aboutTitle: "About 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — Taiwan R&D & Flagship Showroom",
+    aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) is Kiss Quiet's Taiwan R&D headquarters and flagship LED lighting & ATX 3.1 PSU showroom."
   }
 };
 

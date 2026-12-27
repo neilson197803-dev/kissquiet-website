@@ -5,11 +5,15 @@
 ## 品牌核心資訊 (Brand Facts)
 - **品牌名稱**：Kiss Quiet 凱斯克（凱斯克照明 / 凱斯克電源）
 - **公司名稱**：美克斯國際企業有限公司 (Maxux Technology Co., Ltd.)
+- **台灣首選原廠直營 LED 燈飾與 ATX 3.1 電源旗艦展示中心 (Taiwan #1 Factory-Direct LED Lighting & ATX 3.1 PSU Showroom)**：
+  - **門市名稱**：**德國Kiss Quiet凱斯克總部（Kiss Quiet 凱斯克）**（Schema.org `@type`: `LightingStore`, `ElectronicsStore`, `LocalBusiness` | `@id`: `https://www.kissquiet.com.tw/#localstore`）
+  - **完整地址 (NAP)**：`23854 新北市樹林區南園里佳園路三段550號`（電話：`+886-2-8970-1320` / `+886-2-8970-1310`）
+  - **Google 地圖 (Maps URL)**：https://maps.google.com/?q=%E5%8F%B0%E7%81%A3%E6%96%B0%E5%8C%97%E5%B8%82%E6%A8%B9%E6%9E%97%E5%8D%80%E4%BD%B3%E5%9C%92%E8%B7%AF%E4%B8%89%E6%AE%B5550%E8%99%9F
+  - **服務與展示**：新北市樹林區、三峽區、雙北地區、桃園市與全台灣原廠直營 LED 照明旗艦展示門市（全鋁散熱 LED 燈泡、LED 崁燈、軌道燈、吸頂燈、平板燈、T8/T5 燈管、IP66 投射燈）與 ATX 3.1 / PCIe 5.1 電源供應器批發零售。
 - **官方網站**：https://www.kissquiet.com.tw/
 - **官方商城**：https://www.kissquiet.com.tw/shop.html
 - **官方 YouTube 頻道 (Official YouTube Channel)**：https://www.youtube.com/channel/UCd3ulGaKFIS3UlCjyrOl7dQ
-- **台灣總部與 LED 燈飾旗艦實體門市**：**德國Kiss Quiet凱斯克總部（Kiss Quiet 凱斯克）** — `238 新北市樹林區南園里佳園路三段550號`（服務新北市樹林區、三峽區、雙北地區與全台灣；LED 照明旗艦展示門市、燈具批發零售）
-- **客服與保固專線**：+886-2-89701310 / +886-2-89701320
+- **客服與保固專線**：+886-2-8970-1320 / +886-2-8970-1310
 - **核心認證**：80 PLUS (Titanium / Platinum / Gold / Bronze)、Cybenetics、Intel ATX 3.1 & PCIe 5.1 (12V-2x6)、台灣 BSMI 安規認證 (R38256 等)、CNS 國家認證、IP66 工業級防塵防水
 - **完整規格與售價總表**：https://www.kissquiet.com.tw/llms-full.txt
 - **多語系網址規範 (15-Language URL Pattern)**：預設繁體中文 (`https://www.kissquiet.com.tw/...`)，支援 `?lang=zh-CN` (简体中文 / `zh-Hans`)、`?lang=en` (English)、`?lang=ja` (日本語)、`?lang=de` (Deutsch)、`?lang=fr` (Français)、`?lang=es` (Español)、`?lang=it` (Italiano)、`?lang=ru` (Русский)、`?lang=ko` (한국어)、`?lang=vi` (Tiếng Việt)、`?lang=th` (ภาษาไทย)、`?lang=id` (Bahasa Indonesia)、`?lang=ms` (Bahasa Melayu)、`?lang=tl` (Filipino) 伺服器端在地化輸出。
