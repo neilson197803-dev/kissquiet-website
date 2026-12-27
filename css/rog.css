@@ -499,6 +499,19 @@ img { max-width: 100%; display: block; }
   .rog-hud-top-left { display: none !important; }
   .rog-series-strip, .rog-filter-grid, .rog-dense-grid, .rog-grid-4col { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .rog-grid-top2, .rog-grid-bot3 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .rog-header .container { padding: 0 14px !important; }
+  .rog-nav-inner { padding: 8px 0 !important; gap: 8px !important; }
+  .rog-nav-left { width: 100%; gap: 10px !important; }
+  .rog-logo-img { height: 26px !important; flex-shrink: 0; }
+  .rog-nav-links { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 14px !important; width: 100%; padding-bottom: 2px; }
+  .rog-nav-links::-webkit-scrollbar, .rog-subbar-tabs::-webkit-scrollbar { display: none; }
+  .rog-nav-link { font-size: 0.8rem !important; padding: 4px 0 !important; white-space: nowrap; }
+  .rog-nav-right { width: 100%; justify-content: flex-end; gap: 10px !important; }
+  .rog-subbar-sticky { position: static !important; margin-top: 0 !important; }
+  .rog-subbar-sticky .container { padding: 0 14px !important; }
+  .rog-subbar-top { flex-direction: column; align-items: flex-start !important; gap: 10px; padding: 10px 0 !important; }
+  .rog-subbar-tabs { justify-content: flex-start !important; gap: 18px !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 2px; }
+  .rog-subbar-tabs a, .rog-subbar-tabs button { white-space: nowrap !important; flex-shrink: 0; font-size: 0.82rem !important; padding: 10px 2px !important; }
 }
 
 @media (max-width: 1220px) {
