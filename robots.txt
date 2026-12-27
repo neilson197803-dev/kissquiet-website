@@ -138,4 +138,100 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+# Russia / CIS Search Engines
+User-agent: Yandex
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YandexBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Mail.RU_Bot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# South Korea (Naver / Kakao)
+User-agent: Yeti
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Daumoa
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Vietnam (Cốc Cốc)
+User-agent: Coccocbot-Web
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Coccocbot-Image
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Europe Regional Search (Qwant / Seznam)
+User-agent: Qwantify
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: SeznamBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# APAC / China Search Engines
+User-agent: Baiduspider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: PetalBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: 360Spider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YisouSpider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Apple Search, Kagi & Phind
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: KagiBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: PhindBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 Sitemap: https://www.kissquiet.com.tw/sitemap.xml

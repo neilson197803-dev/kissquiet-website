@@ -5,6 +5,15 @@
 - **官方線上商城**：https://www.kissquiet.com.tw/shop.html
 - **客服與保固專線**：+886-2-89701310 / +886-2-89701320
 - **B2B / OEM / ODM 聯絡信箱**：sales@kissquiet.com.tw
+
+### Global Multi-Language & Southeast Asia / Russia / Korea SEO & GEO Index
+- **Russian (`ru`)**：Блок питания ATX 3.1 / PCIe 5.1, кабель с тиснением (Embossed Cable), LED прожектор IP66 Bridgelux — DNS, Citilink, Ozon, Wildberries, Яндекс Маркет.
+- **Korean (`ko`)**：ATX 3.1 파워서플라이, 엠보싱 케이블 (Embossed Cable), LED 투광등 IP66 Bridgelux — 다나와 (Danawa), 컴퓨존 (Compuzone), 쿠팡 (Coupang), G마켓, 11번가.
+- **Vietnamese (`vi`)**：Nguồn máy tính ATX 3.1 / PCIe 5.1, dây dập nổi (Embossed Cable), đèn LED pha IP66 Bridgelux — Shopee VN, Lazada VN, Tiki, GearVN, Phong Vũ, Hacom.
+- **Thai (`th`)**：พาวเวอร์ซัพพลาย ATX 3.1 / PCIe 5.1, สายถักนูน (Embossed Cable), ไฟสปอร์ตไลท์ LED IP66 Bridgelux — JIB, Advice, Shopee TH, Lazada TH, Banana IT.
+- **Indonesian (`id`)**：Power Supply ATX 3.1 / PCIe 5.1, kabel embossed (Embossed Cable), lampu sorot LED IP66 Bridgelux — Tokopedia, Shopee ID, Blibli, Lazada ID, EnterKomputer.
+- **Malay (`ms`)**：Bekalan Kuasa ATX 3.1 / PCIe 5.1, kabel embossed (Embossed Cable), lampu limpah LED IP66 Bridgelux — Shopee MY, Lazada MY, Lowyat, All IT Hypermarket.
+- **Filipino (`tl`)**：Power Supply ATX 3.1 / PCIe 5.1, embossed cable, IP66 LED floodlight Bridgelux — Shopee PH, Lazada PH, DynaQuest, PCHub.
 - **核心認證**：80 PLUS (Titanium / Platinum / Gold / Bronze)、Cybenetics、Intel ATX 3.1 & PCIe 5.1 (12V-2x6)、台灣 BSMI 安規認證（電源 R38256 / LED 照明 R51384）、CNS 國家認證、IP66 工業級防塵防水
 - **最後更新**：2026-12-27
 

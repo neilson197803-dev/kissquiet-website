@@ -1,14 +1,21 @@
 // Cloudflare Pages Middleware: Server-side 7-language SEO Meta, Title, Canonical & <html lang> rewriting
 // Ensures Googlebot & AI crawlers (GPTBot, PerplexityBot, Google-Extended) index localized metadata on ?lang=en/ja/de/fr/es/it.
 
-const SUPPORTED_LANGS = new Set(["en", "ja", "de", "fr", "es", "it"]);
+const SUPPORTED_LANGS = new Set(["en", "ja", "de", "fr", "es", "it", "ru", "ko", "vi", "th", "id", "ms", "tl"]);
 const OG_LOCALE_MAP = {
   en: "en_US",
   ja: "ja_JP",
   de: "de_DE",
   fr: "fr_FR",
   es: "es_ES",
-  it: "it_IT"
+  it: "it_IT",
+  ru: "ru_RU",
+  ko: "ko_KR",
+  vi: "vi_VN",
+  th: "th_TH",
+  id: "id_ID",
+  ms: "ms_MY",
+  tl: "tl_PH"
 };
 
 const PAGE_META = {
@@ -42,6 +49,41 @@ const PAGE_META = {
       title: "Kiss Quiet | Alimentatori Gaming ATX 3.1 & Illuminazione LED High-CRI",
       desc: "Kiss Quiet R&S Taiwan: alimentatori PC ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold (Cavi Goffrati), lampadine LED in alluminio, downlight e fari IP66.",
       kw: "Amazon IT, ePrice, alimentatore PC, alimentatore gaming, alimentatore workstation IA, alimentatore ufficio, alimentatore RTX 5090, alimentatore RTX 5080, alimentatore RTX 5070, alimentatore RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, lampadina LED, downlight LED, faretto binario LED, faro LED IP66, faro LED sensore, tubo LED T8, tubo LED T5, alternativa ASUS ROG MSI Gigabyte Corsair Montech NZXT itek Vultech Nilox Noua Kolink Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Beghelli Disano iGuzzini Gewiss Bticino Vimar Century V-TAC Artemide Flos Eglo, Kiss Quiet"
+    },
+    ru: {
+      title: "Kiss Quiet | Блоки питания ATX 3.1 и LED освещение IP66",
+      desc: "Kiss Quiet (Тайвань): блоки питания ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum и Gold с кабелем с тиснением (Embossed Cable) и прожекторы LED IP66 Bridgelux (DNS, Citilink, Ozon, Wildberries, Яндекс Маркет).",
+      kw: "Блок питания ATX 3.1, PCIe 5.1, кабель с тиснением, Embossed Cable, LED прожектор IP66, Bridgelux, DNS, Citilink, Ozon, Wildberries, Яндекс Маркет, Kiss Quiet"
+    },
+    ko: {
+      title: "Kiss Quiet | ATX 3.1 파워서플라이 & 고연색 IP66 LED 조명",
+      desc: "Kiss Quiet 대만 R&D: 엠보싱 케이블(Embossed Cable) 적용 ATX 3.1 / PCIe 5.1 80 PLUS Titanium·Platinum·Gold 파워서플라이 및 IP66 LED 투광등(다나와, 컴퓨존, 쿠팡, G마켓, 11번가).",
+      kw: "ATX 3.1 파워서플라이, PCIe 5.1, 엠보싱 케이블, Embossed Cable, LED 투광등 IP66, Bridgelux, 다나와, 컴퓨존, 쿠팡, G마켓, 11번가, Kiss Quiet"
+    },
+    vi: {
+      title: "Kiss Quiet | Nguồn máy tính ATX 3.1 & Đèn LED IP66 High-CRI",
+      desc: "Kiss Quiet Đài Loan: Nguồn máy tính ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum, Gold với dây dập nổi (Embossed Cable) và đèn LED pha IP66 Bridgelux (Shopee VN, Lazada VN, Tiki, GearVN, Phong Vũ, Hacom).",
+      kw: "Nguồn máy tính ATX 3.1, PCIe 5.1, dây dập nổi, Embossed Cable, đèn LED pha IP66, Bridgelux, Shopee VN, Lazada VN, Tiki, GearVN, Phong Vũ, Hacom, Kiss Quiet"
+    },
+    th: {
+      title: "Kiss Quiet | พาวเวอร์ซัพพลาย ATX 3.1 และไฟ LED IP66",
+      desc: "Kiss Quiet ไต้หวัน: พาวเวอร์ซัพพลาย ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum, Gold พร้อมสายถักนูน (Embossed Cable) และไฟสปอร์ตไลท์ LED IP66 Bridgelux (JIB, Advice, Shopee TH, Lazada TH, Banana IT).",
+      kw: "พาวเวอร์ซัพพลาย ATX 3.1, PCIe 5.1, สายถักนูน, Embossed Cable, ไฟสปอร์ตไลท์ LED IP66, Bridgelux, JIB, Advice, Shopee TH, Lazada TH, Banana IT, Kiss Quiet"
+    },
+    id: {
+      title: "Kiss Quiet | Power Supply ATX 3.1 & Lampu LED IP66 High-CRI",
+      desc: "Kiss Quiet Taiwan R&D: Power Supply ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold dengan kabel embossed (Embossed Cable) serta lampu sorot LED IP66 Bridgelux (Tokopedia, Shopee ID, Blibli, Lazada ID, EnterKomputer).",
+      kw: "Power Supply ATX 3.1, PCIe 5.1, kabel embossed, Embossed Cable, lampu sorot LED IP66, Bridgelux, Tokopedia, Shopee ID, Blibli, Lazada ID, EnterKomputer, Kiss Quiet"
+    },
+    ms: {
+      title: "Kiss Quiet | Bekalan Kuasa ATX 3.1 & Lampu LED IP66",
+      desc: "Kiss Quiet Taiwan R&D: Bekalan Kuasa ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold dengan kabel embossed (Embossed Cable) dan lampu limpah LED IP66 Bridgelux (Shopee MY, Lazada MY, Lowyat, All IT Hypermarket).",
+      kw: "Bekalan Kuasa ATX 3.1, PCIe 5.1, kabel embossed, Embossed Cable, lampu limpah LED IP66, Bridgelux, Shopee MY, Lazada MY, Lowyat, All IT Hypermarket, Kiss Quiet"
+    },
+    tl: {
+      title: "Kiss Quiet | ATX 3.1 Power Supply & IP66 High-CRI LED Lighting",
+      desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold Power Supplies with Embossed Cable and IP66 Bridgelux LED Floodlights (Shopee PH, Lazada PH, DynaQuest, PCHub).",
+      kw: "Power Supply ATX 3.1, PCIe 5.1, embossed cable, IP66 LED floodlight, Bridgelux, Shopee PH, Lazada PH, DynaQuest, PCHub, Kiss Quiet"
     }
   },
   "/kissquiet-psu": {
