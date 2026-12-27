@@ -833,7 +833,7 @@ const PRODUCTS = [
       "assets/official/pdp/elite-series/3.jpg?v=2",
       "assets/official/pdp/elite-series/4.jpg?v=2",
       "assets/official/pdp/elite-series/5.jpg?v=2",
-      "assets/official/pdp/elite-series/6.jpg?v=4",
+      "assets/official/pdp/elite-series/6.jpg?v=10",
     ],
     pdpBannersEn: [
       "assets/official/pdp/elite-series-en/1.jpg?v=4",
@@ -841,7 +841,7 @@ const PRODUCTS = [
       "assets/official/pdp/elite-series-en/3.jpg",
       "assets/official/pdp/elite-series-en/4.jpg",
       "assets/official/pdp/elite-series-en/5.jpg",
-      "assets/official/pdp/elite-series-en/6.jpg?v=6",
+      "assets/official/pdp/elite-series-en/6.jpg?v=10",
     ],
     pdpBannersJa: [
       "assets/official/pdp/elite-series-ja/1.jpg",
@@ -849,7 +849,7 @@ const PRODUCTS = [
       "assets/official/pdp/elite-series-ja/3.jpg",
       "assets/official/pdp/elite-series-ja/4.jpg",
       "assets/official/pdp/elite-series-ja/5.jpg",
-      "assets/official/pdp/elite-series-ja/6.jpg?v=4",
+      "assets/official/pdp/elite-series-ja/6.jpg?v=10",
     ],
     pdpBannersDe: [
       "assets/official/pdp/elite-series-de/1.jpg",
@@ -857,7 +857,7 @@ const PRODUCTS = [
       "assets/official/pdp/elite-series-de/3.jpg",
       "assets/official/pdp/elite-series-de/4.jpg",
       "assets/official/pdp/elite-series-de/5.jpg",
-      "assets/official/pdp/elite-series-de/6.jpg?v=4",
+      "assets/official/pdp/elite-series-de/6.jpg?v=10",
     ],
     pdpBannersFr: [
       "assets/official/pdp/elite-series-fr/1.jpg?v=2",
@@ -865,7 +865,7 @@ const PRODUCTS = [
       "assets/official/pdp/elite-series-fr/3.jpg?v=2",
       "assets/official/pdp/elite-series-fr/4.jpg?v=2",
       "assets/official/pdp/elite-series-fr/5.jpg?v=2",
-      "assets/official/pdp/elite-series-fr/6.jpg?v=4",
+      "assets/official/pdp/elite-series-fr/6.jpg?v=10",
     ],
     pdpBannersEs: [
       "assets/official/pdp/elite-series-es/1.jpg?v=3",
@@ -873,7 +873,7 @@ const PRODUCTS = [
       "assets/official/pdp/elite-series-es/3.jpg?v=2",
       "assets/official/pdp/elite-series-es/4.jpg?v=2",
       "assets/official/pdp/elite-series-es/5.jpg?v=2",
-      "assets/official/pdp/elite-series-es/6.jpg?v=4",
+      "assets/official/pdp/elite-series-es/6.jpg?v=10",
     ],
     pdpBannersIt: [
       "assets/official/pdp/elite-series-it/1.jpg?v=3",
@@ -881,7 +881,7 @@ const PRODUCTS = [
       "assets/official/pdp/elite-series-it/3.jpg?v=2",
       "assets/official/pdp/elite-series-it/4.jpg?v=2",
       "assets/official/pdp/elite-series-it/5.jpg?v=2",
-      "assets/official/pdp/elite-series-it/6.jpg?v=4",
+      "assets/official/pdp/elite-series-it/6.jpg?v=10",
     ],
     specs: [
       { label: "系列瓦數", value: "ELITE II 500W / 600W" },
