@@ -4409,49 +4409,64 @@ function renderProductDetailPage() {
     const prodDesc = `${p.name} — ${localizedSub || (p.highlights || [])[0] || "Kiss Quiet 凱斯克原廠正品，台灣原廠保固。"}`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", prodDesc);
-    const canonEl = document.querySelector('link[rel="canonical"]');
-    const prodUrl = `https://www.kissquiet.com.tw/product.html?id=${encodeURIComponent(p.id)}`;
+    const pagePath = /\/(kissquiet-product|rog-product|product)(\.html)?$/i.test(window.location.pathname)
+      ? window.location.pathname.replace(/^\//, "")
+      : "product.html";
+    const prodUrl = `https://www.kissquiet.com.tw/${pagePath}?id=${encodeURIComponent(p.id)}`;
     if (canonEl) canonEl.setAttribute("href", prodUrl);
-    let ldEl = document.getElementById("productJsonLd");
-    if (!ldEl) {
-      ldEl = document.createElement("script");
-      ldEl.type = "application/ld+json";
-      ldEl.id = "productJsonLd";
-      document.head.appendChild(ldEl);
-    }
-    const imgPath = (p.imageWhite || p.imageDark || "").replace(/\?.*$/, "");
-    const jsonLdObj = {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": p.name,
-      "description": prodDesc,
-      "sku": p.id,
-      "image": imgPath ? `https://www.kissquiet.com.tw/${imgPath}` : undefined,
-      "brand": { "@type": "Brand", "name": "Kiss Quiet 凱斯克" },
-      "category": p.category === "psu" ? "Power Supply Unit" : "LED Lighting",
-      "url": prodUrl
-    };
-    if (currentLang === "zh") {
-      jsonLdObj.offers = {
-        "@type": "Offer",
-        "priceCurrency": "TWD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.kissquiet.com.tw/shop.html",
-        "areaServed": { "@type": "Country", "name": "TW" },
-        "seller": {
-          "@type": "Organization",
-          "name": "Kiss Quiet 凱斯克台灣官方商城（授權通路：蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物、原價屋）"
+    if (!document.getElementById("pdpLivePrice")) {
+      let ldEl = document.getElementById("productJsonLd");
+      if (!ldEl) {
+        ldEl = document.createElement("script");
+        ldEl.type = "application/ld+json";
+        ldEl.id = "productJsonLd";
+        document.head.appendChild(ldEl);
+      }
+      const imgPath = (p.imageWhite || p.imageDark || "").replace(/\?.*$/, "");
+      const fallbackPrice = p.price || (p.category === "psu" ? 1890 : 219);
+      const jsonLdObj = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": p.name,
+        "description": prodDesc,
+        "sku": p.id,
+        "mpn": String(p.id || "").toUpperCase(),
+        "image": imgPath ? `https://www.kissquiet.com.tw/${imgPath}` : "https://www.kissquiet.com.tw/assets/composites/rog-silent-g3-dual.jpg",
+        "brand": { "@type": "Brand", "name": "Kiss Quiet 凱斯克" },
+        "manufacturer": { "@type": "Organization", "name": "Maxux Technology Co., Ltd." },
+        "category": p.category === "psu" ? "Power Supply Unit" : "LED Lighting",
+        "url": prodUrl,
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "TWD",
+          "price": String(fallbackPrice),
+          "priceValidUntil": "2027-12-31",
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "url": prodUrl,
+          "seller": { "@type": "Organization", "name": "Kiss Quiet 凱斯克台灣官方商城" },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "TWD" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "TW" },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY" }
+            }
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "TW",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          }
         }
       };
-      jsonLdObj.additionalProperty = [
-        {
-          "@type": "PropertyValue",
-          "name": "台灣官方授權購買通路",
-          "value": "Kiss Quiet 官方商城、蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物、原價屋"
-        }
-      ];
+      ldEl.textContent = JSON.stringify(jsonLdObj);
     }
-    ldEl.textContent = JSON.stringify(jsonLdObj);
   } catch (e) {}
   const subEl = document.getElementById("pdpSubtitle");
   if (subEl) {
