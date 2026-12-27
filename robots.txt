@@ -33,14 +33,24 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 # Perplexity AI
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Google AI Overviews & Gemini
+# Google AI Overviews, Gemini & Vertex AI
 User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Google-CloudVertexBot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
