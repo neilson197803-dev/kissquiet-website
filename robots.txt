@@ -1,4 +1,4 @@
-﻿# Kiss Quiet (Maxux Technology Co., Ltd.) robots.txt
+# Kiss Quiet (Maxux Technology Co., Ltd.) robots.txt
 # Optimized for Google Search & Generative Engine Optimization (GEO / AI Search)
 
 User-agent: *
@@ -214,6 +214,17 @@ Disallow: /api/
 Disallow: /admin-stock.html
 
 User-agent: YisouSpider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Alibaba Qwen / Tongyi Qianwen AI
+User-agent: QwenBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: TongyiSpider
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
