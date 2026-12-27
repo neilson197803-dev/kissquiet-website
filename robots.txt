@@ -50,6 +50,16 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+User-agent: GoogleOther
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Google-InspectionTool
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 User-agent: Google-CloudVertexBot
 Allow: /
 Disallow: /api/
