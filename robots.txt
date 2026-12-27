@@ -138,4 +138,113 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+# Russian Search & AI (Yandex / YandexGPT / Alice)
+User-agent: YandexBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YandexImages
+Allow: /
+
+# Chinese Search & AI (Baidu / ERNIE Bot, Sogou, 360, ByteDance, Huawei)
+User-agent: Baiduspider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Baiduspider-image
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: 360Spider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: PetalBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Meta AI, Microsoft Copilot, xAI Grok, Mistral, Cohere, Niche & Regional AI Search
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: FacebookBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Grok
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Bravebot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Kagibot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Yeti
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: SeznamBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Qwantbot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 Sitemap: https://www.kissquiet.com.tw/sitemap.xml
