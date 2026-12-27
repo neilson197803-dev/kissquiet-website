@@ -261,4 +261,83 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+# Mistral, Cohere, You.com, Exa, Tavily, AI2 & Emerging AI Search
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Cohere-ai
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: ExaBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: TavilyBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Ai2Bot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: PanguBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Diffbot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+# Global Regional & Alternative Search Engines (DuckDuckGo, Yahoo, Mojeek, Mail.RU, Naver, Daum, Zum)
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Yahoo! Slurp
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: MojeekBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Mail.RU_Bot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: NaverBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Daumoa
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: ZumBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+LLMs-Txt: https://www.kissquiet.com.tw/llms.txt
+LLMs-Full-Txt: https://www.kissquiet.com.tw/llms-full.txt
 Sitemap: https://www.kissquiet.com.tw/sitemap.xml

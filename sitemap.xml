@@ -12,6 +12,13 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/?lang=fr" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/?lang=es" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/?lang=tl" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/" />
   </url>
   <url>
@@ -51,6 +58,48 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.kissquiet.com.tw/?lang=ru</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/?lang=ko</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/?lang=vi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/?lang=th</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/?lang=id</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/?lang=ms</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/?lang=tl</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.kissquiet.com.tw/kissquiet-psu.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -62,6 +111,13 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=fr" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=es" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/kissquiet-psu.html?lang=tl" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/kissquiet-psu.html" />
   </url>
   <url>
@@ -101,6 +157,48 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.kissquiet.com.tw/kissquiet-psu.html?lang=ru</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/kissquiet-psu.html?lang=ko</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/kissquiet-psu.html?lang=vi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/kissquiet-psu.html?lang=th</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/kissquiet-psu.html?lang=id</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/kissquiet-psu.html?lang=ms</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/kissquiet-psu.html?lang=tl</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.kissquiet.com.tw/kissquiet-led.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -112,6 +210,13 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=fr" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=es" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/kissquiet-led.html?lang=tl" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/kissquiet-led.html" />
   </url>
   <url>
@@ -151,110 +256,151 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/news.html</loc>
+    <loc>https://www.kissquiet.com.tw/kissquiet-led.html?lang=ru</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/news.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/news.html?lang=en" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/news.html?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/news.html?lang=de" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/news.html?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/news.html?lang=es" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/news.html?lang=it" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/news.html" />
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/news.html?lang=en</loc>
+    <loc>https://www.kissquiet.com.tw/kissquiet-led.html?lang=ko</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/news.html?lang=ja</loc>
+    <loc>https://www.kissquiet.com.tw/kissquiet-led.html?lang=vi</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/news.html?lang=de</loc>
+    <loc>https://www.kissquiet.com.tw/kissquiet-led.html?lang=th</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/news.html?lang=fr</loc>
+    <loc>https://www.kissquiet.com.tw/kissquiet-led.html?lang=id</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/news.html?lang=es</loc>
+    <loc>https://www.kissquiet.com.tw/kissquiet-led.html?lang=ms</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/news.html?lang=it</loc>
+    <loc>https://www.kissquiet.com.tw/kissquiet-led.html?lang=tl</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/about.html</loc>
+    <loc>https://www.kissquiet.com.tw/shop.html</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/about.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/about.html?lang=en" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/about.html?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/about.html?lang=de" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/about.html?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/about.html?lang=es" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/about.html?lang=it" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/about.html" />
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/shop.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/shop.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/shop.html?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/shop.html?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/shop.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/shop.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/shop.html?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/shop.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/shop.html?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/shop.html?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/shop.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/shop.html?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/shop.html?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/shop.html?lang=tl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/shop.html" />
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/about.html?lang=en</loc>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=en</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/about.html?lang=ja</loc>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=ja</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/about.html?lang=de</loc>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=de</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/about.html?lang=fr</loc>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=fr</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/about.html?lang=es</loc>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=es</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/about.html?lang=it</loc>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=it</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=ru</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=ko</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=vi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=th</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=id</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=ms</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/shop.html?lang=tl</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/where-to-buy.html</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/where-to-buy.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=en" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=ja" />
@@ -262,132 +408,584 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=fr" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=es" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/where-to-buy.html?lang=tl" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/where-to-buy.html" />
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=en</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=ja</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=de</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=fr</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=es</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=it</loc>
     <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/contact.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/contact.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/contact.html?lang=en" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/contact.html?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/contact.html?lang=de" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/contact.html?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/contact.html?lang=es" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/contact.html?lang=it" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/contact.html" />
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/contact.html?lang=en</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/contact.html?lang=ja</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/contact.html?lang=de</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/contact.html?lang=fr</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/contact.html?lang=es</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/contact.html?lang=it</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/shop.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/order-lookup.html</loc>
+    <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=ru</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html</loc>
+    <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=ko</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html</loc>
+    <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=vi</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=th</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=id</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=ms</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/where-to-buy.html?lang=tl</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/about.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/about.html?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/about.html?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/about.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/about.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/about.html?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/about.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/about.html?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/about.html?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/about.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/about.html?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/about.html?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/about.html?lang=tl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/about.html" />
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=en</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=ja</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=de</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=fr</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=es</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=it</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=ru</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=ko</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=vi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=th</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=id</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=ms</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/about.html?lang=tl</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/psu-guide-2027.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/psu-guide-2027.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/psu-guide-2027.html?lang=tl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/psu-guide-2027.html" />
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=en</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=ja</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=de</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=fr</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=es</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=it</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=ru</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=ko</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=vi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=th</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=id</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=ms</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-guide-2027.html?lang=tl</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/led-guide-2027.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/led-guide-2027.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/led-guide-2027.html?lang=tl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/led-guide-2027.html" />
   </url>
   <url>
-    <loc>https://www.kissquiet.com.tw/led-guide-2027-en.html</loc>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=en</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=ja</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=de</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=fr</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=es</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=it</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=ru</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=ko</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=vi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=th</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=id</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=ms</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027.html?lang=tl</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/psu-comparison-2027.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=tl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/psu-comparison-2027.html" />
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=en</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=ja</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=de</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=fr</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=es</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=it</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=ru</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=ko</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=vi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=th</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=id</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=ms</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/psu-comparison-2027.html?lang=tl</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.kissquiet.com.tw/led-comparison-2027.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=it" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=vi" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=th" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=ms" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://www.kissquiet.com.tw/led-comparison-2027.html?lang=tl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kissquiet.com.tw/led-comparison-2027.html" />
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=en</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=ja</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=de</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=fr</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=es</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=it</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=ru</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=ko</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=vi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=th</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=id</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=ms</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-comparison-2027.html?lang=tl</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -399,7 +997,25 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.kissquiet.com.tw/2027-psu-under-2000-en.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.kissquiet.com.tw/2027-psu-under-3000.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/2027-psu-under-3000-en.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/led-guide-2027-en.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -408,546 +1024,312 @@
     <loc>https://www.kissquiet.com.tw/aibarza-1616.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/news.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/contact.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/returns.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/order-lookup.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.kissquiet.com.tw/manual-13key-remote.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=aibarza-1616</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=platinum-1300</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=silent-g3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=silent-gx3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=mega-b2</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=elite-series</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-industrial</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-sensor-10w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-sensor-30w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-flood-std</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-flood-20w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-flood-30w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-flood-50w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-flood-100w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-flood-150w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-flood-200w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-commercial</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-bulb-5w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-bulb-10w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-bulb-13w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-track</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-track-5w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-track-11w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-track-13w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-panel</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-candle</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-downlight</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-downlight-silver</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-downlight-3color</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-downlight-95</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-ceiling</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-ceiling-18w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-ceiling-t8</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-ceiling-t8-dual</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-tube</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-tube-golden</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-tube-t5</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-tube-t5-hicri</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-tube-radar-2ft</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-tube-radar</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-spot-4w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-spot</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kissquiet.com.tw/kissquiet-product.html?id=led-spot-6w</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/aibarza-1616.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/elite-series.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-bulb-10w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-bulb-13w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-bulb-5w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-candle.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-ceiling-18w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-ceiling-t8-dual.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-ceiling-t8.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-ceiling.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-commercial.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-downlight-3color.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-downlight-95.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-downlight-silver.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-downlight.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-flood-100w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-flood-150w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-flood-200w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-flood-20w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-flood-30w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-flood-50w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-flood-std.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-industrial.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-panel.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-sensor-10w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-sensor-30w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-spot-4w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-spot-6w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-spot.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-strip-adapter.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-strip-controller.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-strip.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-track-11w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-track-13w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-track-5w.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-track.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-tube-golden.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-tube-radar-2ft.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-tube-radar.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-tube-t5-hicri.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-tube-t5.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/led-tube.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/mega-b2.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/platinum-1300.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/silent-g3.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kissquiet.com.tw/products/silent-gx3.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
 </urlset>
