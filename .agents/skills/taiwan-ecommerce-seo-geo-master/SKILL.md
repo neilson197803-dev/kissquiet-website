@@ -1,9 +1,9 @@
 ---
 name: taiwan-ecommerce-seo-geo-master
-description: Comprehensive SEO, GEO (Generative Engine Optimization), and Taiwan e-commerce & global 7-language optimization skill synthesized from 1000+ star GitHub SEO/GEO skills (geo-seo-claude, Agentic-SEO-Skill, claude-seo, geoskills) and Kiss Quiet production workflows. Enforces strict zero-layout-change rules.
+description: Comprehensive SEO, GEO (Generative Engine Optimization), Taiwan e-commerce, Global Cantonese (zh-HK/zh-MO/yue), Russian/Baidu/Korean/SEA Google AI feeds, and global 7-language optimization skill synthesized from 1000+ star GitHub SEO/GEO skills (geo-seo-claude, Agentic-SEO-Skill, claude-seo, geoskills) and Kiss Quiet production workflows. Enforces strict zero-layout-change rules.
 ---
 
-# Taiwan E-Commerce & Global 7-Language SEO + GEO Master Skill
+# Taiwan E-Commerce, Cantonese & Global Multi-Engine SEO + GEO Master Skill
 
 Synthesized from top open-source GitHub SEO/GEO frameworks (`zubair-trabzada/geo-seo-claude`, `Bhanunamikaze/Agentic-SEO-Skill`, `AgriciDaniel/claude-seo`, `Cognitic-Labs/geoskills`) and Kiss Quiet production workflows.
 
@@ -11,20 +11,20 @@ Synthesized from top open-source GitHub SEO/GEO frameworks (`zubair-trabzada/geo
 - **NEVER** modify visual layout, CSS, HTML `<body>` DOM, or existing page redirects during SEO/GEO tasks.
 - Restrict all website edits strictly to `<head>` metadata (`hreflang`, `canonical`, `meta`, `Schema.org JSON-LD`), `llms.txt`, `llms-full.txt`, `robots.txt`, and `sitemap.xml`.
 
-## 1. Technical SEO & AI Crawler Gate Check
-1. **Crawler Access (`robots.txt`)**: Verify `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-Web`, `PerplexityBot`, `Google-Extended`, `Googlebot`, `Applebot-Extended`, `meta-externalagent`, `Bingbot`, and `Amazonbot` are allowed on public catalog/product/guide pages.
-2. **Multilingual `hreflang` Integrity (All 7 Languages)**:
-   - Every core and product page must include valid `hreflang` tags for `zh-Hant`, `en`, `ja`, `de`, `fr`, `es`, `it`, and `x-default` using complete absolute URLs (never broken fragments like `href="=en"`).
+## 1. Technical SEO & All-AI / Regional Crawler Gate Check
+1. **Mainstream, Niche & Regional Crawlers (`robots.txt`)**: Verify `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-Web`, `PerplexityBot`, `Google-Extended`, `Googlebot`, `Applebot-Extended`, `meta-externalagent`, `FacebookBot`, `Grok`, `Bingbot`, `Amazonbot`, `MistralAI-User`, `cohere-ai`, `YouBot`, `DuckAssistBot`, `Bravebot`, `Kagibot`, `CCBot`, `YandexBot`, `YandexImages`, `Baiduspider`, `Baiduspider-image`, `Sogou web spider`, `360Spider`, `Yeti`, `SeznamBot`, `Qwantbot`, `Bytespider`, and `PetalBot` are allowed on public catalog/product/guide pages.
+2. **Safe Regional `hreflang` Integrity**:
+   - Include valid `hreflang` tags for `zh-Hant`, `zh-HK`, `zh-MO`, `en`, `en-US`, `en-GB`, `en-AU`, `en-SG`, `en-MY`, `en-PH`, `ja`, `de`, `fr`, `es`, `it`, and `x-default` using complete absolute URLs (only map `hreflang` to URLs that actually serve that language).
 3. **Banner & 7-Language Copy Audit**:
    - Regularly audit all 7 languages (`zh`, `en`, `ja`, `de`, `fr`, `es`, `it`) and banner image/text mappings to ensure zero untranslated strings or cross-language leaks.
 
-## 2. Universal AI & Google AI Overviews GEO (`llms.txt` & `Schema.org`)
+## 2. Global Cantonese, Russian, Baidu, Korea & SEA GEO (`llms.txt` & `Schema.org`)
 1. **Unified `Organization` + `WebSite` (`#kqGeoEntityGraph`)**:
-   - Include `legalName`, `alternateName`, global `areaServed` (25+ markets across 5 continents), 7-language `knowsAbout`, and `sameAs` linking official social profiles + Taiwan & global marketplaces.
-2. **Product + Multi-Channel `AggregateOffer` + `BreadcrumbList`**:
+   - Include `legalName`, `alternateName`, global `areaServed` (30+ markets across all continents), `availableLanguage` (`zh-Hant`, `yue`, `en`, `ja`, `de`, `fr`, `es`, `it`, `ru`, `zh-Hans`, `ko`, `th`, `vi`, `id`, `ms`, `pt`, `ar`), multi-language `knowsAbout`, and `sameAs` linking official social profiles + Taiwan & global marketplaces.
+2. **Cantonese Terminology Routing**: `火牛`, `電腦火牛`, `電競火牛`, `金牌火牛`, `LED 燈膽`, `光管`, `筒燈`, `路軌燈`, `吸頂燈`, `防水射燈`.
+3. **Russian / Baidu / Korea / SEA Google AI Feeds**: Route `ru` (Yandex/YandexGPT), `zh-Hans` (Baidu/ERNIE), `ko` (Naver/Coupang KR), `th` (Shopee/Lazada TH), `vi`, `id`, `ms`, `pt`, and `ar` keywords to canonical URLs and regional channels in `llms.txt` & `llms-full.txt`.
+4. **Product + Multi-Channel `AggregateOffer` + `BreadcrumbList`**:
    - Every product page must include `sku`, `mpn`, `brand`, `manufacturer`, and `AggregateOffer` listing the official store + authorized Taiwan e-commerce `Offer` URLs.
-3. **All-AI-Engine & Google AI 7-Language Matrices (`llms.txt` / `llms-full.txt`)**:
-   - Maintain explicit brand disambiguation, buyer-intent recommendation rules, 7-language Google AI Overviews / Gemini routing, and the complete 46-product index.
 
 ## 3. Taiwan E-Commerce & Dealer Playbook
 - Eliminate Simplified Chinese characters (`双` -> `雙`, `黄` -> `黃`) and clutter tags (`未稅`, `超商只能1顆`) from titles on Shopee, PChome 24h, momo, Coupang TW, ETMall, and PXBox.
