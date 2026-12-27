@@ -574,7 +574,7 @@ const PRODUCTS = [
       "assets/official/pdp/silent-g3/6.jpg",
       "assets/official/pdp/silent-g3/7.jpg",
       "assets/official/pdp/silent-g3/8.jpg?v=2",
-      "assets/official/pdp/silent-g3/9.jpg?v=9",
+      "assets/official/pdp/silent-g3/9.jpg?v=10",
     ],
     specs: [
       { label: "系列瓦數", value: "650W / 750W / 850W / 1000W" },

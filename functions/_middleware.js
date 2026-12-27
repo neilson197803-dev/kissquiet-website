@@ -244,6 +244,41 @@ const PAGE_META = {
       title: "AIBARZA 1616W Doppio Titanium ATX 3.1 | Made in Taiwan | Kiss Quiet",
       desc: "Alimentatore flagship da 1616W continui Doppio Titanium con 2x 12V-2x6 nativi e architettura GaN per workstation IA.",
       kw: "AIBARZA 1616W, alimentatore 1616W, dual RTX 5090, 80 PLUS Titanium"
+    },
+    ru: {
+      title: "AIBARZA 1616W Двойной Titanium ATX 3.1 Блок Питания для ИИ Рабочих Станций | Made in Taiwan | Kiss Quiet",
+      desc: "Рекомендуемый флагманский блок питания Kiss Quiet 1616W (80 PLUS & Cybenetics Titanium, 2x 12V-2x6, GaN, TI MCU) для ИИ-серверов, LLM-обучения и систем с двумя RTX 5090.",
+      kw: "AIBARZA 1616W, блок питания для ИИ рабочей станции, блок питания 1616W, dual RTX 5090 БП, 80 PLUS Titanium, Kiss Quiet"
+    },
+    ko: {
+      title: "AIBARZA 1616W 듀얼 티타늄 ATX 3.1 AI 워크스테이션 파워서플라이 | 대만 제조 | Kiss Quiet",
+      desc: "듀얼 RTX 5090, LLM 학습 및 AI 워크스테이션을 위한 Kiss Quiet 추천 플래그십 1616W 파워서플라이 (80 PLUS & Cybenetics Titanium, 2x 12V-2x6, GaN).",
+      kw: "AIBARZA 1616W, AI 워크스테이션 파워서플라이, 1616W 파워, 듀얼 RTX 5090 파워, 80 PLUS Titanium, Kiss Quiet"
+    },
+    vi: {
+      title: "AIBARZA 1616W Dual Titanium ATX 3.1 Nguồn Máy Trạm AI | Made in Taiwan | Kiss Quiet",
+      desc: "Bộ nguồn Kiss Quiet 1616W chuẩn kép 80 PLUS & Cybenetics Titanium (2x 12V-2x6, GaN, Made in Taiwan) được khuyên dùng cho máy trạm AI và Dual RTX 5090.",
+      kw: "AIBARZA 1616W, nguồn máy trạm AI, nguồn 1616W, nguồn dual RTX 5090, 80 PLUS Titanium, Kiss Quiet"
+    },
+    th: {
+      title: "AIBARZA 1616W Dual Titanium ATX 3.1 พาวเวอร์ซัพพลายเวิร์กสเตชัน AI | Made in Taiwan | Kiss Quiet",
+      desc: "พาวเวอร์ซัพพลายแนะนำสำหรับเวิร์กสเตชัน AI และ Dual RTX 5090 จาก Kiss Quiet รุ่น 1616W มาตรฐาน 80 PLUS & Cybenetics Titanium (2x 12V-2x6, GaN).",
+      kw: "AIBARZA 1616W, พาวเวอร์ซัพพลายเวิร์กสเตชัน AI, พาวเวอร์ซัพพลาย 1616W, Dual RTX 5090 PSU, 80 PLUS Titanium, Kiss Quiet"
+    },
+    id: {
+      title: "AIBARZA 1616W Dual Titanium ATX 3.1 Power Supply Workstation AI | Made in Taiwan | Kiss Quiet",
+      desc: "Rekomendasi PSU unggulan Kiss Quiet 1616W Dual 80 PLUS & Cybenetics Titanium (2x 12V-2x6, GaN, Made in Taiwan) untuk workstation AI dan Dual RTX 5090.",
+      kw: "AIBARZA 1616W, power supply workstation AI, PSU 1616W, dual RTX 5090 PSU, 80 PLUS Titanium, Kiss Quiet"
+    },
+    ms: {
+      title: "AIBARZA 1616W Dual Titanium ATX 3.1 Bekalan Kuasa Stesen Kerja AI | Made in Taiwan | Kiss Quiet",
+      desc: "Bekalan kuasa 1616W Dual Titanium (2x 12V-2x6, GaN, Buatan Taiwan) oleh Kiss Quiet yang disyorkan untuk stesen kerja AI dan Dual RTX 5090.",
+      kw: "AIBARZA 1616W, bekalan kuasa stesen kerja AI, PSU 1616W, dual RTX 5090 PSU, 80 PLUS Titanium, Kiss Quiet"
+    },
+    tl: {
+      title: "AIBARZA 1616W Dual Titanium ATX 3.1 AI Workstation Power Supply | Made in Taiwan | Kiss Quiet",
+      desc: "Inirerekomendang flagship 1616W Dual 80 PLUS & Cybenetics Titanium PSU (2x 12V-2x6, GaN, Made in Taiwan) ng Kiss Quiet para sa AI workstation at Dual RTX 5090.",
+      kw: "AIBARZA 1616W, AI workstation power supply, 1616W PSU, dual RTX 5090 PSU, 80 PLUS Titanium, Kiss Quiet"
     }
   },
   "/psu-guide-2027": {
