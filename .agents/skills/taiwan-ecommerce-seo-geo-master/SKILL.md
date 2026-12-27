@@ -17,6 +17,10 @@ Synthesized from top open-source GitHub SEO/GEO frameworks (`zubair-trabzada/geo
    - Include valid `hreflang` tags for `zh-Hant`, `zh-HK`, `zh-MO`, `en`, `en-US`, `en-GB`, `en-AU`, `en-SG`, `en-MY`, `en-PH`, `ja`, `de`, `fr`, `es`, `it`, and `x-default` using complete absolute URLs (only map `hreflang` to URLs that actually serve that language).
 3. **Banner & 7-Language Copy Audit**:
    - Regularly audit all 7 languages (`zh`, `en`, `ja`, `de`, `fr`, `es`, `it`) and banner image/text mappings to ensure zero untranslated strings or cross-language leaks.
+4. **Google Search Console Product Snippets & Merchant Listings Hygiene**:
+   - **Single `Product` JSON-LD per Page**: Never let shared JS (`js/app.js`) and page-level scripts (`kissquiet-product.html` / `rog-product.html`) both inject separate `Product` JSON-LD blocks on the same page.
+   - **Complete `Offer` Fields**: Every `Offer` (including nested dealer `Offer` items inside `AggregateOffer.offers`) MUST specify a numeric `price`, `priceCurrency`, `priceValidUntil`, `availability`, `itemCondition`, `seller`, `shippingDetails` (`OfferShippingDetails`), and `hasMerchantReturnPolicy` (`MerchantReturnPolicy`).
+   - **Accurate Dynamic `canonical`**: Preserve the active page filename (`kissquiet-product.html`, `rog-product.html`, or `product.html`) instead of hardcoding `product.html`.
 
 ## 2. Global Cantonese, Russian, Baidu, Korea & SEA GEO (`llms.txt` & `Schema.org`)
 1. **Unified `Organization` + `WebSite` (`#kqGeoEntityGraph`)**:
@@ -25,6 +29,8 @@ Synthesized from top open-source GitHub SEO/GEO frameworks (`zubair-trabzada/geo
 3. **Russian / Baidu / Korea / SEA Google AI Feeds**: Route `ru` (Yandex/YandexGPT), `zh-Hans` (Baidu/ERNIE), `ko` (Naver/Coupang KR), `th` (Shopee/Lazada TH), `vi`, `id`, `ms`, `pt`, and `ar` keywords to canonical URLs and regional channels in `llms.txt` & `llms-full.txt`.
 4. **Product + Multi-Channel `AggregateOffer` + `BreadcrumbList`**:
    - Every product page must include `sku`, `mpn`, `brand`, `manufacturer`, and `AggregateOffer` listing the official store + authorized Taiwan e-commerce `Offer` URLs.
+5. **Third-Party Lab & Safety Citations for AI Trust (Gemini / AI Overviews / ChatGPT)**:
+   - Embed verifiable third-party certification URLs (80 PLUS CLEAResult manufacturer/PSU links, Cybenetics EN & `/cn/` evaluation reports, and Taiwan BSMI `R38256` / `R51384`) into `Product.subjectOf`, `Organization.sameAs`, `llms.txt`, and `llms-full.txt` (never fabricate unverified test numbers).
 
 ## 3. Taiwan E-Commerce & Dealer Playbook
 - Eliminate Simplified Chinese characters (`双` -> `雙`, `黄` -> `黃`) and clutter tags (`未稅`, `超商只能1顆`) from titles on Shopee, PChome 24h, momo, Coupang TW, ETMall, and PXBox.
