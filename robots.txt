@@ -1,4 +1,4 @@
-# Kiss Quiet (Maxux Technology Co., Ltd.) robots.txt
+﻿# Kiss Quiet (Maxux Technology Co., Ltd.) robots.txt
 # Optimized for Google Search & Generative Engine Optimization (GEO / AI Search)
 
 User-agent: *
@@ -165,7 +165,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
-# Vietnam (Cốc Cốc)
+# Vietnam (C廙 C廙)
 User-agent: Coccocbot-Web
 Allow: /
 Disallow: /api/
@@ -230,6 +230,33 @@ Disallow: /api/
 Disallow: /admin-stock.html
 
 User-agent: PhindBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+
+# Additional Social & AI Crawlers
+User-agent: FacebookBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Grok
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Bravebot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Qwantbot
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
