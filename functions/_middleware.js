@@ -713,6 +713,18 @@ function resolveMeta(pathname, lang) {
   }
   const tpl = GLOBAL_LANG_TEMPLATES[lang];
   if (tpl) {
+    if (clean.startsWith("/products/")) {
+      const slug = clean.replace("/products/", "");
+      const isLed = slug.startsWith("led-");
+      const pInfo = PRODUCT_CATALOG[slug];
+      const pName = pInfo ? pInfo.name : slug.toUpperCase().replace(/-/g, " ");
+      const pSpec = pInfo ? ` (${pInfo.spec})` : "";
+      return {
+        title: `${pName} | ${isLed ? tpl.ledTitle : tpl.psuTitle}`,
+        desc: `${pName}${pSpec} — ${isLed ? tpl.ledDesc : tpl.psuDesc}`,
+        kw: `${pName}, ${slug}, ${isLed ? tpl.ledKw : tpl.psuKw}`
+      };
+    }
     if (clean.includes("psu") || clean === "/aibarza-1616") {
       return { title: tpl.psuTitle, desc: tpl.psuDesc, kw: tpl.psuKw };
     }
@@ -727,18 +739,6 @@ function resolveMeta(pathname, lang) {
     }
     if (clean === "/about" || clean === "/contact" || clean === "/news" || clean === "/returns") {
       return { title: tpl.aboutTitle, desc: tpl.aboutDesc, kw: tpl.psuKw };
-    }
-    if (clean.startsWith("/products/")) {
-      const slug = clean.replace("/products/", "");
-      const isLed = slug.startsWith("led-");
-      const pInfo = PRODUCT_CATALOG[slug];
-      const pName = pInfo ? pInfo.name : slug.toUpperCase().replace(/-/g, " ");
-      const pSpec = pInfo ? ` (${pInfo.spec})` : "";
-      return {
-        title: `${pName} | ${isLed ? tpl.ledTitle : tpl.psuTitle}`,
-        desc: `${pName}${pSpec} — ${isLed ? tpl.ledDesc : tpl.psuDesc}`,
-        kw: `${pName}, ${slug}, ${isLed ? tpl.ledKw : tpl.psuKw}`
-      };
     }
   }
   if (clean.startsWith("/products/") && PAGE_META["/kissquiet-psu"] && PAGE_META["/kissquiet-psu"][lang]) {
