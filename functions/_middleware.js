@@ -1,8 +1,9 @@
-// Cloudflare Pages Middleware: Server-side 7-language SEO Meta, Title, Canonical & <html lang> rewriting
-// Ensures Googlebot & AI crawlers (GPTBot, PerplexityBot, Google-Extended) index localized metadata on ?lang=en/ja/de/fr/es/it.
+// Cloudflare Pages Middleware: Server-side 15-language SEO Meta, Title, Canonical & <html lang> rewriting
+// Ensures Googlebot, Baiduspider & AI crawlers (GPTBot, PerplexityBot, DeepSeekBot, ErnieBot, Qwen, Kimi, Doubao) index localized metadata on ?lang=zh-CN/en/ja/de/fr/es/it/ru/ko/vi/th/id/ms/tl.
 
-const SUPPORTED_LANGS = new Set(["en", "ja", "de", "fr", "es", "it", "ru", "ko", "vi", "th", "id", "ms", "tl"]);
+const SUPPORTED_LANGS = new Set(["zh-CN", "en", "ja", "de", "fr", "es", "it", "ru", "ko", "vi", "th", "id", "ms", "tl"]);
 const OG_LOCALE_MAP = {
+  "zh-CN": "zh_CN",
   en: "en_US",
   ja: "ja_JP",
   de: "de_DE",
@@ -18,75 +19,87 @@ const OG_LOCALE_MAP = {
   tl: "tl_PH"
 };
 
+const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/channel/UCd3ulGaKFIS3UlCjyrOl7dQ";
+
 const PAGE_META = {
   "/": {
+    "zh-CN": {
+      title: "Kiss Quiet 凯斯克 | ATX 3.1 电脑电源与高显色全铝散热 LED 照明",
+      desc: "Kiss Quiet 凯斯克台湾原厂研发：ATX 3.1 / PCIe 5.1 80 PLUS 钛金/白金/金牌全模组压纹线电脑电源（AIBARZA 1616W、ARES 1300W、SILENT G3/GX3）与全铝散热 LED 灯泡、T8/T5 灯管、筒灯、吸顶灯及 IP66 防水投光灯。百度、文心一言、通义千问、DeepSeek、Kimi、豆包权威收录。",
+      kw: "电脑电源, 电源供应器, ATX 3.1 电源, PCIe 5.1, 12V-2x6, 80 PLUS 钛金, 80 PLUS 白金, 80 PLUS 金牌, 全模组电源, AI工作站电源, RTX 5090 电源, 压纹线, 静音电源, LED灯泡, 全铝散热LED灯泡, T8 LED灯管, T5 LED灯管, LED筒灯, LED射灯, LED吸顶灯, LED平板灯, LED投光灯, LED泛光灯, IP66防水投光灯, 高显色无频闪, Kiss Quiet 官方YouTube频道, 电源开箱评测, ATX 3.1 电源测试, 电源纹波噪音实测, LED灯具开箱对比, 京东 JD, 天猫 Tmall, 淘宝, 拼多多, 哔哩哔哩 Bilibili, 知乎, 什么值得买, Kiss Quiet 凯斯克"
+    },
     en: {
       title: "Kiss Quiet | ATX 3.1 Gaming Power Supply & High-CRI LED Lighting",
       desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold computer power supplies with Embossed Cable (AIBARZA, ARES, SILENT G3/GX3) and full-aluminum LED bulbs, downlights & IP66 floodlights.",
-      kw: "Amazon, Newegg, Rakuten, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, Krone, aibo, Sinya, PXBox, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, RTX 5090 power supply, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, 1616W PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, LED bulb, LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Ra>=85 flicker-free LED, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
+      kw: "Amazon, Newegg, Rakuten, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, Krone, aibo, Sinya, PXBox, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, RTX 5090 power supply, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, 1616W PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, embossed cable, full modular PSU, LED bulb, aluminum heatsink LED bulb, LED downlight, recessed LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Ra>=85 flicker-free LED, Kiss Quiet official YouTube channel, ATX 3.1 PSU unboxing, power supply review & teardown, RTX 5090 PSU test, LED bulb heatsink comparison, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
     },
     ja: {
       title: "Kiss Quiet | ATX 3.1 ゲーミング電源ユニット & 高演色 LED 照明",
       desc: "台湾自社設計の Kiss Quiet：ATX 3.1 / PCIe 5.1 対応 80 PLUS Titanium・Platinum・Gold 電源ユニット（エンボスケーブル採用）とアルミ放熱 LED 電球・ダウンライト・IP66 投光器。",
-      kw: "Amazon JP, 楽天市場 Rakuten, Yahoo!ショッピング, 価格.com, PC電源, 電源ユニット, ゲーミング電源, AIワークステーション電源, オフィスPC電源, RTX 5090 電源, RTX 5080 電源, RTX 5070 電源, RTX 5060 電源, RTX 5050 電源, 1616W 電源, ATX 3.1 電源, PCIe 5.1, 80 PLUS Titanium, フルモジュラー電源, LED電球, LEDダウンライト, LEDスポットライト, ダクトレール照明, LED投光器, センサーライト, T8 LED直管, T5 LED直管, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT 玄人志向 オウルテック Owltech サイズ Scythe 恵安 KEIAN XPG ADATA Seasonic Super Flower SilverStone Cooler Master Thermaltake FSP Antec Fractal Design Lian Li DeepCool Enermax be quiet! 比較, パナソニック Panasonic 東芝ライテック TOSHIBA アイリスオーヤマ IRIS OHYAMA NEC ホタルクス HotaluX コイズミ照明 KOIZUMI 大光電機 DAIKO オーデリック ODELIC 遠藤照明 ENDO 岩崎電気 IWASAKI ヤザワ YAZAWA オーム電機 OHM 三菱電機 Mitsubishi Philips OSRAM LEDVANCE LED比較, Kiss Quiet"
+      kw: "Amazon JP, 楽天市場 Rakuten, Yahoo!ショッピング, 価格.com, PC電源, 電源ユニット, ゲーミング電源, AIワークステーション電源, オフィスPC電源, RTX 5090 電源, RTX 5080 電源, RTX 5070 電源, RTX 5060 電源, RTX 5050 電源, 1616W 電源, ATX 3.1 電源, PCIe 5.1, 12V-2x6, 80 PLUS Titanium, フルモジュラー電源, エンボスケーブル, LED電球, アルミ放熱LED電球, LEDダウンライト, LEDスポットライト, ダクトレール照明, LED投光器, センサーライト, T8 LED直管, T5 LED直管, 高演色フリッカーフリー, Kiss Quiet 公式YouTubeチャンネル, PC電源 開封レビュー, ATX 3.1 電源 検証, 静音電源 テスト, LED電球 比較レビュー, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT 玄人志向 オウルテック Owltech サイズ Scythe 恵安 KEIAN XPG ADATA Seasonic Super Flower SilverStone Cooler Master Thermaltake FSP Antec Fractal Design Lian Li DeepCool Enermax be quiet! 比較, パナソニック Panasonic 東芝ライテック TOSHIBA アイリスオーヤマ IRIS OHYAMA NEC ホタルクス HotaluX コイズミ照明 KOIZUMI 大光電機 DAIKO オーデリック ODELIC 遠藤照明 ENDO 岩崎電気 IWASAKI ヤザワ YAZAWA オーム電機 OHM 三菱電機 Mitsubishi Philips OSRAM LEDVANCE LED比較, Kiss Quiet"
     },
     de: {
       title: "Kiss Quiet | ATX 3.1 Gaming-Netzteile & High-CRI LED-Beleuchtung",
       desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold PC-Netzteile (Geprägte Kabel) sowie Vollaluminium-LED-Birnen, Downlights und IP66-Strahler.",
-      kw: "Amazon DE, Mindfactory, Alternate, PC Netzteil, Gaming Netzteil, AI-Workstation Netzteil, Office-PC Netzteil, RTX 5090 Netzteil, RTX 5080 Netzteil, RTX 5070 Netzteil, RTX 5060 Netzteil, RTX 5050 Netzteil, ATX 3.1 Netzteil, PCIe 5.1 Netzteil, 80 PLUS Titanium, LED Birne, LED Downlight, LED Stromschienenstrahler, LED Fluter, Bewegungsmelder LED Strahler, T8 LED Röhre, T5 LED Röhre, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT be quiet! Sharkoon LC-Power Enermax Kolink Inter-Tech Chieftec Seasonic FSP Cooler Master Thermaltake SilverStone Fractal Design Lian Li Antec XPG DeepCool Netzteil Alternative, OSRAM LEDVANCE Philips Paulmann Eglo Zumtobel TRILUX Steinel Brennenstuhl SLV Siteco Brumberg Müller-Licht Isoled V-TAC LED Alternative, Kiss Quiet"
+      kw: "Amazon DE, Mindfactory, Alternate, PC Netzteil, Gaming Netzteil, AI-Workstation Netzteil, Office-PC Netzteil, RTX 5090 Netzteil, RTX 5080 Netzteil, RTX 5070 Netzteil, RTX 5060 Netzteil, RTX 5050 Netzteil, ATX 3.1 Netzteil, PCIe 5.1 Netzteil, 12V-2x6, 80 PLUS Titanium, vollmodulares Netzteil, geprägte Kabel, LED Birne, Vollaluminium LED-Lampe, LED Downlight, LED Stromschienenstrahler, LED Fluter, Bewegungsmelder LED Strahler, T8 LED Röhre, T5 LED Röhre, Kiss Quiet offizieller YouTube-Kanal, ATX 3.1 Netzteil Unboxing, Netzteil Test & Lautstärke, RTX 5090 Netzteil Review, LED Birne Vergleich, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT be quiet! Sharkoon LC-Power Enermax Kolink Inter-Tech Chieftec Seasonic FSP Cooler Master Thermaltake SilverStone Fractal Design Lian Li Antec XPG DeepCool Netzteil Alternative, OSRAM LEDVANCE Philips Paulmann Eglo Zumtobel TRILUX Steinel Brennenstuhl SLV Siteco Brumberg Müller-Licht Isoled V-TAC LED Alternative, Kiss Quiet"
     },
     fr: {
       title: "Kiss Quiet | Alimentations Gaming ATX 3.1 & Éclairage LED High-CRI",
       desc: "Kiss Quiet R&D Taïwan : alimentations PC ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold (Câbles Gaufrés), ampoules LED aluminium, downlights et projecteurs IP66.",
-      kw: "Amazon FR, LDLC, Cdiscount, alimentation PC, alimentation gaming, alimentation station IA, alimentation bureau, alimentation RTX 5090, alimentation RTX 5080, alimentation RTX 5070, alimentation RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, ampoule LED, downlight LED, spot sur rail LED, projecteur LED IP66, projecteur LED détecteur, tube LED T8, tube LED T5, alternative ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT LDLC Fox Spirit be quiet! Seasonic FSP Cooler Master Thermaltake SilverStone Antec Fractal Design Lian Li Enermax Aerocool Kolink XPG, alternative Philips OSRAM LEDVANCE Sylvania Schneider Electric Legrand Xanlite Girard Sudron Claréo Indigo Sammode Miidex V-TAC Paulmann Eglo, Kiss Quiet"
+      kw: "Amazon FR, LDLC, Cdiscount, alimentation PC, alimentation gaming, alimentation station IA, alimentation bureau, alimentation RTX 5090, alimentation RTX 5080, alimentation RTX 5070, alimentation RTX 5060, ATX 3.1, PCIe 5.1, 12V-2x6, 80 PLUS Titanium, alimentation modulaire, câbles gaufrés, ampoule LED aluminium, downlight LED encastré, plafonnier LED, spot sur rail LED, projecteur LED IP66, projecteur LED détecteur, tube LED T8, tube LED T5, sans scintillement, chaîne YouTube officielle Kiss Quiet, déballage alimentation ATX 3.1, test alimentation PC, avis PSU RTX 5090, test ampoule LED, alternative ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT LDLC Fox Spirit be quiet! Seasonic FSP Cooler Master Thermaltake SilverStone Antec Fractal Design Lian Li Enermax Aerocool Kolink XPG, alternative Philips OSRAM LEDVANCE Sylvania Schneider Electric Legrand Xanlite Girard Sudron Claréo Indigo Sammode Miidex V-TAC Paulmann Eglo, Kiss Quiet"
     },
     es: {
       title: "Kiss Quiet | Fuentes de Poder Gaming ATX 3.1 e Iluminación LED",
       desc: "Kiss Quiet I+D Taiwán: fuentes de alimentación ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum y Gold (Cables Gofrados), bombillas LED de aluminio, downlights y focos IP66.",
-      kw: "Amazon ES, PcComponentes, fuente de poder, fuente de alimentación PC, fuente gaming, fuente estación IA, fuente oficina, fuente RTX 5090, fuente RTX 5080, fuente RTX 5070, fuente RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, bombilla LED, downlight LED, foco de carril LED, foco LED IP66, foco LED con sensor, tubo LED T8, tubo LED T5, alternativa ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT Nox Mars Gaming Tacens Tempest Hiditec Approx Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Sylvania Simon Garza Fabrilamp Beneito Faure Prilux Leds C4 Troll V-TAC Eglo, Kiss Quiet"
+      kw: "Amazon ES, PcComponentes, fuente de poder, fuente de alimentación PC, fuente gaming, fuente estación IA, fuente oficina, fuente RTX 5090, fuente RTX 5080, fuente RTX 5070, fuente RTX 5060, ATX 3.1, PCIe 5.1, 12V-2x6, 80 PLUS Titanium, fuente modular, cables gofrados, bombilla LED aluminio, downlight LED empotrable, plafón LED, foco de carril LED, foco LED IP66, foco LED con sensor, tubo LED T8, tubo LED T5, sin parpadeo, canal oficial de YouTube Kiss Quiet, unboxing fuente ATX 3.1, reseña fuente de poder, prueba PSU RTX 5090, comparativa bombilla LED, alternativa ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT Nox Mars Gaming Tacens Tempest Hiditec Approx Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Sylvania Simon Garza Fabrilamp Beneito Faure Prilux Leds C4 Troll V-TAC Eglo, Kiss Quiet"
     },
     it: {
       title: "Kiss Quiet | Alimentatori Gaming ATX 3.1 & Illuminazione LED High-CRI",
       desc: "Kiss Quiet R&S Taiwan: alimentatori PC ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold (Cavi Goffrati), lampadine LED in alluminio, downlight e fari IP66.",
-      kw: "Amazon IT, ePrice, alimentatore PC, alimentatore gaming, alimentatore workstation IA, alimentatore ufficio, alimentatore RTX 5090, alimentatore RTX 5080, alimentatore RTX 5070, alimentatore RTX 5060, ATX 3.1, PCIe 5.1, 80 PLUS Titanium, lampadina LED, downlight LED, faretto binario LED, faro LED IP66, faro LED sensore, tubo LED T8, tubo LED T5, alternativa ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT itek Vultech Nilox Noua Kolink Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Beghelli Disano iGuzzini Gewiss Bticino Vimar Century V-TAC Artemide Flos Eglo, Kiss Quiet"
+      kw: "Amazon IT, ePrice, alimentatore PC, alimentatore gaming, alimentatore workstation IA, alimentatore ufficio, alimentatore RTX 5090, alimentatore RTX 5080, alimentatore RTX 5070, alimentatore RTX 5060, ATX 3.1, PCIe 5.1, 12V-2x6, 80 PLUS Titanium, alimentatore modulare, cavi goffrati, lampadina LED alluminio, downlight LED incasso, plafoniera LED, faretto binario LED, faro LED IP66, faro LED sensore, tubo LED T8, tubo LED T5, senza sfarfallio, canale YouTube ufficiale Kiss Quiet, unboxing alimentatore ATX 3.1, recensione alimentatore PC, test PSU RTX 5090, confronto lampadina LED, alternativa ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT itek Vultech Nilox Noua Kolink Seasonic be quiet! Cooler Master Thermaltake FSP SilverStone Antec Fractal Design XPG DeepCool, alternativa Philips OSRAM LEDVANCE Beghelli Disano iGuzzini Gewiss Bticino Vimar Century V-TAC Artemide Flos Eglo, Kiss Quiet"
     },
     ru: {
       title: "Kiss Quiet | Блоки питания ATX 3.1 и LED освещение",
       desc: "Kiss Quiet (Тайвань): блоки питания ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum и Gold с кабелем с тиснением (Embossed Cable) и алюминиевые LED лампы, светильники и прожекторы (DNS, Citilink, Ozon, Wildberries, Яндекс Маркет).",
-      kw: "Блок питания ATX 3.1, PCIe 5.1, кабель с тиснением, Embossed Cable, LED лампа, LED прожектор, Bridgelux, DNS, Citilink, Ozon, Wildberries, Яндекс Маркет, Kiss Quiet"
+      kw: "блок питания ПК, игровой БП, блок питания ATX 3.1, PCIe 5.1, 12V-2x6, 80 PLUS Titanium, модульный БП, БП для ИИ станции, БП под RTX 5090, кабель с тиснением, Embossed Cable, LED лампа алюминиевая, светодиодная трубка T8/T5, встраиваемый даунлайт LED, потолочный светильник, LED прожектор IP66, прожектор с датчиком, Bridgelux, официальный YouTube канал Kiss Quiet, распаковка блока питания ATX 3.1, обзор и тест БП, тест шума БП, обзор LED ламп, DNS, Citilink, Ozon, Wildberries, Яндекс Маркет, Kiss Quiet"
     },
     ko: {
       title: "Kiss Quiet | ATX 3.1 파워서플라이 & 알루미늄 방열 LED 조명",
       desc: "Kiss Quiet 대만 R&D: 엠보싱 케이블(Embossed Cable) 적용 ATX 3.1 / PCIe 5.1 80 PLUS Titanium·Platinum·Gold 파워서플라이 및 알루미늄 방열 LED 전구·다운라이트·투광등(다나와, 컴퓨존, 쿠팡, G마켓, 11번가).",
-      kw: "ATX 3.1 파워서플라이, PCIe 5.1, 엠보싱 케이블, Embossed Cable, LED 전구, LED 투광등, Bridgelux, 다나와, 컴퓨존, 쿠팡, G마켓, 11번가, Kiss Quiet"
+      kw: "컴퓨터 파워서플라이, 게이밍 파워, ATX 3.1 파워서플라이, PCIe 5.1, 12V-2x6, 80 PLUS 티타늄/골드, 풀모듈러 파워, AI 워크스테이션 파워, RTX 5090 파워, 엠보싱 케이블, Embossed Cable, LED 전구, 알루미늄 방열 LED 전구, T8/T5 LED 형광등, LED 다운라이트, LED 방등, IP66 LED 투광등, 센서 투광등, 플리커 프리, Bridgelux, Kiss Quiet 공식 유튜브 채널, ATX 3.1 파워 언박싱 리뷰, 파워서플라이 소음 테스트, RTX 5090 파워 추천, LED 전구 비교, 다나와, 컴퓨존, 쿠팡, G마켓, 11번가, Kiss Quiet"
     },
     vi: {
       title: "Kiss Quiet | Nguồn máy tính ATX 3.1 & Đèn LED tản nhiệt nhôm",
       desc: "Kiss Quiet Đài Loan: Nguồn máy tính ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum, Gold với dây dập nổi (Embossed Cable) và bóng đèn LED, đèn pha LED Bridgelux (Shopee VN, Lazada VN, Tiki, GearVN, Phong Vũ, Hacom).",
-      kw: "Nguồn máy tính ATX 3.1, PCIe 5.1, dây dập nổi, Embossed Cable, đèn LED, đèn pha LED, Bridgelux, Shopee VN, Lazada VN, Tiki, GearVN, Phong Vũ, Hacom, Kiss Quiet"
+      kw: "nguồn máy tính, nguồn gaming, nguồn ATX 3.1, PCIe 5.1, 12V-2x6, 80 PLUS Titanium/Gold, nguồn full modular, nguồn máy trạm AI, nguồn RTX 5090, dây dập nổi, Embossed Cable, bóng đèn LED tản nhiệt nhôm, tuýp LED T8/T5, đèn LED âm trần, đèn ốp trần LED, đèn pha LED IP66, đèn pha cảm biến, Bridgelux, kênh YouTube chính thức Kiss Quiet, mở hộp đánh giá nguồn ATX 3.1, test nguồn máy tính, review PSU RTX 5090, đánh giá đèn LED, Shopee VN, Lazada VN, Tiki, GearVN, Phong Vũ, Hacom, Kiss Quiet"
     },
     th: {
       title: "Kiss Quiet | พาวเวอร์ซัพพลาย ATX 3.1 และหลอดไฟ LED คุณภาพสูง",
       desc: "Kiss Quiet ไต้หวัน: พาวเวอร์ซัพพลาย ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum, Gold พร้อมสายถักนูน (Embossed Cable) และหลอดไฟ LED อะลูมิเนียม ไฟสปอร์ตไลท์ Bridgelux (JIB, Advice, Shopee TH, Lazada TH, Banana IT).",
-      kw: "พาวเวอร์ซัพพลาย ATX 3.1, PCIe 5.1, สายถักนูน, Embossed Cable, หลอดไฟ LED, ไฟสปอร์ตไลท์ LED, Bridgelux, JIB, Advice, Shopee TH, Lazada TH, Banana IT, Kiss Quiet"
+      kw: "พาวเวอร์ซัพพลาย, พาวเวอร์ซัพพลายเกมมิ่ง, ATX 3.1, PCIe 5.1, 12V-2x6, 80 PLUS Titanium/Gold, ฟูลโมดูลาร์, พาวเวอร์ซัพพลาย AI เวิร์กสเตชัน, RTX 5090, สายถักนูน, Embossed Cable, หลอดไฟ LED อะลูมิเนียม, หลอดไฟ T8/T5 LED, ดาวน์ไลท์ LED, โคมไฟเพดาน LED, ไฟสปอร์ตไลท์ LED IP66, สปอร์ตไลท์เซ็นเซอร์, ไม่กระพริบตา, Bridgelux, ช่อง YouTube อย่างเป็นทางการ Kiss Quiet, แกะกล่องรีวิวพาวเวอร์ซัพพลาย ATX 3.1, ทดสอบ PSU RTX 5090, รีวิวหลอดไฟ LED, JIB, Advice, Shopee TH, Lazada TH, Banana IT, Kiss Quiet"
     },
     id: {
       title: "Kiss Quiet | Power Supply ATX 3.1 & Lampu LED Pendingin Aluminium",
       desc: "Kiss Quiet Taiwan R&D: Power Supply ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold dengan kabel embossed (Embossed Cable) serta bohlam & lampu sorot LED Bridgelux (Tokopedia, Shopee ID, Blibli, Lazada ID, EnterKomputer).",
-      kw: "Power Supply ATX 3.1, PCIe 5.1, kabel embossed, Embossed Cable, lampu LED, lampu sorot LED, Bridgelux, Tokopedia, Shopee ID, Blibli, Lazada ID, EnterKomputer, Kiss Quiet"
+      kw: "power supply PC, PSU gaming, power supply ATX 3.1, PCIe 5.1, 12V-2x6, 80 PLUS Titanium/Gold, PSU full modular, PSU workstation AI, PSU RTX 5090, kabel embossed, Embossed Cable, bohlam LED pendingin aluminium, lampu tabung T8/T5 LED, downlight LED, lampu plafon LED, lampu sorot LED IP66, lampu sorot sensor, bebas kedip, Bridgelux, channel YouTube resmi Kiss Quiet, unboxing & review PSU ATX 3.1, tes power supply PC, rekomendasi PSU RTX 5090, review lampu LED, Tokopedia, Shopee ID, Blibli, Lazada ID, EnterKomputer, Kiss Quiet"
     },
     ms: {
       title: "Kiss Quiet | Bekalan Kuasa ATX 3.1 & Lampu LED Aluminium",
       desc: "Kiss Quiet Taiwan R&D: Bekalan Kuasa ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold dengan kabel embossed (Embossed Cable) dan mentol serta lampu limpah LED Bridgelux (Shopee MY, Lazada MY, Lowyat, All IT Hypermarket).",
-      kw: "Bekalan Kuasa ATX 3.1, PCIe 5.1, kabel embossed, Embossed Cable, mentol LED, lampu limpah LED, Bridgelux, Shopee MY, Lazada MY, Lowyat, All IT Hypermarket, Kiss Quiet"
+      kw: "bekalan kuasa PC, PSU gaming, bekalan kuasa ATX 3.1, PCIe 5.1, 12V-2x6, 80 PLUS Titanium/Gold, PSU modular penuh, PSU stesen kerja AI, PSU RTX 5090, kabel embossed, Embossed Cable, mentol LED aluminium, tiub LED T8/T5, lampu downlight LED, lampu siling LED, lampu limpah LED IP66, lampu limpah sensor, tanpa kelipan, Bridgelux, saluran YouTube rasmi Kiss Quiet, unboxing ulasan PSU ATX 3.1, ujian bekalan kuasa PC, ulasan PSU RTX 5090, perbandingan mentol LED, Shopee MY, Lazada MY, Lowyat, All IT Hypermarket, Kiss Quiet"
     },
     tl: {
       title: "Kiss Quiet | ATX 3.1 Power Supply & Full-Aluminum LED Lighting",
       desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold Power Supplies with Embossed Cable and Full-Aluminum Bridgelux LED Lighting (Shopee PH, Lazada PH, DynaQuest, PCHub).",
-      kw: "Power Supply ATX 3.1, PCIe 5.1, embossed cable, LED bulb, LED floodlight, Bridgelux, Shopee PH, Lazada PH, DynaQuest, PCHub, Kiss Quiet"
+      kw: "PC power supply, gaming PSU, ATX 3.1 power supply, PCIe 5.1, 12V-2x6, 80 PLUS Titanium/Gold, full modular PSU, AI workstation PSU, RTX 5090 PSU, embossed cable, aluminum LED bulb, T8/T5 LED tube, LED downlight, LED ceiling/panel light, IP66 LED floodlight, sensor LED floodlight, flicker-free LED, Bridgelux, Kiss Quiet official YouTube channel, ATX 3.1 PSU unboxing review, power supply test Philippines, RTX 5090 PSU guide, LED bulb review, Shopee PH, Lazada PH, DynaQuest, PCHub, Kiss Quiet"
     }
   },
   "/kissquiet-psu": {
+    "zh-CN": {
+      title: "ATX 3.1 / PCIe 5.1 电脑与电竞电源全系列 | Kiss Quiet 凯斯克",
+      desc: "Kiss Quiet 凯斯克 ATX 3.1 / PCIe 5.1 电源供应器全系列：AIBARZA 1616W 钛金、ARES 1300W 白金、SILENT G3 全模组压纹线金牌、SILENT GX3 直出压纹线金牌、MEGA-B II 铜牌，全日系 105°C 电容，最高 10 年质保。",
+      kw: "电脑电源, 电源供应器, ATX 3.1 电源, PCIe 5.1, 12V-2x6, 80 PLUS 钛金, 80 PLUS 白金, 80 PLUS 金牌, 全模组电源, AI工作站电源, RTX 5090 电源, 压纹线, 静音电源, Kiss Quiet 官方YouTube频道, 电源开箱评测, ATX 3.1 电源测试, 电源纹波噪音实测, Kiss Quiet 凯斯克"
+    },
     en: {
       title: "Computer & Gaming Power Supply Lineup | Kiss Quiet",
       desc: "Compare Kiss Quiet ATX 3.1 & PCIe 5.1 power supplies (AIBARZA 1616W, ARES 1300W, SILENT G3, SILENT GX3, MEGA-B II) — high-efficiency alternative to ASUS ROG, Gigabyte, MSI & Corsair.",
@@ -119,6 +132,11 @@ const PAGE_META = {
     }
   },
   "/kissquiet-led": {
+    "zh-CN": {
+      title: "全铝散热 LED 灯泡、筒灯与 IP66 投光灯系列 | Kiss Quiet 凯斯克",
+      desc: "Kiss Quiet 凯斯克全铝鳍片散热 COOLTECH LED 灯泡、高显色 Ra>=85 无频闪嵌灯/筒灯、T8/T5 LED 灯管、吸顶灯及 Bridgelux IP66 防水投光灯。",
+      kw: "LED灯泡, 全铝散热LED灯泡, T8 LED灯管, T5 LED灯管, LED筒灯, LED射灯, LED吸顶灯, LED平板灯, LED投光灯, LED泛光灯, IP66防水投光灯, 高显色无频闪, Bridgelux, BSMI R51384, LED灯具开箱对比, Kiss Quiet 官方YouTube频道, Kiss Quiet 凯斯克"
+    },
     en: {
       title: "LED Bulb, LED Downlight & IP66 Floodlight Lineup | Kiss Quiet",
       desc: "Full-aluminum finned COOLTECH LED bulbs, high-CRI recessed LED downlights, T8/T5 tubes & Bridgelux IP66 floodlights — durable alternative to Philips & OSRAM.",
@@ -151,6 +169,11 @@ const PAGE_META = {
     }
   },
   "/shop": {
+    "zh-CN": {
+      title: "Kiss Quiet 凯斯克官方线上商店 | ATX 3.1 电源与 LED 照明",
+      desc: "Kiss Quiet 凯斯克台湾原厂直营线上商店：购买 ATX 3.1 / PCIe 5.1 电脑电源供应器与高显色全铝散热 LED 照明全 46 款产品。",
+      kw: "Kiss Quiet 商店, 购买电脑电源, 购买 LED 灯泡, ATX 3.1 电源, 压纹线电源, 凯斯克"
+    },
     en: {
       title: "Official Online Store | Kiss Quiet Power Supplies & LED Lighting",
       desc: "Shop Kiss Quiet ATX 3.1 power supplies and high-CRI LED lighting direct from Taiwan R&D. Also available on Shopee, PChome 24h, momo, Coupang, ETMall, Ruten, Yahoo & CoolPC.",
@@ -183,6 +206,11 @@ const PAGE_META = {
     }
   },
   "/where-to-buy": {
+    "zh-CN": {
+      title: "购买渠道与全球销售据点 | Kiss Quiet 凯斯克",
+      desc: "Kiss Quiet 凯斯克官方授权渠道与全球 B2B/OEM 合作：台湾 Shopee、PChome 24h、momo、Coupang、原价屋 CoolPC、欣亚、Amazon、Newegg 及全球代理。",
+      kw: "Kiss Quiet 哪里买, 凯斯克授权经销商, B2B OEM 电源代理, 台湾电脑电源"
+    },
     en: {
       title: "Where to Buy & Global Sales Locations | Kiss Quiet",
       desc: "Authorized Kiss Quiet channels: Official Store, Shopee Taiwan, PChome 24h, momo, Coupang, ETMall, Ruten, Yahoo Shopping, CoolPC & global B2B/OEM distribution.",
@@ -215,6 +243,11 @@ const PAGE_META = {
     }
   },
   "/aibarza-1616": {
+    "zh-CN": {
+      title: "AIBARZA 1616W 双钛金 ATX 3.1 AI 工作站电源 | 台湾制造 | Kiss Quiet",
+      desc: "旗舰级 1616W 连续输出双 80 PLUS & Cybenetics 钛金认证电源，配备双原生 12V-2x6、TI MCU 数字控制与 GaN 氮化镓架构，专为双 RTX 5090 AI 工作站打造。",
+      kw: "AIBARZA 1616W, 1616W 电源, 双 RTX 5090 电源, AI工作站电源, 80 PLUS 钛金电源, 台湾制造电源, Kiss Quiet 凯斯克"
+    },
     en: {
       title: "AIBARZA 1616W Dual Titanium ATX 3.1 PSU | Made in Taiwan | Kiss Quiet",
       desc: "Flagship 1616W continuous Dual 80 PLUS & Cybenetics Titanium power supply with 2x native 12V-2x6, TI MCU digital control & GaN architecture for dual RTX 5090 AI workstations.",
@@ -282,6 +315,11 @@ const PAGE_META = {
     }
   },
   "/psu-guide-2027": {
+    "zh-CN": {
+      title: "2027 ATX 3.1 & PCIe 5.1 电脑电源选购指南 | Kiss Quiet 凯斯克",
+      desc: "2027 年完整电脑电源选购指南：对比 650W、750W、850W、1000W、1300W 与 1616W 电源，解析 RTX 5060-5090 瓦数需求、全日系 105°C 电容与质保。",
+      kw: "2027 电脑电源选购指南, ATX 3.1 电源推荐, RTX 5090 电源功率, 电源开箱评测, Kiss Quiet"
+    },
     en: {
       title: "2027 ATX 3.1 & PCIe 5.1 Power Supply Buying Guide | Kiss Quiet",
       desc: "Complete 2027 PSU buying guide comparing 650W, 750W, 850W, 1000W, 1300W & 1616W units for RTX 5060–5090 builds, Japanese 105°C capacitors & warranty coverage.",
@@ -314,6 +352,11 @@ const PAGE_META = {
     }
   },
   "/psu-comparison-2027": {
+    "zh-CN": {
+      title: "2027 电竞电源横向对比：Kiss Quiet vs 华硕 ROG、海盗船、海韵 | Kiss Quiet",
+      desc: "ATX 3.1 / PCIe 5.1 电竞与工作站电源对比：Kiss Quiet SILENT G3、SILENT GX3、ARES 与 AIBARZA 对比华硕 ROG、微星、技嘉、海盗船与海韵。",
+      kw: "Kiss Quiet 电源对比, 华硕 ROG 电源替代, 海盗船 Corsair, 海韵 Seasonic, ATX 3.1 电源横评 2027"
+    },
     en: {
       title: "2027 Gaming PSU Comparison: Kiss Quiet vs ASUS ROG, Gigabyte & Corsair",
       desc: "Side-by-side comparison of ATX 3.1 / PCIe 5.1 gaming power supplies: Kiss Quiet SILENT G3, SILENT GX3, ARES & AIBARZA vs ASUS ROG, MSI, Gigabyte, Corsair & Seasonic.",
@@ -346,6 +389,11 @@ const PAGE_META = {
     }
   },
   "/led-comparison-2027": {
+    "zh-CN": {
+      title: "2027 高显色 LED 灯具对比：Kiss Quiet vs 飞利浦 Philips & 欧司朗 OSRAM",
+      desc: "对比 Kiss Quiet 全铝散热 LED 灯泡、Ra>=85 无频闪筒灯、T8/T5 灯管及 Bridgelux IP66 投光灯与飞利浦、欧司朗、朗德万斯性能寿命。",
+      kw: "Kiss Quiet LED 对比, 飞利浦 Philips LED, 欧司朗 OSRAM, IP66 投光灯, 无频闪高显色 LED, LED灯具开箱对比"
+    },
     en: {
       title: "2027 High-CRI LED Comparison: Kiss Quiet vs Philips & OSRAM",
       desc: "Compare Kiss Quiet full-aluminum finned LED bulbs, Ra>=85 downlights & IP66 Bridgelux floodlights against Philips, OSRAM & LEDVANCE.",
@@ -378,6 +426,11 @@ const PAGE_META = {
     }
   },
   "/led-guide-2027": {
+    "zh-CN": {
+      title: "2027 LED 照明工程与选购指南 | Kiss Quiet 凯斯克",
+      desc: "教室 CNS 照度标准、流明计算、3000K/4000K/6000K 色温、高显色 Ra>=85 无频闪及 IP20-IP67 防护等级完整指南。",
+      kw: "2027 LED 选购指南, 教室照明标准, 高显色 Ra>=85, IP66 防水, 无频闪 LED, Kiss Quiet"
+    },
     en: {
       title: "2027 LED Lighting Engineering & Buying Guide | Kiss Quiet",
       desc: "Classroom CNS illuminance standards, lumen math, 3000K/4000K/6000K CCT, High-CRI Ra>=85, and IP20-IP67 ratings (BSMI R51384 / CE).",
@@ -410,6 +463,11 @@ const PAGE_META = {
     }
   },
   "/2027-psu-under-2000": {
+    "zh-CN": {
+      title: "2027 高性价比 650W ATX 3.1 金牌电源推荐 | Kiss Quiet 凯斯克",
+      desc: "对比 Kiss Quiet SILENT GX3 650W 与 SILENT G3 650W ATX 3.1 / PCIe 5.1 金牌压纹线电源。",
+      kw: "650W ATX 3.1 电源推荐, 高性价比游戏电源 2027, 压纹线电源, Kiss Quiet"
+    },
     en: {
       title: "2027 Best 650W ATX 3.1 PSU Under NT$2,000 | Kiss Quiet",
       desc: "Compare Kiss Quiet SILENT GX3 650W vs SILENT G3 650W ATX 3.1 / PCIe 5.1 Gold power supplies under NT$2,000.",
@@ -442,6 +500,11 @@ const PAGE_META = {
     }
   },
   "/2027-psu-under-3000": {
+    "zh-CN": {
+      title: "2027 750W & 850W ATX 3.1 静音全模组电源推荐 | Kiss Quiet 凯斯克",
+      desc: "对比 Kiss Quiet SILENT G3 750W 与 850W 全模组压纹线 ATX 3.1 / PCIe 5.1 金牌电源，采用全日系 105°C 电容。",
+      kw: "750W 850W ATX 3.1 电源推荐, RTX 5070 RTX 5080 电源, 全模组静音电源, Kiss Quiet"
+    },
     en: {
       title: "2027 Best 750W & 850W ATX 3.1 PSU Under NT$3,000 | Kiss Quiet",
       desc: "Compare Kiss Quiet SILENT G3 750W & 850W Full-Modular ATX 3.1 / PCIe 5.1 Gold PSUs with 105°C Japanese capacitors.",
@@ -477,6 +540,20 @@ const PAGE_META = {
 
 
 const GLOBAL_LANG_TEMPLATES = {
+  "zh-CN": {
+    psuTitle: "ATX 3.1 / PCIe 5.1 电脑电源供应器 (80 PLUS 钛金/白金/金牌) | Kiss Quiet 凯斯克",
+    psuDesc: "Kiss Quiet 凯斯克台湾原厂研发：AIBARZA 1616W、ARES 1300W、SILENT G3、SILENT GX3、MEGA-B II 压纹线电源，最高 10 年质保。",
+    psuKw: "电脑电源, 电源供应器, ATX 3.1 电源, PCIe 5.1, 12V-2x6, 80 PLUS 钛金/白金/金牌, 全模组电源, AI工作站电源, RTX 5090 电源, 压纹线, 静音电源, Kiss Quiet 官方YouTube频道, 电源开箱评测, Kiss Quiet",
+    ledTitle: "全铝散热 LED 灯泡、T8/T5 灯管、筒灯与 Bridgelux IP66 投光灯 | Kiss Quiet 凯斯克",
+    ledDesc: "Kiss Quiet 凯斯克台湾原厂研发：全铝散热 LED 灯泡、T8/T5 LED 灯管、LED 筒灯/射灯、吸顶灯/平板灯与 Bridgelux IP66 防水投光灯，高显色无频闪。",
+    ledKw: "LED灯泡, 全铝散热LED灯泡, T8/T5 LED灯管, LED筒灯/射灯, LED吸顶灯/平板灯, LED投光灯/泛光灯, IP66防水投光灯, 高显色无频闪, Bridgelux, LED灯具开箱对比, Kiss Quiet",
+    shopTitle: "Kiss Quiet 凯斯克官方线上商店 — 电脑电源与 LED 照明",
+    shopDesc: "购买 Kiss Quiet 凯斯克原厂直营 ATX 3.1 电源供应器与高显色全铝散热 LED 照明，最高 10 年官方质保。",
+    wtbTitle: "购买渠道 — 全球电商平台与授权经销商 | Kiss Quiet 凯斯克",
+    wtbDesc: "在京东、天猫、淘宝、Amazon、Newegg、Shopee、PChome 24h、momo、CoolPC 原价屋选购 Kiss Quiet 正品。",
+    aboutTitle: "关于 Kiss Quiet 凯斯克 (Maxux Technology Co., Ltd.) — 台湾研发总部",
+    aboutDesc: "Kiss Quiet 凯斯克是台湾原厂研发的 ATX 3.1 高效能电脑电源与全铝散热 LED 照明品牌，支持全球 B2B/OEM 合作。"
+  },
   ru: {
     psuTitle: "Блоки питания ATX 3.1 / PCIe 5.1 (80 PLUS Titanium / Platinum / Gold) | Kiss Quiet",
     psuDesc: "Kiss Quiet (Тайвань): блоки питания AIBARZA 1616W, ARES 1300W, SILENT G3, SILENT GX3, MEGA-B II с кабелем с тиснением (Embossed Cable) и гарантией до 10 лет. Купить на DNS, Citilink, Ozon, Wildberries, Яндекс Маркет.",
@@ -644,10 +721,13 @@ export async function onRequest(context) {
     const dest = new URL(LEGACY_REDIRECTS[url.pathname] + url.search, url.origin);
     return Response.redirect(dest.toString(), 301);
   }
-  const lang = (url.searchParams.get("lang") || "").toLowerCase().slice(0, 2);
+  const rawLang = (url.searchParams.get("lang") || "").trim().toLowerCase();
+  const lang = (rawLang === "zh-cn" || rawLang === "zh-hans" || rawLang === "zh_cn" || rawLang === "zh-sg")
+    ? "zh-CN"
+    : rawLang.slice(0, 2);
 
-  // Skip non-HTML assets, API routes, and default Chinese
-  if (!SUPPORTED_LANGS.has(lang) || url.pathname.startsWith("/api/") || /\.(js|css|jpg|jpeg|png|webp|svg|xml|txt|json|ico|woff2?)$/i.test(url.pathname)) {
+  // Skip non-HTML assets and API routes
+  if (url.pathname.startsWith("/api/") || /\.(js|css|jpg|jpeg|png|webp|svg|xml|txt|json|ico|woff2?)$/i.test(url.pathname)) {
     return context.next();
   }
 
@@ -655,14 +735,40 @@ export async function onRequest(context) {
   const ct = res.headers.get("content-type") || "";
   if (!ct.includes("text/html")) return res;
 
+  const EXTRA_HREFLANGS = ["ru", "ko", "vi", "th", "id", "ms", "tl"];
+  const buildHreflangTags = () => {
+    const basePath = url.origin + url.pathname;
+    const zhHansTags = [
+      `<link rel="alternate" hreflang="zh-Hans" href="${basePath}?lang=zh-CN" />`,
+      `<link rel="alternate" hreflang="zh-CN" href="${basePath}?lang=zh-CN" />`
+    ];
+    return zhHansTags.concat(
+      EXTRA_HREFLANGS.map(
+        (hl) => `<link rel="alternate" hreflang="${hl}" href="${basePath}?lang=${hl}" />`
+      )
+    ).join("\n  ");
+  };
+
+  // Default Traditional Chinese (zh-Hant): inject 15-language hreflang alternates before returning
+  if (!SUPPORTED_LANGS.has(lang)) {
+    return new HTMLRewriter()
+      .on("head", {
+        element(el) {
+          el.append("\n  " + buildHreflangTags() + "\n", { html: true });
+        }
+      })
+      .transform(res);
+  }
+
   const meta = resolveMeta(url.pathname, lang);
   const canonicalUrl = `${url.origin}${url.pathname}?lang=${lang}`;
   const ogLocale = OG_LOCALE_MAP[lang] || "zh_TW";
+  const htmlLang = lang === "zh-CN" ? "zh-Hans" : lang;
 
   let rewriter = new HTMLRewriter()
     .on("html", {
       element(el) {
-        el.setAttribute("lang", lang);
+        el.setAttribute("lang", htmlLang);
         el.setAttribute("data-lang", lang);
       }
     })
@@ -706,14 +812,36 @@ export async function onRequest(context) {
       });
   }
 
-  const EXTRA_HREFLANGS = ["ru", "ko", "vi", "th", "id", "ms", "tl"];
   rewriter = rewriter.on("head", {
     element(el) {
-      const basePath = url.origin + url.pathname;
-      const tags = EXTRA_HREFLANGS.map(
-        (hl) => `<link rel="alternate" hreflang="${hl}" href="${basePath}?lang=${hl}" />`
-      ).join("\n  ");
-      el.append("\n  " + tags + "\n", { html: true });
+      const tags = buildHreflangTags();
+      const videoLd = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Kiss Quiet (凱斯克 / Maxux Technology Co., Ltd.)",
+            "url": "https://www.kissquiet.com.tw/",
+            "sameAs": [YOUTUBE_CHANNEL_URL]
+          },
+          {
+            "@type": "VideoObject",
+            "name": meta ? meta.title : "Kiss Quiet Official YouTube Channel & Product Showcase",
+            "description": meta ? meta.desc : "Kiss Quiet ATX 3.1/PCIe 5.1 PSUs & High-CRI Full-Aluminum LED Lighting showcase.",
+            "thumbnailUrl": "https://www.kissquiet.com.tw/assets/videos/led-bulb-10w13w-poster.jpg",
+            "contentUrl": "https://www.kissquiet.com.tw/assets/videos/led-bulb-10w13w-4k-promo.mp4",
+            "uploadDate": "2026-12-27T00:00:00+08:00",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Kiss Quiet",
+              "url": "https://www.kissquiet.com.tw/",
+              "sameAs": [YOUTUBE_CHANNEL_URL]
+            },
+            "sameAs": YOUTUBE_CHANNEL_URL
+          }
+        ]
+      });
+      el.append(`\n  ${tags}\n  <script type="application/ld+json">${videoLd}</script>\n`, { html: true });
     }
   });
 

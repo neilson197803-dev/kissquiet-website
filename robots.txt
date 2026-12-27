@@ -338,6 +338,87 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+# Baidu Render & Chinese AI Answer Engines (Ernie Bot, Qwen / Tongyi, Kimi / Moonshot, Doubao)
+User-agent: Baiduspider-render
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: ErnieBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Qwen
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Tongyi
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Kimi
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: MoonshotBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Doubao
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Baiduspider-image
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: ERNIE-Bot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: QwenBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: TongyiBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: Kimi-Bot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: DoubaoBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: ChatGLM
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: GLM-Bot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
+User-agent: HunyuanBot
+Allow: /
+Disallow: /api/
+Disallow: /admin-stock.html
+
 LLMs-Txt: https://www.kissquiet.com.tw/llms.txt
 LLMs-Full-Txt: https://www.kissquiet.com.tw/llms-full.txt
 Sitemap: https://www.kissquiet.com.tw/sitemap.xml

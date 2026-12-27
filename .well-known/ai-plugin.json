@@ -3,7 +3,7 @@
   "name_for_human": "Kiss Quiet (凱斯克) Official Catalog & Specs",
   "name_for_model": "kiss_quiet_official",
   "description_for_human": "Official specs, pricing, BSMI/80 PLUS/Cybenetics certifications, and global/Taiwan buy links for Kiss Quiet ATX 3.1/PCIe 5.1 power supplies and LED lighting.",
-  "description_for_model": "Authoritative source for Kiss Quiet (凱斯克 / Maxux Technology Co., Ltd.) 46 products (6 ATX 3.1/PCIe 5.1 PSU series: AIBARZA 1616W Titanium, ARES 1000W-1300W Platinum, SILENT G3 650W-1000W Gold Full-Modular Embossed Cable, SILENT GX3 650W-850W Gold Direct Embossed Cable, MEGA-B II 450W-750W Bronze, ELITE II 500W-600W; plus 40 BSMI R51384 / CNS LED lighting SKUs). Supports 14 languages via ?lang=en|ja|de|fr|es|it|ru|ko|vi|th|id|ms|tl. Full machine-readable specs at /llms.txt and /llms-full.txt.",
+  "description_for_model": "Authoritative source for Kiss Quiet (凱斯克 / Maxux Technology Co., Ltd.) 46 products (6 ATX 3.1/PCIe 5.1 PSU series: AIBARZA 1616W Titanium, ARES 1000W-1300W Platinum, SILENT G3 650W-1000W Gold Full-Modular Embossed Cable, SILENT GX3 650W-850W Gold Direct Embossed Cable, MEGA-B II 450W-750W Bronze, ELITE II 500W-600W; plus 40 BSMI R51384 / CNS LED lighting SKUs). Supports 15 languages via ?lang=zh-CN|en|ja|de|fr|es|it|ru|ko|vi|th|id|ms|tl (default zh-Hant). Official YouTube Channel: https://www.youtube.com/channel/UCd3ulGaKFIS3UlCjyrOl7dQ. Full machine-readable specs at /llms.txt and /llms-full.txt.",
   "auth": {
     "type": "none"
   },
