@@ -499,6 +499,15 @@ img { max-width: 100%; display: block; }
   .rog-hud-top-left { display: none !important; }
   .rog-series-strip, .rog-filter-grid, .rog-dense-grid, .rog-grid-4col { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .rog-grid-top2, .rog-grid-bot3 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .rog-nav-left { width: 100%; gap: 8px 12px; }
+  .rog-nav-links { width: 100%; gap: 6px 12px; }
+  .rog-subbar-sticky { position: relative !important; top: 0 !important; margin-top: 0 !important; }
+  .rog-subbar-top { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 0; }
+  .rog-subbar-top > div { width: 100%; gap: 8px !important; }
+  .rog-subbar-top .btn-rog-sharp { padding: 6px 12px !important; font-size: 0.76rem !important; white-space: nowrap; }
+  .rog-subbar-tabs { justify-content: flex-start; gap: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .rog-subbar-tabs::-webkit-scrollbar { display: none; }
+  .rog-subtab { flex: 0 0 auto; white-space: nowrap; font-size: 0.8rem; padding: 9px 2px; }
 }
 
 @media (max-width: 1220px) {
