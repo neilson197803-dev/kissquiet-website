@@ -119,7 +119,7 @@
           </div>
           <div class="login-row">
             <label>使用者密碼：</label>
-            <input id="loginPass" type="password" placeholder="可直接按帳號1進入" />
+            <div style="display:flex;gap:4px;flex:1;"><input id="loginPass" type="password" placeholder="可直接按帳號1進入" style="flex:1;" /><button type="button" class="win-btn" onclick="togglePassVis('loginPass',this)">👁️</button></div>
           </div>
           <div class="login-row">
             <label>D1 雲端金鑰：</label>
@@ -151,6 +151,7 @@
         <span id="winTitle">資源整合管理系統 — 批發／電商出貨作業管理</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="win-btn" id="erpLangBtn" onclick="toggleErpLang()">🌐 繁／简</button>
         <button type="button" class="win-btn" id="syncD1Btn">☁️ 同步官網／藍新金流 D1 訂單</button>
         <a href="shop.html" target="_blank" class="win-btn" style="text-decoration:none;">🛒 官方商城</a>
       </div>
@@ -598,7 +599,7 @@
             <h3 style="margin:12px 0 8px;color:#0a246a;">新增／修改員工帳號與權限</h3>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:8px;">
               <input id="admUser" type="text" placeholder="員工帳號 (例: sales01)" style="padding:5px;border:2px inset #808080;" />
-              <input id="admPass" type="password" placeholder="密碼 (留空則不修改)" style="padding:5px;border:2px inset #808080;" />
+              <div style="display:flex;gap:4px;align-items:center;"><input id="admPass" type="password" placeholder="密碼 (留空則不修改)" style="padding:5px;border:2px inset #808080;" /><button type="button" class="win-btn" onclick="togglePassVis('admPass',this)">👁️ 顯示</button></div>
               <select id="admRole" style="padding:5px;border:2px inset #808080;">
                 <option value="staff">staff（一般員工）</option>
                 <option value="pos">pos（門市收銀）</option>
@@ -2746,6 +2747,45 @@ function runHrPayrollVoucher() {
   alert(`已完成發薪 NT$ ${totalNet.toLocaleString()}，並同步拋轉至會計傳票與四大報表！`);
 }
 
+function togglePassVis(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const show = el.type === "password";
+  el.type = show ? "text" : "password";
+  if (btn) btn.textContent = show ? "🙈 隱藏" : "👁️ 顯示";
+}
+const T2S_STR = "採采購购單单貨货庫库存存業业務务管管理理帳账計计會会傳传票票發发條条碼码保保固固客客户户對对資资料料銀银設设定定權权限制限密密顯显示示刪删新新增增修修改改檢检視视報报表表損损益益產产負负債债現现流流量量變变动动應应收收付付款款沖冲結结算算門门廠厂商商價价格格成成本本數数總总額额預预览览列列印印匯汇出出入入進进退退驗验員员工工薪薪勞劳健健請请假假打打卡卡線线專专屬属電电源源供供器器燈灯泡泡崁嵌投投光光黃黄純纯霧雾鋁铝銅铜鈦钛牌牌模模組组壓压紋纹點点選选择择開开關关闭闭確确認认檔档統统編编号号話话聯联絡络地地址址備备注注時时間间類类别别分分頁页標标签签掃扫鏡镜頭头槍枪簡简體体繁繁轉转换换臺台陸陆國国稅税局局營营與与及及為为輸输鍵键盤盘處处倉仓儲储品品項项規规名名稱称詳详細细完完自自手手調调低低於于安安水水位位警警示示補補充足足缺缺離离登登帳账角角色色操操更更拉拉推推送送雲云端端同同實实際际計計交交發发職职部部區区幣币歷历紀纪錄录經经辦办核核准准覆覆製制";
+const T2S_MAP = {};
+for (let i = 0; i < T2S_STR.length; i += 2) T2S_MAP[T2S_STR[i]] = T2S_STR[i + 1];
+function toSimp(s) {
+  let out = "";
+  for (const ch of String(s)) out += T2S_MAP[ch] || ch;
+  return out;
+}
+let erpLang = localStorage.getItem("kq_erp_lang") || "zh-TW";
+function applyErpLang() {
+  const btn = document.getElementById("erpLangBtn");
+  if (btn) btn.textContent = erpLang === "zh-CN" ? "🌐 简体 (切繁)" : "🌐 繁／简";
+  if (erpLang !== "zh-CN") return;
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walk.nextNode())) {
+    if (n.parentElement && (n.parentElement.tagName === "SCRIPT" || n.parentElement.tagName === "STYLE")) continue;
+    const conv = toSimp(n.nodeValue);
+    if (conv !== n.nodeValue) n.nodeValue = conv;
+  }
+  document.querySelectorAll("input[placeholder]").forEach((el) => {
+    const p = toSimp(el.placeholder);
+    if (p !== el.placeholder) el.placeholder = p;
+  });
+}
+function toggleErpLang() {
+  erpLang = erpLang === "zh-CN" ? "zh-TW" : "zh-CN";
+  localStorage.setItem("kq_erp_lang", erpLang);
+  if (erpLang === "zh-TW") location.reload();
+  else applyErpLang();
+}
+
 function renderAll() {
   renderShips();
   renderPosCart();
@@ -2754,6 +2794,7 @@ function renderAll() {
   renderHr();
   renderEpay();
   renderReport();
+  applyErpLang();
 }
 </script>
 </body>
