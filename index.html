@@ -177,19 +177,46 @@
         </div>
 
         <div class="hero-slide" id="heroSlideLed">
-          <a href="kissquiet-led.html" id="heroLedFullLink" style="display:block;width:100%;height:100%;">
-            <img id="heroLedImg" src="assets/composites/banner-led-lineup-zh.jpg?v=6" alt="Kiss Quiet LED 節能照明全系列" loading="lazy" decoding="async" />
-          </a>
+          <img id="heroLedImg" src="assets/composites/banner-led-lineup-hd.jpg?v=1" alt="Kiss Quiet LED 節能照明全系列" loading="lazy" decoding="async" />
+          <div class="rog-hero-scrim"></div>
+          <div class="rog-hero-copy">
+            <h2 id="heroLedTitle" style="font-size:clamp(1.65rem,3vw,2.5rem);font-weight:900;line-height:1.2;margin-bottom:10px;color:#fff;">LED 節能照明全系列</h2>
+            <p id="heroLedSub" style="font-size:clamp(1rem,1.6vw,1.3rem);font-weight:600;color:#f4f4f5;margin-bottom:14px;">讓每一道光，都恰到好處</p>
+            <p id="heroLedList" style="font-size:0.9rem;color:#e4e4e7;margin-bottom:22px;">燈泡・崁燈・吸頂燈・燈管・軌道燈・IP66 投光燈</p>
+            <a href="kissquiet-led.html" id="heroLedCta" class="btn-rog-sharp" style="border-radius:999px;background:linear-gradient(90deg,#e11d48,#dc2626);">探索 LED 照明系列 →</a>
+          </div>
           <script>
             (function(){
+              var LED_HERO_I18N = {
+                "zh": { t: "LED 節能照明全系列", s: "讓每一道光，都恰到好處", l: "燈泡・崁燈・吸頂燈・燈管・軌道燈・IP66 投光燈", c: "探索 LED 照明系列 →" },
+                "zh-cn": { t: "LED 节能照明全系列", s: "让每一道光，都恰到好处", l: "灯泡・筒灯・吸顶灯・灯管・轨道灯・IP66 投光灯", c: "探索 LED 照明系列 →" },
+                "en": { t: "FULL RANGE OF LED LIGHTING", s: "Every ray of light, perfectly balanced.", l: "Bulbs · Downlights · Ceiling · Tubes · Track · IP66 Floodlights", c: "Explore LED Lighting Range →" },
+                "ja": { t: "LED 省エネ照明フルラインナップ", s: "すべての光を、最適なバランスで。", l: "LED電球・ダウンライト・シーリング・直管LED・ダクトレール・IP66投光器", c: "LED 照明ラインナップを見る →" },
+                "de": { t: "VOLLSTÄNDIGE LED-BELEUCHTUNGSSERIE", s: "Jeder Lichtstrahl perfekt ausbalanciert.", l: "LED-Lampen · Einbauleuchten · Deckenleuchten · Röhren · IP66 Fluter", c: "LED-Sortiment entdecken →" },
+                "fr": { t: "GAMME COMPLÈTE D'ÉCLAIRAGE LED", s: "Chaque rayon de lumière, parfaitement équilibré.", l: "Ampoules · Spots · Plafonniers · Tubes LED · Rail · IP66", c: "Découvrir la gamme LED →" },
+                "es": { t: "GAMA COMPLETA DE ILUMINACIÓN LED", s: "Cada rayo de luz, perfectamente equilibrado.", l: "Bombillas · Downlights · Plafones · Tubos LED · Carril · IP66", c: "Explorar gama LED →" },
+                "it": { t: "GAMMA COMPLETA DI ILLUMINAZIONE LED", s: "Ogni raggio di luce, perfettamente bilanciato.", l: "Lampadine · Faretti · Plafoniere · Tubi LED · Binario · IP66", c: "Esplora la gamma LED →" },
+                "ru": { t: "ПОЛНАЯ ЛИНЕЙКА LED ОСВЕЩЕНИЯ", s: "Идеальный баланс каждого луча света.", l: "LED лампы · Даунлайты · Потолочные · Трубки T8/T5 · Прожекторы IP66", c: "Смотреть каталог LED →" },
+                "ko": { t: "LED 고효율 조명 풀 라인업", s: "모든 빛의 완벽한 밸런스.", l: "LED 전구 · 다운라이트 · 방등 · 형광등 · 레일등 · IP66 투광등", c: "LED 조명 라인업 보기 →" },
+                "vi": { t: "DÒNG ĐÈN LED TIẾT KIỆM ĐIỆN", s: "Ánh sáng cân bằng hoàn hảo cho mọi không gian.", l: "Bóng đèn · Âm trần · Ốp trần · Tuýp T8/T5 · Rọi ray · Đèn pha IP66", c: "Khám phá dòng LED →" },
+                "th": { t: "กลุ่มผลิตภัณฑ์ไฟ LED ประหยัดพลังงาน", s: "สมดุลแสงสว่างที่สมบูรณ์แบบสำหรับทุกพื้นที่", l: "หลอดไฟ · ดาวน์ไลท์ · โคมเพดาน · หลอด T8/T5 · แทรคไลท์ · สปอร์ตไลท์ IP66", c: "ดูผลิตภัณฑ์ LED →" },
+                "id": { t: "RANGKAIAN LENGKAP LAMPU LED", s: "Setiap pancaran cahaya seimbang sempurna.", l: "Bohlam · Downlight · Plafon · Tabung T8/T5 · Track · Sorot IP66", c: "Jelajahi Lampu LED →" },
+                "ms": { t: "RANGKAIAN LENGKAP LAMPU LED", s: "Setiap sinaran cahaya seimbang sempurna.", l: "Mentol · Downlight · Siling · Tiub T8/T5 · Trek · Limpah IP66", c: "Teroka Rangkaian LED →" },
+                "tl": { t: "KUMPLETONG LINYA NG LED LIGHTING", s: "Bawat sinag ng ilaw, perpektong balanse.", l: "LED Bulbs · Downlights · Ceiling · Tubes · Track · IP66 Floodlights", c: "Tuklasin ang LED Lineup →" }
+              };
               function syncLedHero(){
-                var qp = new URLSearchParams(location.search).get("lang");
-                var l = (qp || localStorage.getItem("kq_lang") || document.documentElement.lang || "zh").toLowerCase().slice(0,2);
-                var img = document.getElementById("heroLedImg");
-                if (!img) return;
-                var valid = ["zh","en","ja","de","fr","es","it"];
-                var code = valid.indexOf(l) >= 0 ? l : "en";
-                img.src = "assets/composites/banner-led-lineup-" + code + ".jpg?v=6";
+                var qp = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+                var raw = (qp || localStorage.getItem("kq_lang") || document.documentElement.lang || "zh").toLowerCase();
+                var code = (raw === "zh-cn" || raw === "zh-hans") ? "zh-cn" : raw.slice(0,2);
+                var d = LED_HERO_I18N[code] || LED_HERO_I18N["en"];
+                var t = document.getElementById("heroLedTitle");
+                var s = document.getElementById("heroLedSub");
+                var l = document.getElementById("heroLedList");
+                var c = document.getElementById("heroLedCta");
+                if (t) t.textContent = d.t;
+                if (s) s.textContent = d.s;
+                if (l) l.textContent = d.l;
+                if (c) c.textContent = d.c;
               }
               syncLedHero();
               document.addEventListener("DOMContentLoaded", syncLedHero);
