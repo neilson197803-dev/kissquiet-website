@@ -234,11 +234,11 @@
         <div id="view-wholesaleMenu" class="view-pane" style="display:none;flex:1;overflow-y:auto;">
           <div class="menu-grid">
             <div class="menu-col">
-              <button class="menu-item-btn" onclick="openView('shipping')">客戶資料</button>
-              <button class="menu-item-btn" onclick="openView('pos')">報價作業</button>
+              <button class="menu-item-btn" onclick="openView('members')">客戶資料</button>
+              <button class="menu-item-btn" onclick="openView('procurement');switchProcTab('rfq')">報價作業（供應商報價單）</button>
               <button class="menu-item-btn" onclick="openView('shipping')">出貨作業</button>
               <button class="menu-item-btn" onclick="openView('shipping')">出貨退回作業</button>
-              <button class="menu-item-btn" onclick="openView('shipping')">應收帳款作業</button>
+              <button class="menu-item-btn" onclick="openView('statement')">應收帳款作業</button>
               <button class="menu-item-btn" onclick="openView('shipping')">歷次出貨查詢</button>
               <button class="menu-item-btn" onclick="openView('shipping')">歷次出貨退回查詢</button>
               <button class="menu-item-btn" onclick="openView('cashflow')">應收票據</button>
@@ -254,7 +254,7 @@
             </div>
             <div class="menu-col">
               <button class="menu-item-btn" onclick="openView('invoices')">電子發票開立與查詢</button>
-              <button class="menu-item-btn" onclick="openView('vouchers')">📒 會計傳票作業</button>
+              <button class="menu-item-btn" onclick="openView('vouchers')">📒 會計作業管理（傳票／四大報表）</button>
               <button class="menu-item-btn" onclick="openView('warranty')">🏷️ 全球條碼／保固管理</button>
               <button class="menu-item-btn" onclick="openView('epay')">EPay 藍新金流對帳</button>
               <button class="menu-item-btn" onclick="document.getElementById('exportExcelBtn').click()">匯出 Excel 出貨報表</button>
@@ -302,7 +302,7 @@
               <button class="menu-item-btn" onclick="openView('report')">毛利率排行榜/門市用</button>
               <button class="menu-item-btn" onclick="openView('report')">營業分析總表/門市用</button>
               <button class="menu-item-btn" onclick="openView('epay')">EPay交易查詢</button>
-              <button class="menu-item-btn" onclick="openView('vouchers')">📒 會計傳票作業</button>
+              <button class="menu-item-btn" onclick="openView('vouchers')">📒 會計作業管理（傳票／四大報表）</button>
               <button class="menu-item-btn" onclick="openView('shipping')">刪單記錄查詢</button>
             </div>
           </div>
@@ -466,13 +466,15 @@
           <div id="procPane-rfq" class="proc-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
             <div class="filter-bar" style="background:#f0fdf4;border-bottom:1px solid #86efac;">
               <b style="color:#166534;">📋 新增供應商報價單：</b>
-              <input id="rfqSup" list="procSupDatalist" placeholder="供應商名稱" style="min-width:140px;" />
+              <input id="rfqSup" list="procSupDatalist" value="Kiss Quiet 原廠總倉" placeholder="供應商名稱" style="min-width:140px;" />
               <select id="rfqSku" style="min-width:240px;"></select>
               <label>報價成本：<input id="rfqPrice" type="number" min="0" value="0" style="width:82px;" /></label>
               <label>MOQ：<input id="rfqMoq" type="number" min="1" value="10" style="width:60px;" /></label>
               <label>有效日：<input id="rfqValid" type="date" value="2027-03-31" /></label>
               <input id="rfqNote" type="text" placeholder="交期／條件備註" style="width:130px;" />
-              <button type="button" class="win-btn" onclick="addSupplierQuote()">➕ 儲存報價單</button>
+              <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="addSupplierQuote()">➕ 儲存報價單</button>
+              <button type="button" class="win-btn" onclick="document.getElementById('importRfqInput').click()">📥 匯入報價單 Excel/CSV</button>
+              <input type="file" id="importRfqInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importRfqFile(this)" />
             </div>
             <div class="grid-wrap">
               <table class="erp-table">
@@ -2175,6 +2177,7 @@ function renderProcurement() {
           ${st === "待驗收" ? `<button type="button" class="win-btn" onclick="receivePo(${idx})">✅ 驗收入庫</button>` : ""}
           ${st === "已驗收入庫" ? `<button type="button" class="win-btn" onclick="returnPo(${idx})">↩️ 退貨</button>` : ""}
           <button type="button" class="win-btn" onclick="printPoSlip(${idx})">🖨️ 列印</button>
+          <button type="button" class="win-btn" style="color:#b91c1c;" onclick="deletePo(${idx})">🗑️ 刪除</button>
         </td>
       </tr>`;
     }).join("") || '<tr><td colspan="10" style="text-align:center;color:#64748b;">尚無採購單，請從上方開立採購單</td></tr>';
@@ -2185,7 +2188,10 @@ function renderProcurement() {
       <td>${q.qNo}</td><td>${q.supplier}</td><td>${q.name}</td>
       <td style="text-align:right;font-weight:700;">$${Number(q.price || 0).toLocaleString()}</td>
       <td style="text-align:right">${q.moq}</td><td>${q.validUntil}</td><td>${q.note || "-"}</td>
-      <td><button type="button" class="win-btn" onclick="convertQuoteToPo(${idx})">➡️ 轉開採購單</button></td>
+      <td>
+        <button type="button" class="win-btn" onclick="convertQuoteToPo(${idx})">➡️ 轉開採購單</button>
+        <button type="button" class="win-btn" style="color:#b91c1c;" onclick="state.supplierQuotes.splice(${idx},1);saveState();renderProcurement()">🗑️</button>
+      </td>
     </tr>`).join("") || '<tr><td colspan="8" style="text-align:center;color:#64748b;">尚無供應商報價單</td></tr>';
   }
   const apTb = document.getElementById("apTbody");
@@ -2305,6 +2311,16 @@ function returnPo(idx) {
   p.status = "已退貨";
   saveState(); renderAll();
 }
+function deletePo(idx) {
+  const p = state.procurements[idx];
+  if (!p || !confirm(`確定刪除採購單 ${p.poNo}（${p.name} *${p.qty}）？`)) return;
+  if (p.status === "已驗收入庫") {
+    const sku = state.inv.find((i) => i.id === p.skuId || i.name === p.name);
+    if (sku) sku.stock = Math.max(0, sku.stock - Number(p.qty || 0));
+  }
+  state.procurements.splice(idx, 1);
+  saveState(); renderAll();
+}
 function payApPo(idx) {
   const p = state.procurements[idx];
   if (!p) return;
@@ -2321,16 +2337,44 @@ function payApPo(idx) {
   saveState(); renderAll();
 }
 function addSupplierQuote() {
-  const supplier = document.getElementById("rfqSup").value.trim();
+  const supplier = document.getElementById("rfqSup").value.trim() || "Kiss Quiet 原廠總倉";
   const skuId = document.getElementById("rfqSku").value;
   const price = Math.max(0, Number(document.getElementById("rfqPrice").value || 0));
   const moq = Math.max(1, Number(document.getElementById("rfqMoq").value || 1));
   const validUntil = document.getElementById("rfqValid").value;
   const note = document.getElementById("rfqNote").value.trim();
   const sku = state.inv.find((i) => i.id === skuId);
-  if (!supplier || !sku) return alert("請填寫供應商並選擇商品");
-  state.supplierQuotes.unshift({ qNo: "RFQ" + Date.now().toString().slice(-6), supplier, skuId: sku.id, name: sku.name, price, moq, validUntil, note });
+  if (!sku) return alert("請選擇商品");
+  const qNo = "RFQ" + Date.now().toString().slice(-6);
+  state.supplierQuotes.unshift({ qNo, supplier, skuId: sku.id, name: sku.name, price, moq, validUntil, note });
   saveState(); renderProcurement();
+  alert(`已儲存供應商報價單 ${qNo}：${supplier} — ${sku.name}（$${price.toLocaleString()}）！`);
+}
+function importRfqFile(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const wb = XLSX.read(ev.target.result, { type: "array" });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+      let cnt = 0;
+      rows.forEach((r) => {
+        const supplier = String(r["供應商"] || r["廠商"] || "匯入供應商").trim();
+        const name = String(r["商品名稱"] || r["品名"] || r["型號"] || "").trim();
+        const price = Number(r["報價"] || r["成本"] || r["單價"] || 0);
+        const moq = Math.max(1, Number(r["MOQ"] || r["數量"] || 1));
+        if (!name) return;
+        const sku = state.inv.find((i) => i.name.includes(name) || name.includes(i.name));
+        state.supplierQuotes.unshift({ qNo: "RFQ" + Date.now().toString().slice(-5) + cnt, supplier, skuId: sku ? sku.id : "", name: sku ? sku.name : name, price, moq, validUntil: "2027-03-31", note: "Excel匯入" });
+        cnt++;
+      });
+      saveState(); renderProcurement();
+      alert(`已成功匯入 ${cnt} 筆供應商報價單！`);
+    } catch (err) { alert("匯入失敗：" + err.message); }
+  };
+  reader.readAsArrayBuffer(f);
+  inp.value = "";
 }
 function convertQuoteToPo(idx) {
   const q = state.supplierQuotes[idx];
