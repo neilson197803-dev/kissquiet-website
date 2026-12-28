@@ -161,6 +161,7 @@
         <button type="button" class="side-btn" data-view="storeMenu">進銷存選單</button>
         <button type="button" class="side-btn" data-view="inventory">庫存／商品資料</button>
         <button type="button" class="side-btn" data-view="epay">EPay 藍新查詢</button>
+        <button type="button" class="side-btn" data-view="statement">🧾 客戶對帳單</button>
         <button type="button" class="side-btn" data-view="report">營業日報表</button>
         <button type="button" class="side-btn" data-view="admin" id="navAdminBtn">⚙️ 系統管理／權限</button>
         <button type="button" class="side-btn side-exit" id="logoutBtn">離開[X]</button>
@@ -173,7 +174,10 @@
             <button type="button" class="tb-btn" id="addShipBtn">➕<span>新增</span></button>
             <button type="button" class="tb-btn" id="editShipBtn">✏️<span>修改</span></button>
             <button type="button" class="tb-btn" id="delShipBtn">🗑️<span>刪除</span></button>
-            <button type="button" class="tb-btn" id="printShipBtn">🖨️<span>列印</span></button>
+            <button type="button" class="tb-btn" id="printShipBtn">🖨️<span>列印出貨單</span></button>
+            <button type="button" class="tb-btn" id="printOverlayBtn">📄<span>中一刀套印</span></button>
+            <button type="button" class="tb-btn" id="printInvBtn">🧾<span>發票</span></button>
+            <button type="button" class="tb-btn" id="openStmtBtn">📑<span>對帳單</span></button>
             <button type="button" class="tb-btn" id="exportExcelBtn">📊<span>Excel</span></button>
             <button type="button" class="tb-btn" id="importExcelBtn">📥<span>匯入Excel</span></button>
             <input type="file" id="importExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" />
@@ -231,7 +235,7 @@
               <button class="menu-item-btn" onclick="openView('shipping')">銷貨／退貨明細表</button>
               <button class="menu-item-btn" onclick="openView('report')">銷退貨統計表</button>
               <button class="menu-item-btn" onclick="openView('report')">銷退貨分析表</button>
-              <button class="menu-item-btn" onclick="openView('shipping')">客戶對帳單</button>
+              <button class="menu-item-btn" onclick="openView('statement')">客戶對帳單</button>
               <button class="menu-item-btn" onclick="openView('epay')">EPay 藍新金流對帳</button>
             </div>
             <div class="menu-col">
@@ -355,6 +359,36 @@
           </div>
         </div>
 
+        <!-- VIEW G2: CUSTOMER STATEMENT -->
+        <div id="view-statement" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+          <div class="filter-bar">
+            <label>客戶／通路：</label>
+            <select id="stChannel">
+              <option value="">全部客戶通路</option>
+              <option value="WSP01">WSP01 蝦皮</option>
+              <option value="WMO-1">WMO-1 MOMO購物</option>
+              <option value="WPC06">WPC06 酷澎</option>
+              <option value="WLT01">WLT01 露天</option>
+              <option value="WPC04">WPC04 PC線上</option>
+              <option value="W2N01">W2N01 東森</option>
+              <option value="MD01">MD01 東輝</option>
+              <option value="CM01">CM01 門市</option>
+              <option value="KQWEB">KQWEB 官網/藍新</option>
+            </select>
+            <label>對帳期間：</label>
+            <input type="date" id="stFrom" value="2026-01-01" /> ~ <input type="date" id="stTo" value="2026-12-31" />
+            <button type="button" class="win-btn" onclick="window.print()">🖨️ 列印對帳單</button>
+            <button type="button" class="win-btn" id="stExportBtn">📊 匯出對帳單 Excel</button>
+          </div>
+          <div id="statementSummary" style="background:#fff;border-bottom:1px solid #94a3b8;padding:10px 14px;display:flex;flex-wrap:wrap;gap:18px;font-weight:700;"></div>
+          <div class="grid-wrap">
+            <table class="erp-table">
+              <thead><tr><th>出貨單號</th><th>出貨日期</th><th>客戶通路</th><th>電子發票號碼</th><th>稅後金額</th><th>已收金額</th><th>未收餘額</th><th>商品明細／備註</th></tr></thead>
+              <tbody id="statementTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- VIEW H: ADMIN & RBAC -->
         <div id="view-admin" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow-y:auto;padding:16px;gap:14px;">
           <div style="background:#fff;border:2px inset #808080;padding:16px;max-width:920px;">
@@ -410,9 +444,31 @@
       <div class="win-titlebar"><span>新增／修改出貨單</span><button type="button" class="win-btn" onclick="closeShipModal()">✕</button></div>
       <div class="modal-body">
         <label>客戶通路：<select id="mChan"><option value="WSP01|蝦皮">WSP01 蝦皮</option><option value="WMO-1|MOMO購物">WMO-1 MOMO購物</option><option value="WPC06|酷澎">WPC06 酷澎</option><option value="WLT01|露天">WLT01 露天</option><option value="WPC04|PC線上">WPC04 PC線上</option><option value="W2N01|東森">W2N01 東森</option><option value="MD01|東輝">MD01 東輝</option><option value="CM01|門市">CM01 門市</option><option value="KQWEB|官網/藍新">KQWEB 官網/藍新</option></select></label>
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:8px;display:grid;gap:6px;">
+          <span style="font-weight:700;color:#0a246a;">📦 快速帶入官網型號（全系列 211 項）：</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="mSkuPick" style="flex:1;min-width:180px;"></select>
+            <input id="mSkuQty" type="number" min="1" value="1" style="width:64px;" />
+            <button type="button" class="win-btn" onclick="addModalSku()">➕ 加入明細</button>
+          </div>
+        </div>
         <label>稅後金額 (NT$)：<input id="mAmt" type="number" value="0" /></label>
         <label>已收金額 (NT$)：<input id="mPaid" type="number" value="0" /></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <label>客戶電話：<input id="mPhone" type="text" placeholder="02-xxxx-xxxx / 09xx" /></label>
+          <label>收款方式：<input id="mPayVia" type="text" placeholder="貨到付款 / 匯款 / 刷卡" value="線上付款／月結" /></label>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <label>運送方式：<input id="mShipVia" type="text" placeholder="新竹物流 / 嘉里大榮 / 超商" value="新竹物流" /></label>
+          <label>寄件單號：<input id="mTrackNo" type="text" placeholder="物流託運單號" /></label>
+        </div>
+        <label>送貨地址：<input id="mAddr" type="text" placeholder="客戶送貨地址或門市名稱" /></label>
         <label>出貨備註 / 商品明細：<input id="mNote" type="text" placeholder="帳號 / 收件人電話 // 商品名稱*數量" /></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <label>電子發票：<select id="mInvType"><option value="二聯式電子發票">二聯式（自動開號）</option><option value="三聯式公司發票">三聯式（自動開號）</option><option value="免開立">免開立發票</option></select></label>
+          <label>買受人統編：<input id="mTaxId" type="text" maxlength="8" placeholder="三聯式填 8 碼統編" /></label>
+        </div>
+        <label>電子發票號碼（留空儲存時自動生成）：<input id="mInvNo" type="text" placeholder="例：KQ26120001（留空自動生成）" /></label>
         <label>出貨日期：<input id="mDate" type="date" /></label>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
           <button type="button" class="win-btn" onclick="saveShipModal()">儲存確定</button>
@@ -613,11 +669,13 @@ function openView(name) {
     pos: "門市 POS 收銀機系統 — Kiss Quiet 凱斯克",
     inventory: "資源整合管理系統 — 庫存與商品基本資料",
     epay: "資源整合管理系統 — 藍新金流 EPay 交易查詢",
+    statement: "資源整合管理系統 — 客戶對帳單與應收明細",
     report: "資源整合管理系統 — 營業日報表",
     admin: "資源整合管理系統 — 系統管理／多帳號權限設定"
   };
   document.getElementById("winTitle").textContent = titles[name] || "資源整合管理系統";
   if (name === "admin") renderAdminUsers();
+  if (name === "statement") renderStatement();
   renderAll();
 }
 
@@ -669,11 +727,43 @@ function selectShip(no) { state.selectedShipNo = no; renderShips(); }
   document.getElementById(id).addEventListener("change", renderShips);
 });
 
+function populateModalSkus() {
+  const sel = document.getElementById("mSkuPick");
+  if (!sel || sel.options.length) return;
+  sel.innerHTML = state.inv.map((i) => `<option value="${i.id}">${i.name} ($${i.price})</option>`).join("");
+}
+
+function addModalSku() {
+  const id = document.getElementById("mSkuPick").value;
+  const qty = Math.max(1, Number(document.getElementById("mSkuQty").value || 1));
+  const sku = state.inv.find((i) => i.id === id);
+  if (!sku) return;
+  const curAmt = Number(document.getElementById("mAmt").value || 0);
+  document.getElementById("mAmt").value = curAmt + sku.price * qty;
+  const noteEl = document.getElementById("mNote");
+  const piece = `${sku.name} *${qty}`;
+  noteEl.value = noteEl.value.trim() ? `${noteEl.value.trim()} + ${piece}` : piece;
+}
+
+function genAutoInvNo() {
+  const ym = new Date().toISOString().slice(2, 7).replace("-", "");
+  return "KQ" + ym + String(Math.floor(1000 + Math.random() * 9000));
+}
+
 document.getElementById("addShipBtn").onclick = () => {
   state.editingShipNo = null;
+  populateModalSkus();
   document.getElementById("mAmt").value = 0;
   document.getElementById("mPaid").value = 0;
+  document.getElementById("mPhone").value = "";
+  document.getElementById("mPayVia").value = "線上付款／月結";
+  document.getElementById("mShipVia").value = "新竹物流";
+  document.getElementById("mTrackNo").value = "";
+  document.getElementById("mAddr").value = "";
   document.getElementById("mNote").value = "";
+  document.getElementById("mInvType").value = "二聯式電子發票";
+  document.getElementById("mTaxId").value = "";
+  document.getElementById("mInvNo").value = genAutoInvNo();
   document.getElementById("mDate").value = new Date().toISOString().slice(0, 10);
   document.getElementById("shipModal").style.display = "flex";
 };
@@ -682,10 +772,19 @@ document.getElementById("editShipBtn").onclick = () => {
   const cur = state.ships.find((s) => s.no === state.selectedShipNo);
   if (!cur) return alert("請先點選一筆出貨單");
   state.editingShipNo = cur.no;
+  populateModalSkus();
   document.getElementById("mChan").value = `${cur.code}|${cur.name}`;
   document.getElementById("mAmt").value = cur.amt;
   document.getElementById("mPaid").value = cur.paid;
+  document.getElementById("mPhone").value = cur.phone || "";
+  document.getElementById("mPayVia").value = cur.payVia || "線上付款／月結";
+  document.getElementById("mShipVia").value = cur.shipVia || "新竹物流";
+  document.getElementById("mTrackNo").value = cur.trackNo || "";
+  document.getElementById("mAddr").value = cur.addr || "";
   document.getElementById("mNote").value = cur.note;
+  document.getElementById("mInvType").value = cur.invType || "二聯式電子發票";
+  document.getElementById("mTaxId").value = cur.taxId || "";
+  document.getElementById("mInvNo").value = cur.invNo || "";
   document.getElementById("mDate").value = cur.date;
   document.getElementById("shipModal").style.display = "flex";
 };
@@ -705,21 +804,98 @@ document.getElementById("settleBtn").onclick = () => {
   saveState(); renderAll();
 };
 
-document.getElementById("printShipBtn").onclick = () => window.print();
+function printMaxuxShipOrder(overlayOnly) {
+  const cur = state.ships.find((s) => s.no === state.selectedShipNo);
+  if (!cur) return alert("請先點選一筆要列印的出貨單！");
+  const amt = Number(cur.amt || 0);
+  const pre = Math.round(amt / 1.05);
+  const tax = amt - pre;
+  const items = String(cur.note || "").split("+").map((p) => p.trim()).filter(Boolean);
+  const rowsHtml = (items.length ? items : [cur.note || "出貨商品"]).map((txt, idx) => {
+    const m = txt.match(/^(.*?)\s*\*(\d+)$/);
+    const pname = m ? m[1].trim() : txt;
+    const qty = m ? Number(m[2]) : 1;
+    const sku = state.inv.find((i) => i.name === pname);
+    const up = sku ? sku.price : Math.round(amt / Math.max(1, items.length) / qty);
+    return `<tr><td class="c">${idx + 1}</td><td>${pname}</td><td class="r">${qty}</td><td class="c">PCS</td><td class="r">${up.toLocaleString()}</td><td class="r">${(up * qty).toLocaleString()}</td><td></td></tr>`;
+  }).join("");
+  const borderCss = overlayOnly ? "border-color:transparent!important;color:transparent;" : "";
+  const w = window.open("", "_blank", "width=880,height=560");
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>美克斯出貨單 ${cur.no}</title><style>@page{size:215mm 140mm;margin:6mm 10mm;}body{font-family:"Microsoft JhengHei",sans-serif;font-size:12px;margin:0;padding:8px;color:#000;}.hdr{text-align:center;position:relative;margin-bottom:4px;}.hdr h1{margin:0;font-size:20px;letter-spacing:6px;text-decoration:underline;}.hdr .co{position:absolute;left:0;top:0;text-align:left;font-size:11px;line-height:1.35;}.hdr .tel{position:absolute;right:0;top:16px;font-size:11px;}.meta{width:100%;border-collapse:collapse;border:1.5px solid #000;margin-bottom:0;}.meta td{padding:3px 6px;font-size:11.5px;vertical-align:top;}.items{width:100%;border-collapse:collapse;border-left:1.5px solid #000;border-right:1.5px solid #000;}.items th,.items td{border:1px solid #000;padding:3px 6px;font-size:11.5px;}.items tbody td{height:22px;}.c{text-align:center;}.r{text-align:right;}.foot{width:100%;border-collapse:collapse;border:1.5px solid #000;border-top:none;}.foot td{border:1px solid #000;padding:4px 6px;font-size:11.5px;}.signs{display:flex;justify-content:space-between;margin-top:8px;padding:0 12px;font-size:12px;}${overlayOnly ? ".hdr,.meta th,.items th,.lbl{visibility:hidden;}.meta,.items,.foot,.items th,.items td,.foot td{border-color:transparent!important;}" : ""}</style></head><body><div class="hdr"><div class="co"><b>美克斯國際企業有限公司</b><br/>新北市樹林區佳園路三段550號1樓</div><h1>出 貨 單</h1><div class="tel">TEL: 02-89701310</div></div><table class="meta"><tr><td width="38%"><span class="lbl">公司名稱：</span>${cur.name} (${cur.code})</td><td width="30%"><span class="lbl">電話：</span>${cur.phone || ""}</td><td width="32%"><span class="lbl">單據日期：</span>${cur.date}</td></tr><tr><td><span class="lbl">統一編號：</span>${cur.taxId || ""}</td><td><span class="lbl">發票：</span>${cur.invNo || ""}</td><td><span class="lbl">單據號碼：</span>${cur.no}</td></tr><tr><td><span class="lbl">收款方式：</span>${cur.payVia || "線上付款／月結"}</td><td></td><td><span class="lbl">運送方式：</span>${cur.shipVia || "新竹物流"}</td></tr><tr><td colspan="2"><span class="lbl">送貨地址：</span>${cur.addr || ""}</td><td><span class="lbl">寄件單號：</span>${cur.trackNo || ""}</td></tr></table><table class="items"><thead><tr><th width="6%">項次</th><th width="42%">品 名 規 格</th><th width="8%">數量</th><th width="7%">單位</th><th width="11%">單價</th><th width="12%">金額</th><th width="14%">備註</th></tr></thead><tbody>${rowsHtml}</tbody></table><table class="foot"><tr><td width="6%" rowspan="3" class="c lbl">備<br/>註</td><td width="60%" rowspan="3" style="vertical-align:top;">${cur.note || ""}</td><td width="16%" class="lbl">金額合計：</td><td width="18%" class="r">${pre.toLocaleString()}</td></tr><tr><td class="lbl">稅　　金：</td><td class="r">${tax.toLocaleString()}</td></tr><tr><td class="lbl">金額總計：</td><td class="r"><b>${amt.toLocaleString()}</b></td></tr></table><div class="signs"><span>審核：</span><span>會計：</span><span>經辦：${cur.user || "SUPER"}</span><span>簽收：</span></div><script>window.print();<\/script></body></html>`);
+  w.document.close();
+}
+document.getElementById("printShipBtn").onclick = () => printMaxuxShipOrder(false);
+document.getElementById("printOverlayBtn").onclick = () => printMaxuxShipOrder(true);
+document.getElementById("openStmtBtn").onclick = () => openView("statement");
+document.getElementById("printInvBtn").onclick = () => {
+  const cur = state.ships.find((s) => s.no === state.selectedShipNo);
+  if (!cur) return alert("請先點選一筆要列印電子發票的出貨單！");
+  const invNo = cur.invNo || genAutoInvNo();
+  if (!cur.invNo) { cur.invNo = invNo; saveState(); renderAll(); }
+  const w = window.open("", "_blank", "width=420,height=600");
+  const amt = Number(cur.amt || 0);
+  const pre = Math.round(amt / 1.05);
+  w.document.write(`<html><head><title>電子發票證明聯 ${invNo}</title><style>body{font-family:sans-serif;padding:20px;max-width:340px;margin:auto;border:1px solid #000;}h2,h3{text-align:center;margin:4px 0;}hr{border:none;border-top:1px dashed #000;margin:10px 0;}</style></head><body><h2>Kiss Quiet 凱斯克</h2><h3>美克斯國際企業有限公司</h3><p style="text-align:center;font-size:12px;">統編：請確認公司統編｜電子發票證明聯</p><hr/><p><b>發票號碼：</b>${invNo}</p><p><b>開立日期：</b>${cur.date}</p><p><b>單據編號：</b>${cur.no}</p><p><b>買受人／通路：</b>${cur.name} (${cur.code})</p>${cur.taxId ? `<p><b>買受人統編：</b>${cur.taxId}</p>` : ""}<hr/><p><b>品項明細：</b><br/>${cur.note}</p><hr/><p>未稅金額：NT$ ${pre.toLocaleString()}</p><p>營業稅 (5%)：NT$ ${(amt - pre).toLocaleString()}</p><p style="font-size:18px;"><b>總計：NT$ ${amt.toLocaleString()}</b></p><script>window.print();<\/script></body></html>`);
+  w.document.close();
+};
+
+function renderStatement() {
+  const ch = document.getElementById("stChannel").value;
+  const df = document.getElementById("stFrom").value;
+  const dt = document.getElementById("stTo").value;
+  const rows = state.ships.filter((s) => (!ch || s.code === ch) && (!df || s.date >= df) && (!dt || s.date <= dt));
+  const sumAmt = rows.reduce((a, b) => a + Number(b.amt || 0), 0);
+  const sumPaid = rows.reduce((a, b) => a + Number(b.paid || 0), 0);
+  const unPaid = sumAmt - sumPaid;
+  document.getElementById("statementSummary").innerHTML = `
+    <span>對帳筆數：${rows.length} 筆</span>
+    <span>銷貨總額：NT$ ${sumAmt.toLocaleString()}</span>
+    <span style="color:#15803d;">已收金額：NT$ ${sumPaid.toLocaleString()}</span>
+    <span style="color:#b91c1c;">應收未收餘額：NT$ ${unPaid.toLocaleString()}</span>`;
+  document.getElementById("statementTbody").innerHTML = rows.map((s) => `
+    <tr>
+      <td>${s.no}</td><td>${s.date}</td><td>${s.code} ${s.name}</td>
+      <td>${s.invNo || "-"}</td>
+      <td style="text-align:right">$${Number(s.amt || 0).toLocaleString()}</td>
+      <td style="text-align:right">$${Number(s.paid || 0).toLocaleString()}</td>
+      <td style="text-align:right;color:#b91c1c;font-weight:700;">$${(Number(s.amt || 0) - Number(s.paid || 0)).toLocaleString()}</td>
+      <td>${s.note}</td>
+    </tr>`).join("");
+}
+["stChannel","stFrom","stTo"].forEach((id) => document.getElementById(id).addEventListener("change", renderStatement));
+document.getElementById("stExportBtn").onclick = () => {
+  const ch = document.getElementById("stChannel").value;
+  const df = document.getElementById("stFrom").value;
+  const dt = document.getElementById("stTo").value;
+  const rows = state.ships.filter((s) => (!ch || s.code === ch) && (!df || s.date >= df) && (!dt || s.date <= dt))
+    .map((s) => [s.no, s.date, s.code, s.name, s.invNo || "", s.amt, s.paid, Number(s.amt || 0) - Number(s.paid || 0), s.note]);
+  downloadCsv("KissQuiet_客戶對帳單_" + new Date().toISOString().slice(0, 10) + ".csv",
+    ["出貨單號", "出貨日期", "客戶編號", "客戶簡稱", "電子發票號碼", "稅後金額", "已收金額", "未收餘額", "商品明細"], rows);
+};
 
 function closeShipModal() { document.getElementById("shipModal").style.display = "none"; }
 function saveShipModal() {
   const [code, name] = document.getElementById("mChan").value.split("|");
   const amt = Number(document.getElementById("mAmt").value || 0);
   const paid = Number(document.getElementById("mPaid").value || 0);
-  const note = document.getElementById("mNote").value.trim();
+  let note = document.getElementById("mNote").value.trim();
+  const invType = document.getElementById("mInvType").value;
+  const taxId = document.getElementById("mTaxId").value.trim();
+  let invNo = document.getElementById("mInvNo").value.trim();
+  const phone = document.getElementById("mPhone").value.trim();
+  const payVia = document.getElementById("mPayVia").value.trim();
+  const shipVia = document.getElementById("mShipVia").value.trim();
+  const trackNo = document.getElementById("mTrackNo").value.trim();
+  const addr = document.getElementById("mAddr").value.trim();
+  if (invType !== "免開立" && !invNo) invNo = genAutoInvNo();
+  if (invNo && !note.includes(invNo)) note = (note ? note + " " : "") + `[發票:${invNo}]`;
   const date = document.getElementById("mDate").value || new Date().toISOString().slice(0, 10);
   if (state.editingShipNo) {
     const cur = state.ships.find((s) => s.no === state.editingShipNo);
-    if (cur) Object.assign(cur, { code, name, amt, paid, note, date });
+    if (cur) Object.assign(cur, { code, name, amt, paid, note, date, invType, taxId, invNo, phone, payVia, shipVia, trackNo, addr });
   } else {
     const no = date.replace(/-/g, "") + String(state.ships.length + 1).padStart(3, "0");
-    state.ships.unshift({ no, code, name, amt, paid, note, date, user: "SUPER" });
+    state.ships.unshift({ no, code, name, amt, paid, note, date, invType, taxId, invNo, phone, payVia, shipVia, trackNo, addr, user: (state.currentUser ? state.currentUser.username : "SUPER") });
   }
   saveState(); closeShipModal(); renderAll();
 }
