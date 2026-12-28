@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiss Quiet 凱斯克 · Gemini Live 即時語音 AI 技術顧問</title>
+  <meta name="description" content="Kiss Quiet 凱斯克官方即時語音 AI 技術顧問，採用 Gemini Live (gemini-live-1) 與 WebRTC 低延遲雙向語音串流，支援 70+ 語言即時問答電源供應器與 LED 照明規格。" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06070a;
+      --surface: #0f1219;
+      --surface-2: #161b26;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f4f4f5;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.18), transparent 55%), var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 7, 10, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1rem;
+    }
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+    }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .orb-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0 18px;
+    }
+    .orb {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8 65%, #0f172a);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .orb.active {
+      animation: pulse 2s infinite ease-in-out;
+      box-shadow: 0 0 48px rgba(56, 189, 248, 0.55);
+    }
+    .orb.speaking {
+      animation: speak 0.85s infinite ease-in-out;
+      background: radial-gradient(circle at 35% 30%, #34d399, #0284c7 65%, #0f172a);
+      box-shadow: 0 0 56px rgba(16, 185, 129, 0.55);
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes speak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 0 auto 20px;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+    .dot.live { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .dot.busy { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .dot.err { background: var(--danger); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      align-items: center;
+    }
+    select, button {
+      font-family: inherit;
+      font-size: 0.92rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      outline: none;
+    }
+    select {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 11px 14px;
+      cursor: pointer;
+    }
+    .btn {
+      padding: 11px 22px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      border: none;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover:not(:disabled) {
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .chip:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .transcript-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 240px;
+      max-height: 380px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      max-width: 88%;
+      word-break: break-word;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .msg.model {
+      align-self: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .msg.system {
+      align-self: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      padding: 4px;
+    }
+    .msg-role {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .text-barge-form {
+      display: flex;
+      gap: 10px;
+    }
+    .text-barge-form input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .text-barge-form input:focus {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>Kiss Quiet 凱斯克</span>
+      <span class="brand-badge">Gemini Live WebRTC</span>
+    </div>
+    <a class="back-link" href="/">← 返回官網首頁</a>
+  </header>
+
+  <main>
+    <section class="hero-panel">
+      <div class="orb-wrap">
+        <div id="orb" class="orb" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </div>
+      </div>
+      <h1>Kiss Quiet 即時語音 AI 技術顧問</h1>
+      <p class="subtitle">
+        點擊「開始語音通話」即可透過麥克風直接提問電源供應器選購（ATX 3.1 / RTX 5090 / AIBARZA 1616W / SILENT G3）、LED 全鋁散熱照明與樹林旗艦門市資訊，支援隨時插話打斷與 70+ 種語言自動切換。
+      </p>
+
+      <div class="status-pill">
+        <span id="statusDot" class="dot"></span>
+        <span id="statusText">待機中 · 準備就緒</span>
+      </div>
+
+      <div class="controls">
+        <select id="langSelect" aria-label="偏好語言">
+          <option value="繁體中文（台灣）">語言：繁體中文（自動切換）</option>
+          <option value="粵語（香港 / 澳門）">語言：粵語（廣東話）</option>
+          <option value="English">Language: English</option>
+          <option value="日本語">言語：日本語</option>
+        </select>
+
+        <button id="startBtn" class="btn btn-primary" type="button">
+          🎙 開始語音通話
+        </button>
+        <button id="muteBtn" class="btn btn-secondary" type="button" disabled>
+          🔇 靜音
+        </button>
+        <button id="stopBtn" class="btn btn-danger" type="button" disabled>
+          ✕ 結束通話
+        </button>
+      </div>
+    </section>
+
+    <div class="chips" aria-label="快速提問話題">
+      <button class="chip" type="button" data-q="雙 RTX 5090 工作站要選哪一顆 Kiss Quiet 電源？" disabled>RTX 5090 電源推薦</button>
+      <button class="chip" type="button" data-q="SILENT G3 跟海韻、Corsair、ROG 比起來有什麼優勢？" disabled>SILENT G3 競品比較</button>
+      <button class="chip" type="button" data-q="你們的 18W 全鋁散熱 LED 燈泡跟一般塑膠燈泡差在哪？" disabled>全鋁散熱 LED 燈泡</button>
+      <button class="chip" type="button" data-q="樹林總部旗艦展示中心地址在哪裡？有哪些實體體驗？" disabled>樹林旗艦展示中心</button>
+    </div>
+
+    <section id="transcriptBox" class="transcript-box" aria-live="polite">
+      <div class="msg system">點擊上方「開始語音通話」並允許瀏覽器麥克風權限，即可開始即時對話。</div>
+    </section>
+
+    <form id="textForm" class="text-barge-form">
+      <input id="textInput" type="text" placeholder="通話中也可輸入文字直接插話發問 (mode: immediate)..." disabled />
+      <button id="sendTextBtn" class="btn btn-secondary" type="submit" disabled>傳送</button>
+    </form>
+
+    <p class="hint">
+      Powered by Google Gemini Live API (<code>gemini-live-1</code> · <code>v1beta</code> Live Interactions WebRTC) · 語音對話不會儲存於伺服器（<code>store: false</code>）。
+    </p>
+  </main>
+
+  <audio id="remoteAudio" autoplay playsinline></audio>
+
+  <script type="module">
+    import { GoogleGenAI, InteractionWebRTCTransport } from "https://esm.sh/@google/genai@latest";
+
+    const startBtn = document.getElementById("startBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const langSelect = document.getElementById("langSelect");
+    const orb = document.getElementById("orb");
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const transcriptBox = document.getElementById("transcriptBox");
+    const textForm = document.getElementById("textForm");
+    const textInput = document.getElementById("textInput");
+    const sendTextBtn = document.getElementById("sendTextBtn");
+    const remoteAudio = document.getElementById("remoteAudio");
+    const chips = Array.from(document.querySelectorAll(".chip"));
+
+    let session = null;
+    let mediaStream = null;
+    let clientAi = null;
+    let interactionId = null;
+    let isMuted = false;
+    let activeCall = false;
+    const transcriptNodes = new Map();
+
+    function setStatus(text, mode = "idle") {
+      statusText.textContent = text;
+      statusDot.className = "dot";
+      orb.classList.remove("active", "speaking");
+      if (mode === "live") {
+        statusDot.classList.add("live");
+        orb.classList.add("active");
+      } else if (mode === "speaking") {
+        statusDot.classList.add("busy");
+        orb.classList.add("speaking");
+      } else if (mode === "err") {
+        statusDot.classList.add("err");
+      }
+    }
+
+    function appendSystemMsg(text) {
+      const div = document.createElement("div");
+      div.className = "msg system";
+      div.textContent = text;
+      transcriptBox.appendChild(div);
+      transcriptBox.scrollTop = transcriptBox.scrollHeight;
+    }
+
+    function upsertTranscript(id, source, deltaText, replace = false) {
+      const key = `${source}:${id || "default"}`;
+      let node = transcriptNodes.get(key);
+      if (!node) {
+        const wrap = document.createElement("div");
+        wrap.className = `msg ${source === "user" ? "user" : "model"}`;
+        const roleEl = document.createElement("div");
+        roleEl.className = "msg-role";
+        roleEl.textContent = source === "user" ? "您" : "Kiss Quiet AI";
+        const bodyEl = document.createElement("div");
+        wrap.appendChild(roleEl);
+        wrap.appendChild(bodyEl);
+        transcriptBox.appendChild(wrap);
+        node = { wrap, bodyEl };
+        transcriptNodes.set(key, node);
+      }
+      if (replace) {
+        node.bodyEl.textContent = deltaText;
+      } else {
+        node.bodyEl.textContent += deltaText;
+      }
+      transcriptBox.scrollTop = transcriptBox.scrollHeight;
+    }
+
+    function setControlsEnabled(inCall) {
+      activeCall = inCall;
+      startBtn.disabled = inCall;
+      langSelect.disabled = inCall;
+      muteBtn.disabled = !inCall;
+      stopBtn.disabled = !inCall;
+      textInput.disabled = !inCall;
+      sendTextBtn.disabled = !inCall;
+      chips.forEach((c) => (c.disabled = !inCall));
+    }
+
+    async function listenEvents(currentSession) {
+      try {
+        for await (const event of currentSession.receive()) {
+          if (!activeCall) break;
+          const et = event?.event_type;
+
+          if (et === "interaction.connected") {
+            setStatus("連線成功 · 請直接說話", "live");
+          } else if (et === "output.transcript.start") {
+            if (event.source === "model") setStatus("AI 回覆中...", "speaking");
+          } else if (et === "output.transcript.delta") {
+            if (event.text) {
+              upsertTranscript(event.transcript_id, event.source || "model", event.text, false);
+            }
+          } else if (et === "output.transcript.stop") {
+            if (event.text) {
+              upsertTranscript(event.transcript_id, event.source || "model", event.text, true);
+            }
+          } else if (et === "output.interrupted") {
+            setStatus("已插話打斷 · 聆聽中", "live");
+          } else if (et === "interaction.status_update") {
+            if (event.status === "idle") {
+              setStatus("聆聽中 · 請說話", "live");
+            } else if (event.status === "in_progress") {
+              setStatus("AI 思考／回覆中...", "speaking");
+            }
+          } else if (et === "interaction.requires_reconnection") {
+            appendSystemMsg("偵測到連線更新，正在自動無縫重連...");
+            currentSession.detach();
+            const transport = new InteractionWebRTCTransport({ mediaStream, audioElement: remoteAudio });
+            session = await clientAi.interactions.connect(
+              interactionId,
+              { transport, api_version: "v1beta" },
+              { timeout_ms: 30_000 }
+            );
+            listenEvents(session);
+            break;
+          } else if (et === "error") {
+            appendSystemMsg(`串流訊息：${event.error?.message || JSON.stringify(event)}`);
+          }
+        }
+      } catch (err) {
+        if (activeCall) {
+          setStatus("連線中斷", "err");
+          appendSystemMsg(`連線已結束：${err?.message || err}`);
+          await stopCall(false);
+        }
+      }
+    }
+
+    async function startCall() {
+      try {
+        setStatus("正在要求麥克風權限...", "speaking");
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
+
+        setStatus("正在建立 Gemini Live 安全連線...", "speaking");
+        const res = await fetch("/api/voice-token", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            voice: "Fola",
+            langHint: langSelect.value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data?.authToken || !data?.interactionId) {
+          throw new Error(data?.error || `HTTP ${res.status}`);
+        }
+
+        interactionId = data.interactionId;
+        clientAi = new GoogleGenAI({ apiKey: data.authToken, apiVersion: "v1beta" });
+        const transport = new InteractionWebRTCTransport({
+          mediaStream,
+          audioElement: remoteAudio,
+        });
+
+        session = await clientAi.interactions.connect(
+          interactionId,
+          { transport, api_version: "v1beta" },
+          { timeout_ms: 30_000 }
+        );
+
+        isMuted = false;
+        muteBtn.textContent = "🔇 靜音";
+        setControlsEnabled(true);
+        setStatus("通話中 · 請直接說話", "live");
+        appendSystemMsg("已建立 Gemini Live WebRTC 加密語音通道，您現在可以直接說話。");
+        listenEvents(session);
+      } catch (err) {
+        setStatus("無法啟動通話", "err");
+        appendSystemMsg(`啟動失敗：${err?.message || err}`);
+        await stopCall(false);
+      }
+    }
+
+    async function stopCall(notifyServer = true) {
+      activeCall = false;
+      setControlsEnabled(false);
+      if (session) {
+        try {
+          if (notifyServer) {
+            await session.complete();
+          } else {
+            session.detach();
+          }
+        } catch (_) {}
+        session = null;
+      }
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((t) => t.stop());
+        mediaStream = null;
+      }
+      setStatus("通話已結束 · 可隨時重新開始", "idle");
+    }
+
+    async function sendImmediateText(text) {
+      if (!session || !text.trim()) return;
+      upsertTranscript(`text-${Date.now()}`, "user", text.trim(), true);
+      await session.send({
+        event_type: "input",
+        content: [{ type: "text", text: text.trim() }],
+        mode: "immediate",
+      });
+    }
+
+    startBtn.addEventListener("click", startCall);
+    stopBtn.addEventListener("click", () => stopCall(true));
+    muteBtn.addEventListener("click", () => {
+      if (!session?.transport) return;
+      isMuted = !isMuted;
+      session.transport.setAudioEnabled(!isMuted);
+      muteBtn.textContent = isMuted ? "🎙 解除靜音" : "🔇 靜音";
+      setStatus(isMuted ? "麥克風已靜音" : "聆聽中 · 請說話", "live");
+    });
+
+    textForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = textInput.value;
+      if (!val.trim()) return;
+      textInput.value = "";
+      await sendImmediateText(val);
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", async () => {
+        const q = chip.getAttribute("data-q");
+        if (q) await sendImmediateText(q);
+      });
+    });
+  </script>
+</body>
+</html>
