@@ -2047,15 +2047,52 @@ document.getElementById("posCheckoutBtn").onclick = () => {
 function renderInventory() {
   const kw = document.getElementById("invSearch").value.trim().toLowerCase();
   const rows = state.inv.filter((i) => (!state.invLowOnly || i.stock < i.safeStock) && (!kw || (i.cat + " " + i.name + " " + (i.barcode || "")).toLowerCase().includes(kw)));
-  document.getElementById("invTbody").innerHTML = rows.map((i) => `
+  document.getElementById("invTbody").innerHTML = rows.map((i) => {
+    const sid = i.id.replace(/'/g, "\'");
+    const wy = Number(i.warrantyYears !== undefined ? i.warrantyYears : 3);
+    return `
     <tr>
-      <td>${i.cat}</td><td>${i.name}</td><td>$${Number(i.price || 0).toLocaleString()}</td>
-      <td>${Number(i.warrantyYears || 3) ? (i.warrantyYears || 3) + " 年" : "免保固"}</td>
-      <td style="font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"}">${i.stock}</td>
-      <td>${i.safeStock}</td>
-      <td><code>${i.factoryBarcode || i.barcode || "-"}</code></td>
-      <td><button type="button" class="win-btn" onclick="restockSku('${i.id.replace(/'/g, "\'")}')">+10 進貨</button></td>
-    </tr>`).join("");
+      <td>${i.cat}</td>
+      <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:240px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','name',this.value)" /></td>
+      <td><input type="number" min="0" value="${Number(i.price || 0)}" style="width:74px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','price',this.value)" /></td>
+      <td><select style="padding:3px;" onchange="updateInvSku('${sid}','warrantyYears',this.value)"><option value="10" ${wy===10?"selected":""}>10 年</option><option value="7" ${wy===7?"selected":""}>7 年</option><option value="5" ${wy===5?"selected":""}>5 年</option><option value="3" ${wy===3?"selected":""}>3 年</option><option value="0" ${wy===0?"selected":""}>免保固</option></select></td>
+      <td><input type="number" min="0" value="${Number(i.stock || 0)}" style="width:62px;padding:3px 4px;font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"};border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','stock',this.value)" /></td>
+      <td><input type="number" min="0" value="${Number(i.safeStock || 0)}" style="width:62px;padding:3px 4px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','safeStock',this.value)" /></td>
+      <td><input type="text" value="${(i.factoryBarcode || i.barcode || "").replace(/"/g, "&quot;")}" style="width:120px;font-family:monospace;padding:3px 4px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','barcode',this.value)" /></td>
+      <td style="white-space:nowrap;">
+        <button type="button" class="win-btn" onclick="restockSku('${sid}')">+10</button>
+        <button type="button" class="win-btn" style="color:#b91c1c;" onclick="deleteInvSku('${sid}')">🗑️</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+function updateInvSku(id, field, val) {
+  const sku = state.inv.find((i) => i.id === id);
+  if (!sku) return;
+  if (field === "name") {
+    const v = String(val || "").trim();
+    if (!v) return renderInventory();
+    sku.name = v;
+  } else if (field === "barcode") {
+    sku.barcode = String(val || "").trim();
+    sku.factoryBarcode = sku.barcode;
+  } else {
+    sku[field] = Math.max(0, Number(val || 0));
+  }
+  const mSel = document.getElementById("mSkuPick");
+  if (mSel) mSel.innerHTML = "";
+  saveState();
+  renderAll();
+}
+function deleteInvSku(id) {
+  const idx = state.inv.findIndex((i) => i.id === id);
+  if (idx < 0) return;
+  if (!confirm(`確定刪除商品「${state.inv[idx].name}」？`)) return;
+  state.inv.splice(idx, 1);
+  const mSel = document.getElementById("mSkuPick");
+  if (mSel) mSel.innerHTML = "";
+  saveState();
+  renderAll();
 }
 function addNewInventorySku() {
   const cat = document.getElementById("newSkuCat").value;
