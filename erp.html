@@ -165,6 +165,7 @@
         <button type="button" class="side-btn" data-view="vouchers">📒 會計作業管理</button>
         <button type="button" class="side-btn" data-view="cashflow">流水帳管理</button>
         <button type="button" class="side-btn" data-view="members">客戶管理</button>
+        <button type="button" class="side-btn" data-view="hr">👥 人事管理</button>
         <button type="button" class="side-btn" data-view="invoices">發票管理</button>
         <button type="button" class="side-btn" data-view="warranty">🏷️ 條碼／保固管理</button>
         <button type="button" class="side-btn" data-view="pos">門市 POS 收銀</button>
@@ -276,8 +277,8 @@
               <button class="menu-item-btn" onclick="openView('statement')">廠商帳款統計表</button>
               <button class="menu-item-btn" onclick="openView('procurement')">🛒 採購作業（獨立模組）</button>
               <button class="menu-item-btn" onclick="openView('inventory')">供應商資料</button>
-              <button class="menu-item-btn" onclick="openView('admin')">員工資料</button>
-              <button class="menu-item-btn" onclick="openView('admin')">員工出勤表</button>
+              <button class="menu-item-btn" onclick="openView('hr')">👥 員工資料（人事管理）</button>
+              <button class="menu-item-btn" onclick="openView('hr')">🕒 員工出勤／薪資表</button>
             </div>
             <div class="menu-col">
               <button class="menu-item-btn" style="background:#dbeafe;font-weight:800;" onclick="openView('pos')">🖥️ 開啟門市 POS 收銀機</button>
@@ -529,6 +530,7 @@
               <label><input type="checkbox" class="adm-perm" value="promo" checked /> 促銷折扣</label>
               <label><input type="checkbox" class="adm-perm" value="cashflow" checked /> 流水帳管理</label>
               <label><input type="checkbox" class="adm-perm" value="members" checked /> 客戶管理</label>
+              <label><input type="checkbox" class="adm-perm" value="hr" checked /> 人事管理</label>
               <label><input type="checkbox" class="adm-perm" value="invoices" checked /> 發票管理</label>
               <label><input type="checkbox" class="adm-perm" value="dailyTools" checked /> 日常工具</label>
               <label><input type="checkbox" class="adm-perm" value="admin" /> 系統管理</label>
@@ -591,6 +593,37 @@
           </div>
           <div class="grid-wrap">
             <table class="erp-table"><thead><tr><th>發票號碼</th><th>開立日期</th><th>單據編號</th><th>買受人</th><th>統編</th><th>發票類型</th><th>稅後金額</th><th>列印</th></tr></thead><tbody id="invoicesTbody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- VIEW P: HR & PAYROLL MANAGEMENT -->
+        <div id="view-hr" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+          <div class="filter-bar" style="background:#f0f9ff;border-bottom:1px solid #7dd3fc;">
+            <b style="color:#0369a1;">👥 人事管理／員工建檔：</b>
+            <input id="hrName" type="text" placeholder="員工姓名" style="width:100px;" />
+            <select id="hrDept">
+              <option value="業務部">業務部</option>
+              <option value="倉儲物流">倉儲物流</option>
+              <option value="會計財務">會計財務</option>
+              <option value="門市銷售">門市銷售</option>
+              <option value="管理部">管理部</option>
+            </select>
+            <input id="hrTitle" type="text" placeholder="職稱 (例：業務助理)" style="width:110px;" />
+            <input id="hrPhone" type="text" placeholder="聯絡電話" style="width:110px;" />
+            <label>月薪：<input id="hrSalary" type="number" min="0" value="32000" style="width:82px;" /></label>
+            <label>勞健保：<input id="hrIns" type="number" min="0" value="1800" style="width:72px;" /></label>
+            <button type="button" class="win-btn" onclick="addHrEmployee()">➕ 新增員工</button>
+            <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="runHrPayrollVoucher()">💰 本月一鍵發薪並拋轉傳票</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px;flex:1;overflow:hidden;padding:8px;">
+            <div style="display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px inset #808080;">
+              <div style="background:#ece9d8;padding:6px 10px;font-weight:800;border-bottom:1px solid #808080;">📋 員工名冊與薪資結構</div>
+              <div class="grid-wrap"><table class="erp-table"><thead><tr><th>姓名</th><th>部門</th><th>職稱</th><th>電話</th><th>底薪</th><th>勞健保</th><th>實發</th><th>打卡／操作</th></tr></thead><tbody id="hrEmpTbody"></tbody></table></div>
+            </div>
+            <div style="display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px inset #808080;">
+              <div style="background:#ece9d8;padding:6px 10px;font-weight:800;border-bottom:1px solid #808080;">🕒 出勤打卡／請假紀錄</div>
+              <div class="grid-wrap"><table class="erp-table"><thead><tr><th>時間</th><th>員工</th><th>類型</th><th>備註</th></tr></thead><tbody id="hrAttTbody"></tbody></table></div>
+            </div>
           </div>
         </div>
 
@@ -800,6 +833,8 @@ let state = {
   members: JSON.parse(localStorage.getItem("kq_erp_members") || '[{"id":"M001","name":"東輝企業","phone":"02-89701310","tax":"","date":"2026-12-28"}]'),
   vouchers: JSON.parse(localStorage.getItem("kq_erp_vouchers") || "[]"),
   procurements: JSON.parse(localStorage.getItem("kq_erp_procurements") || "[]"),
+  hrEmployees: JSON.parse(localStorage.getItem("kq_erp_hr_emp") || '[{"id":"E001","name":"業務助理","dept":"業務部","title":"業務助理","phone":"02-89701310","salary":35000,"ins":1900,"status":"在職"}]'),
+  hrAttend: JSON.parse(localStorage.getItem("kq_erp_hr_att") || "[]"),
   token: localStorage.getItem("kq_erp_token") || "",
   erpToken: localStorage.getItem("kq_erp_auth_token") || "",
   currentUser: JSON.parse(localStorage.getItem("kq_erp_user") || "null"),
@@ -821,6 +856,8 @@ function saveState() {
   localStorage.setItem("kq_erp_members", JSON.stringify(state.members));
   localStorage.setItem("kq_erp_vouchers", JSON.stringify(state.vouchers));
   localStorage.setItem("kq_erp_procurements", JSON.stringify(state.procurements));
+  localStorage.setItem("kq_erp_hr_emp", JSON.stringify(state.hrEmployees));
+  localStorage.setItem("kq_erp_hr_att", JSON.stringify(state.hrAttend));
   if (state.erpToken) {
     clearTimeout(pushTimer);
     pushTimer = setTimeout(() => pushErpCloud(true), 600);
@@ -1040,6 +1077,7 @@ function openView(name, skipPush) {
     promo: "資源整合管理系統 — 促銷折扣設定",
     cashflow: "資源整合管理系統 — 流水帳管理",
     members: "資源整合管理系統 — 會員與客戶資料管理",
+    hr: "資源整合管理系統 — 人事／出勤／薪資管理",
     invoices: "資源整合管理系統 — 電子發票管理",
     vouchers: "資源整合管理系統 — 會計作業管理（傳票／四大報表）",
     warranty: "資源整合管理系統 — 全球條碼與保固管理",
@@ -1056,6 +1094,7 @@ function openView(name, skipPush) {
   if (name === "vouchers") { renderVouchers(); renderFourFinancialStatements(); }
   if (name === "warranty") renderWarranty();
   if (name === "procurement") renderProcurement();
+  if (name === "hr") renderHr();
   renderAll();
 }
 
@@ -2130,17 +2169,21 @@ function switchAccountingTab(tab) {
   }
 }
 function renderFourFinancialStatements() {
-  const revenue = state.ships.reduce((a, s) => a + Number(s.amt || 0), 0);
+  const shipRev = state.ships.reduce((a, s) => a + Number(s.amt || 0), 0);
+  const vRev = state.vouchers.filter((v) => String(v.credit || "").includes("4111") && !String(v.memo || "").includes("出貨單")).reduce((a, v) => a + Number(v.amt || 0), 0);
+  const revenue = shipRev + vRev;
   const paidSales = state.ships.reduce((a, s) => a + Number(s.paid || 0), 0);
-  const ar = Math.max(0, revenue - paidSales);
+  const ar = Math.max(0, shipRev - paidSales);
   const procTotal = (state.procurements || []).reduce((a, p) => a + Number(p.total || 0), 0);
+  const vCost = state.vouchers.filter((v) => String(v.debit || "").includes("5111")).reduce((a, v) => a + Number(v.amt || 0), 0);
+  const vOpEx = state.vouchers.filter((v) => String(v.debit || "").includes("6111")).reduce((a, v) => a + Number(v.amt || 0), 0);
   const invCostVal = state.inv.reduce((a, i) => a + Math.round(Number(i.price || 0) * 0.6) * Number(i.stock || 0), 0);
   const cfIn = state.cashflow.filter((c) => c.type === "收入").reduce((a, c) => a + Number(c.amt || 0), 0);
   const cfOut = state.cashflow.filter((c) => c.type === "支出").reduce((a, c) => a + Number(c.amt || 0), 0);
   const cashBal = paidSales + cfIn - cfOut;
-  const cogs = procTotal || Math.round(revenue * 0.58);
+  const cogs = (procTotal + vCost) || Math.round(revenue * 0.58);
   const grossProfit = revenue - cogs;
-  const opEx = Math.round(cfOut * 0.3);
+  const opEx = vOpEx + Math.round(cfOut * 0.25);
   const netIncome = grossProfit - opEx;
   const totalAssets = cashBal + ar + invCostVal;
   const ap = procTotal;
@@ -2207,11 +2250,70 @@ function exportVouchersCsv() {
   downloadCsv("KissQuiet_會計傳票_" + new Date().toISOString().slice(0, 10) + ".csv", ["傳票編號","日期","類別","借方科目","貸方科目","未稅金額","稅額","總金額","摘要","製表人"], rows);
 }
 
+function renderHr() {
+  const empTb = document.getElementById("hrEmpTbody");
+  if (empTb) {
+    empTb.innerHTML = (state.hrEmployees || []).map((e, idx) => {
+      const net = Math.max(0, Number(e.salary || 0) - Number(e.ins || 0));
+      return `<tr>
+        <td><b>${e.name}</b></td><td>${e.dept}</td><td>${e.title || "-"}</td><td>${e.phone || "-"}</td>
+        <td style="text-align:right">$${Number(e.salary || 0).toLocaleString()}</td>
+        <td style="text-align:right">$${Number(e.ins || 0).toLocaleString()}</td>
+        <td style="text-align:right;font-weight:700;color:#046c29;">$${net.toLocaleString()}</td>
+        <td>
+          <button type="button" class="win-btn" onclick="hrClock('${e.name.replace(/'/g,"")}','上班')">上班</button>
+          <button type="button" class="win-btn" onclick="hrClock('${e.name.replace(/'/g,"")}','下班')">下班</button>
+          <button type="button" class="win-btn" onclick="hrClock('${e.name.replace(/'/g,"")}','請假')">請假</button>
+          <button type="button" class="win-btn" onclick="state.hrEmployees.splice(${idx},1);saveState();renderHr()">刪</button>
+        </td>
+      </tr>`;
+    }).join("") || '<tr><td colspan="8">尚無員工資料</td></tr>';
+  }
+  const attTb = document.getElementById("hrAttTbody");
+  if (attTb) {
+    attTb.innerHTML = (state.hrAttend || []).slice(0, 60).map((a) => `<tr><td>${a.time}</td><td>${a.name}</td><td><b>${a.type}</b></td><td>${a.note || "-"}</td></tr>`).join("") || '<tr><td colspan="4" style="text-align:center;color:#64748b;">尚無打卡紀錄</td></tr>';
+  }
+}
+function addHrEmployee() {
+  const name = document.getElementById("hrName").value.trim();
+  const dept = document.getElementById("hrDept").value;
+  const title = document.getElementById("hrTitle").value.trim() || dept;
+  const phone = document.getElementById("hrPhone").value.trim();
+  const salary = Math.max(0, Number(document.getElementById("hrSalary").value || 0));
+  const ins = Math.max(0, Number(document.getElementById("hrIns").value || 0));
+  if (!name) return alert("請輸入員工姓名！");
+  state.hrEmployees.push({ id: "E" + Date.now().toString().slice(-5), name, dept, title, phone, salary, ins, status: "在職" });
+  document.getElementById("hrName").value = "";
+  document.getElementById("hrTitle").value = "";
+  document.getElementById("hrPhone").value = "";
+  saveState();
+  renderHr();
+}
+function hrClock(name, type) {
+  const note = type === "請假" ? (prompt("請輸入假別／原因（例：特休／病假）：", "特休") || "") : "正常";
+  state.hrAttend.unshift({ time: new Date().toLocaleString("zh-TW", { hour12: false }), name, type, note });
+  saveState();
+  renderHr();
+}
+function runHrPayrollVoucher() {
+  if (!state.hrEmployees.length) return alert("尚無在職員工！");
+  const totalNet = state.hrEmployees.reduce((a, e) => a + Math.max(0, Number(e.salary || 0) - Number(e.ins || 0)), 0);
+  if (!confirm(`確定核發本月薪資共 NT$ ${totalNet.toLocaleString()}（${state.hrEmployees.length} 人），並自動寫入流水帳與會計傳票？`)) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const user = (state.currentUser && state.currentUser.username) || "SUPER";
+  state.cashflow.unshift({ date: today, type: "支出", amt: totalNet, note: `員工薪資發放（${state.hrEmployees.length}人）`, user });
+  state.vouchers.unshift({ vno: "VHR" + Date.now().toString().slice(-6), date: today, type: "支出傳票", debit: "6111 營業費用（薪資支出）", credit: "1113 銀行存款", pre: totalNet, tax: 0, amt: totalNet, memo: `本月人事薪資發放（${state.hrEmployees.length}人）`, user });
+  saveState();
+  renderAll();
+  alert(`已完成發薪 NT$ ${totalNet.toLocaleString()}，並同步拋轉至會計傳票與四大報表！`);
+}
+
 function renderAll() {
   renderShips();
   renderPosCart();
   renderInventory();
   renderProcurement();
+  renderHr();
   renderEpay();
   renderReport();
 }
