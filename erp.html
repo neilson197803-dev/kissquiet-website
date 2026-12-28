@@ -573,8 +573,7 @@ async function enterErp() {
       localStorage.setItem("kq_erp_auth_token", data.token);
       localStorage.setItem("kq_erp_user", JSON.stringify(data.user));
       if (data.bootstrapped) {
-        alert(`🎉 已完成主機管理員初始化！
-帳號「${data.user.username}」已綁定為 Cloudflare D1 最高權限主機。`);
+        alert(`🎉 已完成主機管理員初始化！\n帳號「${data.user.username}」已綁定為 Cloudflare D1 最高權限主機。`);
       }
       document.getElementById("connStatus").textContent = `☁️ Cloudflare D1 雲端即時同步中｜帳號：${data.user.username} (${data.user.role})`;
     } catch (e) {
@@ -795,10 +794,7 @@ document.getElementById("importExcelInput").onchange = async (e) => {
     });
     saveState();
     renderAll();
-    alert(`📥 Excel 歷史訂單匯入完成！
-新增：${added} 筆
-更新：${updated} 筆${state.erpToken ? "
-已自動同步至 Cloudflare D1 雲端資料庫。" : ""}`);
+    alert(`📥 Excel 歷史訂單匯入完成！\n新增：${added} 筆\n更新：${updated} 筆${state.erpToken ? "\n已自動同步至 Cloudflare D1 雲端資料庫。" : ""}`);
   } catch (err) {
     alert("匯入失敗：" + err.message);
   } finally {
