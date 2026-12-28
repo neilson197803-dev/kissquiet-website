@@ -62,7 +62,9 @@
     .filter-bar input, .filter-bar select { padding: 3px 6px; border: 2px inset #808080; background: #fff; }
     .grid-wrap { flex: 1; overflow: auto; background: #fff; border: 2px inset #808080; margin: 4px; }
     table.erp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    table.erp-table th { background: #046c29; color: #fff; padding: 5px 7px; border: 1px solid #034d1d; text-align: left; position: sticky; top: 0; white-space: nowrap; }
+    table.erp-table th { background: #046c29; color: #fff; padding: 5px 10px 5px 7px; border: 1px solid #034d1d; text-align: left; position: sticky; top: 0; white-space: nowrap; user-select: none; }
+    th .col-resizer { position: absolute; right: 0; top: 0; bottom: 0; width: 7px; cursor: col-resize; }
+    th .col-resizer:hover { background: rgba(255,255,255,0.45); }
     table.erp-table td { padding: 4px 7px; border: 1px solid #cbd5e1; white-space: nowrap; }
     table.erp-table tr:nth-child(even) { background: #f8fafc; }
     table.erp-table tr.selected { background: #bfdbfe !important; }
@@ -453,7 +455,8 @@
               <input id="procSupplier" type="text" placeholder="自訂供應商名稱" style="display:none;min-width:140px;" />
               <label>預計交期：<input id="procEta" type="date" value="2026-12-31" /></label>
               <label>付款條件：<select id="procTerms"><option value="月結30天">月結30天</option><option value="月結45天">月結45天</option><option value="月結60天">月結60天</option><option value="貨到付款">貨到付款</option><option value="現金">現金</option></select></label>
-              <label>商品：<select id="procSkuPick" style="min-width:210px;max-width:250px;" onchange="onProcSkuChange()"></select></label>
+              <label>篩選：<input id="procSkuFilter" type="search" placeholder="打關鍵字如 50 / ARES / 白光..." style="width:140px;" oninput="filterProcSkus()" /></label>
+              <label>商品：<select id="procSkuPick" style="min-width:260px;max-width:340px;" onchange="onProcSkuChange()"></select></label>
               <label>品名(可改)：<input id="procCustomName" type="text" placeholder="可修改或自訂品名" style="min-width:150px;" /></label>
               <label>貿易條件：<select id="procIncoterm"><option value="FOB ShenZhen">FOB ShenZhen</option><option value="EXW 出廠價">EXW 出廠價</option><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="DDP 含稅到門">DDP 含稅到門</option></select></label>
               <label>出發港/目的地：<input id="procPort" type="text" value="SHENZHEN → 台灣" style="width:130px;" /></label>
@@ -2276,7 +2279,7 @@ function renderInventory() {
     return `
     <tr>
       <td>${i.cat}</td>
-      <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:210px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','name',this.value)" /></td>
+      <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:360px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','name',this.value)" /></td>
       <td><input type="text" value="${(i.specDetail || "").replace(/"/g, "&quot;")}" placeholder="電壓/尺寸/線材/廠別..." style="width:100%;min-width:140px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','specDetail',this.value)" /></td>
       <td><select style="padding:2px;" onchange="updateInvSku('${sid}','costCurrency',this.value)"><option value="¥" ${(i.costCurrency||"¥")==="¥"?"selected":""}>¥</option><option value="NT$" ${i.costCurrency==="NT$"?"selected":""}>NT$</option><option value="US$" ${i.costCurrency==="US$"?"selected":""}>US$</option></select><input type="number" min="0" value="${cp}" style="width:70px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;color:#9a3412;" onchange="updateInvSku('${sid}','costPrice',this.value)" /></td>
       <td><select style="padding:3px;" onchange="updateInvSku('${sid}','warrantyYears',this.value)"><option value="10" ${wy===10?"selected":""}>10 年</option><option value="7" ${wy===7?"selected":""}>7 年</option><option value="5" ${wy===5?"selected":""}>5 年</option><option value="3" ${wy===3?"selected":""}>3 年</option><option value="2" ${wy===2?"selected":""}>2 年</option><option value="1" ${wy===1?"selected":""}>1 年</option><option value="0" ${wy===0?"selected":""}>免保固</option></select></td>
@@ -3183,6 +3186,41 @@ function renderSupplierPortal() {
       <td>${i.stock < i.safeStock ? '<span style="color:#dc2626;font-weight:700;">⚠️ 急需補貨</span>' : '<span style="color:#15803d;">✅ 庫存正常</span>'}</td>
     </tr>`).join("") || '<tr><td colspan="5" style="text-align:center;color:#64748b;">無符合項目</td></tr>';
 }
+function filterProcSkus() {
+  const sel = document.getElementById("procSkuPick");
+  const kw = (document.getElementById("procSkuFilter") ? document.getElementById("procSkuFilter").value : "").trim().toLowerCase();
+  if (!sel) return;
+  const list = state.inv.filter((i) => !kw || (i.name + " " + i.cat + " " + (i.barcode || "")).toLowerCase().includes(kw));
+  sel.innerHTML = list.map((i) => `<option value="${i.id}">${i.name}（庫存:${i.stock}）</option>`).join("");
+  onProcSkuChange();
+}
+function initResizableTables() {
+  document.querySelectorAll("table th").forEach((th) => {
+    if (th.querySelector(".col-resizer")) return;
+    const resizer = document.createElement("div");
+    resizer.className = "col-resizer";
+    resizer.title = "左右拖曳調整欄寬";
+    let startX = 0, startW = 0;
+    resizer.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      startX = e.pageX;
+      startW = th.offsetWidth;
+      const onMove = (ev) => {
+        const w = Math.max(48, startW + (ev.pageX - startX));
+        th.style.width = w + "px";
+        th.style.minWidth = w + "px";
+      };
+      const onUp = () => {
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onUp);
+      };
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", onUp);
+    });
+    th.appendChild(resizer);
+  });
+}
 function renderAll() {
   renderShips();
   renderPosCart();
@@ -3193,6 +3231,7 @@ function renderAll() {
   renderEpay();
   renderReport();
   applyErpLang();
+  initResizableTables();
 }
 </script>
 </body>
