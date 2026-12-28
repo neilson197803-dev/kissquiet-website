@@ -188,6 +188,7 @@
             <button type="button" class="tb-btn" id="printOverlayBtn">📄<span>中一刀套印</span></button>
             <button type="button" class="tb-btn" id="printInvBtn">🧾<span>發票</span></button>
             <button type="button" class="tb-btn" id="openStmtBtn">📑<span>對帳單</span></button>
+            <button type="button" class="tb-btn" onclick="openPiModal()">📄<span>開立PI形式發票</span></button>
             <button type="button" class="tb-btn" onclick="openView('warranty')">🏷️<span>條碼保固</span></button>
             <button type="button" class="tb-btn" id="exportExcelBtn">📊<span>Excel</span></button>
             <button type="button" class="tb-btn" id="importExcelBtn">📥<span>匯入Excel</span></button>
@@ -374,6 +375,8 @@
             <input id="invSearch" type="search" placeholder="搜尋產品名稱 / 分類..." style="padding:5px 8px;border:2px inset #808080;min-width:240px;" />
             <button type="button" class="win-btn" id="invLowBtn">⚠️ 只顯示低於安全庫存</button>
             <button type="button" class="win-btn" id="invExportBtn">📊 匯出庫存盤點表 (Excel CSV)</button>
+            <button type="button" class="win-btn" onclick="document.getElementById('importInvInput').click()">📥 匯入商品／規格 Excel</button>
+            <input type="file" id="importInvInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importInvExcel(this)" />
           </div>
           <div class="filter-bar" style="background:#eef2ff;border-bottom:1px solid #818cf8;">
             <b style="color:#1e3a8a;">📥 進貨入庫（條碼掃描／加庫存）：</b>
@@ -423,7 +426,7 @@
           </div>
           <div class="grid-wrap">
             <table class="erp-table">
-              <thead><tr><th>類別</th><th>商品名稱 / 規格</th><th>成本價</th><th>預設保固</th><th>目前庫存</th><th>安全庫存</th><th>條碼</th><th>進貨 / 刪</th></tr></thead>
+              <thead><tr><th>類別</th><th>商品名稱 / 規格</th><th>詳細規格 / BOM</th><th>成本價</th><th>預設保固</th><th>目前庫存</th><th>安全庫存</th><th>條碼</th><th>進貨 / 刪</th></tr></thead>
               <tbody id="invTbody"></tbody>
             </table>
           </div>
@@ -449,7 +452,15 @@
               <label>預計交期：<input id="procEta" type="date" value="2026-12-31" /></label>
               <label>付款條件：<select id="procTerms"><option value="月結30天">月結30天</option><option value="月結45天">月結45天</option><option value="月結60天">月結60天</option><option value="貨到付款">貨到付款</option><option value="現金">現金</option></select></label>
               <label>商品：<select id="procSkuPick" style="min-width:210px;max-width:250px;" onchange="onProcSkuChange()"></select></label>
-              <label>品名(可改)：<input id="procCustomName" type="text" placeholder="可修改或自訂品名" style="min-width:170px;" /></label>
+              <label>品名(可改)：<input id="procCustomName" type="text" placeholder="可修改或自訂品名" style="min-width:150px;" /></label>
+              <label>貿易條件：<select id="procIncoterm"><option value="FOB ShenZhen">FOB ShenZhen</option><option value="EXW 出廠價">EXW 出廠價</option><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="DDP 含稅到門">DDP 含稅到門</option></select></label>
+              <label>出發港/目的地：<input id="procPort" type="text" value="SHENZHEN → 台灣" style="width:130px;" /></label>
+              <label>備品比例：<input id="procSpare" type="text" value="1% for complete unit" style="width:130px;" /></label>
+              <label style="flex-basis:100%;display:flex;gap:6px;align-items:flex-start;">
+                <span>詳細工程規格 / BOM（可多行貼上 Excel 規格明細）：</span>
+                <textarea id="procSpecDetail" rows="3" placeholder="可貼上完整多行 BOM 規格（電容、風扇、壓紋線材長度、安規、流水號、包裝、注意事項）..." style="flex:1;min-width:340px;padding:4px 6px;border:2px inset #808080;font-size:12px;"></textarea>
+                <button type="button" class="win-btn" onclick="fillMaxuxBomTemplate()">📋 帶入電源 BOM 範本</button>
+              </label>
               <span id="procCurStockHint" style="font-weight:700;color:#1e3a8a;"></span>
               <label>數量：<input id="procQty" type="number" min="1" value="10" style="width:62px;" /></label>
               <label>採購成本：<input id="procCost" type="number" min="0" value="0" style="width:78px;" /></label>
@@ -463,7 +474,7 @@
                 <select id="procRegionFilter" onchange="renderProcurement()"><option value="">全部採購單（台灣＋大陸）</option><option value="台灣總倉">🇹🇼 台灣總倉採購單</option><option value="大陸工廠">🏭 大陸工廠採購單 (RMB)</option></select>
               </div>
               <table class="erp-table">
-                <thead><tr><th>採購單號</th><th>地區</th><th>日期</th><th>供應商</th><th>品名規格</th><th>數量</th><th>採購成本</th><th>總金額</th><th>付款條件</th><th>狀態</th><th>操作（驗收／退貨／列印／刪除）</th></tr></thead>
+                <thead><tr><th>採購單號</th><th>地區</th><th>日期</th><th>供應商</th><th>品名規格</th><th>詳細規格 / BOM</th><th>數量</th><th>採購成本</th><th>總金額</th><th>付款條件</th><th>狀態</th><th>操作（驗收／退貨／列印／刪除）</th></tr></thead>
                 <tbody id="procTbody"></tbody>
               </table>
             </div>
@@ -519,16 +530,18 @@
           <!-- TAB 5: SUPPLIERS -->
           <div id="procPane-sup" class="proc-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
             <div class="filter-bar">
-              <input id="supName" placeholder="供應商名稱" style="min-width:150px;" />
-              <input id="supTax" placeholder="統一編號" style="width:100px;" />
-              <input id="supContact" placeholder="聯絡人" style="width:90px;" />
-              <input id="supPhone" placeholder="電話" style="width:110px;" />
+              <input id="supName" placeholder="供應商名稱" style="min-width:130px;" />
+              <input id="supTax" placeholder="統一編號" style="width:90px;" />
+              <input id="supContact" placeholder="聯絡人" style="width:82px;" />
+              <input id="supPhone" placeholder="電話" style="width:105px;" />
+              <input id="supEmail" placeholder="Email" style="width:130px;" />
+              <input id="supAddr" placeholder="供應商地址" style="min-width:160px;" />
               <select id="supTerms"><option value="月結30天">月結30天</option><option value="月結45天">月結45天</option><option value="月結60天">月結60天</option><option value="貨到付款">貨到付款</option></select>
               <button type="button" class="win-btn" onclick="addSupplier()">➕ 新增供應商</button>
             </div>
             <div class="grid-wrap">
               <table class="erp-table">
-                <thead><tr><th>代號</th><th>供應商名稱</th><th>統一編號</th><th>聯絡人</th><th>電話</th><th>預設付款條件</th><th>刪除</th></tr></thead>
+                <thead><tr><th>代號</th><th>供應商名稱</th><th>統一編號</th><th>聯絡人</th><th>電話</th><th>Email</th><th>地址</th><th>預設付款條件</th><th>刪除</th></tr></thead>
                 <tbody id="supTbody"></tbody>
               </table>
             </div>
@@ -642,10 +655,17 @@
             </div>
             <button type="button" class="win-btn" id="saveUserBtn">💾 新增／更新帳號</button>
             <h3 style="margin:16px 0 8px;color:#0a246a;">現有雲端帳號清單</h3>
-            <div class="grid-wrap" style="max-height:260px;">
+            <div class="grid-wrap" style="max-height:220px;">
               <table>
                 <thead><tr><th>帳號</th><th>角色</th><th>可存取模組權限</th><th>更新時間</th><th>操作</th></tr></thead>
                 <tbody id="adminUsersTbody"><tr><td colspan="5">載入中...</td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="margin:16px 0 8px;color:#0a246a;">📜 系統異動／修改稽核紀錄（記錄誰在何時修改成本、品名、庫存或單據）</h3>
+            <div class="grid-wrap" style="max-height:240px;">
+              <table>
+                <thead><tr><th>時間</th><th>操作人員</th><th>模組／動作</th><th>修改明細（原值 → 新值）</th></tr></thead>
+                <tbody id="auditLogsTbody"></tbody>
               </table>
             </div>
           </div>
@@ -876,6 +896,33 @@
     </div>
   </div>
 
+  <!-- PROFORMA INVOICE (PI) MODAL -->
+  <div id="piModal" class="modal-bg" style="z-index:9400;">
+    <div class="modal-box" style="width:780px;max-width:96vw;">
+      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
+          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
+          <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
+          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
+          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
+          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
+          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
+          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
+          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
+        </div>
+        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
+        <div class="grid-wrap" style="max-height:200px;">
+          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- IN-PAGE PRINT PREVIEW MODAL (Never blocked by popup blocker) -->
   <div id="printPreviewModal" class="modal-bg" style="z-index:9500;">
     <div class="modal-box" style="width:940px;max-width:96vw;max-height:92vh;display:flex;flex-direction:column;background:#fff;">
@@ -887,6 +934,33 @@
         </div>
       </div>
       <div id="printPreviewBody" style="padding:16px;overflow-y:auto;background:#fff;color:#111;"></div>
+    </div>
+  </div>
+
+  <!-- PROFORMA INVOICE (PI) MODAL -->
+  <div id="piModal" class="modal-bg" style="z-index:9400;">
+    <div class="modal-box" style="width:780px;max-width:96vw;">
+      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
+          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
+          <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
+          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
+          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
+          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
+          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
+          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
+          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
+        </div>
+        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
+        <div class="grid-wrap" style="max-height:200px;">
+          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -942,9 +1016,11 @@ let state = {
   vouchers: JSON.parse(localStorage.getItem("kq_erp_vouchers") || "[]"),
   procurements: JSON.parse(localStorage.getItem("kq_erp_procurements") || "[]"),
   supplierQuotes: JSON.parse(localStorage.getItem("kq_erp_sup_quotes") || "[]"),
-  suppliers: JSON.parse(localStorage.getItem("kq_erp_suppliers") || '[{"id":"SUP01","name":"Kiss Quiet 原廠總倉","tax":"24558899","contact":"採購窗口","phone":"02-89701310","terms":"月結30天"}]'),
+  suppliers: JSON.parse(localStorage.getItem("kq_erp_suppliers") || '[{"id":"SUP01","name":"Kiss Quiet 原廠總倉","tax":"24558899","contact":"採購窗口","phone":"02-89701310","email":"purchase@kissquiet.com.tw","addr":"新北市樹林區佳園路三段550號1樓","terms":"月結30天"},{"id":"SUP02","name":"廣海電子實業有限公司","tax":"","contact":"王智","phone":"13688918875","email":"","addr":"廣州市白云區鈡落潭鎮大網領村廣从五路386號","terms":"月結60天"}]'),
   hrEmployees: JSON.parse(localStorage.getItem("kq_erp_hr_emp") || '[{"id":"E001","name":"業務助理","dept":"業務部","title":"業務助理","phone":"02-89701310","salary":35000,"ins":1900,"status":"在職"}]'),
   hrAttend: JSON.parse(localStorage.getItem("kq_erp_hr_att") || "[]"),
+  auditLogs: JSON.parse(localStorage.getItem("kq_erp_audit") || "[]"),
+  proformas: JSON.parse(localStorage.getItem("kq_erp_pi") || "[]"),
   token: localStorage.getItem("kq_erp_token") || "",
   erpToken: localStorage.getItem("kq_erp_auth_token") || "",
   currentUser: JSON.parse(localStorage.getItem("kq_erp_user") || "null"),
@@ -970,6 +1046,8 @@ function saveState() {
   localStorage.setItem("kq_erp_suppliers", JSON.stringify(state.suppliers));
   localStorage.setItem("kq_erp_hr_emp", JSON.stringify(state.hrEmployees));
   localStorage.setItem("kq_erp_hr_att", JSON.stringify(state.hrAttend));
+  localStorage.setItem("kq_erp_audit", JSON.stringify((state.auditLogs || []).slice(0, 300)));
+  localStorage.setItem("kq_erp_pi", JSON.stringify(state.proformas || []));
   if (state.erpToken) {
     clearTimeout(pushTimer);
     pushTimer = setTimeout(() => pushErpCloud(true), 600);
@@ -1436,7 +1514,34 @@ function renderWarranty() {
 function printSingleLabel(bc, name, yrs) {
   const w = window.open("", "_blank", "width=420,height=280");
   const qr = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent("https://www.kissquiet.com.tw/erp?sn=" + bc)}`;
-  w.document.write(`<html><body style="font-family:sans-serif;padding:14px;border:2px solid #000;width:320px;margin:auto;"><div style="display:flex;gap:12px;align-items:center;"><img src="${qr}" width="96" height="96"/><div><div style="font-weight:800;font-size:14px;">Kiss Quiet 凱斯克</div><div style="font-size:12px;margin:4px 0;">${name}</div><div style="font-family:monospace;font-size:13px;font-weight:700;">${bc}</div><div style="font-size:11px;color:#1b5299;">原廠保固 ${yrs} 年（出貨日起算）</div></div></div>  <!-- IN-PAGE PRINT PREVIEW MODAL (Never blocked by popup blocker) -->
+  w.document.write(`<html><body style="font-family:sans-serif;padding:14px;border:2px solid #000;width:320px;margin:auto;"><div style="display:flex;gap:12px;align-items:center;"><img src="${qr}" width="96" height="96"/><div><div style="font-weight:800;font-size:14px;">Kiss Quiet 凱斯克</div><div style="font-size:12px;margin:4px 0;">${name}</div><div style="font-family:monospace;font-size:13px;font-weight:700;">${bc}</div><div style="font-size:11px;color:#1b5299;">原廠保固 ${yrs} 年（出貨日起算）</div></div></div>  <!-- PROFORMA INVOICE (PI) MODAL -->
+  <div id="piModal" class="modal-bg" style="z-index:9400;">
+    <div class="modal-box" style="width:780px;max-width:96vw;">
+      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
+          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
+          <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
+          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
+          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
+          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
+          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
+          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
+          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
+        </div>
+        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
+        <div class="grid-wrap" style="max-height:200px;">
+          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-PAGE PRINT PREVIEW MODAL (Never blocked by popup blocker) -->
   <div id="printPreviewModal" class="modal-bg" style="z-index:9500;">
     <div class="modal-box" style="width:940px;max-width:96vw;max-height:92vh;display:flex;flex-direction:column;background:#fff;">
       <div class="win-titlebar noprint">
@@ -1458,7 +1563,34 @@ function printBarcodeLabels() {
   const list = state.inv.slice(0, 12);
   const w = window.open("", "_blank", "width=820,height=640");
   const cards = list.map((i) => `<div style="border:1px solid #000;padding:8px;display:flex;gap:8px;align-items:center;"><img src="https://api.qrserver.com/v1/create-qr-code/?size=70x70&data=${encodeURIComponent("https://www.kissquiet.com.tw/erp?sn=" + (i.barcode || i.id))}" width="64" height="64"/><div><b style="font-size:11px;">${i.name.slice(0,22)}</b><br/><code style="font-size:11px;">${i.barcode || i.id}</code><br/><span style="font-size:10px;">保固 ${i.warrantyYears || 3} 年</span></div></div>`).join("");
-  w.document.write(`<html><body style="font-family:sans-serif;"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${cards}</div>  <!-- IN-PAGE PRINT PREVIEW MODAL (Never blocked by popup blocker) -->
+  w.document.write(`<html><body style="font-family:sans-serif;"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${cards}</div>  <!-- PROFORMA INVOICE (PI) MODAL -->
+  <div id="piModal" class="modal-bg" style="z-index:9400;">
+    <div class="modal-box" style="width:780px;max-width:96vw;">
+      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
+          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
+          <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
+          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
+          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
+          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
+          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
+          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
+          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
+        </div>
+        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
+        <div class="grid-wrap" style="max-height:200px;">
+          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-PAGE PRINT PREVIEW MODAL (Never blocked by popup blocker) -->
   <div id="printPreviewModal" class="modal-bg" style="z-index:9500;">
     <div class="modal-box" style="width:940px;max-width:96vw;max-height:92vh;display:flex;flex-direction:column;background:#fff;">
       <div class="win-titlebar noprint">
@@ -1654,7 +1786,34 @@ document.getElementById("printInvBtn").onclick = () => {
   const w = window.open("", "_blank", "width=420,height=600");
   const amt = Number(cur.amt || 0);
   const pre = Math.round(amt / 1.05);
-  w.document.write(`<html><head><title>電子發票證明聯 ${invNo}</title><style>body{font-family:sans-serif;padding:20px;max-width:340px;margin:auto;border:1px solid #000;}h2,h3{text-align:center;margin:4px 0;}hr{border:none;border-top:1px dashed #000;margin:10px 0;}</style></head><body><h2>Kiss Quiet 凱斯克</h2><h3>美克斯國際企業有限公司</h3><p style="text-align:center;font-size:12px;">統編：請確認公司統編｜電子發票證明聯</p><hr/><p><b>發票號碼：</b>${invNo}</p><p><b>開立日期：</b>${cur.date}</p><p><b>單據編號：</b>${cur.no}</p><p><b>買受人／通路：</b>${cur.name} (${cur.code})</p>${cur.taxId ? `<p><b>買受人統編：</b>${cur.taxId}</p>` : ""}<hr/><p><b>品項明細：</b><br/>${cur.note}</p><hr/><p>未稅金額：NT$ ${pre.toLocaleString()}</p><p>營業稅 (5%)：NT$ ${(amt - pre).toLocaleString()}</p><p style="font-size:18px;"><b>總計：NT$ ${amt.toLocaleString()}</b></p>  <!-- IN-PAGE PRINT PREVIEW MODAL (Never blocked by popup blocker) -->
+  w.document.write(`<html><head><title>電子發票證明聯 ${invNo}</title><style>body{font-family:sans-serif;padding:20px;max-width:340px;margin:auto;border:1px solid #000;}h2,h3{text-align:center;margin:4px 0;}hr{border:none;border-top:1px dashed #000;margin:10px 0;}</style></head><body><h2>Kiss Quiet 凱斯克</h2><h3>美克斯國際企業有限公司</h3><p style="text-align:center;font-size:12px;">統編：請確認公司統編｜電子發票證明聯</p><hr/><p><b>發票號碼：</b>${invNo}</p><p><b>開立日期：</b>${cur.date}</p><p><b>單據編號：</b>${cur.no}</p><p><b>買受人／通路：</b>${cur.name} (${cur.code})</p>${cur.taxId ? `<p><b>買受人統編：</b>${cur.taxId}</p>` : ""}<hr/><p><b>品項明細：</b><br/>${cur.note}</p><hr/><p>未稅金額：NT$ ${pre.toLocaleString()}</p><p>營業稅 (5%)：NT$ ${(amt - pre).toLocaleString()}</p><p style="font-size:18px;"><b>總計：NT$ ${amt.toLocaleString()}</b></p>  <!-- PROFORMA INVOICE (PI) MODAL -->
+  <div id="piModal" class="modal-bg" style="z-index:9400;">
+    <div class="modal-box" style="width:780px;max-width:96vw;">
+      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
+          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
+          <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
+          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
+          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
+          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
+          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
+          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
+          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
+        </div>
+        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
+        <div class="grid-wrap" style="max-height:200px;">
+          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-PAGE PRINT PREVIEW MODAL (Never blocked by popup blocker) -->
   <div id="printPreviewModal" class="modal-bg" style="z-index:9500;">
     <div class="modal-box" style="width:940px;max-width:96vw;max-height:92vh;display:flex;flex-direction:column;background:#fff;">
       <div class="win-titlebar noprint">
@@ -1892,7 +2051,19 @@ document.getElementById("importExcelInput").onchange = async (e) => {
   }
 };
 
+function logAudit(action, detail) {
+  const user = (state.currentUser && state.currentUser.username) || "SUPER";
+  if (!Array.isArray(state.auditLogs)) state.auditLogs = [];
+  state.auditLogs.unshift({ time: new Date().toLocaleString("zh-TW", { hour12: false }), user, action, detail });
+  if (state.auditLogs.length > 300) state.auditLogs.length = 300;
+}
+function renderAuditLogs() {
+  const tb = document.getElementById("auditLogsTbody");
+  if (!tb) return;
+  tb.innerHTML = (state.auditLogs || []).slice(0, 100).map((a) => `<tr><td>${a.time}</td><td><b>${a.user}</b></td><td>${a.action}</td><td>${a.detail}</td></tr>`).join("") || '<tr><td colspan="4" style="text-align:center;color:#64748b;">尚無修改紀錄（修改成本、品名、庫存或採購單後將自動記錄）</td></tr>';
+}
 async function renderAdminUsers() {
+  renderAuditLogs();
   const tb = document.getElementById("adminUsersTbody");
   if (!state.erpToken) {
     tb.innerHTML = '<tr><td colspan="5">請先使用「雲端管理員帳號密碼」登入，即可檢視與管理 D1 員工帳號。</td></tr>';
@@ -2096,7 +2267,8 @@ function renderInventory() {
     return `
     <tr>
       <td>${i.cat}</td>
-      <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:240px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','name',this.value)" /></td>
+      <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:210px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','name',this.value)" /></td>
+      <td><input type="text" value="${(i.specDetail || "").replace(/"/g, "&quot;")}" placeholder="電壓/尺寸/線材/廠別..." style="width:100%;min-width:140px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','specDetail',this.value)" /></td>
       <td><select style="padding:2px;" onchange="updateInvSku('${sid}','costCurrency',this.value)"><option value="¥" ${(i.costCurrency||"¥")==="¥"?"selected":""}>¥</option><option value="NT$" ${i.costCurrency==="NT$"?"selected":""}>NT$</option><option value="US$" ${i.costCurrency==="US$"?"selected":""}>US$</option></select><input type="number" min="0" value="${cp}" style="width:70px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;color:#9a3412;" onchange="updateInvSku('${sid}','costPrice',this.value)" /></td>
       <td><select style="padding:3px;" onchange="updateInvSku('${sid}','warrantyYears',this.value)"><option value="10" ${wy===10?"selected":""}>10 年</option><option value="7" ${wy===7?"selected":""}>7 年</option><option value="5" ${wy===5?"selected":""}>5 年</option><option value="3" ${wy===3?"selected":""}>3 年</option><option value="0" ${wy===0?"selected":""}>免保固</option></select></td>
       <td><input type="number" min="0" value="${Number(i.stock || 0)}" style="width:62px;padding:3px 4px;font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"};border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','stock',this.value)" /></td>
@@ -2112,22 +2284,67 @@ function renderInventory() {
 function updateInvSku(id, field, val) {
   const sku = state.inv.find((i) => i.id === id);
   if (!sku) return;
+  const oldVal = sku[field];
   if (field === "name") {
     const v = String(val || "").trim();
     if (!v) return renderInventory();
     sku.name = v;
+  } else if (field === "specDetail") {
+    sku.specDetail = String(val || "").trim();
   } else if (field === "costCurrency") {
     sku.costCurrency = String(val || "¥");
   } else if (field === "barcode") {
     sku.barcode = String(val || "").trim();
     sku.factoryBarcode = sku.barcode;
   } else {
-    sku[field] = Math.max(0, Number(val || 0));
+    const nv = Math.max(0, Number(val || 0));
+    if (field === "costPrice" && Number(oldVal || 0) !== nv) {
+      if (!confirm(`確認將「${sku.name}」採購成本由 ${oldVal ?? 0} 變更為 ${nv}？（此變更將記錄於稽核日誌通知管理員）`)) {
+        return renderInventory();
+      }
+    }
+    sku[field] = nv;
   }
+  logAudit("修改商品資料", `${sku.name} [${field}]：${oldVal ?? "-"} → ${sku[field]}`);
   const mSel = document.getElementById("mSkuPick");
   if (mSel) mSel.innerHTML = "";
   saveState();
   renderAll();
+}
+function importInvExcel(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const wb = XLSX.read(ev.target.result, { type: "array" });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+      let cnt = 0;
+      rows.forEach((r) => {
+        const name = String(r["商品名稱"] || r["品名"] || r["型號"] || "").trim();
+        if (!name) return;
+        const cat = String(r["分類"] || "配件").trim();
+        const specDetail = String(r["詳細規格"] || r["規格"] || r["BOM"] || "").trim();
+        const costPrice = Math.max(0, Number(r["成本價"] || r["成本"] || 0));
+        const stock = Math.max(0, Number(r["目前庫存"] || r["庫存"] || 0));
+        const safeStock = Math.max(0, Number(r["安全庫存"] || 10));
+        const exist = state.inv.find((i) => i.name === name);
+        if (exist) {
+          if (specDetail) exist.specDetail = specDetail;
+          if (costPrice) exist.costPrice = costPrice;
+          if (stock) exist.stock = stock;
+        } else {
+          state.inv.unshift({ id: "IMP_" + Date.now() + "_" + cnt, pid: "imp-" + cnt, name, cat, specDetail, price: 0, costPrice, costCurrency: "¥", warrantyYears: 3, stock, safeStock, barcode: "4719888" + String(Date.now()).slice(-6) });
+        }
+        cnt++;
+      });
+      logAudit("匯入商品/規格Excel", `共處理 ${cnt} 筆`);
+      saveState(); renderAll();
+      alert(`已成功匯入／更新 ${cnt} 筆商品與規格資料！`);
+    } catch (err) { alert("匯入失敗：" + err.message); }
+  };
+  reader.readAsArrayBuffer(f);
+  inp.value = "";
 }
 function deleteInvSku(id) {
   const idx = state.inv.findIndex((i) => i.id === id);
@@ -2218,7 +2435,8 @@ function renderProcurement() {
       const badge = st === "待驗收" ? '<span style="color:#d97706;font-weight:700;">⏳ 待驗收</span>' : (st === "已退貨" ? '<span style="color:#dc2626;font-weight:700;">↩️ 已退貨</span>' : '<span style="color:#15803d;font-weight:700;">✅ 已驗收入庫</span>');
       return `<tr>
         <td>${p.poNo}</td><td>${p.region || "台灣總倉"}</td><td>${p.date}</td><td>${p.supplier}</td>
-        <td><input type="text" value="${(p.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:170px;padding:2px 4px;border:1px solid #cbd5e1;" onchange="state.procurements[${idx}].name=this.value;saveState()" /></td>
+        <td><input type="text" value="${(p.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:150px;padding:2px 4px;border:1px solid #cbd5e1;" onchange="state.procurements[${idx}].name=this.value;saveState()" /></td>
+        <td><textarea rows="2" placeholder="多行工程規格 / BOM..." style="width:100%;min-width:190px;padding:2px 4px;border:1px solid #cbd5e1;font-size:11px;" onchange="state.procurements[${idx}].specDetail=this.value;saveState()">${(p.specDetail || "").replace(/</g, "&lt;")}</textarea></td>
         <td style="text-align:right">${p.qty}</td>
         <td style="text-align:right"><select style="padding:2px;" onchange="state.procurements[${idx}].currency=this.value;saveState();renderProcurement()"><option value="¥" ${cur==="¥"?"selected":""}>¥</option><option value="NT$" ${cur==="NT$"?"selected":""}>NT$</option><option value="US$" ${cur==="US$"?"selected":""}>US$</option></select><input type="number" min="0" value="${Number(p.cost || 0)}" style="width:72px;text-align:right;padding:2px 4px;border:1px solid #cbd5e1;" onchange="state.procurements[${idx}].cost=Math.max(0,Number(this.value||0));state.procurements[${idx}].total=state.procurements[${idx}].qty*state.procurements[${idx}].cost;saveState();renderProcurement()" /></td>
         <td style="text-align:right;font-weight:700;">${cur}${Number(p.total || 0).toLocaleString()}</td>
@@ -2267,7 +2485,7 @@ function renderProcurement() {
   renderProcStockTab();
   const supTb = document.getElementById("supTbody");
   if (supTb) {
-    supTb.innerHTML = (state.suppliers || []).map((s, idx) => `<tr><td>${s.id}</td><td><b>${s.name}</b></td><td>${s.tax || "-"}</td><td>${s.contact || "-"}</td><td>${s.phone || "-"}</td><td>${s.terms || "月結30天"}</td><td><button type="button" class="win-btn" onclick="state.suppliers.splice(${idx},1);saveState();renderProcurement()">刪</button></td></tr>`).join("");
+    supTb.innerHTML = (state.suppliers || []).map((s, idx) => `<tr><td>${s.id}</td><td><b>${s.name}</b></td><td>${s.tax || "-"}</td><td>${s.contact || "-"}</td><td>${s.phone || "-"}</td><td>${s.email || "-"}</td><td>${s.addr || "-"}</td><td>${s.terms || "月結30天"}</td><td><button type="button" class="win-btn" onclick="state.suppliers.splice(${idx},1);saveState();renderProcurement()">刪</button></td></tr>`).join("");
   }
 }
 function renderProcStockTab() {
@@ -2350,7 +2568,12 @@ function submitProcurement(receiveNow) {
   const poNo = "PO" + Date.now().toString().slice(-8);
   const user = (state.currentUser && state.currentUser.username) || "SUPER";
   const [region, currency] = (document.getElementById("procRegion") ? document.getElementById("procRegion").value : "台灣總倉|NT$").split("|");
-  state.procurements.unshift({ poNo, region, currency, date: today, eta, supplier, terms, skuId: sku.id, name: customName, qty, cost, total, paid: 0, status: receiveNow ? "已驗收入庫" : "待驗收", note, user });
+  const specDetail = document.getElementById("procSpecDetail") ? document.getElementById("procSpecDetail").value.trim() : (sku.specDetail || "");
+  const port = document.getElementById("procPort") ? document.getElementById("procPort").value.trim() : "SHENZHEN → 台灣";
+  const incoterm = document.getElementById("procIncoterm") ? document.getElementById("procIncoterm").value : "FOB ShenZhen";
+  const spare = document.getElementById("procSpare") ? document.getElementById("procSpare").value.trim() : "1% for complete unit";
+  state.procurements.unshift({ poNo, region, currency, date: today, eta, supplier, terms, incoterm, port, spare, skuId: sku.id, name: customName, specDetail, qty, cost, total, paid: 0, status: receiveNow ? "已驗收入庫" : "待驗收", note, user });
+  logAudit(receiveNow ? "採購並驗收入庫" : "開立採購單", `${poNo} (${region}) // ${supplier} // ${customName} *${qty} @ ${currency}${cost}`);
   if (receiveNow && total > 0) {
     const pre = Math.round(total / 1.05);
     state.vouchers.unshift({ vno: "V" + poNo, date: today, type: "轉帳傳票", debit: "5111 進貨成本", credit: "2141 應付帳款", pre, tax: total - pre, amt: total, memo: `採購驗收 ${poNo} // ${supplier} // ${sku.name} *${qty}`, user });
@@ -2390,6 +2613,7 @@ function deletePo(idx) {
     if (sku) sku.stock = Math.max(0, sku.stock - Number(p.qty || 0));
   }
   state.procurements.splice(idx, 1);
+  logAudit("刪除採購單", `${p.poNo} // ${p.name} *${p.qty}`);
   saveState(); renderAll();
 }
 function payApPo(idx) {
@@ -2469,14 +2693,82 @@ function convertQuoteToPo(idx) {
 function addSupplier() {
   const name = document.getElementById("supName").value.trim();
   if (!name) return alert("請輸入供應商名稱");
-  state.suppliers.push({ id: "SUP" + String(state.suppliers.length + 1).padStart(2, "0"), name, tax: document.getElementById("supTax").value.trim(), contact: document.getElementById("supContact").value.trim(), phone: document.getElementById("supPhone").value.trim(), terms: document.getElementById("supTerms").value });
-  document.getElementById("supName").value = "";
+  state.suppliers.push({ id: "SUP" + String(state.suppliers.length + 1).padStart(2, "0"), name, tax: document.getElementById("supTax").value.trim(), contact: document.getElementById("supContact").value.trim(), phone: document.getElementById("supPhone").value.trim(), email: document.getElementById("supEmail").value.trim(), addr: document.getElementById("supAddr").value.trim(), terms: document.getElementById("supTerms").value });
+  document.getElementById("supName").value = ""; document.getElementById("supEmail").value = ""; document.getElementById("supAddr").value = "";
   saveState(); renderProcurement();
+}
+function fillMaxuxBomTemplate() {
+  const el = document.getElementById("procSpecDetail");
+  if (!el) return;
+  el.value = "W/ 15A卡式公座+I/O+15A保險管+5D-40熱敏電阻+EMI磁環過熱縮\nW/ 全模組(固態電容上模組板)+風扇停轉開關(40%負載啟動)\nW/ 主電容日系680uF 420V 105°C，其餘日系或智寶\nW/ 全黑色16AWG壓紋線：20+4P(650mm)x1、P4+P4(700mm)x3、P6+2(650mm)x3、12V-2x6(700mm)x1、SATAx2、大4Px1\nW/ 1.5m 0.82平方 BSMI 美式安規電源線\nW/ PG值控制在100mS允收，交叉負載與偏載測試2%以內\nW/ 400g彩盒+珍珠棉+無Logo棉布袋+Kiss Quiet魔術帶+螺絲包";
 }
 function printPoSlip(idx) {
   const p = state.procurements[idx];
   if (!p) return;
-  document.getElementById("printPreviewBody").innerHTML = `<div style="font-family:'Microsoft JhengHei',sans-serif;padding:12px;"><h2 style="text-align:center;">美克斯國際企業有限公司 — 採購單 (Purchase Order)</h2><p>採購單號：<b>${p.poNo}</b> ｜ 日期：${p.date} ｜ 供應商：<b>${p.supplier}</b> ｜ 付款條件：${p.terms || "月結30天"}</p><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="border:1px solid #000;padding:6px;">品名規格</th><th style="border:1px solid #000;padding:6px;">數量</th><th style="border:1px solid #000;padding:6px;">採購單價</th><th style="border:1px solid #000;padding:6px;">小計</th></tr></thead><tbody><tr><td style="border:1px solid #000;padding:6px;">${p.name}</td><td style="border:1px solid #000;padding:6px;text-align:right;">${p.qty}</td><td style="border:1px solid #000;padding:6px;text-align:right;">$${Number(p.cost||0).toLocaleString()}</td><td style="border:1px solid #000;padding:6px;text-align:right;">$${Number(p.total||0).toLocaleString()}</td></tr></tbody></table><p style="margin-top:12px;">備註：${p.note || "-"}</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px;font-weight:700;"><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">核准：</span><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">採購：${p.user}</span><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">驗收：</span></div></div>`;
+  const sup = (state.suppliers || []).find((s) => s.name === p.supplier) || {};
+  const cur = p.currency || "NT$";
+  const specHtml = (p.specDetail || "-").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/
+/g,"<br/>");
+  document.getElementById("printPreviewBody").innerHTML = `<div style="font-family:'Microsoft JhengHei',sans-serif;padding:14px;font-size:12px;">
+    <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;">
+      <div style="font-size:18px;font-weight:900;">MAXUX INTERNATIONAL LTD（美克斯國際企業有限公司）</div>
+      <div>Tel: +886-2-89701320, FAX: +886-2-26809157 ｜ Add: 新北市樹林區佳園路三段382號6F</div>
+      <div style="font-size:15px;font-weight:800;margin-top:4px;letter-spacing:2px;">PURCHASING ORDER 採購單</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:8px;">
+      <tr><td style="width:50%;padding:3px;"><b>PO NO.:</b> ${p.poNo}</td><td style="padding:3px;"><b>TO:</b> ${p.supplier}</td></tr>
+      <tr><td style="padding:3px;"><b>DATE:</b> ${p.date} ｜ <b>DELIVERY:</b> ${p.eta || "-"}</td><td style="padding:3px;"><b>地址:</b> ${sup.addr || "-"}</td></tr>
+      <tr><td style="padding:3px;"><b>FROM / DEST:</b> ${p.port || "SHENZHEN → 台灣"}</td><td style="padding:3px;"><b>ATTN:</b> ${sup.contact || "-"} ｜ <b>TEL:</b> ${sup.phone || "-"} ｜ <b>Email:</b> ${sup.email || "-"}</td></tr>
+      <tr><td style="padding:3px;"><b>PAYMENT TERM:</b> ${p.terms || "月結60天"} ｜ <b>TRADE TERM:</b> ${p.incoterm || "FOB ShenZhen"}</td><td style="padding:3px;"><b>Spare parts:</b> ${p.spare || "1% for complete unit"}</td></tr>
+    </table>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead><tr><th style="border:1px solid #000;padding:6px;width:62%;">DESCRIPTION OF GOODS（品名與工程規格 / BOM）</th><th style="border:1px solid #000;padding:6px;">Q'TY</th><th style="border:1px solid #000;padding:6px;">UNIT PRICE</th><th style="border:1px solid #000;padding:6px;">AMOUNT</th></tr></thead>
+      <tbody><tr>
+        <td style="border:1px solid #000;padding:8px;vertical-align:top;"><div style="font-weight:800;font-size:13px;margin-bottom:6px;">${p.name}</div><div style="line-height:1.5;">${specHtml}</div></td>
+        <td style="border:1px solid #000;padding:8px;text-align:right;vertical-align:top;">${p.qty} PCS</td>
+        <td style="border:1px solid #000;padding:8px;text-align:right;vertical-align:top;">${cur}${Number(p.cost||0).toLocaleString()}</td>
+        <td style="border:1px solid #000;padding:8px;text-align:right;vertical-align:top;font-weight:800;">${cur}${Number(p.total||0).toLocaleString()}</td>
+      </tr></tbody>
+    </table>
+    <p style="margin-top:8px;"><b>備註 / 注意事項：</b>${p.note || "1.切勿出錯彩盒 2.電容務必與送樣相同 3.外箱需貼電源條碼 4.PCB印MAXUX"}</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px;font-weight:700;"><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">Authorized Signature：</span><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">採購經辦：${p.user}</span><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">廠商簽回確認：</span></div>
+  </div>`;
+  document.getElementById("printPreviewModal").style.display = "flex";
+}
+function openPiModal() {
+  document.getElementById("piModal").style.display = "flex";
+  renderPiList();
+}
+function renderPiList() {
+  const tb = document.getElementById("piTbody");
+  if (!tb) return;
+  tb.innerHTML = (state.proformas || []).map((pi, idx) => `<tr><td>${pi.piNo}</td><td>${pi.date}</td><td>${pi.cust}</td><td>${pi.items}</td><td style="text-align:right">${pi.cur} ${Number(pi.amt||0).toLocaleString()}</td><td>${pi.status || "待簽回"}</td><td>${pi.status !== "已轉訂單" ? `<button type="button" class="win-btn" onclick="convertPiToOrder(${idx})">✅ 簽回轉訂單</button>` : "✅"} <button type="button" class="win-btn" onclick="printPiDoc(${idx})">🖨️</button></td></tr>`).join("") || '<tr><td colspan="7" style="text-align:center;color:#64748b;">尚無 PI 形式發票</td></tr>';
+}
+function savePiRecord(andPrint) {
+  const cust = document.getElementById("piCust").value.trim();
+  if (!cust) return alert("請輸入客戶名稱！");
+  const piNo = "PI" + Date.now().toString().slice(-8);
+  const rec = { piNo, date: new Date().toISOString().slice(0,10), cust, contact: document.getElementById("piContact").value.trim(), email: document.getElementById("piEmail").value.trim(), terms: document.getElementById("piTerms").value, cur: document.getElementById("piCur").value, items: document.getElementById("piItems").value.trim(), amt: Number(document.getElementById("piAmt").value || 0), note: document.getElementById("piNote").value.trim(), status: "待簽回" };
+  state.proformas.unshift(rec);
+  logAudit("開立 PI 形式發票", `${piNo} // ${cust} // ${rec.cur}${rec.amt}`);
+  saveState(); renderPiList();
+  if (andPrint) printPiDoc(0);
+}
+function convertPiToOrder(idx) {
+  const pi = state.proformas[idx];
+  if (!pi) return;
+  pi.status = "已轉訂單";
+  const no = "ORD" + Date.now().toString().slice(-8);
+  const user = (state.currentUser && state.currentUser.username) || "SUPER";
+  state.ships.unshift({ no, code: pi.cust, name: pi.cust, amt: pi.amt, paid: 0, note: `[PI簽回轉訂單 ${pi.piNo}] ${pi.items} (${pi.terms})`, date: new Date().toISOString().slice(0,10), user, payTerms: pi.terms });
+  logAudit("PI 簽回轉正式訂單", `${pi.piNo} → 出貨單 ${no} (${pi.cust})`);
+  saveState(); renderPiList(); renderAll();
+  alert(`已將形式發票 ${pi.piNo} 轉為正式訂單 ${no}！`);
+}
+function printPiDoc(idx) {
+  const pi = state.proformas[idx];
+  if (!pi) return;
+  document.getElementById("printPreviewBody").innerHTML = `<div style="font-family:'Microsoft JhengHei',sans-serif;padding:14px;"><h2 style="text-align:center;">PROFORMA INVOICE (形式發票 / PI)</h2><p style="text-align:center;margin:0 0 12px;">美克斯國際企業有限公司 MAXUX / Kiss Quiet 凱斯克</p><p><b>PI No.:</b> ${pi.piNo} ｜ <b>Date:</b> ${pi.date} ｜ <b>Terms:</b> ${pi.terms}</p><p><b>Buyer / 客戶:</b> ${pi.cust} ｜ <b>Contact:</b> ${pi.contact || "-"} ｜ <b>Email:</b> ${pi.email || "-"}</p><table style="width:100%;border-collapse:collapse;margin:10px 0;"><thead><tr><th style="border:1px solid #000;padding:6px;">Description / 品名規格</th><th style="border:1px solid #000;padding:6px;">Total Amount</th></tr></thead><tbody><tr><td style="border:1px solid #000;padding:8px;">${pi.items || "-"}</td><td style="border:1px solid #000;padding:8px;text-align:right;font-weight:800;">${pi.cur} ${Number(pi.amt||0).toLocaleString()}</td></tr></tbody></table><p><b>Note / 備註:</b> ${pi.note || "-"}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px;font-weight:700;"><div style="border-top:1px solid #000;padding-top:6px;">Seller Signature (美克斯/Kiss Quiet)</div><div style="border-top:1px solid #000;padding-top:6px;">Buyer Confirmed &amp; Signed Back (客戶簽回)</div></div></div>`;
   document.getElementById("printPreviewModal").style.display = "flex";
 }
 function restockSku(id) { const s = state.inv.find((i) => i.id === id); if (s) { s.stock += 10; saveState(); renderAll(); } }
