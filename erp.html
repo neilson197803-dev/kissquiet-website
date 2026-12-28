@@ -606,13 +606,13 @@
       <div class="win-titlebar"><span>新增／修改出貨單 — 美克斯國際企業有限公司（中一刀標準格式）</span><button type="button" class="win-btn" onclick="closeShipModal()">✕</button></div>
       <div class="modal-body" style="overflow-y:auto;gap:8px;">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f8fafc;border:1px solid #94a3b8;padding:10px;">
-          <label>公司名稱 / 客戶通路：<select id="mChan"><option value="WSP01|蝦皮">WSP01 蝦皮</option><option value="WMO-1|MOMO購物">WMO-1 MOMO購物</option><option value="WPC06|酷澎">WPC06 酷澎</option><option value="WLT01|露天">WLT01 露天</option><option value="WPC04|PC線上">WPC04 PC線上</option><option value="W2N01|東森">W2N01 東森</option><option value="MD01|東輝">MD01 東輝</option><option value="CM01|門市">CM01 門市</option><option value="KQWEB|官網/藍新">KQWEB 官網/藍新</option></select></label>
+          <label>公司名稱 / 客戶通路：<select id="mChan"></select><input id="mChanCustom" type="text" placeholder="或直接輸入散客／新公司名稱（留空則用上方選單）" style="margin-top:4px;" /></label>
           <label>電話：<input id="mPhone" type="text" placeholder="02-xxxx-xxxx / 09xx" /></label>
           <label>單據日期：<input id="mDate" type="date" /></label>
           <label>統一編號：<input id="mTaxId" type="text" maxlength="8" placeholder="8 碼統編（三聯式用）" /></label>
           <label>電子發票：<select id="mInvType" onchange="onInvTypeChange()"><option value="二聯式電子發票">二聯式（自動開號）</option><option value="三聯式公司發票">三聯式（自動開號）</option><option value="免開立">免開立</option></select></label>
           <label>發票號碼：<input id="mInvNo" type="text" placeholder="留空儲存時自動生成" /></label>
-          <label>收款方式：<select id="mPayVia"><option value="線上付款（藍新金流）">線上付款（藍新金流）</option><option value="當月結現金">當月結現金</option><option value="月結 30 天">月結 30 天</option><option value="月結 45 天">月結 45 天</option><option value="出貨 50 天">出貨 50 天</option><option value="月結 60 天">月結 60 天</option><option value="貨到付款">貨到付款</option><option value="超商取貨付款">超商取貨付款</option><option value="銀行匯款（玉山銀行）">銀行匯款（玉山銀行）</option><option value="現金收款（門市）">現金收款（門市）</option><option value="信用卡一次／分期（藍新）">信用卡一次／分期（藍新）</option><option value="Apple Pay">Apple Pay</option><option value="Google Pay">Google Pay</option><option value="Samsung Pay">Samsung Pay</option><option value="LINE Pay">LINE Pay</option><option value="台灣 Pay">台灣 Pay</option><option value="ATM 轉帳 / 智慧 ATM">ATM 轉帳 / 智慧 ATM</option><option value="WebATM">WebATM</option><option value="超商代碼 / 條碼繳費">超商代碼 / 條碼繳費</option><option value="支付寶 / 微信支付">支付寶 / 微信支付</option><option value="平台代收（蝦皮/MOMO/酷澎）">平台代收（蝦皮/MOMO/酷澎）</option></select></label>
+          <label>收款方式：<select id="mPayVia" onchange="document.getElementById('mPayViaCustom').style.display=this.value==='CUSTOM'?'block':'none'"><option value="線上付款（藍新金流）">線上付款（藍新金流）</option><option value="當月結現金">當月結現金</option><option value="月結 30 天">月結 30 天</option><option value="月結 45 天">月結 45 天</option><option value="出貨 50 天">出貨 50 天</option><option value="月結 60 天">月結 60 天</option><option value="貨到付款">貨到付款</option><option value="超商取貨付款">超商取貨付款</option><option value="銀行匯款（玉山銀行）">銀行匯款（玉山銀行）</option><option value="現金收款（門市）">現金收款（門市）</option><option value="信用卡一次／分期（藍新）">信用卡一次／分期（藍新）</option><option value="Apple Pay">Apple Pay</option><option value="Google Pay">Google Pay</option><option value="Samsung Pay">Samsung Pay</option><option value="LINE Pay">LINE Pay</option><option value="台灣 Pay">台灣 Pay</option><option value="ATM 轉帳 / 智慧 ATM">ATM 轉帳 / 智慧 ATM</option><option value="WebATM">WebATM</option><option value="超商代碼 / 條碼繳費">超商代碼 / 條碼繳費</option><option value="支付寶 / 微信支付">支付寶 / 微信支付</option><option value="平台代收（蝦皮/MOMO/酷澎）">平台代收（蝦皮/MOMO/酷澎）</option><option value="CUSTOM">✏️ 自訂付款條件（手動輸入）</option></select><input id="mPayViaCustom" type="text" placeholder="請手動輸入自訂付款條件..." style="display:none;margin-top:4px;" /></label>
           <label>運送方式：<select id="mShipVia"><option value="蝦皮店到店">蝦皮店到店</option><option value="蝦皮隔日配">蝦皮隔日配</option><option value="新竹物流">新竹物流宅配</option><option value="嘉里大榮">嘉里大榮貨運</option><option value="黑貓宅急便">黑貓宅急便</option><option value="7-ELEVEN">7-ELEVEN 超商</option><option value="全家 FamilyMart">全家 FamilyMart</option><option value="萊爾富 / OK">萊爾富 / OK 超商</option><option value="門市自取">門市自取（樹林總部）</option><option value="專車配送">專車配送</option></select></label>
           <label>寄件單號：<input id="mTrackNo" type="text" placeholder="物流託運單號" /></label>
           <label style="grid-column:1 / -1;">送貨地址：<input id="mAddr" type="text" placeholder="客戶送貨地址或超商門市名稱" /></label>
@@ -646,7 +646,7 @@
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
-          <button type="button" class="win-btn" onclick="saveShipModal(true)">🖨️ 儲存並列印出貨單</button>
+          <button type="button" class="win-btn" onclick="saveShipModal(true)">👁️ 儲存並預覽／列印出貨單</button>
           <button type="button" class="win-btn" onclick="saveShipModal(false)">💾 儲存確定</button>
           <button type="button" class="win-btn" onclick="closeShipModal()">取消</button>
         </div>
@@ -1193,7 +1193,10 @@ document.getElementById("addShipBtn").onclick = () => {
   document.getElementById("mAmt").value = 0;
   document.getElementById("mPaid").value = 0;
   document.getElementById("mPhone").value = "";
+  document.getElementById("mChanCustom").value = "";
   document.getElementById("mPayVia").value = "線上付款（藍新金流）";
+  document.getElementById("mPayViaCustom").style.display = "none";
+  document.getElementById("mPayViaCustom").value = "";
   document.getElementById("mShipVia").value = "新竹物流";
   document.getElementById("mTrackNo").value = "";
   document.getElementById("mAddr").value = "";
@@ -1213,11 +1216,28 @@ document.getElementById("editShipBtn").onclick = () => {
   modalItems = Array.isArray(cur.items) ? JSON.parse(JSON.stringify(cur.items)) : [];
   renderModalItems();
   populateModalSkus();
-  document.getElementById("mChan").value = `${cur.code}|${cur.name}`;
+  const chSel = document.getElementById("mChan");
+  const wantChan = `${cur.code}|${cur.name}`;
+  if (Array.from(chSel.options).some((o) => o.value === wantChan)) {
+    chSel.value = wantChan;
+    document.getElementById("mChanCustom").value = "";
+  } else {
+    document.getElementById("mChanCustom").value = cur.name || "";
+  }
   document.getElementById("mAmt").value = cur.amt;
   document.getElementById("mPaid").value = cur.paid;
   document.getElementById("mPhone").value = cur.phone || "";
-  document.getElementById("mPayVia").value = cur.payVia || "線上付款（藍新金流）";
+  const pvSel = document.getElementById("mPayVia");
+  const pvVal = cur.payVia || "線上付款（藍新金流）";
+  if (Array.from(pvSel.options).some((o) => o.value === pvVal)) {
+    pvSel.value = pvVal;
+    document.getElementById("mPayViaCustom").style.display = "none";
+    document.getElementById("mPayViaCustom").value = "";
+  } else {
+    pvSel.value = "CUSTOM";
+    document.getElementById("mPayViaCustom").style.display = "block";
+    document.getElementById("mPayViaCustom").value = pvVal;
+  }
   document.getElementById("mShipVia").value = cur.shipVia || "新竹物流";
   document.getElementById("mTrackNo").value = cur.trackNo || "";
   document.getElementById("mAddr").value = cur.addr || "";
@@ -1383,7 +1403,12 @@ document.getElementById("stExportBtn").onclick = () => {
 
 function closeShipModal() { document.getElementById("shipModal").style.display = "none"; }
 function saveShipModal(andPrint) {
-  const [code, name] = document.getElementById("mChan").value.split("|");
+  let [code, name] = document.getElementById("mChan").value.split("|");
+  const customCust = document.getElementById("mChanCustom").value.trim();
+  if (customCust) {
+    if (code !== "CM01" && code !== "KQWEB") code = "CM01";
+    name = customCust;
+  }
   const amt = Number(document.getElementById("mAmt").value || 0);
   const paid = Number(document.getElementById("mPaid").value || 0);
   let note = document.getElementById("mNote").value.trim();
@@ -1392,7 +1417,8 @@ function saveShipModal(andPrint) {
   const taxId = document.getElementById("mTaxId").value.trim();
   let invNo = document.getElementById("mInvNo").value.trim();
   const phone = document.getElementById("mPhone").value.trim();
-  const payVia = document.getElementById("mPayVia").value.trim();
+  const pvSelVal = document.getElementById("mPayVia").value;
+  const payVia = pvSelVal === "CUSTOM" ? (document.getElementById("mPayViaCustom").value.trim() || "自訂付款條件") : pvSelVal;
   const shipVia = document.getElementById("mShipVia").value.trim();
   const trackNo = document.getElementById("mTrackNo").value.trim();
   const addr = document.getElementById("mAddr").value.trim();
