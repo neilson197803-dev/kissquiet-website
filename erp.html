@@ -442,7 +442,7 @@
           <!-- TAB 1: PURCHASE ORDER -->
           <div id="procPane-po" class="proc-pane" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
             <div class="filter-bar" style="background:#fffbeb;border-bottom:1px solid #fcd34d;">
-              <label>採購地區／幣別：<select id="procRegion"><option value="台灣總倉|NT$">台灣總倉 (NT$)</option><option value="大陸工廠|¥">大陸工廠採購 (RMB ¥)</option></select></label>
+              <label>採購地區／幣別：<select id="procRegion"><option value="大陸工廠|¥">大陸工廠採購 (人民幣 ¥)</option><option value="台灣總倉|NT$">台灣總倉 (新台幣 NT$)</option><option value="美金採購|US$">美金採購 (美金 US$)</option></select></label>
               <label>供應商：<select id="procSupplierSelect" style="min-width:160px;" onchange="onProcSupChange()"></select></label>
               <input id="procSupplier" type="text" placeholder="自訂供應商名稱" style="display:none;min-width:140px;" />
               <label>預計交期：<input id="procEta" type="date" value="2026-12-31" /></label>
@@ -1890,19 +1890,32 @@ async function renderAdminUsers() {
       tb.innerHTML = `<tr><td colspan="5">${data.error || "無權限檢視帳號清單"}</td></tr>`;
       return;
     }
-    tb.innerHTML = (data.users || []).map((u) => `
+    const permMap = { pos:"門市POS", wholesaleMenu:"出貨作業", shipping:"出貨管理", storeMenu:"門市作業", inventory:"庫存商品", procurement:"採購作業", promo:"促銷折扣", cashflow:"流水帳", members:"客戶管理", statement:"客戶對帳單", hr:"人事管理", invoices:"發票管理", vouchers:"會計作業", warranty:"條碼保固", dailyTools:"日常工具", admin:"系統管理" };
+    window._lastAdminUsers = data.users || [];
+    tb.innerHTML = (data.users || []).map((u, idx) => `
       <tr>
         <td><b>${u.username}</b></td>
         <td>${u.role}</td>
-        <td>${(u.perms || []).join(", ")}</td>
+        <td>${(u.perms || []).map((p) => permMap[p] || p).join("、")}</td>
         <td>${(u.updated_at || "").slice(0, 16).replace("T", " ")}</td>
-        <td><button type="button" class="win-btn" onclick="deleteAdminUser('${u.username}')">刪除</button></td>
+        <td>
+          <button type="button" class="win-btn" onclick="editAdminUser(${idx})">✏️ 檢視／改權限</button>
+          <button type="button" class="win-btn" onclick="deleteAdminUser('${u.username}')">刪除</button>
+        </td>
       </tr>`).join("");
   } catch (e) {
     tb.innerHTML = `<tr><td colspan="5">載入失敗：${e.message}</td></tr>`;
   }
 }
 
+function editAdminUser(idx) {
+  const u = (window._lastAdminUsers || [])[idx];
+  if (!u) return;
+  document.getElementById("admUser").value = u.username;
+  document.getElementById("admRole").value = u.role || "staff";
+  const pset = new Set(u.perms || []);
+  document.querySelectorAll(".adm-perm").forEach((c) => { c.checked = pset.has(c.value); });
+}
 async function deleteAdminUser(username) {
   if (!confirm(`確定刪除帳號「${username}」？`)) return;
   const res = await fetch("/api/erp/sync", {
@@ -2085,6 +2098,8 @@ function updateInvSku(id, field, val) {
     const v = String(val || "").trim();
     if (!v) return renderInventory();
     sku.name = v;
+  } else if (field === "costCurrency") {
+    sku.costCurrency = String(val || "¥");
   } else if (field === "barcode") {
     sku.barcode = String(val || "").trim();
     sku.factoryBarcode = sku.barcode;
@@ -2186,7 +2201,8 @@ function renderProcurement() {
       return `<tr>
         <td>${p.poNo}</td><td>${p.region || "台灣總倉"}</td><td>${p.date}</td><td>${p.supplier}</td>
         <td><input type="text" value="${(p.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:170px;padding:2px 4px;border:1px solid #cbd5e1;" onchange="state.procurements[${idx}].name=this.value;saveState()" /></td>
-        <td style="text-align:right">${p.qty}</td><td style="text-align:right">${cur}${Number(p.cost || 0).toLocaleString()}</td>
+        <td style="text-align:right">${p.qty}</td>
+        <td style="text-align:right"><select style="padding:2px;" onchange="state.procurements[${idx}].currency=this.value;saveState();renderProcurement()"><option value="¥" ${cur==="¥"?"selected":""}>¥</option><option value="NT$" ${cur==="NT$"?"selected":""}>NT$</option><option value="US$" ${cur==="US$"?"selected":""}>US$</option></select><input type="number" min="0" value="${Number(p.cost || 0)}" style="width:72px;text-align:right;padding:2px 4px;border:1px solid #cbd5e1;" onchange="state.procurements[${idx}].cost=Math.max(0,Number(this.value||0));state.procurements[${idx}].total=state.procurements[${idx}].qty*state.procurements[${idx}].cost;saveState();renderProcurement()" /></td>
         <td style="text-align:right;font-weight:700;">${cur}${Number(p.total || 0).toLocaleString()}</td>
         <td>${p.terms || "月結30天"}</td><td>${badge}</td>
         <td>
@@ -2248,7 +2264,7 @@ function renderProcStockTab() {
       <td style="font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"}">${i.stock}</td>
       <td><input type="number" min="0" value="${i.safeStock}" style="width:65px;padding:2px 4px;" onchange="updateSafeStock('${i.id.replace(/'/g, "\'")}', this.value)" /></td>
       <td>${i.stock < i.safeStock ? '<span style="color:#dc2626;font-weight:700;">⚠️ 低於水位</span>' : '<span style="color:#15803d;">✅ 充足</span>'}</td>
-      <td style="text-align:right">$${Number(i.costPrice !== undefined ? i.costPrice : Math.round(Number(i.price || 0) * 0.6)).toLocaleString()}</td>
+      <td style="text-align:right;white-space:nowrap;"><select style="padding:2px;" onchange="updateInvSku('${i.id.replace(/'/g, "\'")}','costCurrency',this.value)"><option value="¥" ${(i.costCurrency||"¥")==="¥"?"selected":""}>¥</option><option value="NT$" ${i.costCurrency==="NT$"?"selected":""}>NT$</option><option value="US$" ${i.costCurrency==="US$"?"selected":""}>US$</option></select><input type="number" min="0" value="${Number(i.costPrice !== undefined ? i.costPrice : Math.round(Number(i.price || 0) * 0.14))}" style="width:68px;text-align:right;padding:2px 4px;border:1px solid #cbd5e1;" onchange="updateInvSku('${i.id.replace(/'/g, "\'")}','costPrice',this.value)" /></td>
       <td><button type="button" class="win-btn" onclick="pickProcSku('${i.id.replace(/'/g, "\'")}')">🛒 加入採購</button></td>
     </tr>`).join("");
 }
@@ -2269,7 +2285,7 @@ function onProcSkuChange() {
   hint.textContent = sku ? `現有庫存：${sku.stock} / 低庫存水位：${sku.safeStock}` : "";
   if (sku && cnameEl) cnameEl.value = sku.name;
   if (sku && costEl && (!Number(costEl.value) || costEl.dataset.auto === "1")) {
-    costEl.value = sku.costPrice || Math.round(Number(sku.price || 0) * 0.6);
+    costEl.value = sku.costPrice !== undefined ? sku.costPrice : Math.round(Number(sku.price || 0) * 0.14);
     costEl.dataset.auto = "1";
   }
 }
