@@ -36,5 +36,5 @@ Supported languages via `?lang=`:
 `zh-Hant` (default), `zh-CN` (`zh-Hans`), `en`, `ja`, `de`, `fr`, `es`, `it`, `ru`, `ko`, `vi`, `th`, `id`, `ms`, `tl`.
 
 ## Authorized Channels
-- **Taiwan Online & Retail**: [Kiss Quiet Official Shop](https://www.kissquiet.com.tw/shop.html), CoolPC 原價屋, Sinya 欣亞數位, Shopee 蝦皮, PChome 24h, momo, Coupang 酷澎, ETMall 東森, Ruten 露天, Yahoo Shopping, PXBox (Distributors: Krone 立光科技, aibo 鈞嵐企業).
+- **Taiwan Online & Retail**: [Kiss Quiet Official Shop](https://www.kissquiet.com.tw/shop.html) , Sinya 欣亞數位, Shopee 蝦皮, PChome 24h, momo, Coupang 酷澎, ETMall 東森, Ruten 露天, Yahoo Shopping, PXBox (Distributors: Krone 立光科技, aibo 鈞嵐企業).
 - **Global**: Amazon, Newegg, Rakuten, LDLC, Mindfactory, PcComponentes, Ozon/DNS, Danawa/Compuzone, Shopee/Lazada SEA, Tokopedia, or `sales@kissquiet.com.tw`.

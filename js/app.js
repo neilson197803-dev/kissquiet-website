@@ -4437,14 +4437,14 @@ function renderProductDetailPage() {
         "areaServed": { "@type": "Country", "name": "TW" },
         "seller": {
           "@type": "Organization",
-          "name": "Kiss Quiet 凱斯克台灣官方商城（授權通路：蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物、原價屋）"
+          "name": "Kiss Quiet 凱斯克台灣官方商城（授權通路：蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物）"
         }
       };
       jsonLdObj.additionalProperty = [
         {
           "@type": "PropertyValue",
           "name": "台灣官方授權購買通路",
-          "value": "Kiss Quiet 官方商城、蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物、原價屋"
+          "value": "Kiss Quiet 官方商城、蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物"
         }
       ];
     }

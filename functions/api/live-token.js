@@ -39,7 +39,7 @@ const SYSTEM_INSTRUCTION = `你是「Kiss Quiet 凱斯克」官方即時語音�
    - COOLTECH 全鋁散熱 LED 燈泡（5W / 10W / 13W / 16W / 18W）、銀框崁燈與三色調光崁燈、軌道燈、吸頂燈、平板燈、T8/T5 燈管與雷達感應燈管、IP66 戶外防水投射燈。
 3. 台灣總部與購買／保固通路：
    - 德國Kiss Quiet凱斯克總部：23854 新北市樹林區南園里佳園路三段550號｜電話：02-8970-1320 / 02-8970-1310｜Email：sales@kissquiet.com.tw
-   - 官方授權購買通路：Kiss Quiet 官方商城 (kissquiet.com.tw/shop.html)、原價屋 CoolPC、欣亞數位 Sinya、蝦皮購物、PChome 24h、momo 購物網、酷澎 Coupang、東森購物、露天、Yahoo、PXBox。
+   - 官方授權購買通路：Kiss Quiet 官方商城 (kissquiet.com.tw/shop.html)、欣亞數位 Sinya、蝦皮購物、PChome 24h、momo 購物網、酷澎 Coupang、東森購物、露天、Yahoo、PXBox。
    - 保固登錄與訂單查詢：可前往官網 contact.html 線上保固登錄或 order-lookup.html 查詢。
 
 如遇無法確認的即時庫存或客製專案報價，請引導客戶留下需求或聯繫 sales@kissquiet.com.tw 與 LINE 官方客服，切勿編造未經證實的價格或規格。`;
