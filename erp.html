@@ -609,7 +609,8 @@
         <div style="background:#eef2ff;border:1px solid #818cf8;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <b style="color:#1e3a8a;">📦 選取官網型號（211 項）：</b>
           <select id="mSkuPick" style="flex:1;min-width:200px;padding:4px;"></select>
-          <input id="mBarcodeScan" type="text" placeholder="或掃描條碼 4719888..." style="width:150px;padding:4px;" onkeydown="if(event.key==='Enter'){event.preventDefault();scanModalBarcode();}" />
+          <input id="mBarcodeScan" type="text" placeholder="或掃描條碼 4719888 / 69..." style="width:160px;padding:4px;" onkeydown="if(event.key==='Enter'){event.preventDefault();scanModalBarcode();}" />
+          <button type="button" class="win-btn" onclick="openCamBarcodeScanner()">📷 手機掃碼</button>
           <input id="mSkuQty" type="number" min="1" value="" placeholder="數量" style="width:58px;padding:4px;" />
           <button type="button" class="win-btn" onclick="addModalSku()">➕ 帶入這項產品</button>
           <button type="button" class="win-btn" onclick="addModalBlankRow()">＋ 空白自訂列</button>
@@ -1011,11 +1012,58 @@ function addModalSku() {
 function scanModalBarcode() {
   const code = document.getElementById("mBarcodeScan").value.trim();
   if (!code) return;
-  const sku = state.inv.find((i) => String(i.barcode) === code || String(i.pid) === code || i.name.includes(code));
-  if (!sku) return alert("找不到條碼對應商品：" + code);
-  modalItems.push({ name: sku.name, qty: "", unit: "個", price: "", barcode: sku.barcode || code, warrantyYears: sku.warrantyYears || 3, remark: "" });
+  let sku = state.inv.find((i) => String(i.barcode) === code || String(i.factoryBarcode || "") === code || String(i.pid) === code || i.name.includes(code));
+  if (!sku) {
+    const pick = state.inv.find((i) => i.id === document.getElementById("mSkuPick").value);
+    if (pick && confirm(`條碼「${code}」尚未建檔，是否直接綁定到目前選取的型號「${pick.name}」？（下次掃描即自動帶入）`)) {
+      pick.factoryBarcode = code;
+      sku = pick;
+      saveState();
+    } else {
+      modalItems.push({ name: "條碼商品 " + code, qty: "", unit: "個", price: "", barcode: code, warrantyYears: 3, remark: "" });
+      document.getElementById("mBarcodeScan").value = "";
+      renderModalItems();
+      return;
+    }
+  }
+  modalItems.push({ name: sku.name, qty: "", unit: "個", price: "", barcode: code, warrantyYears: sku.warrantyYears || 3, remark: "" });
   document.getElementById("mBarcodeScan").value = "";
   renderModalItems();
+}
+
+async function openCamBarcodeScanner() {
+  if (!("BarcodeDetector" in window) || !navigator.mediaDevices) {
+    return alert("此瀏覽器不支援直接鏡頭掃碼，建議改用 USB 條碼槍或手機系統相機掃描條碼後貼上條碼數字。");
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    const ov = document.createElement("div");
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;";
+    ov.innerHTML = `<div style="font-weight:700;">📷 請將手機鏡頭對準商品條碼 / QR Code</div><video autoplay playsinline style="width:320px;max-width:90vw;border:2px solid #fff;"></video><button type="button" class="win-btn" id="closeCamBtn">✕ 取消掃碼</button>`;
+    document.body.appendChild(ov);
+    const vid = ov.querySelector("video");
+    vid.srcObject = stream;
+    const det = new BarcodeDetector();
+    let active = true;
+    const stop = () => { active = false; stream.getTracks().forEach((t) => t.stop()); ov.remove(); };
+    ov.querySelector("#closeCamBtn").onclick = stop;
+    const tick = async () => {
+      if (!active) return;
+      try {
+        const codes = await det.detect(vid);
+        if (codes.length) {
+          document.getElementById("mBarcodeScan").value = codes[0].rawValue;
+          stop();
+          scanModalBarcode();
+          return;
+        }
+      } catch (e) {}
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  } catch (err) {
+    alert("無法開啟相機：" + err.message);
+  }
 }
 
 function addYearsDate(dateStr, yrs) {
