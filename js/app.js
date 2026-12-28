@@ -47,7 +47,6 @@ const I18N = {
     navLed: "LED Lighting",
     navProducts: "Products",
     navCompany: "Company",
-    navWarranty: "Garantie",
     navContact: "Contact",
     megaCatTab: "Products",
     megaPersonaTab: "By Persona",
@@ -128,7 +127,6 @@ const I18N = {
     navLed: "LED-Beleuchtung",
     navProducts: "Produkte",
     navCompany: "Unternehmen",
-    navWarranty: "Garantie",
     navContact: "Kontakt",
     navShop: "Online-Shop",
     navWhereToBuy: "Vertrieb",
@@ -207,7 +205,6 @@ const I18N = {
     navLed: "Iluminación LED",
     navProducts: "Productos",
     navCompany: "Empresa",
-    navWarranty: "Garantía",
     navContact: "Contacto",
     navShop: "Tienda Oficial",
     navWhereToBuy: "Dónde Comprar",
@@ -247,7 +244,6 @@ const I18N = {
     navLed: "Illuminazione LED",
     navProducts: "Prodotti",
     navCompany: "Azienda",
-    navWarranty: "Garanzia",
     navContact: "Contatti",
     navShop: "Negozio Ufficiale",
     navWhereToBuy: "Dove Acquistare",
@@ -4408,64 +4404,51 @@ function renderProductDetailPage() {
     const prodDesc = `${p.name} — ${localizedSub || (p.highlights || [])[0] || "Kiss Quiet 凱斯克原廠正品，台灣原廠保固。"}`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", prodDesc);
-    const pagePath = /\/(kissquiet-product|rog-product|product)(\.html)?$/i.test(window.location.pathname)
-      ? window.location.pathname.replace(/^\//, "")
-      : "product.html";
-    const prodUrl = `https://www.kissquiet.com.tw/${pagePath}?id=${encodeURIComponent(p.id)}`;
+    const canonEl = document.querySelector('link[rel="canonical"]');
+    const prodUrl = `https://www.kissquiet.com.tw/product.html?id=${encodeURIComponent(p.id)}`;
     if (canonEl) canonEl.setAttribute("href", prodUrl);
-    if (!document.getElementById("pdpLivePrice")) {
-      let ldEl = document.getElementById("productJsonLd");
-      if (!ldEl) {
-        ldEl = document.createElement("script");
-        ldEl.type = "application/ld+json";
-        ldEl.id = "productJsonLd";
-        document.head.appendChild(ldEl);
-      }
-      const imgPath = (p.imageWhite || p.imageDark || "").replace(/\?.*$/, "");
-      const fallbackPrice = p.price || (p.category === "psu" ? 1890 : 219);
-      const jsonLdObj = {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": p.name,
-        "description": prodDesc,
-        "sku": p.id,
-        "mpn": String(p.id || "").toUpperCase(),
-        "image": imgPath ? `https://www.kissquiet.com.tw/${imgPath}` : "https://www.kissquiet.com.tw/assets/composites/rog-silent-g3-dual.jpg",
-        "brand": { "@type": "Brand", "name": "Kiss Quiet 凱斯克" },
-        "manufacturer": { "@type": "Organization", "name": "Maxux Technology Co., Ltd." },
-        "category": p.category === "psu" ? "Power Supply Unit" : "LED Lighting",
-        "url": prodUrl,
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "TWD",
-          "price": String(fallbackPrice),
-          "priceValidUntil": "2027-12-31",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "url": prodUrl,
-          "seller": { "@type": "Organization", "name": "Kiss Quiet 凱斯克台灣官方商城" },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "TWD" },
-            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "TW" },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
-              "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY" }
-            }
-          },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "TW",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 7,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn"
-          }
+    let ldEl = document.getElementById("productJsonLd");
+    if (!ldEl) {
+      ldEl = document.createElement("script");
+      ldEl.type = "application/ld+json";
+      ldEl.id = "productJsonLd";
+      document.head.appendChild(ldEl);
+    }
+    const imgPath = (p.imageWhite || p.imageDark || "").replace(/\?.*$/, "");
+    const jsonLdObj = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": p.name,
+      "description": prodDesc,
+      "sku": p.id,
+      "image": imgPath ? `https://www.kissquiet.com.tw/${imgPath}` : undefined,
+      "brand": { "@type": "Brand", "name": "Kiss Quiet 凱斯克" },
+      "category": p.category === "psu" ? "Power Supply Unit" : "LED Lighting",
+      "url": prodUrl
+    };
+    if (currentLang === "zh") {
+      const KQ_PRICES = {"aibarza-1616":12900,"platinum-1300":4990,"silent-g3-650-black":1890,"silent-g3-750-black":2190,"silent-g3-850-black":2590,"silent-g3-650-white":1890,"silent-g3-750-white":2190,"silent-g3-850-white":2590,"silent-gx3-black":1690,"silent-gx3-white":1690,"mega-b2":1390,"elite-series":899,"led-flood-sensor-10w":459,"led-flood-sensor-30w":625,"led-flood-sensor-50w":998,"led-flood-std-10w":218,"led-flood-std-20w":299,"led-flood-std-30w":399,"led-flood-std-50w":499,"led-flood-std-100w":899,"led-flood-std-150w":1798,"led-flood-std-200w":2858,"led-downlight-95":425,"led-downlight-15":415,"led-downlight-silver-12w":548,"led-downlight-silver-15w":615,"led-downlight-3color":568,"led-ceiling-18w":299,"led-ceiling-50w":990,"led-ceiling-t8-single":499,"led-ceiling-t8-dual":568,"led-panel-6pk":490,"led-bulb-5w":105,"led-bulb-10w":85,"led-bulb-13w":95,"led-bulb-18w":219,"led-tube-t5-1ft":459,"led-tube-t5-2ft":519,"led-tube-t5-3ft":529,"led-tube-t5-4ft":529,"led-tube-t8-1ft":499,"led-tube-t8-2ft":559,"led-tube-t8-3ft":569,"led-tube-t8-4ft":569,"led-track-5w":239,"led-track-9w":249,"led-track-11w":259,"led-track-13w":269,"led-mr16-4w":546,"led-mr16-5w":379,"led-mr16-6w":356,"led-downlight-3color-72":1208,"led-bulb-par16-5w":175,"led-tube-t8-golden-4ft":1390,"led-tube-t8-hicri-stripe":1168,"led-tube-t8-hicri-4ft":1168,"led-tube-t8-hicri-2ft":528,"led-tube-t5-hicri-4ft":1167,"led-tube-t5-hicri-2ft":528,"led-radar-t8-2ft":692,"led-radar-t8-4ft":748,"led-strip-white":60,"led-strip-warm":60,"led-strip-blue":60,"led-strip-adapter":60,"led-strip-rgb":160,"led-strip-controller":160,"led-candle-10pk":119};
+      jsonLdObj.offers = {
+        "@type": "Offer",
+        "price": String(KQ_PRICES[p.id] || p.price || 499),
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.kissquiet.com.tw/shop.html",
+        "areaServed": { "@type": "Country", "name": "TW" },
+        "seller": {
+          "@type": "Organization",
+          "name": "Kiss Quiet 凱斯克台灣官方商城（授權通路：蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物、原價屋）"
         }
       };
-      ldEl.textContent = JSON.stringify(jsonLdObj);
+      jsonLdObj.additionalProperty = [
+        {
+          "@type": "PropertyValue",
+          "name": "台灣官方授權購買通路",
+          "value": "Kiss Quiet 官方商城、蝦皮購物 Shopee、PChome 24h購物、momo購物網、酷澎 Coupang、東森購物 ETMall、露天市集 Ruten、Yahoo購物、原價屋"
+        }
+      ];
     }
+    ldEl.textContent = JSON.stringify(jsonLdObj);
   } catch (e) {}
   const subEl = document.getElementById("pdpSubtitle");
   if (subEl) {
