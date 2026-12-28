@@ -3578,9 +3578,8 @@ function applyLanguage() {
   };
   if (typeof window.kqSyncShowroomI18n === "function") window.kqSyncShowroomI18n();
   const heroLedImg = document.getElementById("heroLedImg");
-  if (heroLedImg) {
-    const imgLang = currentLang === "zh" ? "zh" : (["en", "ja", "de", "fr", "es", "it"].includes(currentLang) ? currentLang : "en");
-    heroLedImg.src = `assets/composites/banner-led-lineup-${imgLang}.jpg?v=3`;
+  if (heroLedImg && !heroLedImg.src.includes("banner-led-lineup-hd.jpg")) {
+    heroLedImg.src = "assets/composites/banner-led-lineup-hd.jpg?v=1";
   }
   const fDict = FOOTER_I18N[currentLang] || FOOTER_I18N.en;
   document.querySelectorAll("footer h4, footer a, .footer-legal span, header a, .ed-pill, [data-i18n='navWarranty']").forEach((el) => {
