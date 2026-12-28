@@ -155,15 +155,16 @@
     <div class="shell-main">
       <aside class="sidebar">
         <div class="sidebar-title">選單</div>
-        <button type="button" class="side-btn" data-view="pos">門市作業 (POS)</button>
+        <button type="button" class="side-btn" data-view="storeMenu">門市作業</button>
+        <button type="button" class="side-btn" data-view="promo">促銷折扣</button>
+        <button type="button" class="side-btn" data-view="cashflow">流水帳管理</button>
+        <button type="button" class="side-btn" data-view="members">會員管理</button>
+        <button type="button" class="side-btn" data-view="invoices">發票管理</button>
         <button type="button" class="side-btn" data-view="wholesaleMenu">批發作業</button>
         <button type="button" class="side-btn active" data-view="shipping">出貨作業管理</button>
-        <button type="button" class="side-btn" data-view="storeMenu">進銷存選單</button>
-        <button type="button" class="side-btn" data-view="inventory">庫存／商品資料</button>
-        <button type="button" class="side-btn" data-view="epay">EPay 藍新查詢</button>
-        <button type="button" class="side-btn" data-view="statement">🧾 客戶對帳單</button>
-        <button type="button" class="side-btn" data-view="report">營業日報表</button>
-        <button type="button" class="side-btn" data-view="admin" id="navAdminBtn">⚙️ 系統管理／權限</button>
+        <button type="button" class="side-btn" data-view="pos">門市 POS 收銀</button>
+        <button type="button" class="side-btn" data-view="dailyTools">日常工具</button>
+        <button type="button" class="side-btn" data-view="admin" id="navAdminBtn">系統管理</button>
         <button type="button" class="side-btn side-exit" id="logoutBtn">離開[X]</button>
       </aside>
 
@@ -221,50 +222,77 @@
           <div class="totals-bar" id="shipTotals"></div>
         </div>
 
-        <!-- VIEW B: WHOLESALE MENU (Screen 3) -->
+        <!-- VIEW B: WHOLESALE MENU (1:1 Screenshot Match) -->
         <div id="view-wholesaleMenu" class="view-pane" style="display:none;flex:1;overflow-y:auto;">
           <div class="menu-grid">
             <div class="menu-col">
-              <button class="menu-item-btn" onclick="openView('shipping')">客戶資料 / 通路</button>
-              <button class="menu-item-btn" onclick="openView('pos')">報價作業 / 開單</button>
+              <button class="menu-item-btn" onclick="openView('shipping')">客戶資料</button>
+              <button class="menu-item-btn" onclick="openView('pos')">報價作業</button>
               <button class="menu-item-btn" onclick="openView('shipping')">出貨作業</button>
               <button class="menu-item-btn" onclick="openView('shipping')">出貨退回作業</button>
-              <button class="menu-item-btn" onclick="openView('shipping')">應收帳款作業（沖帳）</button>
+              <button class="menu-item-btn" onclick="openView('shipping')">應收帳款作業</button>
+              <button class="menu-item-btn" onclick="openView('shipping')">歷次出貨查詢</button>
+              <button class="menu-item-btn" onclick="openView('shipping')">歷次出貨退回查詢</button>
+              <button class="menu-item-btn" onclick="openView('cashflow')">應收票據</button>
+              <button class="menu-item-btn" onclick="openView('cashflow')">應收票據託收作業</button>
+              <button class="menu-item-btn" onclick="openView('cashflow')">應收票據兌現作業</button>
             </div>
             <div class="menu-col">
-              <button class="menu-item-btn" onclick="openView('shipping')">銷貨／退貨明細表</button>
+              <button class="menu-item-btn" onclick="openView('shipping')">銷貨/退貨明細表</button>
               <button class="menu-item-btn" onclick="openView('report')">銷退貨統計表</button>
               <button class="menu-item-btn" onclick="openView('report')">銷退貨分析表</button>
               <button class="menu-item-btn" onclick="openView('statement')">客戶對帳單</button>
-              <button class="menu-item-btn" onclick="openView('epay')">EPay 藍新金流對帳</button>
+              <button class="menu-item-btn" onclick="openView('statement')">客戶帳款統計表</button>
             </div>
             <div class="menu-col">
+              <button class="menu-item-btn" onclick="openView('invoices')">電子發票開立與查詢</button>
+              <button class="menu-item-btn" onclick="openView('epay')">EPay 藍新金流對帳</button>
               <button class="menu-item-btn" onclick="document.getElementById('exportExcelBtn').click()">匯出 Excel 出貨報表</button>
               <button class="menu-item-btn" onclick="document.getElementById('syncD1Btn').click()">同步官網 D1 雲端訂單</button>
             </div>
           </div>
         </div>
 
-        <!-- VIEW C: STORE MENU (Screen 4) -->
+        <!-- VIEW C: STORE MENU (1:1 Screenshot Match) -->
         <div id="view-storeMenu" class="view-pane" style="display:none;flex:1;overflow-y:auto;">
           <div class="menu-grid">
             <div class="menu-col">
               <button class="menu-item-btn" onclick="openView('inventory')">進貨作業</button>
               <button class="menu-item-btn" onclick="openView('inventory')">進貨退回作業</button>
-              <button class="menu-item-btn" onclick="openView('inventory')">應付帳款作業</button>
+              <button class="menu-item-btn" onclick="openView('inventory')">進貨/退貨明細表</button>
+              <button class="menu-item-btn" onclick="openView('report')">進退貨統計表</button>
+              <button class="menu-item-btn" onclick="openView('report')">銷退貨分析表</button>
+              <button class="menu-item-btn" onclick="openView('inventory')">銷貨舊價一覽表</button>
+              <button class="menu-item-btn" onclick="openView('cashflow')">應付帳款作業</button>
+              <button class="menu-item-btn" onclick="openView('statement')">廠商對帳單</button>
+              <button class="menu-item-btn" onclick="openView('statement')">廠商帳款統計表</button>
+              <button class="menu-item-btn" onclick="openView('inventory')">採購作業</button>
               <button class="menu-item-btn" onclick="openView('inventory')">供應商資料</button>
-              <button class="menu-item-btn" onclick="openView('pos')">門市 POS 收銀機</button>
+              <button class="menu-item-btn" onclick="openView('admin')">員工資料</button>
+              <button class="menu-item-btn" onclick="openView('admin')">員工出勤表</button>
             </div>
             <div class="menu-col">
+              <button class="menu-item-btn" style="background:#dbeafe;font-weight:800;" onclick="openView('pos')">🖥️ 開啟門市 POS 收銀機</button>
               <button class="menu-item-btn" onclick="openView('inventory')">庫存盤點作業</button>
               <button class="menu-item-btn" onclick="openView('inventory')">庫存成本明細表</button>
               <button class="menu-item-btn" onclick="openView('inventory')">低於安全庫存表</button>
-              <button class="menu-item-btn" onclick="openView('inventory')">商品基本資料（全系列）</button>
+              <button class="menu-item-btn" onclick="openView('inventory')">門市補貨作業</button>
+              <button class="menu-item-btn" onclick="openView('inventory')">商品基本資料</button>
+              <button class="menu-item-btn" onclick="openView('inventory')">商品批次建檔</button>
+              <button class="menu-item-btn" onclick="openView('inventory')">商品組合</button>
             </div>
             <div class="menu-col">
-              <button class="menu-item-btn" onclick="openView('report')">營業日報表／門市用</button>
-              <button class="menu-item-btn" onclick="openView('shipping')">銷售記錄查詢／門市用</button>
-              <button class="menu-item-btn" onclick="openView('epay')">EPay 交易查詢（藍新）</button>
+              <button class="menu-item-btn" onclick="openView('report')">營業日報表/門市用</button>
+              <button class="menu-item-btn" onclick="openView('shipping')">銷售記錄查詢/門市用</button>
+              <button class="menu-item-btn" onclick="openView('shipping')">銷售明細查詢/門市用</button>
+              <button class="menu-item-btn" onclick="openView('report')">商品銷售總表/門市用</button>
+              <button class="menu-item-btn" onclick="openView('report')">時段銷售查詢/門市用</button>
+              <button class="menu-item-btn" onclick="openView('report')">價格銷售查詢/門市用</button>
+              <button class="menu-item-btn" onclick="openView('report')">銷售排行榜/門市用</button>
+              <button class="menu-item-btn" onclick="openView('report')">毛利率排行榜/門市用</button>
+              <button class="menu-item-btn" onclick="openView('report')">營業分析總表/門市用</button>
+              <button class="menu-item-btn" onclick="openView('epay')">EPay交易查詢</button>
+              <button class="menu-item-btn" onclick="openView('shipping')">刪單記錄查詢</button>
             </div>
           </div>
         </div>
@@ -410,14 +438,16 @@
               </select>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;font-size:12px;">
-              <label><input type="checkbox" class="adm-perm" value="pos" checked /> 門市作業 (POS)</label>
+              <label><input type="checkbox" class="adm-perm" value="pos" checked /> 門市 POS 收銀</label>
               <label><input type="checkbox" class="adm-perm" value="wholesaleMenu" checked /> 批發作業</label>
               <label><input type="checkbox" class="adm-perm" value="shipping" checked /> 出貨作業管理</label>
-              <label><input type="checkbox" class="adm-perm" value="storeMenu" checked /> 進銷存選單</label>
-              <label><input type="checkbox" class="adm-perm" value="inventory" checked /> 庫存／商品資料</label>
-              <label><input type="checkbox" class="adm-perm" value="epay" /> EPay 藍新查詢</label>
-              <label><input type="checkbox" class="adm-perm" value="report" checked /> 營業日報表</label>
-              <label><input type="checkbox" class="adm-perm" value="admin" /> 系統管理／權限</label>
+              <label><input type="checkbox" class="adm-perm" value="storeMenu" checked /> 門市作業</label>
+              <label><input type="checkbox" class="adm-perm" value="promo" checked /> 促銷折扣</label>
+              <label><input type="checkbox" class="adm-perm" value="cashflow" checked /> 流水帳管理</label>
+              <label><input type="checkbox" class="adm-perm" value="members" checked /> 會員管理</label>
+              <label><input type="checkbox" class="adm-perm" value="invoices" checked /> 發票管理</label>
+              <label><input type="checkbox" class="adm-perm" value="dailyTools" checked /> 日常工具</label>
+              <label><input type="checkbox" class="adm-perm" value="admin" /> 系統管理</label>
             </div>
             <button type="button" class="win-btn" id="saveUserBtn">💾 新增／更新帳號</button>
             <h3 style="margin:16px 0 8px;color:#0a246a;">現有雲端帳號清單</h3>
@@ -426,6 +456,77 @@
                 <thead><tr><th>帳號</th><th>角色</th><th>可存取模組權限</th><th>更新時間</th><th>操作</th></tr></thead>
                 <tbody id="adminUsersTbody"><tr><td colspan="5">載入中...</td></tr></tbody>
               </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW I: PROMO -->
+        <div id="view-promo" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow-y:auto;padding:16px;">
+          <div style="background:#fff;border:2px inset #808080;padding:16px;max-width:860px;">
+            <h2 style="margin-top:0;color:#0a246a;">🏷️ 促銷折扣設定</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <input id="prName" placeholder="活動名稱 (例：滿1500免運 / 經銷9折)" style="padding:5px;border:2px inset #808080;flex:1;" />
+              <input id="prRule" placeholder="折扣規則 (例：滿$1500折$100)" style="padding:5px;border:2px inset #808080;flex:1;" />
+              <button type="button" class="win-btn" onclick="addPromoRule()">➕ 新增促銷</button>
+            </div>
+            <table><thead><tr><th>活動名稱</th><th>折扣規則</th><th>狀態</th><th>操作</th></tr></thead><tbody id="promoTbody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- VIEW J: CASHFLOW LEDGER -->
+        <div id="view-cashflow" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+          <div class="filter-bar">
+            <label>收支類型：<select id="cfType"><option value="收入">收入（銷貨／收款）</option><option value="支出">支出（進貨／運費／雜支）</option></select></label>
+            <label>金額：<input id="cfAmt" type="number" value="0" style="width:100px;" /></label>
+            <label>摘要備註：<input id="cfNote" type="text" placeholder="例：門市現金收入 / 宅配運費" style="min-width:200px;" /></label>
+            <button type="button" class="win-btn" onclick="addCashflow()">➕ 記一筆流水帳</button>
+          </div>
+          <div id="cashflowSummary" style="background:#fff;border-bottom:1px solid #94a3b8;padding:8px 14px;font-weight:700;"></div>
+          <div class="grid-wrap">
+            <table class="erp-table"><thead><tr><th>日期</th><th>類別</th><th>金額</th><th>摘要備註</th><th>人員</th></tr></thead><tbody id="cashflowTbody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- VIEW K: MEMBERS -->
+        <div id="view-members" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+          <div class="filter-bar">
+            <label>姓名／公司：<input id="mbName" placeholder="客戶名稱" /></label>
+            <label>電話：<input id="mbPhone" placeholder="09xx-xxx-xxx" /></label>
+            <label>統編：<input id="mbTax" placeholder="選填" maxlength="8" /></label>
+            <button type="button" class="win-btn" onclick="addMember()">➕ 新增會員／客戶</button>
+          </div>
+          <div class="grid-wrap">
+            <table class="erp-table"><thead><tr><th>會員編號</th><th>姓名／公司</th><th>電話</th><th>統一編號</th><th>建檔日</th></tr></thead><tbody id="membersTbody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- VIEW L: INVOICES -->
+        <div id="view-invoices" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+          <div class="filter-bar">
+            <span style="font-weight:700;color:#0a246a;">🧾 電子發票管理（自動同步出貨單開立紀錄，點右側可補印證明聯）</span>
+          </div>
+          <div class="grid-wrap">
+            <table class="erp-table"><thead><tr><th>發票號碼</th><th>開立日期</th><th>單據編號</th><th>買受人</th><th>統編</th><th>發票類型</th><th>稅後金額</th><th>列印</th></tr></thead><tbody id="invoicesTbody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- VIEW M: DAILY TOOLS -->
+        <div id="view-dailyTools" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow-y:auto;padding:16px;">
+          <div style="background:#fff;border:2px inset #808080;padding:18px;max-width:760px;">
+            <h2 style="margin-top:0;color:#0a246a;">🧰 日常工具</h2>
+            <div class="menu-grid" style="padding:0;">
+              <div class="menu-col">
+                <button class="menu-item-btn" onclick="document.getElementById('syncD1Btn').click()">☁️ 同步官網／藍新 D1 訂單</button>
+                <button class="menu-item-btn" onclick="document.getElementById('importExcelBtn').click()">📥 匯入歷史 Excel 出貨單</button>
+                <button class="menu-item-btn" onclick="document.getElementById('exportExcelBtn').click()">📊 匯出出貨作業 Excel</button>
+                <button class="menu-item-btn" onclick="openView('statement')">📑 開啟客戶對帳單</button>
+              </div>
+              <div class="menu-col">
+                <button class="menu-item-btn" onclick="openView('inventory')">📦 庫存／211 項商品查詢</button>
+                <button class="menu-item-btn" onclick="openView('report')">📈 營業日報表／銷售統計</button>
+                <button class="menu-item-btn" onclick="openView('epay')">💳 EPay 藍新交易查詢</button>
+                <button class="menu-item-btn" onclick="backupErpJson()">💾 匯出整套 ERP 備份檔 (.json)</button>
+              </div>
             </div>
           </div>
         </div>
@@ -510,6 +611,9 @@ let state = {
   ships: JSON.parse(localStorage.getItem("kq_erp_ships") || "null") || DEFAULT_SHIPS,
   inv: JSON.parse(localStorage.getItem("kq_erp_inv") || "null") || CATALOG,
   epay: JSON.parse(localStorage.getItem("kq_erp_epay") || "[]"),
+  promos: JSON.parse(localStorage.getItem("kq_erp_promos") || '[{"name":"官網滿1500免運","rule":"滿 NT$1,500 免運費","active":true}]'),
+  cashflow: JSON.parse(localStorage.getItem("kq_erp_cashflow") || '[{"date":"2026-12-28","type":"收入","amt":1850,"note":"門市 POS 現金收入","user":"SUPER"}]'),
+  members: JSON.parse(localStorage.getItem("kq_erp_members") || '[{"id":"M001","name":"東輝企業","phone":"02-89701310","tax":"","date":"2026-12-28"}]'),
   token: localStorage.getItem("kq_erp_token") || "",
   erpToken: localStorage.getItem("kq_erp_auth_token") || "",
   currentUser: JSON.parse(localStorage.getItem("kq_erp_user") || "null"),
@@ -526,6 +630,9 @@ function saveState() {
   localStorage.setItem("kq_erp_ships", JSON.stringify(state.ships));
   localStorage.setItem("kq_erp_inv", JSON.stringify(state.inv));
   localStorage.setItem("kq_erp_epay", JSON.stringify(state.epay));
+  localStorage.setItem("kq_erp_promos", JSON.stringify(state.promos));
+  localStorage.setItem("kq_erp_cashflow", JSON.stringify(state.cashflow));
+  localStorage.setItem("kq_erp_members", JSON.stringify(state.members));
   if (state.erpToken) {
     clearTimeout(pushTimer);
     pushTimer = setTimeout(() => pushErpCloud(true), 600);
@@ -671,11 +778,20 @@ function openView(name) {
     epay: "資源整合管理系統 — 藍新金流 EPay 交易查詢",
     statement: "資源整合管理系統 — 客戶對帳單與應收明細",
     report: "資源整合管理系統 — 營業日報表",
+    promo: "資源整合管理系統 — 促銷折扣設定",
+    cashflow: "資源整合管理系統 — 流水帳管理",
+    members: "資源整合管理系統 — 會員與客戶資料管理",
+    invoices: "資源整合管理系統 — 電子發票管理",
+    dailyTools: "資源整合管理系統 — 日常工具",
     admin: "資源整合管理系統 — 系統管理／多帳號權限設定"
   };
   document.getElementById("winTitle").textContent = titles[name] || "資源整合管理系統";
   if (name === "admin") renderAdminUsers();
   if (name === "statement") renderStatement();
+  if (name === "promo") renderPromos();
+  if (name === "cashflow") renderCashflow();
+  if (name === "members") renderMembers();
+  if (name === "invoices") renderInvoices();
   renderAll();
 }
 
@@ -1195,6 +1311,54 @@ async function syncD1Orders() {
   }
 }
 document.getElementById("syncD1Btn").onclick = syncD1Orders;
+
+function renderPromos() {
+  document.getElementById("promoTbody").innerHTML = state.promos.map((p, idx) => `<tr><td>${p.name}</td><td>${p.rule}</td><td>${p.active ? "啟用中" : "停用"}</td><td><button class="win-btn" onclick="state.promos.splice(${idx},1);saveState();renderPromos()">刪除</button></td></tr>`).join("");
+}
+function addPromoRule() {
+  const name = document.getElementById("prName").value.trim();
+  const rule = document.getElementById("prRule").value.trim();
+  if (!name) return alert("請輸入活動名稱");
+  state.promos.unshift({ name, rule, active: true });
+  document.getElementById("prName").value = ""; document.getElementById("prRule").value = "";
+  saveState(); renderPromos();
+}
+
+function renderCashflow() {
+  const inc = state.cashflow.filter((c) => c.type === "收入").reduce((a, b) => a + Number(b.amt || 0), 0);
+  const exp = state.cashflow.filter((c) => c.type === "支出").reduce((a, b) => a + Number(b.amt || 0), 0);
+  document.getElementById("cashflowSummary").innerHTML = `總收入：<span style="color:#15803d;">NT$ ${inc.toLocaleString()}</span> ｜ 總支出：<span style="color:#b91c1c;">NT$ ${exp.toLocaleString()}</span> ｜ 淨結餘：<b>NT$ ${(inc - exp).toLocaleString()}</b>`;
+  document.getElementById("cashflowTbody").innerHTML = state.cashflow.map((c) => `<tr><td>${c.date}</td><td>${c.type}</td><td style="text-align:right">$${Number(c.amt || 0).toLocaleString()}</td><td>${c.note}</td><td>${c.user}</td></tr>`).join("");
+}
+function addCashflow() {
+  const type = document.getElementById("cfType").value;
+  const amt = Number(document.getElementById("cfAmt").value || 0);
+  const note = document.getElementById("cfNote").value.trim();
+  if (!amt) return alert("請輸入金額");
+  state.cashflow.unshift({ date: new Date().toISOString().slice(0, 10), type, amt, note, user: (state.currentUser ? state.currentUser.username : "SUPER") });
+  document.getElementById("cfAmt").value = 0; document.getElementById("cfNote").value = "";
+  saveState(); renderCashflow();
+}
+
+function renderMembers() {
+  document.getElementById("membersTbody").innerHTML = state.members.map((m) => `<tr><td>${m.id}</td><td>${m.name}</td><td>${m.phone}</td><td>${m.tax || "-"}</td><td>${m.date}</td></tr>`).join("");
+}
+function addMember() {
+  const name = document.getElementById("mbName").value.trim();
+  if (!name) return alert("請輸入客戶姓名或公司");
+  state.members.unshift({ id: "M" + String(state.members.length + 1).padStart(3, "0"), name, phone: document.getElementById("mbPhone").value.trim(), tax: document.getElementById("mbTax").value.trim(), date: new Date().toISOString().slice(0, 10) });
+  document.getElementById("mbName").value = ""; document.getElementById("mbPhone").value = ""; document.getElementById("mbTax").value = "";
+  saveState(); renderMembers();
+}
+
+function renderInvoices() {
+  document.getElementById("invoicesTbody").innerHTML = state.ships.filter((s) => s.invNo || s.invType !== "免開立").map((s) => `<tr><td>${s.invNo || "(待補號)"}</td><td>${s.date}</td><td>${s.no}</td><td>${s.name}</td><td>${s.taxId || "-"}</td><td>${s.invType || "二聯式電子發票"}</td><td style="text-align:right">$${Number(s.amt || 0).toLocaleString()}</td><td><button class="win-btn" onclick="state.selectedShipNo='${s.no}';document.getElementById('printInvBtn').click()">🧾 列印</button></td></tr>`).join("");
+}
+
+function backupErpJson() {
+  const blob = new Blob([JSON.stringify({ ships: state.ships, inv: state.inv, promos: state.promos, cashflow: state.cashflow, members: state.members }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "KissQuiet_ERP_Backup_" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
+}
 
 function renderAll() {
   renderShips();
