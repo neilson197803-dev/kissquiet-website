@@ -163,6 +163,7 @@
         <button type="button" class="side-btn active" data-view="wholesaleMenu">📦 出貨作業</button>
         <button type="button" class="side-btn" data-view="inventory">📦 庫存與商品管理</button>
         <button type="button" class="side-btn" data-view="procurement">🛒 採購作業</button>
+        <button type="button" class="side-btn" data-view="supplierPortal">🏭 供應商庫存查詢</button>
         <button type="button" class="side-btn" data-view="vouchers">📒 會計作業管理</button>
         <button type="button" class="side-btn" data-view="cashflow">流水帳管理</button>
         <button type="button" class="side-btn" data-view="members">客戶管理</button>
@@ -534,6 +535,21 @@
           </div>
         </div>
 
+        <!-- VIEW E3: SUPPLIER PORTAL (READ-ONLY STOCK QUERY) -->
+        <div id="view-supplierPortal" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+          <div class="toolbar" style="background:#f0fdf4;border-bottom:1px solid #86efac;">
+            <strong style="color:#166534;">🏭 供應商專屬庫存查詢入口（只讀模式：僅顯示品項庫存與補貨需求）</strong>
+            <input id="supPortalSearch" type="search" placeholder="搜尋型號 / 規格 / 分類..." style="padding:4px 8px;border:2px inset #808080;min-width:220px;" oninput="renderSupplierPortal()" />
+            <label><input type="checkbox" id="supPortalLowOnly" onchange="renderSupplierPortal()" /> 只看低於安全水位（需補貨）</label>
+          </div>
+          <div class="grid-wrap">
+            <table class="erp-table">
+              <thead><tr><th>分類</th><th>商品名稱 / 規格</th><th>目前庫存</th><th>安全庫存水位</th><th>補貨狀態</th></tr></thead>
+              <tbody id="supPortalTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- VIEW F: EPAY / NEWEBPAY -->
         <div id="view-epay" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
           <div class="toolbar">
@@ -614,6 +630,7 @@
               <label><input type="checkbox" class="adm-perm" value="storeMenu" checked /> 門市作業</label>
               <label><input type="checkbox" class="adm-perm" value="inventory" checked /> 庫存與商品管理</label>
               <label><input type="checkbox" class="adm-perm" value="procurement" checked /> 採購作業</label>
+              <label><input type="checkbox" class="adm-perm" value="supplierPortal" /> 供應商庫存查詢(只讀)</label>
               <label><input type="checkbox" class="adm-perm" value="promo" checked /> 促銷折扣</label>
               <label><input type="checkbox" class="adm-perm" value="cashflow" checked /> 流水帳管理</label>
               <label><input type="checkbox" class="adm-perm" value="members" checked /> 客戶管理</label>
@@ -1166,6 +1183,7 @@ function openView(name, skipPush) {
     pos: "門市 POS 收銀機系統 — Kiss Quiet 凱斯克",
     inventory: "資源整合管理系統 — 庫存與商品基本資料",
     procurement: "資源整合管理系統 — 獨立採購作業管理",
+    supplierPortal: "供應商專屬入口 — 即時庫存與補貨查詢（只讀）",
     epay: "資源整合管理系統 — 藍新金流 EPay 交易查詢",
     statement: "資源整合管理系統 — 客戶對帳單與應收明細",
     report: "資源整合管理系統 — 營業日報表",
@@ -1189,6 +1207,7 @@ function openView(name, skipPush) {
   if (name === "vouchers") { renderVouchers(); renderFourFinancialStatements(); }
   if (name === "warranty") renderWarranty();
   if (name === "procurement") renderProcurement();
+  if (name === "supplierPortal") renderSupplierPortal();
   if (name === "hr") renderHr();
   renderAll();
 }
@@ -1890,7 +1909,7 @@ async function renderAdminUsers() {
       tb.innerHTML = `<tr><td colspan="5">${data.error || "無權限檢視帳號清單"}</td></tr>`;
       return;
     }
-    const permMap = { pos:"門市POS", wholesaleMenu:"出貨作業", shipping:"出貨管理", storeMenu:"門市作業", inventory:"庫存商品", procurement:"採購作業", promo:"促銷折扣", cashflow:"流水帳", members:"客戶管理", statement:"客戶對帳單", hr:"人事管理", invoices:"發票管理", vouchers:"會計作業", warranty:"條碼保固", dailyTools:"日常工具", admin:"系統管理" };
+    const permMap = { pos:"門市POS", wholesaleMenu:"出貨作業", shipping:"出貨管理", storeMenu:"門市作業", inventory:"庫存商品", procurement:"採購作業", supplierPortal:"供應商庫存查詢(只讀)", promo:"促銷折扣", cashflow:"流水帳", members:"客戶管理", statement:"客戶對帳單", hr:"人事管理", invoices:"發票管理", vouchers:"會計作業", warranty:"條碼保固", dailyTools:"日常工具", admin:"系統管理" };
     window._lastAdminUsers = data.users || [];
     tb.innerHTML = (data.users || []).map((u, idx) => `
       <tr>
@@ -2802,11 +2821,27 @@ function toggleErpLang() {
   else applyErpLang();
 }
 
+function renderSupplierPortal() {
+  const tb = document.getElementById("supPortalTbody");
+  if (!tb) return;
+  const kw = (document.getElementById("supPortalSearch") ? document.getElementById("supPortalSearch").value : "").trim().toLowerCase();
+  const lowOnly = document.getElementById("supPortalLowOnly") ? document.getElementById("supPortalLowOnly").checked : false;
+  const rows = state.inv.filter((i) => (!lowOnly || i.stock < i.safeStock) && (!kw || (i.cat + " " + i.name).toLowerCase().includes(kw)));
+  tb.innerHTML = rows.map((i) => `
+    <tr>
+      <td>${i.cat}</td>
+      <td><b>${i.name}</b></td>
+      <td style="font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"}">${i.stock}</td>
+      <td>${i.safeStock}</td>
+      <td>${i.stock < i.safeStock ? '<span style="color:#dc2626;font-weight:700;">⚠️ 急需補貨</span>' : '<span style="color:#15803d;">✅ 庫存正常</span>'}</td>
+    </tr>`).join("") || '<tr><td colspan="5" style="text-align:center;color:#64748b;">無符合項目</td></tr>';
+}
 function renderAll() {
   renderShips();
   renderPosCart();
   renderInventory();
   renderProcurement();
+  renderSupplierPortal();
   renderHr();
   renderEpay();
   renderReport();
