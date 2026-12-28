@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; height: 100%; font-family: "Microsoft JhengHei", "Noto Sans TC", Tahoma, sans-serif; font-size: 13px; background: #d4d0c8; color: #111; }
@@ -613,8 +614,9 @@
         <div style="background:#eef2ff;border:1px solid #818cf8;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <b style="color:#1e3a8a;">📦 選取官網型號（211 項）：</b>
           <select id="mSkuPick" style="flex:1;min-width:200px;padding:4px;"></select>
-          <input id="mBarcodeScan" type="text" placeholder="或掃描條碼 4719888 / 69..." style="width:160px;padding:4px;" onkeydown="if(event.key==='Enter'){event.preventDefault();scanModalBarcode();}" />
-          <button type="button" class="win-btn" onclick="openCamBarcodeScanner()">📷 手機掃碼</button>
+          <input id="mBarcodeScan" type="text" placeholder="或掃描／貼上條碼 4719888 / 69..." style="width:168px;padding:4px;" onkeydown="if(event.key==='Enter'){event.preventDefault();scanModalBarcode();}" />
+          <button type="button" class="win-btn" onclick="scanModalBarcode()">🔍 帶入條碼</button>
+          <button type="button" class="win-btn" onclick="openCamBarcodeScanner()">📷 鏡頭掃碼</button>
           <input id="mSkuQty" type="number" min="1" value="" placeholder="數量" style="width:58px;padding:4px;" />
           <button type="button" class="win-btn" onclick="addModalSku()">➕ 帶入這項產品</button>
           <button type="button" class="win-btn" onclick="addModalBlankRow()">＋ 空白自訂列</button>
@@ -1036,38 +1038,37 @@ function scanModalBarcode() {
 }
 
 async function openCamBarcodeScanner() {
-  if (!("BarcodeDetector" in window) || !navigator.mediaDevices) {
-    return alert("此瀏覽器不支援直接鏡頭掃碼，建議改用 USB 條碼槍或手機系統相機掃描條碼後貼上條碼數字。");
-  }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-    const ov = document.createElement("div");
-    ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;";
-    ov.innerHTML = `<div style="font-weight:700;">📷 請將手機鏡頭對準商品條碼 / QR Code</div><video autoplay playsinline style="width:320px;max-width:90vw;border:2px solid #fff;"></video><button type="button" class="win-btn" id="closeCamBtn">✕ 取消掃碼</button>`;
-    document.body.appendChild(ov);
-    const vid = ov.querySelector("video");
-    vid.srcObject = stream;
-    const det = new BarcodeDetector();
-    let active = true;
-    const stop = () => { active = false; stream.getTracks().forEach((t) => t.stop()); ov.remove(); };
-    ov.querySelector("#closeCamBtn").onclick = stop;
-    const tick = async () => {
-      if (!active) return;
-      try {
-        const codes = await det.detect(vid);
-        if (codes.length) {
-          document.getElementById("mBarcodeScan").value = codes[0].rawValue;
-          stop();
+  const ov = document.createElement("div");
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;";
+  ov.innerHTML = `<div style="font-weight:700;font-size:15px;">📷 請將鏡頭對準商品條碼（支援電腦視訊頭 &amp; 手機相機）</div><div id="kqQrReader" style="width:340px;max-width:92vw;background:#000;border:2px solid #fff;"></div><button type="button" class="win-btn" id="closeCamBtn">✕ 關閉鏡頭</button>`;
+  document.body.appendChild(ov);
+  let qrScanner = null;
+  const closeCam = async () => {
+    try { if (qrScanner) await qrScanner.stop(); } catch (e) {}
+    ov.remove();
+  };
+  ov.querySelector("#closeCamBtn").onclick = closeCam;
+  if (typeof Html5Qrcode !== "undefined") {
+    try {
+      qrScanner = new Html5Qrcode("kqQrReader");
+      await qrScanner.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 260, height: 140 } },
+        async (decodedText) => {
+          document.getElementById("mBarcodeScan").value = decodedText;
+          await closeCam();
           scanModalBarcode();
-          return;
-        }
-      } catch (e) {}
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  } catch (err) {
-    alert("無法開啟相機：" + err.message);
+        },
+        () => {}
+      );
+      return;
+    } catch (err) {
+      await closeCam();
+      return alert("無法啟動鏡頭：" + err + "\n（請確認瀏覽器已允許相機權限，或直接將條碼數字貼入「掃描／貼上條碼」框按🔍帶入條碼）");
+    }
   }
+  await closeCam();
+  alert("鏡頭掃碼元件載入失敗，請直接將條碼數字貼入「掃描／貼上條碼」框後按「🔍 帶入條碼」。");
 }
 
 function addYearsDate(dateStr, yrs) {
