@@ -184,6 +184,7 @@
             <button type="button" class="tb-btn" id="printOverlayBtn">📄<span>中一刀套印</span></button>
             <button type="button" class="tb-btn" id="printInvBtn">🧾<span>發票</span></button>
             <button type="button" class="tb-btn" id="openStmtBtn">📑<span>對帳單</span></button>
+            <button type="button" class="tb-btn" onclick="openView('warranty')">🏷️<span>條碼保固</span></button>
             <button type="button" class="tb-btn" id="exportExcelBtn">📊<span>Excel</span></button>
             <button type="button" class="tb-btn" id="importExcelBtn">📥<span>匯入Excel</span></button>
             <input type="file" id="importExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" />
@@ -251,6 +252,8 @@
             </div>
             <div class="menu-col">
               <button class="menu-item-btn" onclick="openView('invoices')">電子發票開立與查詢</button>
+              <button class="menu-item-btn" onclick="openView('vouchers')">📒 會計傳票作業</button>
+              <button class="menu-item-btn" onclick="openView('warranty')">🏷️ 全球條碼／保固管理</button>
               <button class="menu-item-btn" onclick="openView('epay')">EPay 藍新金流對帳</button>
               <button class="menu-item-btn" onclick="document.getElementById('exportExcelBtn').click()">匯出 Excel 出貨報表</button>
               <button class="menu-item-btn" onclick="document.getElementById('syncD1Btn').click()">同步官網 D1 雲端訂單</button>
@@ -297,6 +300,7 @@
               <button class="menu-item-btn" onclick="openView('report')">毛利率排行榜/門市用</button>
               <button class="menu-item-btn" onclick="openView('report')">營業分析總表/門市用</button>
               <button class="menu-item-btn" onclick="openView('epay')">EPay交易查詢</button>
+              <button class="menu-item-btn" onclick="openView('vouchers')">📒 會計傳票作業</button>
               <button class="menu-item-btn" onclick="openView('shipping')">刪單記錄查詢</button>
             </div>
           </div>
