@@ -31,7 +31,7 @@ const PAGE_META = {
     en: {
       title: "Kiss Quiet | ATX 3.1 Gaming Power Supply & High-CRI LED Lighting",
       desc: "Kiss Quiet Taiwan R&D: ATX 3.1 / PCIe 5.1 80 PLUS Titanium, Platinum & Gold computer power supplies with Embossed Cable (AIBARZA, ARES, SILENT G3/GX3) and full-aluminum LED bulbs, downlights & IP66 floodlights.",
-      kw: "Amazon, Newegg, Rakuten, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, Krone, aibo, Sinya, PXBox, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, RTX 5090 power supply, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, 1616W PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, embossed cable, full modular PSU, LED bulb, aluminum heatsink LED bulb, LED downlight, recessed LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Ra>=85 flicker-free LED, Kiss Quiet official YouTube channel, ATX 3.1 PSU unboxing, power supply review & teardown, RTX 5090 PSU test, LED bulb heatsink comparison, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
+      kw: "Amazon, Newegg, Rakuten, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, Krone, aibo, Sinya, PXBox, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC power supply, RTX 5090 power supply, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, 1616W PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, embossed cable, full modular PSU, LED bulb, aluminum heatsink LED bulb, LED downlight, recessed LED downlight, LED panel light, LED ceiling light, LED track light, LED floodlight, motion sensor LED floodlight, T8 LED tube, T5 LED tube, MR16 LED spotlight, IP66 LED floodlight, Ra>=85 flicker-free LED, Kiss Quiet official YouTube channel, ATX 3.1 PSU unboxing, power supply review & teardown, RTX 5090 PSU test, LED bulb heatsink comparison, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative, Philips OSRAM Panasonic Toshiba LEDVANCE Signify GE Lighting Cree Sylvania Feit Electric Acuity Brands Lithonia Lighting RAB Lighting Satco TCP Cooper Lighting MaxLite Halco Sengled Luceco Integral LED Knightsbridge Aurora Lighting Ansell Lighting Thorn Lighting V-TAC Zumtobel TRILUX Eglo Paulmann IRIS OHYAMA NEC Koizumi DAIKO DANCELIGHT EVERLIGHT Delta OPPLE Yeelight LED alternative"
     },
     ja: {
       title: "Kiss Quiet | ATX 3.1 ゲーミング電源ユニット & 高演色 LED 照明",
@@ -103,7 +103,7 @@ const PAGE_META = {
     en: {
       title: "Computer & Gaming Power Supply Lineup | Kiss Quiet",
       desc: "Compare Kiss Quiet ATX 3.1 & PCIe 5.1 power supplies (AIBARZA 1616W, ARES 1300W, SILENT G3, SILENT GX3, MEGA-B II) — high-efficiency alternative to ASUS ROG, Gigabyte, MSI & Corsair.",
-      kw: "Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC PSU, RTX 5090 PSU, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, dual GPU PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 1616W PSU, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, 850W Gold PSU, Kiss Quiet, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative"
+      kw: "Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, power supply, computer power supply, gaming power supply, AI workstation power supply, office PC PSU, RTX 5090 PSU, RTX 5080 PSU, RTX 5070 PSU, RTX 5060 PSU, RTX 5050 PSU, dual GPU PSU, ATX 3.1 PSU, PCIe 5.1, 12V-2x6, Zero RPM, 1616W PSU, 80 PLUS Titanium PSU, 80 PLUS Platinum PSU, 80 PLUS Gold PSU, 80 PLUS Bronze PSU, 850W Gold PSU, Kiss Quiet, ASUS ROG AORUS MSI Gigabyte Corsair Montech AeroCool ADATA XPG NZXT Seasonic be quiet! FSP Super Flower Cooler Master Thermaltake SilverStone EVGA Lian Li Antec Fractal Design Phanteks XPG DeepCool Enermax Cougar Chieftec Rosewill Segotep Kolink PSU alternative"
     },
     ja: {
       title: "PC電源ユニット・ゲーミング電源ラインナップ | Kiss Quiet",
@@ -176,8 +176,8 @@ const PAGE_META = {
     },
     en: {
       title: "Official Online Store | Kiss Quiet Power Supplies & LED Lighting",
-      desc: "Shop Kiss Quiet ATX 3.1 power supplies and high-CRI LED lighting direct from Taiwan R&D. Also available on Shopee, PChome 24h, momo, Coupang, ETMall, Ruten, Yahoo & CoolPC.",
-      kw: "Kiss Quiet store, buy Kiss Quiet PSU, buy Kiss Quiet LED, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, CoolPC, Krone, aibo, Sinya, PXBox"
+      desc: "Shop Kiss Quiet ATX 3.1 power supplies and high-CRI LED lighting direct from Taiwan R&D. Also available on Shopee, PChome 24h, momo, Coupang, ETMall, Ruten, Yahoo & Sinya.",
+      kw: "Kiss Quiet store, buy Kiss Quiet PSU, buy Kiss Quiet LED, Shopee Taiwan, PChome 24h, momo, Coupang Taiwan, ETMall, Ruten, Yahoo Shopping TW, Krone, aibo, Sinya, PXBox"
     },
     ja: {
       title: "Kiss Quiet 公式オンラインストア | ATX 3.1 電源 & LED 照明",
@@ -208,17 +208,17 @@ const PAGE_META = {
   "/where-to-buy": {
     "zh-CN": {
       title: "购买渠道与台湾树林旗舰门店 | 德國Kiss Quiet凱斯克總部",
-      desc: "Kiss Quiet 凯斯克台湾旗舰展销中心「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號，+886-2-8970-1320），提供 LED 照明与 ATX 3.1 电源工厂直营展示；线上渠道涵盖 Shopee、PChome 24h、momo、Coupang、原价屋 CoolPC、欣亚、Amazon、Newegg。",
+      desc: "Kiss Quiet 凯斯克台湾旗舰展销中心「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號，+886-2-8970-1320），提供 LED 照明与 ATX 3.1 电源工厂直营展示；线上渠道涵盖 Shopee、PChome 24h、momo、Coupang、欣亚、Amazon、Newegg。",
       kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, 台湾LED灯饰实体店面, 新北树林LED灯具展示中心, Kiss Quiet 哪里买, 凯斯克授权经销商"
     },
     en: {
       title: "Where to Buy & Taiwan Shulin Flagship Store | 德國Kiss Quiet凱斯克總部",
-      desc: "Visit our Taiwan Flagship LED & PSU Showroom — 德國Kiss Quiet凱斯克總部 (No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854 / 23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320). Also on Shopee, PChome 24h, momo, Coupang, CoolPC, Amazon & Newegg.",
-      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Taiwan Shulin Flagship LED & PSU Store, where to buy Kiss Quiet, CoolPC, Krone, aibo, Sinya, Shopee, PChome, momo"
+      desc: "Visit our Taiwan Flagship LED & PSU Showroom — 德國Kiss Quiet凱斯克總部 (No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854 / 23854 新北市樹林區南園里佳園路三段550號, Tel: +886-2-8970-1320). Also on Shopee, PChome 24h, momo, Coupang, Amazon & Newegg.",
+      kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, Taiwan Shulin Flagship LED & PSU Store, where to buy Kiss Quiet, Krone, aibo, Sinya, Shopee, PChome, momo"
     },
     ja: {
       title: "販売拠点・台湾樹林フラッグシップ店舗 | 德國Kiss Quiet凱斯克總部",
-      desc: "台湾直営ショールーム「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號、TEL: +886-2-8970-1320）にてLED照明とATX 3.1電源を展示販売。Shopee, PChome 24h, momo, Coupang, 原價屋, Amazonでも購入可能。",
+      desc: "台湾直営ショールーム「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號、TEL: +886-2-8970-1320）にてLED照明とATX 3.1電源を展示販売。Shopee, PChome 24h, momo, Coupang, , Amazonでも購入可能。",
       kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, 台湾 LED照明 ショールーム, Kiss Quiet 販売店, 正規代理店"
     },
     de: {
@@ -624,7 +624,7 @@ const GLOBAL_LANG_TEMPLATES = {
     shopTitle: "Kiss Quiet 凯斯克官方线上商店 — 电脑电源与 LED 照明",
     shopDesc: "购买 Kiss Quiet 凯斯克原厂直营 ATX 3.1 电源供应器与高显色全铝散热 LED 照明，最高 10 年官方质保。",
     wtbTitle: "购买渠道与台湾树林旗舰门店 | 德國Kiss Quiet凱斯克總部",
-    wtbDesc: "「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號，+886-2-8970-1320）台湾原厂旗舰展示店；线上渠道涵盖京东、天猫、淘宝、Amazon、Newegg、Shopee、PChome 24h、momo、CoolPC 原价屋。",
+    wtbDesc: "「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號，+886-2-8970-1320）台湾原厂旗舰展示店；线上渠道涵盖京东、天猫、淘宝、Amazon、Newegg、Shopee、PChome 24h、momo。",
     aboutTitle: "关于 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — 台湾树林研发总部与展销中心",
     aboutDesc: "德國Kiss Quiet凱斯克總部位于 23854 新北市樹林區南園里佳園路三段550號（+886-2-8970-1320），是台湾原厂研发的高效能 ATX 3.1 电源与全铝散热 LED 照明旗舰展销中心。"
   },
@@ -638,7 +638,7 @@ const GLOBAL_LANG_TEMPLATES = {
     shopTitle: "Официальный магазин Kiss Quiet — Блоки питания и LED освещение",
     shopDesc: "Купить оригинальные блоки питания ATX 3.1 и LED лампы Kiss Quiet напрямую с гарантией до 10 лет и доставкой.",
     wtbTitle: "Где купить Kiss Quiet и флагманский шоурум в Тайване | 德國Kiss Quiet凱斯克總部",
-    wtbDesc: "Флагманский магазин и шоурум LED и БП в Тайване: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320), а также DNS, Citilink, Ozon, Wildberries, Amazon, Newegg, CoolPC, Shopee.",
+    wtbDesc: "Флагманский магазин и шоурум LED и БП в Тайване: 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320), а также DNS, Citilink, Ozon, Wildberries, Amazon, Newegg, Shopee.",
     aboutTitle: "О 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — Тайвань R&D и шоурум",
     aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320): тайваньский производитель и флагманский шоурум БП ATX 3.1 и LED освещения."
   },
@@ -652,7 +652,7 @@ const GLOBAL_LANG_TEMPLATES = {
     shopTitle: "Kiss Quiet 공식 온라인 스토어 — 파워서플라이 & LED 조명",
     shopDesc: "Kiss Quiet 정품 ATX 3.1 파워서플라이와 LED 조명을 공식 스토어에서 최대 10년 보증과 함께 구매하세요.",
     wtbTitle: "구매처 및 대만 수린 플래그십 쇼룸 안내 | 德國Kiss Quiet凱斯克總部",
-    wtbDesc: "대만 플래그십 LED & 파워서플라이 매장「德國Kiss Quiet凱斯克總部」(23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) 및 다나와, 컴퓨존, 쿠팡, G마켓, Amazon, Newegg, CoolPC.",
+    wtbDesc: "대만 플래그십 LED & 파워서플라이 매장「德國Kiss Quiet凱斯克總部」(23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) 및 다나와, 컴퓨존, 쿠팡, G마켓, Amazon, Newegg.",
     aboutTitle: "德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) 소개 — 대만 R&D 본사 및 쇼룸",
     aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320)는 대만 본사 ATX 3.1 파워서플라이 및 LED 조명 플래그십 쇼룸입니다."
   },
@@ -722,7 +722,7 @@ const GLOBAL_LANG_TEMPLATES = {
     shopTitle: "Kiss Quiet Official Store — Power Supplies & LED Lighting",
     shopDesc: "Buy genuine Kiss Quiet ATX 3.1 power supplies and LED lighting with up to 10-year official warranty.",
     wtbTitle: "Where to Buy & Taiwan Shulin Flagship Store | 德國Kiss Quiet凱斯克總部",
-    wtbDesc: "Visit our Taiwan Flagship LED & PSU Store — 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320), or shop at Shopee PH, Lazada PH, DynaQuest, PCHub, Amazon, Newegg, CoolPC.",
+    wtbDesc: "Visit our Taiwan Flagship LED & PSU Store — 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320), or shop at Shopee PH, Lazada PH, DynaQuest, PCHub, Amazon, Newegg.",
     aboutTitle: "About 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — Taiwan R&D & Flagship Showroom",
     aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) is Kiss Quiet's Taiwan R&D headquarters and flagship LED lighting & ATX 3.1 PSU showroom."
   }
