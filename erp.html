@@ -163,6 +163,7 @@
         <button type="button" class="side-btn" data-view="cashflow">流水帳管理</button>
         <button type="button" class="side-btn" data-view="members">會員管理</button>
         <button type="button" class="side-btn" data-view="invoices">發票管理</button>
+        <button type="button" class="side-btn" data-view="vouchers">📒 傳票作業</button>
         <button type="button" class="side-btn" data-view="warranty">🏷️ 條碼／保固管理</button>
         <button type="button" class="side-btn active" data-view="wholesaleMenu">批發作業</button>
         <button type="button" class="side-btn" data-view="shipping">出貨作業管理</button>
@@ -514,6 +515,27 @@
           </div>
         </div>
 
+        <!-- VIEW O: VOUCHERS (傳票作業) -->
+        <div id="view-vouchers" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+          <div class="filter-bar">
+            <label>傳票類別：<select id="vType"><option value="收入傳票">收入傳票</option><option value="轉帳傳票">轉帳傳票</option><option value="支出傳票">支出傳票</option></select></label>
+            <label>借方科目：<select id="vDebit"><option value="1111 現金">1111 現金</option><option value="1113 銀行存款">1113 銀行存款</option><option value="1141 應收帳款">1141 應收帳款</option><option value="5111 進貨成本">5111 進貨成本</option><option value="6111 營業費用">6111 營業費用</option></select></label>
+            <label>貸方科目：<select id="vCredit"><option value="4111 銷貨收入">4111 銷貨收入</option><option value="1141 應收帳款">1141 應收帳款</option><option value="1111 現金">1111 現金</option><option value="1113 銀行存款">1113 銀行存款</option><option value="2141 應付帳款">2141 應付帳款</option></select></label>
+            <label>金額：<input id="vAmt" type="number" value="0" style="width:95px;" /></label>
+            <label>摘要：<input id="vMemo" type="text" placeholder="摘要／來源單號" style="min-width:160px;" /></label>
+            <button type="button" class="win-btn" onclick="addManualVoucher()">➕ 新增傳票</button>
+            <button type="button" class="win-btn" onclick="syncVouchersFromShips()">⚡ 依出貨單補齊傳票</button>
+            <button type="button" class="win-btn" onclick="exportVouchersCsv()">📊 匯出 Excel</button>
+          </div>
+          <div id="voucherSummary" style="background:#fff;border-bottom:1px solid #94a3b8;padding:8px 14px;font-weight:700;"></div>
+          <div class="grid-wrap">
+            <table class="erp-table">
+              <thead><tr><th>傳票編號</th><th>日期</th><th>類別</th><th>借方科目</th><th>貸方科目</th><th>未稅金額</th><th>稅額(5%)</th><th>總金額</th><th>摘要／來源</th><th>列印</th></tr></thead>
+              <tbody id="vouchersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- VIEW N: GLOBAL BARCODE & WARRANTY -->
         <div id="view-warranty" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
           <div class="filter-bar">
@@ -653,6 +675,7 @@ let state = {
   promos: JSON.parse(localStorage.getItem("kq_erp_promos") || '[{"name":"官網滿1500免運","rule":"滿 NT$1,500 免運費","active":true}]'),
   cashflow: JSON.parse(localStorage.getItem("kq_erp_cashflow") || '[{"date":"2026-12-28","type":"收入","amt":1850,"note":"門市 POS 現金收入","user":"SUPER"}]'),
   members: JSON.parse(localStorage.getItem("kq_erp_members") || '[{"id":"M001","name":"東輝企業","phone":"02-89701310","tax":"","date":"2026-12-28"}]'),
+  vouchers: JSON.parse(localStorage.getItem("kq_erp_vouchers") || "[]"),
   token: localStorage.getItem("kq_erp_token") || "",
   erpToken: localStorage.getItem("kq_erp_auth_token") || "",
   currentUser: JSON.parse(localStorage.getItem("kq_erp_user") || "null"),
@@ -672,6 +695,7 @@ function saveState() {
   localStorage.setItem("kq_erp_promos", JSON.stringify(state.promos));
   localStorage.setItem("kq_erp_cashflow", JSON.stringify(state.cashflow));
   localStorage.setItem("kq_erp_members", JSON.stringify(state.members));
+  localStorage.setItem("kq_erp_vouchers", JSON.stringify(state.vouchers));
   if (state.erpToken) {
     clearTimeout(pushTimer);
     pushTimer = setTimeout(() => pushErpCloud(true), 600);
@@ -847,6 +871,7 @@ function openView(name, skipPush) {
     cashflow: "資源整合管理系統 — 流水帳管理",
     members: "資源整合管理系統 — 會員與客戶資料管理",
     invoices: "資源整合管理系統 — 電子發票管理",
+    vouchers: "資源整合管理系統 — 會計傳票作業",
     warranty: "資源整合管理系統 — 全球條碼與保固管理",
     dailyTools: "資源整合管理系統 — 日常工具",
     admin: "資源整合管理系統 — 系統管理／多帳號權限設定"
@@ -858,6 +883,7 @@ function openView(name, skipPush) {
   if (name === "cashflow") renderCashflow();
   if (name === "members") renderMembers();
   if (name === "invoices") renderInvoices();
+  if (name === "vouchers") renderVouchers();
   if (name === "warranty") renderWarranty();
   renderAll();
 }
@@ -1097,6 +1123,7 @@ document.getElementById("settleBtn").onclick = () => {
   const cur = state.ships.find((s) => s.no === state.selectedShipNo);
   if (!cur) return alert("請先點選要沖帳的出貨單");
   cur.paid = cur.amt;
+  autoCreateVoucher("收入傳票", "1113 銀行存款", "1141 應收帳款", cur.amt, cur.date, `沖帳收款 ${cur.no} (${cur.name})`, cur.taxMode);
   saveState(); renderAll();
 };
 
@@ -1205,7 +1232,10 @@ function saveShipModal(andPrint) {
     if (cur) Object.assign(cur, { code, name, amt, paid, note, date, invType, taxMode, taxId, invNo, phone, payVia, shipVia, trackNo, addr, items: itemsCopy });
   } else {
     targetNo = date.replace(/-/g, "") + String(state.ships.length + 1).padStart(3, "0");
-    state.ships.unshift({ no: targetNo, code, name, amt, paid, note, date, invType, taxMode, taxId, invNo, phone, payVia, shipVia, trackNo, addr, items: itemsCopy, user: (state.currentUser ? state.currentUser.username : "SUPER") });
+    const newOrder = { no: targetNo, code, name, amt, paid, note, date, invType, taxMode, taxId, invNo, phone, payVia, shipVia, trackNo, addr, items: itemsCopy, user: (state.currentUser ? state.currentUser.username : "SUPER") };
+    state.ships.unshift(newOrder);
+    const isPaid = paid >= amt && amt > 0;
+    autoCreateVoucher(isPaid ? "收入傳票" : "轉帳傳票", isPaid ? "1113 銀行存款" : "1141 應收帳款", "4111 銷貨收入", amt, date, `出貨單 ${targetNo} (${name}) ${invNo ? "發票:" + invNo : ""}`, taxMode, targetNo);
   }
   state.selectedShipNo = targetNo;
   saveState(); closeShipModal(); renderAll();
@@ -1554,6 +1584,59 @@ function renderInvoices() {
 function backupErpJson() {
   const blob = new Blob([JSON.stringify({ ships: state.ships, inv: state.inv, promos: state.promos, cashflow: state.cashflow, members: state.members }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "KissQuiet_ERP_Backup_" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
+}
+
+function autoCreateVoucher(vtype, debit, credit, amt, date, memo, taxMode, refNo) {
+  const a = Number(amt || 0);
+  if (!a) return;
+  const pre = taxMode === "免稅" ? a : Math.round(a / 1.05);
+  const tax = a - pre;
+  const d = date || new Date().toISOString().slice(0, 10);
+  const vno = "V" + d.replace(/-/g, "") + String(state.vouchers.length + 1).padStart(3, "0");
+  state.vouchers.unshift({ vno, date: d, type: vtype, debit, credit, pre, tax, amt: a, memo, refNo: refNo || "", user: (state.currentUser ? state.currentUser.username : "SUPER") });
+}
+
+function addManualVoucher() {
+  const amt = Number(document.getElementById("vAmt").value || 0);
+  if (!amt) return alert("請輸入傳票金額");
+  autoCreateVoucher(document.getElementById("vType").value, document.getElementById("vDebit").value, document.getElementById("vCredit").value, amt, new Date().toISOString().slice(0, 10), document.getElementById("vMemo").value.trim() || "手動傳票", "含稅", "");
+  document.getElementById("vAmt").value = 0; document.getElementById("vMemo").value = "";
+  saveState(); renderVouchers();
+}
+
+function syncVouchersFromShips() {
+  const refs = new Set(state.vouchers.map((v) => v.refNo).filter(Boolean));
+  let added = 0;
+  state.ships.forEach((s) => {
+    if (!refs.has(s.no) && Number(s.amt || 0) > 0) {
+      const isPaid = Number(s.paid || 0) >= Number(s.amt || 0);
+      autoCreateVoucher(isPaid ? "收入傳票" : "轉帳傳票", isPaid ? "1113 銀行存款" : "1141 應收帳款", "4111 銷貨收入", s.amt, s.date, `出貨單 ${s.no} (${s.name})`, s.taxMode, s.no);
+      added++;
+    }
+  });
+  saveState(); renderVouchers();
+  alert(`已自動依出貨單補齊 ${added} 張會計傳票！`);
+}
+
+function printVoucher(vno) {
+  const v = state.vouchers.find((x) => x.vno === vno);
+  if (!v) return;
+  const w = window.open("", "_blank", "width=760,height=480");
+  w.document.write(`<html><head><title>會計傳票 ${v.vno}</title><style>body{font-family:"Microsoft JhengHei",sans-serif;padding:20px;}h2{text-align:center;margin:4px 0;}table{width:100%;border-collapse:collapse;margin-top:10px;}th,td{border:1px solid #000;padding:6px 8px;font-size:13px;}.r{text-align:right;}</style></head><body><h2>美克斯國際企業有限公司 — ${v.type}</h2><p>傳票編號：<b>${v.vno}</b> ｜ 日期：${v.date} ｜ 製表：${v.user}</p><table><thead><tr><th>會計科目</th><th>摘要說明</th><th>借方金額</th><th>貸方金額</th></tr></thead><tbody><tr><td>${v.debit}</td><td>${v.memo}</td><td class="r">$${v.amt.toLocaleString()}</td><td></td></tr><tr><td>${v.credit}</td><td>未稅金額</td><td></td><td class="r">$${v.pre.toLocaleString()}</td></tr>${v.tax ? `<tr><td>2174 銷項稅額</td><td>營業稅 5%</td><td></td><td class="r">$${v.tax.toLocaleString()}</td></tr>` : ""}</tbody><tfoot><tr><th colspan="2">合計</th><th class="r">$${v.amt.toLocaleString()}</th><th class="r">$${v.amt.toLocaleString()}</th></tr></tfoot></table><script>window.print();<\/script></body></html>`);
+  w.document.close();
+}
+
+function renderVouchers() {
+  const sum = state.vouchers.reduce((a, b) => a + Number(b.amt || 0), 0);
+  const vs = document.getElementById("voucherSummary");
+  if (vs) vs.innerHTML = `傳票總筆數：${state.vouchers.length} 張 ｜ 傳票總金額：<b>NT$ ${sum.toLocaleString()}</b>（新增出貨單／沖帳時會自動生成傳票）`;
+  const tb = document.getElementById("vouchersTbody");
+  if (tb) tb.innerHTML = state.vouchers.map((v) => `<tr><td>${v.vno}</td><td>${v.date}</td><td>${v.type}</td><td>${v.debit}</td><td>${v.credit}</td><td style="text-align:right">$${Number(v.pre||0).toLocaleString()}</td><td style="text-align:right">$${Number(v.tax||0).toLocaleString()}</td><td style="text-align:right;font-weight:700;">$${Number(v.amt||0).toLocaleString()}</td><td>${v.memo}</td><td><button class="win-btn" onclick="printVoucher('${v.vno}')">🖨️ 列印</button></td></tr>`).join("") || '<tr><td colspan="10">尚無傳票，請點「⚡ 依出貨單補齊傳票」或新增出貨單自動生成</td></tr>';
+}
+
+function exportVouchersCsv() {
+  const rows = state.vouchers.map((v) => [v.vno, v.date, v.type, v.debit, v.credit, v.pre, v.tax, v.amt, v.memo, v.user]);
+  downloadCsv("KissQuiet_會計傳票_" + new Date().toISOString().slice(0, 10) + ".csv", ["傳票編號","日期","類別","借方科目","貸方科目","未稅金額","稅額","總金額","摘要","製表人"], rows);
 }
 
 function renderAll() {
