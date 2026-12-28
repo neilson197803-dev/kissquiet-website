@@ -2992,7 +2992,7 @@ function renderFourFinancialStatements(focus) {
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <h2 style="margin:0;color:#0a246a;">📊 美克斯國際企業有限公司（Kiss Quiet）${f==="is"?"綜合損益表":f==="bs"?"資產負債表":f==="cf"?"現金流量表":f==="eq"?"權益變動表":"四大財務報表"}</h2>
       <div style="display:flex;gap:8px;">
-        ${f !== "all" ? '<button type="button" class="win-btn" onclick="renderFourFinancialStatements('all')">📊 顯示全部四大報表</button>' : ''}
+        ${f !== "all" ? '<button type="button" class="win-btn" onclick="renderFourFinancialStatements(&apos;all&apos;)">📊 顯示全部四大報表</button>' : ''}
         <button type="button" class="win-btn" onclick="document.getElementById('printPreviewBody').innerHTML=document.getElementById('accPaneStatements').innerHTML;document.getElementById('printPreviewModal').style.display='flex';">🖨️ 預覽列印</button>
       </div>
     </div>
