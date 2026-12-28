@@ -423,7 +423,7 @@
           </div>
           <div class="grid-wrap">
             <table class="erp-table">
-              <thead><tr><th>類別</th><th>商品名稱 / 規格</th><th>建議售價</th><th>成本價</th><th>預設保固</th><th>目前庫存</th><th>安全庫存</th><th>條碼</th><th>進貨 / 刪</th></tr></thead>
+              <thead><tr><th>類別</th><th>商品名稱 / 規格</th><th>成本價</th><th>預設保固</th><th>目前庫存</th><th>安全庫存</th><th>條碼</th><th>進貨 / 刪</th></tr></thead>
               <tbody id="invTbody"></tbody>
             </table>
           </div>
@@ -2097,8 +2097,7 @@ function renderInventory() {
     <tr>
       <td>${i.cat}</td>
       <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:240px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','name',this.value)" /></td>
-      <td><input type="number" min="0" value="${Number(i.price || 0)}" style="width:72px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','price',this.value)" /></td>
-      <td><input type="number" min="0" value="${cp}" style="width:70px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;color:#9a3412;" onchange="updateInvSku('${sid}','costPrice',this.value)" /></td>
+      <td><select style="padding:2px;" onchange="updateInvSku('${sid}','costCurrency',this.value)"><option value="¥" ${(i.costCurrency||"¥")==="¥"?"selected":""}>¥</option><option value="NT$" ${i.costCurrency==="NT$"?"selected":""}>NT$</option><option value="US$" ${i.costCurrency==="US$"?"selected":""}>US$</option></select><input type="number" min="0" value="${cp}" style="width:70px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;color:#9a3412;" onchange="updateInvSku('${sid}','costPrice',this.value)" /></td>
       <td><select style="padding:3px;" onchange="updateInvSku('${sid}','warrantyYears',this.value)"><option value="10" ${wy===10?"selected":""}>10 年</option><option value="7" ${wy===7?"selected":""}>7 年</option><option value="5" ${wy===5?"selected":""}>5 年</option><option value="3" ${wy===3?"selected":""}>3 年</option><option value="0" ${wy===0?"selected":""}>免保固</option></select></td>
       <td><input type="number" min="0" value="${Number(i.stock || 0)}" style="width:62px;padding:3px 4px;font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"};border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','stock',this.value)" /></td>
       <td><input type="number" min="0" value="${Number(i.safeStock || 0)}" style="width:62px;padding:3px 4px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','safeStock',this.value)" /></td>
