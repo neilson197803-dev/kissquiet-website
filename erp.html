@@ -6,6 +6,7 @@
   <title>資源整合管理系統 — Kiss Quiet 凱斯克 雲端 ERP × POS 進銷存</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; height: 100%; font-family: "Microsoft JhengHei", "Noto Sans TC", Tahoma, sans-serif; font-size: 13px; background: #d4d0c8; color: #111; }
@@ -161,6 +162,7 @@
         <button type="button" class="side-btn" data-view="inventory">庫存／商品資料</button>
         <button type="button" class="side-btn" data-view="epay">EPay 藍新查詢</button>
         <button type="button" class="side-btn" data-view="report">營業日報表</button>
+        <button type="button" class="side-btn" data-view="admin" id="navAdminBtn">⚙️ 系統管理／權限</button>
         <button type="button" class="side-btn side-exit" id="logoutBtn">離開[X]</button>
       </aside>
 
@@ -173,6 +175,8 @@
             <button type="button" class="tb-btn" id="delShipBtn">🗑️<span>刪除</span></button>
             <button type="button" class="tb-btn" id="printShipBtn">🖨️<span>列印</span></button>
             <button type="button" class="tb-btn" id="exportExcelBtn">📊<span>Excel</span></button>
+            <button type="button" class="tb-btn" id="importExcelBtn">📥<span>匯入Excel</span></button>
+            <input type="file" id="importExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" />
             <button type="button" class="tb-btn" id="settleBtn">⚙️<span>沖帳</span></button>
           </div>
           <div class="filter-bar">
@@ -351,6 +355,47 @@
           </div>
         </div>
 
+        <!-- VIEW H: ADMIN & RBAC -->
+        <div id="view-admin" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow-y:auto;padding:16px;gap:14px;">
+          <div style="background:#fff;border:2px inset #808080;padding:16px;max-width:920px;">
+            <h2 style="margin-top:0;color:#0a246a;">⚙️ 系統管理／多帳號權限設定 &amp; Cloudflare D1 雲端同步</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;padding:10px;background:#f3f4f6;border:1px solid #cbd5e1;">
+              <span id="adminCurrentBadge" style="font-weight:700;color:#1b5299;">目前登入：未驗證</span>
+              <button type="button" class="win-btn" id="pullCloudBtn">☁️ 從 D1 雲端拉取最新資料</button>
+              <button type="button" class="win-btn" id="pushCloudBtn">⬆️ 立即將本機資料推送至 D1 雲端</button>
+            </div>
+            <h3 style="margin:12px 0 8px;color:#0a246a;">新增／修改員工帳號與權限</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:8px;">
+              <input id="admUser" type="text" placeholder="員工帳號 (例: sales01)" style="padding:5px;border:2px inset #808080;" />
+              <input id="admPass" type="password" placeholder="密碼 (留空則不修改)" style="padding:5px;border:2px inset #808080;" />
+              <select id="admRole" style="padding:5px;border:2px inset #808080;">
+                <option value="staff">staff（一般員工）</option>
+                <option value="pos">pos（門市收銀）</option>
+                <option value="viewer">viewer（僅供查閱）</option>
+                <option value="admin">admin（最高管理員）</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;font-size:12px;">
+              <label><input type="checkbox" class="adm-perm" value="pos" checked /> 門市作業 (POS)</label>
+              <label><input type="checkbox" class="adm-perm" value="wholesaleMenu" checked /> 批發作業</label>
+              <label><input type="checkbox" class="adm-perm" value="shipping" checked /> 出貨作業管理</label>
+              <label><input type="checkbox" class="adm-perm" value="storeMenu" checked /> 進銷存選單</label>
+              <label><input type="checkbox" class="adm-perm" value="inventory" checked /> 庫存／商品資料</label>
+              <label><input type="checkbox" class="adm-perm" value="epay" /> EPay 藍新查詢</label>
+              <label><input type="checkbox" class="adm-perm" value="report" checked /> 營業日報表</label>
+              <label><input type="checkbox" class="adm-perm" value="admin" /> 系統管理／權限</label>
+            </div>
+            <button type="button" class="win-btn" id="saveUserBtn">💾 新增／更新帳號</button>
+            <h3 style="margin:16px 0 8px;color:#0a246a;">現有雲端帳號清單</h3>
+            <div class="grid-wrap" style="max-height:260px;">
+              <table>
+                <thead><tr><th>帳號</th><th>角色</th><th>可存取模組權限</th><th>更新時間</th><th>操作</th></tr></thead>
+                <tbody id="adminUsersTbody"><tr><td colspan="5">載入中...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
         <div class="status-banner">
           <span>訊息提示：Kiss Quiet 凱斯克 雲端進銷存 &amp; 門市 POS 系統（連接 Cloudflare D1 + 藍新金流 NewebPay）</span>
           <span id="connStatus">本機離線／快取模式</span>
@@ -410,6 +455,8 @@ let state = {
   inv: JSON.parse(localStorage.getItem("kq_erp_inv") || "null") || CATALOG,
   epay: JSON.parse(localStorage.getItem("kq_erp_epay") || "[]"),
   token: localStorage.getItem("kq_erp_token") || "",
+  erpToken: localStorage.getItem("kq_erp_auth_token") || "",
+  currentUser: JSON.parse(localStorage.getItem("kq_erp_user") || "null"),
   selectedShipNo: null,
   editingShipNo: null,
   posCart: [],
@@ -418,10 +465,82 @@ let state = {
   invLowOnly: false
 };
 
+let pushTimer = null;
 function saveState() {
   localStorage.setItem("kq_erp_ships", JSON.stringify(state.ships));
   localStorage.setItem("kq_erp_inv", JSON.stringify(state.inv));
   localStorage.setItem("kq_erp_epay", JSON.stringify(state.epay));
+  if (state.erpToken) {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => pushErpCloud(true), 600);
+  }
+}
+
+async function pullErpCloud(silent) {
+  if (!state.erpToken) return;
+  try {
+    const res = await fetch("/api/erp/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.erpToken },
+      body: JSON.stringify({ action: "pull" })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok && data.data) {
+      if (Array.isArray(data.data.ships) && data.data.ships.length) {
+        state.ships = data.data.ships;
+        localStorage.setItem("kq_erp_ships", JSON.stringify(state.ships));
+      }
+      if (Array.isArray(data.data.inv) && data.data.inv.length) {
+        state.inv = data.data.inv;
+        localStorage.setItem("kq_erp_inv", JSON.stringify(state.inv));
+      }
+      renderAll();
+      if (!silent) alert("已從 Cloudflare D1 雲端載入最新進銷存資料！");
+    }
+  } catch (e) {
+    if (!silent) alert("雲端拉取失敗：" + e.message);
+  }
+}
+
+async function pushErpCloud(silent) {
+  if (!state.erpToken) {
+    if (!silent) alert("請先使用雲端帳號密碼登入，再進行雲端同步！");
+    return;
+  }
+  try {
+    const res = await fetch("/api/erp/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.erpToken },
+      body: JSON.stringify({ action: "push", ships: state.ships, inv: state.inv })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      const u = state.currentUser ? `${state.currentUser.username} (${state.currentUser.role})` : "已登入";
+      document.getElementById("connStatus").textContent = `☁️ Cloudflare D1 雲端即時同步中｜帳號：${u}`;
+      if (!silent) alert("已成功推送至 Cloudflare D1 雲端資料庫！");
+    } else if (!silent) {
+      alert("雲端推送失敗：" + (data.error || res.status));
+    }
+  } catch (e) {
+    if (!silent) alert("雲端推送異常：" + e.message);
+  }
+}
+
+function applyUserPerms() {
+  const u = state.currentUser;
+  const badge = document.getElementById("adminCurrentBadge");
+  if (u && badge) {
+    badge.textContent = `目前登入：${u.username}（角色：${u.role}）`;
+  }
+  const perms = (u && Array.isArray(u.perms)) ? u.perms : null;
+  document.querySelectorAll(".side-btn[data-view]").forEach((btn) => {
+    const v = btn.dataset.view;
+    if (!perms || (u && u.role === "admin")) {
+      btn.style.display = "";
+    } else {
+      btn.style.display = perms.includes(v) ? "" : "none";
+    }
+  });
 }
 
 // Login Logic
@@ -433,13 +552,43 @@ document.getElementById("loginNumpad").addEventListener("click", (e) => {
   else inp.value += k;
 });
 
-function enterErp() {
+async function enterErp() {
+  const uname = (document.getElementById("loginUser").value || "SUPER").trim();
+  const upass = document.getElementById("loginPass").value;
   const tok = document.getElementById("loginToken").value.trim();
   if (tok) { state.token = tok; localStorage.setItem("kq_erp_token", tok); }
+  if (upass) {
+    try {
+      const res = await fetch("/api/erp/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "login", username: uname, password: upass })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        return alert("帳號或密碼錯誤：" + (data.error || res.status));
+      }
+      state.erpToken = data.token;
+      state.currentUser = data.user;
+      localStorage.setItem("kq_erp_auth_token", data.token);
+      localStorage.setItem("kq_erp_user", JSON.stringify(data.user));
+      if (data.bootstrapped) {
+        alert(`🎉 已完成主機管理員初始化！
+帳號「${data.user.username}」已綁定為 Cloudflare D1 最高權限主機。`);
+      }
+      document.getElementById("connStatus").textContent = `☁️ Cloudflare D1 雲端即時同步中｜帳號：${data.user.username} (${data.user.role})`;
+    } catch (e) {
+      document.getElementById("connStatus").textContent = "本機離線／快取模式（雲端連線失敗）";
+    }
+  } else {
+    document.getElementById("connStatus").textContent = "本機快速登入模式（未輸入密碼，不跨裝置同步）";
+  }
   document.getElementById("loginView").style.display = "none";
   document.getElementById("appShell").style.display = "flex";
+  applyUserPerms();
   initPos();
   renderAll();
+  if (state.erpToken) await pullErpCloud(true);
   if (state.token) syncD1Orders();
 }
 
@@ -465,9 +614,11 @@ function openView(name) {
     pos: "門市 POS 收銀機系統 — Kiss Quiet 凱斯克",
     inventory: "資源整合管理系統 — 庫存與商品基本資料",
     epay: "資源整合管理系統 — 藍新金流 EPay 交易查詢",
-    report: "資源整合管理系統 — 營業日報表"
+    report: "資源整合管理系統 — 營業日報表",
+    admin: "資源整合管理系統 — 系統管理／多帳號權限設定"
   };
   document.getElementById("winTitle").textContent = titles[name] || "資源整合管理系統";
+  if (name === "admin") renderAdminUsers();
   renderAll();
 }
 
@@ -589,6 +740,133 @@ document.getElementById("exportExcelBtn").onclick = () => {
   const rows = getFilteredShips().map((s) => [s.no, s.code, s.name, s.amt, s.paid, s.note, s.date, s.user]);
   downloadCsv("KissQuiet_出貨作業_" + new Date().toISOString().slice(0, 10) + ".csv",
     ["出貨單號", "客戶編號", "客戶簡稱", "稅後金額", "已收金額", "出貨備註", "建檔日期", "建檔人員"], rows);
+};
+
+function normalizeExcelDate(val) {
+  if (!val) return new Date().toISOString().slice(0, 10);
+  if (typeof val === "number" && val > 20000) {
+    const d = new Date(Math.round((val - 25569) * 86400 * 1000));
+    return d.toISOString().slice(0, 10);
+  }
+  const s = String(val).trim().replace(/\//g, "-");
+  const m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  return s.slice(0, 10) || new Date().toISOString().slice(0, 10);
+}
+
+document.getElementById("importExcelBtn").onclick = () => document.getElementById("importExcelInput").click();
+document.getElementById("importExcelInput").onchange = async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  try {
+    if (typeof XLSX === "undefined") return alert("Excel 解析元件載入中或受限，請重新整理後再試，或改存 CSV。");
+    const buf = await file.arrayBuffer();
+    const wb = XLSX.read(buf, { type: "array" });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const rawRows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+    if (!rawRows.length) return alert("Excel 檔案內沒有資料列！");
+    let added = 0, updated = 0;
+    const byNo = new Map(state.ships.map((s) => [String(s.no), s]));
+    rawRows.forEach((r, idx) => {
+      const pick = (...keys) => {
+        for (const k of keys) {
+          if (r[k] !== undefined && r[k] !== "") return r[k];
+        }
+        return "";
+      };
+      const no = String(pick("出貨單號", "訂單編號", "單號", "no", "order_no") || ("IMP" + Date.now().toString().slice(-6) + String(idx).padStart(3, "0"))).trim();
+      const code = String(pick("客戶編號", "通路代碼", "code") || "IMP").trim();
+      const name = String(pick("客戶簡稱", "客戶名稱", "通路", "name", "customer_name") || "歷史匯入").trim();
+      const amt = Math.round(Number(String(pick("稅後金額", "金額", "總金額", "amt", "amount", "total_amount") || 0).replace(/[,$NT\s]/gi, "")) || 0);
+      const paidRaw = pick("已收金額", "實收金額", "paid");
+      const paid = paidRaw === "" ? amt : Math.round(Number(String(paidRaw).replace(/[,$NT\s]/gi, "")) || 0);
+      const note = String(pick("出貨備註", "備註", "商品明細", "明細", "note") || "").trim();
+      const date = normalizeExcelDate(pick("建檔日期", "出貨日期", "日期", "date", "created_at"));
+      const user = String(pick("建檔人員", "人員", "user") || (state.currentUser ? state.currentUser.username : "EXCEL")).trim();
+      const rec = { no, code, name, amt, paid, note, date, user };
+      if (byNo.has(no)) {
+        Object.assign(byNo.get(no), rec);
+        updated++;
+      } else {
+        state.ships.unshift(rec);
+        byNo.set(no, rec);
+        added++;
+      }
+    });
+    saveState();
+    renderAll();
+    alert(`📥 Excel 歷史訂單匯入完成！
+新增：${added} 筆
+更新：${updated} 筆${state.erpToken ? "
+已自動同步至 Cloudflare D1 雲端資料庫。" : ""}`);
+  } catch (err) {
+    alert("匯入失敗：" + err.message);
+  } finally {
+    e.target.value = "";
+  }
+};
+
+async function renderAdminUsers() {
+  const tb = document.getElementById("adminUsersTbody");
+  if (!state.erpToken) {
+    tb.innerHTML = '<tr><td colspan="5">請先使用「雲端管理員帳號密碼」登入，即可檢視與管理 D1 員工帳號。</td></tr>';
+    return;
+  }
+  try {
+    const res = await fetch("/api/erp/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.erpToken },
+      body: JSON.stringify({ action: "list_users" })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      tb.innerHTML = `<tr><td colspan="5">${data.error || "無權限檢視帳號清單"}</td></tr>`;
+      return;
+    }
+    tb.innerHTML = (data.users || []).map((u) => `
+      <tr>
+        <td><b>${u.username}</b></td>
+        <td>${u.role}</td>
+        <td>${(u.perms || []).join(", ")}</td>
+        <td>${(u.updated_at || "").slice(0, 16).replace("T", " ")}</td>
+        <td><button type="button" class="win-btn" onclick="deleteAdminUser('${u.username}')">刪除</button></td>
+      </tr>`).join("");
+  } catch (e) {
+    tb.innerHTML = `<tr><td colspan="5">載入失敗：${e.message}</td></tr>`;
+  }
+}
+
+async function deleteAdminUser(username) {
+  if (!confirm(`確定刪除帳號「${username}」？`)) return;
+  const res = await fetch("/api/erp/sync", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.erpToken },
+    body: JSON.stringify({ action: "delete_user", username })
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) return alert(data.error || "刪除失敗");
+  renderAdminUsers();
+}
+
+document.getElementById("pullCloudBtn").onclick = () => pullErpCloud(false);
+document.getElementById("pushCloudBtn").onclick = () => pushErpCloud(false);
+document.getElementById("saveUserBtn").onclick = async () => {
+  if (!state.erpToken) return alert("請先以管理員帳號密碼登入系統！");
+  const username = document.getElementById("admUser").value.trim();
+  const password = document.getElementById("admPass").value;
+  const role = document.getElementById("admRole").value;
+  const perms = Array.from(document.querySelectorAll(".adm-perm:checked")).map((c) => c.value);
+  if (!username) return alert("請輸入員工帳號");
+  const res = await fetch("/api/erp/sync", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.erpToken },
+    body: JSON.stringify({ action: "save_user", username, password, role, perms })
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) return alert("儲存失敗：" + (data.error || res.status));
+  document.getElementById("admPass").value = "";
+  alert(`已儲存帳號「${username}」（角色：${role}）至 Cloudflare D1！`);
+  renderAdminUsers();
 };
 
 document.getElementById("invExportBtn").onclick = () => {
