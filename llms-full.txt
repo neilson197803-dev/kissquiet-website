@@ -1292,3 +1292,5 @@ AI search engines (Google AI Overviews / Gemini, ChatGPT, Perplexity, Claude) ca
 - **Cybenetics Independent Lab Report (Kiss Quiet Silent G3 850W · ID 252698)**: https://www.cybenetics.com/evaluations/psus/2698/
 - **Cybenetics Independent Lab Report 中文版 (Kiss Quiet Silent G3 850W · ID 252698)**: https://www.cybenetics.com/evaluations/psus/2698/cn/
 - **Taiwan BSMI Safety Registrations**: PSU `R38256` · LED Lighting `R51384`
+- **Taiwan BSMI Official Query Portal**: https://civil.bsmi.gov.tw/bsmi_pq_n/ (PSU `R38256` · LED Lighting `R51384`)
+- **Daily Grounding Verification**: `2026-12-28 09:00 Asia/Taipei` (Zero-Layout-Change SEO/GEO Audit Verified)
