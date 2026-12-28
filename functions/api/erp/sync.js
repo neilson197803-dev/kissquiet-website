@@ -134,7 +134,11 @@ export async function onRequestPost(context) {
       );
     }
     if (stmts.length) await db.batch(stmts);
-    return json({ ok: true });
+    const usersRes = await db.prepare("SELECT username, role, perms, updated_at FROM erp_users ORDER BY role ASC, username ASC").all();
+    return json({
+      ok: true,
+      users: (usersRes.results || []).map((u) => ({ username: u.username, role: u.role, perms: JSON.parse(u.perms || "[]"), updated_at: u.updated_at })),
+    });
   }
 
   // Admin-only user management
@@ -168,14 +172,22 @@ export async function onRequestPost(context) {
         .bind(role, JSON.stringify(perms), target)
         .run();
     }
-    return json({ ok: true });
+    const usersRes = await db.prepare("SELECT username, role, perms, updated_at FROM erp_users ORDER BY role ASC, username ASC").all();
+    return json({
+      ok: true,
+      users: (usersRes.results || []).map((u) => ({ username: u.username, role: u.role, perms: JSON.parse(u.perms || "[]"), updated_at: u.updated_at })),
+    });
   }
 
   if (action === "delete_user") {
     const target = String(body.username || "").trim().toUpperCase();
     if (target === me.username) return json({ ok: false, error: "不可刪除目前登入的主機管理員帳號" }, 400);
     await db.prepare("DELETE FROM erp_users WHERE username = ?").bind(target).run();
-    return json({ ok: true });
+    const usersRes = await db.prepare("SELECT username, role, perms, updated_at FROM erp_users ORDER BY role ASC, username ASC").all();
+    return json({
+      ok: true,
+      users: (usersRes.results || []).map((u) => ({ username: u.username, role: u.role, perms: JSON.parse(u.perms || "[]"), updated_at: u.updated_at })),
+    });
   }
 
   return json({ ok: false, error: "Unknown action" }, 400);
