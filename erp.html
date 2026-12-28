@@ -159,8 +159,7 @@
     <div class="shell-main">
       <aside class="sidebar">
         <div class="sidebar-title">選單</div>
-        <button type="button" class="side-btn active" data-view="wholesaleMenu">出貨作業</button>
-        <button type="button" class="side-btn" data-view="shipping">出貨作業管理</button>
+        <button type="button" class="side-btn active" data-view="wholesaleMenu">📦 出貨作業</button>
         <button type="button" class="side-btn" data-view="inventory">📦 庫存與商品管理</button>
         <button type="button" class="side-btn" data-view="procurement">🛒 採購作業</button>
         <button type="button" class="side-btn" data-view="vouchers">📒 會計作業管理</button>
@@ -597,12 +596,18 @@
 
         <!-- VIEW O: ACCOUNTING & VOUCHERS + 4 FINANCIAL STATEMENTS -->
         <div id="view-vouchers" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
-          <div class="toolbar" style="background:#dbeafe;border-bottom:1px solid #93c5fd;">
-            <strong style="color:#0a246a;">📒 會計作業管理</strong>
-            <button type="button" class="win-btn" id="accTabVoucherBtn" style="font-weight:800;background:#fff;" onclick="switchAccountingTab('voucher')">📝 傳票作業</button>
-            <button type="button" class="win-btn" id="accTabStmtBtn" style="font-weight:800;" onclick="switchAccountingTab('statements')">📊 四大財務報表（損益／資產負債／現金流量／權益變動）</button>
+          <div class="toolbar" style="background:#dbeafe;border-bottom:1px solid #93c5fd;flex-wrap:wrap;gap:6px;">
+            <strong style="color:#0a246a;">📒 會計作業管理：</strong>
+            <button type="button" class="win-btn" id="accTabStmtBtn" style="font-weight:800;background:#fff;" onclick="switchAccountingTab('statements')">📊 四大財務報表總覽</button>
+            <button type="button" class="win-btn" id="accTabVoucherBtn" style="font-weight:800;" onclick="switchAccountingTab('voucher')">📝 傳票作業</button>
+            <button type="button" class="win-btn" onclick="switchAccountingTab('statements','is')">1. 綜合損益表</button>
+            <button type="button" class="win-btn" onclick="switchAccountingTab('statements','bs')">2. 資產負債表</button>
+            <button type="button" class="win-btn" onclick="switchAccountingTab('statements','cf')">3. 現金流量表</button>
+            <button type="button" class="win-btn" onclick="switchAccountingTab('statements','eq')">4. 權益變動表</button>
+            <button type="button" class="win-btn" onclick="openView('statement')">📑 客戶對帳單／應收</button>
+            <button type="button" class="win-btn" onclick="openView('invoices')">🧾 營業稅／發票</button>
           </div>
-          <div id="accPaneVoucher" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+          <div id="accPaneVoucher" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
             <div class="filter-bar">
               <label>傳票類別：<select id="vType"><option value="收入傳票">收入傳票</option><option value="轉帳傳票">轉帳傳票</option><option value="支出傳票">支出傳票</option></select></label>
               <label>借方科目：<select id="vDebit"><option value="1111 現金">1111 現金</option><option value="1113 銀行存款">1113 銀行存款</option><option value="1141 應收帳款">1141 應收帳款</option><option value="5111 進貨成本">5111 進貨成本</option><option value="6111 營業費用">6111 營業費用</option></select></label>
@@ -621,7 +626,7 @@
               </table>
             </div>
           </div>
-          <div id="accPaneStatements" style="display:none;flex:1;overflow-y:auto;padding:14px;background:#f8fafc;"></div>
+          <div id="accPaneStatements" style="display:block;flex:1;overflow-y:auto;padding:14px;background:#f8fafc;"></div>
         </div>
 
         <!-- VIEW N: GLOBAL BARCODE & WARRANTY -->
@@ -1048,7 +1053,7 @@ function openView(name, skipPush) {
   if (name === "cashflow") renderCashflow();
   if (name === "members") renderMembers();
   if (name === "invoices") renderInvoices();
-  if (name === "vouchers") renderVouchers();
+  if (name === "vouchers") { renderVouchers(); renderFourFinancialStatements(); }
   if (name === "warranty") renderWarranty();
   if (name === "procurement") renderProcurement();
   renderAll();
