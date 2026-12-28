@@ -406,7 +406,8 @@
               <option value="白色">白色</option>
               <option value="黑色">黑色</option>
             </select>
-            <input id="newSkuPrice" type="number" min="0" placeholder="建議售價" style="width:85px;" />
+            <input id="newSkuPrice" type="number" min="0" placeholder="建議售價" style="width:80px;" />
+            <input id="newSkuCost" type="number" min="0" placeholder="成本價" style="width:75px;" />
             <select id="newSkuWarr">
               <option value="10">10年保固</option>
               <option value="7">7年保固</option>
@@ -420,7 +421,7 @@
           </div>
           <div class="grid-wrap">
             <table class="erp-table">
-              <thead><tr><th>類別</th><th>商品名稱 / 規格</th><th>建議售價</th><th>預設保固</th><th>目前庫存</th><th>安全庫存</th><th>條碼</th><th>進貨 +10</th></tr></thead>
+              <thead><tr><th>類別</th><th>商品名稱 / 規格</th><th>建議售價</th><th>成本價</th><th>預設保固</th><th>目前庫存</th><th>安全庫存</th><th>條碼</th><th>進貨 / 刪</th></tr></thead>
               <tbody id="invTbody"></tbody>
             </table>
           </div>
@@ -444,7 +445,8 @@
               <datalist id="procSupDatalist"></datalist>
               <label>預計交期：<input id="procEta" type="date" value="2026-12-31" /></label>
               <label>付款條件：<select id="procTerms"><option value="月結30天">月結30天</option><option value="月結45天">月結45天</option><option value="月結60天">月結60天</option><option value="貨到付款">貨到付款</option><option value="現金">現金</option></select></label>
-              <label>商品：<select id="procSkuPick" style="min-width:240px;max-width:300px;" onchange="onProcSkuChange()"></select></label>
+              <label>商品：<select id="procSkuPick" style="min-width:210px;max-width:250px;" onchange="onProcSkuChange()"></select></label>
+              <label>品名(可改)：<input id="procCustomName" type="text" placeholder="可修改或自訂品名" style="min-width:170px;" /></label>
               <span id="procCurStockHint" style="font-weight:700;color:#1e3a8a;"></span>
               <label>數量：<input id="procQty" type="number" min="1" value="10" style="width:62px;" /></label>
               <label>採購成本：<input id="procCost" type="number" min="0" value="0" style="width:78px;" /></label>
@@ -2050,11 +2052,13 @@ function renderInventory() {
   document.getElementById("invTbody").innerHTML = rows.map((i) => {
     const sid = i.id.replace(/'/g, "\'");
     const wy = Number(i.warrantyYears !== undefined ? i.warrantyYears : 3);
+    const cp = Number(i.costPrice !== undefined ? i.costPrice : Math.round(Number(i.price || 0) * 0.6));
     return `
     <tr>
       <td>${i.cat}</td>
       <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:240px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','name',this.value)" /></td>
-      <td><input type="number" min="0" value="${Number(i.price || 0)}" style="width:74px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','price',this.value)" /></td>
+      <td><input type="number" min="0" value="${Number(i.price || 0)}" style="width:72px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','price',this.value)" /></td>
+      <td><input type="number" min="0" value="${cp}" style="width:70px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;color:#9a3412;" onchange="updateInvSku('${sid}','costPrice',this.value)" /></td>
       <td><select style="padding:3px;" onchange="updateInvSku('${sid}','warrantyYears',this.value)"><option value="10" ${wy===10?"selected":""}>10 年</option><option value="7" ${wy===7?"selected":""}>7 年</option><option value="5" ${wy===5?"selected":""}>5 年</option><option value="3" ${wy===3?"selected":""}>3 年</option><option value="0" ${wy===0?"selected":""}>免保固</option></select></td>
       <td><input type="number" min="0" value="${Number(i.stock || 0)}" style="width:62px;padding:3px 4px;font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"};border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','stock',this.value)" /></td>
       <td><input type="number" min="0" value="${Number(i.safeStock || 0)}" style="width:62px;padding:3px 4px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','safeStock',this.value)" /></td>
@@ -2099,6 +2103,7 @@ function addNewInventorySku() {
   const rawName = document.getElementById("newSkuName").value.trim();
   const spec = document.getElementById("newSkuSpec").value.trim();
   const price = Math.max(0, Number(document.getElementById("newSkuPrice").value || 0));
+  const costPrice = Math.max(0, Number(document.getElementById("newSkuCost").value || Math.round(price * 0.6)));
   const warrantyYears = Number(document.getElementById("newSkuWarr").value || 3);
   const stock = Math.max(0, Number(document.getElementById("newSkuStock").value || 0));
   let bc = document.getElementById("newSkuBc").value.trim();
@@ -2116,6 +2121,7 @@ function addNewInventorySku() {
     name: finalName,
     cat,
     price,
+    costPrice,
     barcode: bc,
     warrantyYears,
     stock,
@@ -2160,7 +2166,8 @@ function renderProcurement() {
       const st = p.status || "已驗收入庫";
       const badge = st === "待驗收" ? '<span style="color:#d97706;font-weight:700;">⏳ 待驗收</span>' : (st === "已退貨" ? '<span style="color:#dc2626;font-weight:700;">↩️ 已退貨</span>' : '<span style="color:#15803d;font-weight:700;">✅ 已驗收入庫</span>');
       return `<tr>
-        <td>${p.poNo}</td><td>${p.date}</td><td>${p.supplier}</td><td>${p.name}</td>
+        <td>${p.poNo}</td><td>${p.date}</td><td>${p.supplier}</td>
+        <td><input type="text" value="${(p.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:170px;padding:2px 4px;border:1px solid #cbd5e1;" onchange="state.procurements[${idx}].name=this.value;saveState()" /></td>
         <td style="text-align:right">${p.qty}</td><td style="text-align:right">$${Number(p.cost || 0).toLocaleString()}</td>
         <td style="text-align:right;font-weight:700;">$${Number(p.total || 0).toLocaleString()}</td>
         <td>${p.terms || "月結30天"}</td><td>${badge}</td>
@@ -2215,11 +2222,11 @@ function renderProcStockTab() {
   stBody.innerHTML = sorted.slice(0, 100).map((i) => `
     <tr>
       <td>${i.cat}</td>
-      <td>${i.name}</td>
+      <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:200px;padding:2px 4px;border:1px solid #cbd5e1;" onchange="updateInvSku('${i.id.replace(/'/g, "\'")}','name',this.value)" /></td>
       <td style="font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"}">${i.stock}</td>
       <td><input type="number" min="0" value="${i.safeStock}" style="width:65px;padding:2px 4px;" onchange="updateSafeStock('${i.id.replace(/'/g, "\'")}', this.value)" /></td>
       <td>${i.stock < i.safeStock ? '<span style="color:#dc2626;font-weight:700;">⚠️ 低於水位</span>' : '<span style="color:#15803d;">✅ 充足</span>'}</td>
-      <td style="text-align:right">$${Math.round(Number(i.price || 0) * 0.6).toLocaleString()}</td>
+      <td style="text-align:right">$${Number(i.costPrice !== undefined ? i.costPrice : Math.round(Number(i.price || 0) * 0.6)).toLocaleString()}</td>
       <td><button type="button" class="win-btn" onclick="pickProcSku('${i.id.replace(/'/g, "\'")}')">🛒 加入採購</button></td>
     </tr>`).join("");
 }
@@ -2234,9 +2241,11 @@ function onProcSkuChange() {
   const sel = document.getElementById("procSkuPick");
   const hint = document.getElementById("procCurStockHint");
   const costEl = document.getElementById("procCost");
+  const cnameEl = document.getElementById("procCustomName");
   if (!sel || !hint) return;
   const sku = state.inv.find((i) => i.id === sel.value);
   hint.textContent = sku ? `現有庫存：${sku.stock} / 低庫存水位：${sku.safeStock}` : "";
+  if (sku && cnameEl) cnameEl.value = sku.name;
   if (sku && costEl && (!Number(costEl.value) || costEl.dataset.auto === "1")) {
     costEl.value = sku.costPrice || Math.round(Number(sku.price || 0) * 0.6);
     costEl.dataset.auto = "1";
@@ -2257,13 +2266,14 @@ function submitProcurement(receiveNow) {
   const note = document.getElementById("procNote").value.trim();
   const sku = state.inv.find((i) => i.id === id);
   if (!sku) return alert("請選擇採購商品");
+  const customName = (document.getElementById("procCustomName") ? document.getElementById("procCustomName").value.trim() : "") || sku.name;
   sku.costPrice = cost;
   if (receiveNow) sku.stock += qty;
   const total = qty * cost;
   const today = new Date().toISOString().slice(0, 10);
   const poNo = "PO" + Date.now().toString().slice(-8);
   const user = (state.currentUser && state.currentUser.username) || "SUPER";
-  state.procurements.unshift({ poNo, date: today, eta, supplier, terms, skuId: sku.id, name: sku.name, qty, cost, total, paid: 0, status: receiveNow ? "已驗收入庫" : "待驗收", note, user });
+  state.procurements.unshift({ poNo, date: today, eta, supplier, terms, skuId: sku.id, name: customName, qty, cost, total, paid: 0, status: receiveNow ? "已驗收入庫" : "待驗收", note, user });
   if (receiveNow && total > 0) {
     const pre = Math.round(total / 1.05);
     state.vouchers.unshift({ vno: "V" + poNo, date: today, type: "轉帳傳票", debit: "5111 進貨成本", credit: "2141 應付帳款", pre, tax: total - pre, amt: total, memo: `採購驗收 ${poNo} // ${supplier} // ${sku.name} *${qty}`, user });
@@ -2517,7 +2527,7 @@ function renderFourFinancialStatements() {
   const procTotal = (state.procurements || []).reduce((a, p) => a + Number(p.total || 0), 0);
   const vCost = state.vouchers.filter((v) => String(v.debit || "").includes("5111")).reduce((a, v) => a + Number(v.amt || 0), 0);
   const vOpEx = state.vouchers.filter((v) => String(v.debit || "").includes("6111")).reduce((a, v) => a + Number(v.amt || 0), 0);
-  const invCostVal = state.inv.reduce((a, i) => a + Math.round(Number(i.price || 0) * 0.6) * Number(i.stock || 0), 0);
+  const invCostVal = state.inv.reduce((a, i) => a + Number(i.costPrice !== undefined ? i.costPrice : Math.round(Number(i.price || 0) * 0.6)) * Number(i.stock || 0), 0);
   const cfIn = state.cashflow.filter((c) => c.type === "收入").reduce((a, c) => a + Number(c.amt || 0), 0);
   const cfOut = state.cashflow.filter((c) => c.type === "支出").reduce((a, c) => a + Number(c.amt || 0), 0);
   const cashBal = paidSales + cfIn - cfOut;
