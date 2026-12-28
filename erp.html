@@ -424,26 +424,100 @@
           </div>
         </div>
 
-        <!-- VIEW E2: STANDALONE PROCUREMENT -->
+        <!-- VIEW E2: STANDALONE PROCUREMENT (Odoo/ERPNext P2P Workflow) -->
         <div id="view-procurement" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
-          <div class="filter-bar" style="background:#fff7ed;border-bottom:1px solid #fdba74;">
-            <b style="color:#9a3412;">🛒 新增採購單（即時對照現有庫存）：</b>
-            <select id="procSkuPick" style="min-width:260px;max-width:340px;" onchange="onProcSkuChange()"></select>
-            <span id="procCurStockHint" style="font-weight:700;color:#1e3a8a;"></span>
-            <label>採購數量：<input id="procQty" type="number" min="1" value="10" style="width:68px;" /></label>
-            <label>採購單價：<input id="procCost" type="number" min="0" value="0" style="width:82px;" /></label>
-            <input id="procSupplier" type="text" placeholder="供應商名稱" value="Kiss Quiet 原廠總倉" style="min-width:140px;" />
-            <input id="procNote" type="text" placeholder="採購備註" style="min-width:120px;" />
-            <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="submitProcurement()">📥 確認採購並入庫</button>
+          <div class="toolbar" style="background:#fff7ed;border-bottom:1px solid #fdba74;flex-wrap:wrap;gap:6px;">
+            <strong style="color:#9a3412;">🛒 採購作業管理（P2P 完整流程）：</strong>
+            <button type="button" class="win-btn proc-tab-btn" id="ptab-po" style="font-weight:800;background:#fff;" onclick="switchProcTab('po')">📝 打採購單 / 驗收入庫</button>
+            <button type="button" class="win-btn proc-tab-btn" id="ptab-rfq" style="font-weight:800;" onclick="switchProcTab('rfq')">📋 供應商報價單</button>
+            <button type="button" class="win-btn proc-tab-btn" id="ptab-ap" style="font-weight:800;" onclick="switchProcTab('ap')">💳 應付帳款作業</button>
+            <button type="button" class="win-btn proc-tab-btn" id="ptab-stock" style="font-weight:800;" onclick="switchProcTab('stock')">⚠️ 現有庫存與低庫存設定</button>
+            <button type="button" class="win-btn proc-tab-btn" id="ptab-sup" style="font-weight:800;" onclick="switchProcTab('sup')">🏭 供應商資料</button>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;overflow:hidden;padding:8px;">
-            <div style="display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px inset #808080;">
-              <div style="background:#ece9d8;padding:6px 10px;font-weight:800;border-bottom:1px solid #808080;">⚠️ 低庫存／即時庫存狀態（點選快速帶入採購）</div>
-              <div class="grid-wrap"><table class="erp-table"><thead><tr><th>分類</th><th>商品名稱</th><th>目前庫存</th><th>安全庫存</th><th>補貨</th></tr></thead><tbody id="procStockTbody"></tbody></table></div>
+
+          <!-- TAB 1: PURCHASE ORDER -->
+          <div id="procPane-po" class="proc-pane" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+            <div class="filter-bar" style="background:#fffbeb;border-bottom:1px solid #fcd34d;">
+              <label>供應商：<input id="procSupplier" list="procSupDatalist" value="Kiss Quiet 原廠總倉" style="min-width:160px;" /></label>
+              <datalist id="procSupDatalist"></datalist>
+              <label>預計交期：<input id="procEta" type="date" value="2026-12-31" /></label>
+              <label>付款條件：<select id="procTerms"><option value="月結30天">月結30天</option><option value="月結45天">月結45天</option><option value="月結60天">月結60天</option><option value="貨到付款">貨到付款</option><option value="現金">現金</option></select></label>
+              <label>商品：<select id="procSkuPick" style="min-width:240px;max-width:300px;" onchange="onProcSkuChange()"></select></label>
+              <span id="procCurStockHint" style="font-weight:700;color:#1e3a8a;"></span>
+              <label>數量：<input id="procQty" type="number" min="1" value="10" style="width:62px;" /></label>
+              <label>採購成本：<input id="procCost" type="number" min="0" value="0" style="width:78px;" /></label>
+              <input id="procNote" type="text" placeholder="備註" style="width:110px;" />
+              <button type="button" class="win-btn" onclick="submitProcurement(false)">📝 開立採購單(待驗收)</button>
+              <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="submitProcurement(true)">📥 直接採購並驗收入庫</button>
             </div>
-            <div style="display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px inset #808080;">
-              <div style="background:#ece9d8;padding:6px 10px;font-weight:800;border-bottom:1px solid #808080;">📋 採購進貨歷史紀錄（自動拋轉傳票與流水帳）</div>
-              <div class="grid-wrap"><table class="erp-table"><thead><tr><th>採購單號</th><th>日期</th><th>供應商</th><th>品名</th><th>數量</th><th>總額</th><th>經辦</th></tr></thead><tbody id="procTbody"></tbody></table></div>
+            <div class="grid-wrap">
+              <table class="erp-table">
+                <thead><tr><th>採購單號</th><th>日期</th><th>供應商</th><th>品名規格</th><th>數量</th><th>採購成本</th><th>總金額</th><th>付款條件</th><th>狀態</th><th>操作（驗收／退貨／列印）</th></tr></thead>
+                <tbody id="procTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 2: SUPPLIER QUOTES (RFQ) -->
+          <div id="procPane-rfq" class="proc-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+            <div class="filter-bar" style="background:#f0fdf4;border-bottom:1px solid #86efac;">
+              <b style="color:#166534;">📋 新增供應商報價單：</b>
+              <input id="rfqSup" list="procSupDatalist" placeholder="供應商名稱" style="min-width:140px;" />
+              <select id="rfqSku" style="min-width:240px;"></select>
+              <label>報價成本：<input id="rfqPrice" type="number" min="0" value="0" style="width:82px;" /></label>
+              <label>MOQ：<input id="rfqMoq" type="number" min="1" value="10" style="width:60px;" /></label>
+              <label>有效日：<input id="rfqValid" type="date" value="2027-03-31" /></label>
+              <input id="rfqNote" type="text" placeholder="交期／條件備註" style="width:130px;" />
+              <button type="button" class="win-btn" onclick="addSupplierQuote()">➕ 儲存報價單</button>
+            </div>
+            <div class="grid-wrap">
+              <table class="erp-table">
+                <thead><tr><th>報價單號</th><th>供應商</th><th>商品名稱</th><th>報價成本</th><th>MOQ</th><th>有效期限</th><th>備註</th><th>轉採購單</th></tr></thead>
+                <tbody id="rfqTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: ACCOUNTS PAYABLE -->
+          <div id="procPane-ap" class="proc-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+            <div id="apSummary" style="background:#fff;border-bottom:1px solid #94a3b8;padding:8px 14px;font-weight:700;"></div>
+            <div class="grid-wrap">
+              <table class="erp-table">
+                <thead><tr><th>採購單號</th><th>日期</th><th>供應商</th><th>品名</th><th>付款條件</th><th>應付總額</th><th>已付金額</th><th>未付餘額</th><th>狀態</th><th>沖帳付款</th></tr></thead>
+                <tbody id="apTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 4: LIVE STOCK & LOW-STOCK THRESHOLD -->
+          <div id="procPane-stock" class="proc-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+            <div class="toolbar">
+              <input id="procStockSearch" type="search" placeholder="搜尋商品 / 分類..." style="padding:4px 8px;border:2px inset #808080;min-width:220px;" oninput="renderProcStockTab()" />
+              <span style="color:#475569;font-size:12px;">💡 可直接在右側修改「低庫存安全水位」，系統會自動儲存並標示紅字警示。</span>
+            </div>
+            <div class="grid-wrap">
+              <table class="erp-table">
+                <thead><tr><th>分類</th><th>商品名稱</th><th>目前庫存</th><th>低庫存水位設定(安全庫存)</th><th>狀態</th><th>預設成本估價</th><th>補貨</th></tr></thead>
+                <tbody id="procStockTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 5: SUPPLIERS -->
+          <div id="procPane-sup" class="proc-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+            <div class="filter-bar">
+              <input id="supName" placeholder="供應商名稱" style="min-width:150px;" />
+              <input id="supTax" placeholder="統一編號" style="width:100px;" />
+              <input id="supContact" placeholder="聯絡人" style="width:90px;" />
+              <input id="supPhone" placeholder="電話" style="width:110px;" />
+              <select id="supTerms"><option value="月結30天">月結30天</option><option value="月結45天">月結45天</option><option value="月結60天">月結60天</option><option value="貨到付款">貨到付款</option></select>
+              <button type="button" class="win-btn" onclick="addSupplier()">➕ 新增供應商</button>
+            </div>
+            <div class="grid-wrap">
+              <table class="erp-table">
+                <thead><tr><th>代號</th><th>供應商名稱</th><th>統一編號</th><th>聯絡人</th><th>電話</th><th>預設付款條件</th><th>刪除</th></tr></thead>
+                <tbody id="supTbody"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -833,6 +907,8 @@ let state = {
   members: JSON.parse(localStorage.getItem("kq_erp_members") || '[{"id":"M001","name":"東輝企業","phone":"02-89701310","tax":"","date":"2026-12-28"}]'),
   vouchers: JSON.parse(localStorage.getItem("kq_erp_vouchers") || "[]"),
   procurements: JSON.parse(localStorage.getItem("kq_erp_procurements") || "[]"),
+  supplierQuotes: JSON.parse(localStorage.getItem("kq_erp_sup_quotes") || "[]"),
+  suppliers: JSON.parse(localStorage.getItem("kq_erp_suppliers") || '[{"id":"SUP01","name":"Kiss Quiet 原廠總倉","tax":"24558899","contact":"採購窗口","phone":"02-89701310","terms":"月結30天"}]'),
   hrEmployees: JSON.parse(localStorage.getItem("kq_erp_hr_emp") || '[{"id":"E001","name":"業務助理","dept":"業務部","title":"業務助理","phone":"02-89701310","salary":35000,"ins":1900,"status":"在職"}]'),
   hrAttend: JSON.parse(localStorage.getItem("kq_erp_hr_att") || "[]"),
   token: localStorage.getItem("kq_erp_token") || "",
@@ -856,6 +932,8 @@ function saveState() {
   localStorage.setItem("kq_erp_members", JSON.stringify(state.members));
   localStorage.setItem("kq_erp_vouchers", JSON.stringify(state.vouchers));
   localStorage.setItem("kq_erp_procurements", JSON.stringify(state.procurements));
+  localStorage.setItem("kq_erp_sup_quotes", JSON.stringify(state.supplierQuotes));
+  localStorage.setItem("kq_erp_suppliers", JSON.stringify(state.suppliers));
   localStorage.setItem("kq_erp_hr_emp", JSON.stringify(state.hrEmployees));
   localStorage.setItem("kq_erp_hr_att", JSON.stringify(state.hrAttend));
   if (state.erpToken) {
@@ -1948,7 +2026,18 @@ function addNewInventorySku() {
   document.getElementById("newSkuBc").value = "";
   alert(`已新增商品「${finalName}」（條碼：${bc}，保固：${warrantyYears ? warrantyYears + " 年" : "免保固"}）！`);
 }
+function switchProcTab(tab) {
+  document.querySelectorAll(".proc-pane").forEach((p) => p.style.display = "none");
+  document.querySelectorAll(".proc-tab-btn").forEach((b) => b.style.background = "#ece9d8");
+  const pane = document.getElementById("procPane-" + tab);
+  const btn = document.getElementById("ptab-" + tab);
+  if (pane) pane.style.display = "flex";
+  if (btn) btn.style.background = "#fff";
+  renderProcurement();
+}
 function renderProcurement() {
+  const dl = document.getElementById("procSupDatalist");
+  if (dl) dl.innerHTML = (state.suppliers || []).map((s) => `<option value="${s.name}">`).join("");
   const sel = document.getElementById("procSkuPick");
   if (sel) {
     const cur = sel.value;
@@ -1956,60 +2045,201 @@ function renderProcurement() {
     if (cur && state.inv.some((i) => i.id === cur)) sel.value = cur;
     onProcSkuChange();
   }
-  const stBody = document.getElementById("procStockTbody");
-  if (stBody) {
-    const sorted = [...state.inv].sort((a, b) => (a.stock - a.safeStock) - (b.stock - b.safeStock));
-    stBody.innerHTML = sorted.slice(0, 80).map((i) => `
-      <tr>
-        <td>${i.cat}</td>
-        <td>${i.name}</td>
-        <td style="font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"}">${i.stock}</td>
-        <td>${i.safeStock}</td>
-        <td><button type="button" class="win-btn" onclick="pickProcSku('${i.id.replace(/'/g, "\'")}')">選取採購</button></td>
-      </tr>`).join("");
+  const rfqSel = document.getElementById("rfqSku");
+  if (rfqSel && !rfqSel.options.length) {
+    rfqSel.innerHTML = state.inv.map((i) => `<option value="${i.id}">${i.name}</option>`).join("");
   }
   const pBody = document.getElementById("procTbody");
   if (pBody) {
-    pBody.innerHTML = (state.procurements || []).map((p) => `
-      <tr>
+    pBody.innerHTML = (state.procurements || []).map((p, idx) => {
+      const st = p.status || "已驗收入庫";
+      const badge = st === "待驗收" ? '<span style="color:#d97706;font-weight:700;">⏳ 待驗收</span>' : (st === "已退貨" ? '<span style="color:#dc2626;font-weight:700;">↩️ 已退貨</span>' : '<span style="color:#15803d;font-weight:700;">✅ 已驗收入庫</span>');
+      return `<tr>
         <td>${p.poNo}</td><td>${p.date}</td><td>${p.supplier}</td><td>${p.name}</td>
-        <td style="text-align:right">${p.qty}</td><td style="text-align:right">$${Number(p.total || 0).toLocaleString()}</td><td>${p.user}</td>
-      </tr>`).join("") || '<tr><td colspan="7" style="text-align:center;color:#64748b;">尚無採購紀錄，請從上方建立採購單</td></tr>';
+        <td style="text-align:right">${p.qty}</td><td style="text-align:right">$${Number(p.cost || 0).toLocaleString()}</td>
+        <td style="text-align:right;font-weight:700;">$${Number(p.total || 0).toLocaleString()}</td>
+        <td>${p.terms || "月結30天"}</td><td>${badge}</td>
+        <td>
+          ${st === "待驗收" ? `<button type="button" class="win-btn" onclick="receivePo(${idx})">✅ 驗收入庫</button>` : ""}
+          ${st === "已驗收入庫" ? `<button type="button" class="win-btn" onclick="returnPo(${idx})">↩️ 退貨</button>` : ""}
+          <button type="button" class="win-btn" onclick="printPoSlip(${idx})">🖨️ 列印</button>
+        </td>
+      </tr>`;
+    }).join("") || '<tr><td colspan="10" style="text-align:center;color:#64748b;">尚無採購單，請從上方開立採購單</td></tr>';
   }
+  const rfqTb = document.getElementById("rfqTbody");
+  if (rfqTb) {
+    rfqTb.innerHTML = (state.supplierQuotes || []).map((q, idx) => `<tr>
+      <td>${q.qNo}</td><td>${q.supplier}</td><td>${q.name}</td>
+      <td style="text-align:right;font-weight:700;">$${Number(q.price || 0).toLocaleString()}</td>
+      <td style="text-align:right">${q.moq}</td><td>${q.validUntil}</td><td>${q.note || "-"}</td>
+      <td><button type="button" class="win-btn" onclick="convertQuoteToPo(${idx})">➡️ 轉開採購單</button></td>
+    </tr>`).join("") || '<tr><td colspan="8" style="text-align:center;color:#64748b;">尚無供應商報價單</td></tr>';
+  }
+  const apTb = document.getElementById("apTbody");
+  if (apTb) {
+    const activePos = (state.procurements || []).map((p, idx) => ({ ...p, _idx: idx })).filter((p) => p.status !== "已退貨");
+    const totalAp = activePos.reduce((a, p) => a + Number(p.total || 0), 0);
+    const totalPaid = activePos.reduce((a, p) => a + Number(p.paid || 0), 0);
+    const apSum = document.getElementById("apSummary");
+    if (apSum) apSum.innerHTML = `應付總帳款：NT$ ${totalAp.toLocaleString()} ｜ 已沖帳：NT$ ${totalPaid.toLocaleString()} ｜ <span style="color:#dc2626;">未付餘額：NT$ ${(totalAp - totalPaid).toLocaleString()}</span>`;
+    apTb.innerHTML = activePos.map((p) => {
+      const paid = Number(p.paid || 0);
+      const rem = Math.max(0, Number(p.total || 0) - paid);
+      return `<tr>
+        <td>${p.poNo}</td><td>${p.date}</td><td>${p.supplier}</td><td>${p.name}</td><td>${p.terms || "月結30天"}</td>
+        <td style="text-align:right">$${Number(p.total || 0).toLocaleString()}</td>
+        <td style="text-align:right">$${paid.toLocaleString()}</td>
+        <td style="text-align:right;font-weight:700;color:${rem > 0 ? "#dc2626" : "#15803d"};">$${rem.toLocaleString()}</td>
+        <td>${rem === 0 ? "✅ 已結清" : "⏳ 待付款"}</td>
+        <td>${rem > 0 ? `<button type="button" class="win-btn" onclick="payApPo(${p._idx})">💰 沖帳付款</button>` : "—"}</td>
+      </tr>`;
+    }).join("") || '<tr><td colspan="10" style="text-align:center;color:#64748b;">尚無應付帳款</td></tr>';
+  }
+  renderProcStockTab();
+  const supTb = document.getElementById("supTbody");
+  if (supTb) {
+    supTb.innerHTML = (state.suppliers || []).map((s, idx) => `<tr><td>${s.id}</td><td><b>${s.name}</b></td><td>${s.tax || "-"}</td><td>${s.contact || "-"}</td><td>${s.phone || "-"}</td><td>${s.terms || "月結30天"}</td><td><button type="button" class="win-btn" onclick="state.suppliers.splice(${idx},1);saveState();renderProcurement()">刪</button></td></tr>`).join("");
+  }
+}
+function renderProcStockTab() {
+  const stBody = document.getElementById("procStockTbody");
+  if (!stBody) return;
+  const kw = (document.getElementById("procStockSearch") ? document.getElementById("procStockSearch").value : "").trim().toLowerCase();
+  const sorted = [...state.inv].filter((i) => !kw || (i.cat + " " + i.name).toLowerCase().includes(kw)).sort((a, b) => (a.stock - a.safeStock) - (b.stock - b.safeStock));
+  stBody.innerHTML = sorted.slice(0, 100).map((i) => `
+    <tr>
+      <td>${i.cat}</td>
+      <td>${i.name}</td>
+      <td style="font-weight:700;color:${i.stock < i.safeStock ? "#dc2626" : "#046c29"}">${i.stock}</td>
+      <td><input type="number" min="0" value="${i.safeStock}" style="width:65px;padding:2px 4px;" onchange="updateSafeStock('${i.id.replace(/'/g, "\'")}', this.value)" /></td>
+      <td>${i.stock < i.safeStock ? '<span style="color:#dc2626;font-weight:700;">⚠️ 低於水位</span>' : '<span style="color:#15803d;">✅ 充足</span>'}</td>
+      <td style="text-align:right">$${Math.round(Number(i.price || 0) * 0.6).toLocaleString()}</td>
+      <td><button type="button" class="win-btn" onclick="pickProcSku('${i.id.replace(/'/g, "\'")}')">🛒 加入採購</button></td>
+    </tr>`).join("");
+}
+function updateSafeStock(id, val) {
+  const sku = state.inv.find((i) => i.id === id);
+  if (!sku) return;
+  sku.safeStock = Math.max(0, Number(val || 0));
+  saveState();
+  renderAll();
 }
 function onProcSkuChange() {
   const sel = document.getElementById("procSkuPick");
   const hint = document.getElementById("procCurStockHint");
+  const costEl = document.getElementById("procCost");
   if (!sel || !hint) return;
   const sku = state.inv.find((i) => i.id === sel.value);
-  hint.textContent = sku ? `目前庫存：${sku.stock} / 安全庫存：${sku.safeStock}` : "";
+  hint.textContent = sku ? `現有庫存：${sku.stock} / 低庫存水位：${sku.safeStock}` : "";
+  if (sku && costEl && (!Number(costEl.value) || costEl.dataset.auto === "1")) {
+    costEl.value = sku.costPrice || Math.round(Number(sku.price || 0) * 0.6);
+    costEl.dataset.auto = "1";
+  }
 }
 function pickProcSku(id) {
+  switchProcTab("po");
   const sel = document.getElementById("procSkuPick");
   if (sel) { sel.value = id; onProcSkuChange(); }
 }
-function submitProcurement() {
+function submitProcurement(receiveNow) {
   const id = document.getElementById("procSkuPick").value;
   const qty = Math.max(1, Number(document.getElementById("procQty").value || 0));
   const cost = Math.max(0, Number(document.getElementById("procCost").value || 0));
   const supplier = document.getElementById("procSupplier").value.trim() || "Kiss Quiet 原廠總倉";
+  const terms = document.getElementById("procTerms").value;
+  const eta = document.getElementById("procEta").value;
   const note = document.getElementById("procNote").value.trim();
   const sku = state.inv.find((i) => i.id === id);
   if (!sku) return alert("請選擇採購商品");
-  sku.stock += qty;
+  sku.costPrice = cost;
+  if (receiveNow) sku.stock += qty;
   const total = qty * cost;
   const today = new Date().toISOString().slice(0, 10);
   const poNo = "PO" + Date.now().toString().slice(-8);
   const user = (state.currentUser && state.currentUser.username) || "SUPER";
-  state.procurements.unshift({ poNo, date: today, supplier, skuId: sku.id, name: sku.name, qty, cost, total, note, user });
-  if (total > 0) {
-    state.cashflow.unshift({ date: today, type: "支出", amt: total, note: `採購進貨 ${poNo}：${sku.name} *${qty} (${supplier})`, user });
+  state.procurements.unshift({ poNo, date: today, eta, supplier, terms, skuId: sku.id, name: sku.name, qty, cost, total, paid: 0, status: receiveNow ? "已驗收入庫" : "待驗收", note, user });
+  if (receiveNow && total > 0) {
     const pre = Math.round(total / 1.05);
-    state.vouchers.unshift({ vno: "V" + poNo, date: today, type: "轉帳傳票", debit: "1141 存貨／進貨成本", credit: "2141 應付帳款", pre, tax: total - pre, amt: total, memo: `採購單 ${poNo} // ${supplier} // ${sku.name} *${qty}`, user });
+    state.vouchers.unshift({ vno: "V" + poNo, date: today, type: "轉帳傳票", debit: "5111 進貨成本", credit: "2141 應付帳款", pre, tax: total - pre, amt: total, memo: `採購驗收 ${poNo} // ${supplier} // ${sku.name} *${qty}`, user });
   }
   saveState();
   renderAll();
-  alert(`採購入庫完成！${sku.name} 庫存已 +${qty}（目前庫存：${sku.stock}）`);
+  alert(receiveNow ? `採購驗收入庫完成！${sku.name} 庫存已 +${qty}（目前庫存：${sku.stock}），已自動產生應付帳款與進貨傳票！` : `已開立採購單 ${poNo}（狀態：待驗收）！`);
+}
+function receivePo(idx) {
+  const p = state.procurements[idx];
+  if (!p || p.status !== "待驗收") return;
+  const sku = state.inv.find((i) => i.id === p.skuId || i.name === p.name);
+  if (sku) sku.stock += Number(p.qty || 0);
+  p.status = "已驗收入庫";
+  const today = new Date().toISOString().slice(0, 10);
+  const user = (state.currentUser && state.currentUser.username) || "SUPER";
+  if (p.total > 0) {
+    const pre = Math.round(p.total / 1.05);
+    state.vouchers.unshift({ vno: "V" + p.poNo, date: today, type: "轉帳傳票", debit: "5111 進貨成本", credit: "2141 應付帳款", pre, tax: p.total - pre, amt: p.total, memo: `採購驗收 ${p.poNo} // ${p.supplier} // ${p.name} *${p.qty}`, user });
+  }
+  saveState(); renderAll();
+  alert(`採購單 ${p.poNo} 已驗收入庫！`);
+}
+function returnPo(idx) {
+  const p = state.procurements[idx];
+  if (!p || !confirm(`確定辦理採購退貨 ${p.poNo}（${p.name} *${p.qty}）？`)) return;
+  const sku = state.inv.find((i) => i.id === p.skuId || i.name === p.name);
+  if (sku) sku.stock = Math.max(0, sku.stock - Number(p.qty || 0));
+  p.status = "已退貨";
+  saveState(); renderAll();
+}
+function payApPo(idx) {
+  const p = state.procurements[idx];
+  if (!p) return;
+  const rem = Math.max(0, Number(p.total || 0) - Number(p.paid || 0));
+  const amtStr = prompt(`採購單 ${p.poNo}（${p.supplier}）未付餘額 NT$ ${rem.toLocaleString()}，請輸入本次沖帳付款金額：`, String(rem));
+  if (amtStr === null) return;
+  const pay = Math.min(rem, Math.max(0, Number(amtStr || 0)));
+  if (!pay) return;
+  p.paid = Number(p.paid || 0) + pay;
+  const today = new Date().toISOString().slice(0, 10);
+  const user = (state.currentUser && state.currentUser.username) || "SUPER";
+  state.cashflow.unshift({ date: today, type: "支出", amt: pay, note: `應付帳款沖帳 ${p.poNo} (${p.supplier})`, user });
+  state.vouchers.unshift({ vno: "VAP" + Date.now().toString().slice(-5), date: today, type: "支出傳票", debit: "2141 應付帳款", credit: "1113 銀行存款", pre: pay, tax: 0, amt: pay, memo: `應付沖帳 ${p.poNo} // ${p.supplier}`, user });
+  saveState(); renderAll();
+}
+function addSupplierQuote() {
+  const supplier = document.getElementById("rfqSup").value.trim();
+  const skuId = document.getElementById("rfqSku").value;
+  const price = Math.max(0, Number(document.getElementById("rfqPrice").value || 0));
+  const moq = Math.max(1, Number(document.getElementById("rfqMoq").value || 1));
+  const validUntil = document.getElementById("rfqValid").value;
+  const note = document.getElementById("rfqNote").value.trim();
+  const sku = state.inv.find((i) => i.id === skuId);
+  if (!supplier || !sku) return alert("請填寫供應商並選擇商品");
+  state.supplierQuotes.unshift({ qNo: "RFQ" + Date.now().toString().slice(-6), supplier, skuId: sku.id, name: sku.name, price, moq, validUntil, note });
+  saveState(); renderProcurement();
+}
+function convertQuoteToPo(idx) {
+  const q = state.supplierQuotes[idx];
+  if (!q) return;
+  switchProcTab("po");
+  document.getElementById("procSupplier").value = q.supplier;
+  document.getElementById("procSkuPick").value = q.skuId;
+  document.getElementById("procQty").value = q.moq;
+  document.getElementById("procCost").value = q.price;
+  document.getElementById("procCost").dataset.auto = "0";
+  onProcSkuChange();
+}
+function addSupplier() {
+  const name = document.getElementById("supName").value.trim();
+  if (!name) return alert("請輸入供應商名稱");
+  state.suppliers.push({ id: "SUP" + String(state.suppliers.length + 1).padStart(2, "0"), name, tax: document.getElementById("supTax").value.trim(), contact: document.getElementById("supContact").value.trim(), phone: document.getElementById("supPhone").value.trim(), terms: document.getElementById("supTerms").value });
+  document.getElementById("supName").value = "";
+  saveState(); renderProcurement();
+}
+function printPoSlip(idx) {
+  const p = state.procurements[idx];
+  if (!p) return;
+  document.getElementById("printPreviewBody").innerHTML = `<div style="font-family:'Microsoft JhengHei',sans-serif;padding:12px;"><h2 style="text-align:center;">美克斯國際企業有限公司 — 採購單 (Purchase Order)</h2><p>採購單號：<b>${p.poNo}</b> ｜ 日期：${p.date} ｜ 供應商：<b>${p.supplier}</b> ｜ 付款條件：${p.terms || "月結30天"}</p><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="border:1px solid #000;padding:6px;">品名規格</th><th style="border:1px solid #000;padding:6px;">數量</th><th style="border:1px solid #000;padding:6px;">採購單價</th><th style="border:1px solid #000;padding:6px;">小計</th></tr></thead><tbody><tr><td style="border:1px solid #000;padding:6px;">${p.name}</td><td style="border:1px solid #000;padding:6px;text-align:right;">${p.qty}</td><td style="border:1px solid #000;padding:6px;text-align:right;">$${Number(p.cost||0).toLocaleString()}</td><td style="border:1px solid #000;padding:6px;text-align:right;">$${Number(p.total||0).toLocaleString()}</td></tr></tbody></table><p style="margin-top:12px;">備註：${p.note || "-"}</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px;font-weight:700;"><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">核准：</span><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">採購：${p.user}</span><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">驗收：</span></div></div>`;
+  document.getElementById("printPreviewModal").style.display = "flex";
 }
 function restockSku(id) { const s = state.inv.find((i) => i.id === id); if (s) { s.stock += 10; saveState(); renderAll(); } }
 document.getElementById("invSearch").addEventListener("input", renderInventory);
