@@ -504,7 +504,13 @@
 
           <!-- TAB 3: ACCOUNTS PAYABLE -->
           <div id="procPane-ap" class="proc-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
-            <div id="apSummary" style="background:#fff;border-bottom:1px solid #94a3b8;padding:8px 14px;font-weight:700;"></div>
+            <div id="apSummary" style="background:#fff;border-bottom:1px solid #94a3b8;padding:8px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;">
+              <span id="apSummaryText"></span>
+              <span>
+                <button type="button" class="win-btn" onclick="document.getElementById('importApInput').click()">📥 匯入供應商對帳單 (Excel/CSV)</button>
+                <input type="file" id="importApInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importSupplierAp(this)" />
+              </span>
+            </div>
             <div class="grid-wrap">
               <table class="erp-table">
                 <thead><tr><th>採購單號</th><th>日期</th><th>供應商</th><th>品名</th><th>付款條件</th><th>應付總額</th><th>已付金額</th><th>未付餘額</th><th>狀態</th><th>沖帳付款</th></tr></thead>
@@ -2467,7 +2473,7 @@ function renderProcurement() {
     const activePos = (state.procurements || []).map((p, idx) => ({ ...p, _idx: idx })).filter((p) => p.status !== "已退貨");
     const totalAp = activePos.reduce((a, p) => a + Number(p.total || 0), 0);
     const totalPaid = activePos.reduce((a, p) => a + Number(p.paid || 0), 0);
-    const apSum = document.getElementById("apSummary");
+    const apSum = document.getElementById("apSummaryText") || document.getElementById("apSummary");
     if (apSum) apSum.innerHTML = `應付總帳款：NT$ ${totalAp.toLocaleString()} ｜ 已沖帳：NT$ ${totalPaid.toLocaleString()} ｜ <span style="color:#dc2626;">未付餘額：NT$ ${(totalAp - totalPaid).toLocaleString()}</span>`;
     apTb.innerHTML = activePos.map((p) => {
       const paid = Number(p.paid || 0);
@@ -2707,8 +2713,7 @@ function printPoSlip(idx) {
   if (!p) return;
   const sup = (state.suppliers || []).find((s) => s.name === p.supplier) || {};
   const cur = p.currency || "NT$";
-  const specHtml = (p.specDetail || "-").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/
-/g,"<br/>");
+  const specHtml = (p.specDetail || "-").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br/>");
   document.getElementById("printPreviewBody").innerHTML = `<div style="font-family:'Microsoft JhengHei',sans-serif;padding:14px;font-size:12px;">
     <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;">
       <div style="font-size:18px;font-weight:900;">MAXUX INTERNATIONAL LTD（美克斯國際企業有限公司）</div>
@@ -2734,6 +2739,33 @@ function printPoSlip(idx) {
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px;font-weight:700;"><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">Authorized Signature：</span><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">採購經辦：${p.user}</span><span style="border-bottom:1px solid #94a3b8;padding-bottom:14px;">廠商簽回確認：</span></div>
   </div>`;
   document.getElementById("printPreviewModal").style.display = "flex";
+}
+function importSupplierAp(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const wb = XLSX.read(ev.target.result, { type: "array" });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+      let cnt = 0;
+      rows.forEach((r) => {
+        const supplier = String(r["供應商"] || r["廠商"] || "對帳廠商").trim();
+        const poNo = String(r["採購單號"] || r["單號"] || "AP" + Date.now().toString().slice(-6) + cnt).trim();
+        const name = String(r["品名"] || r["商品名稱"] || r["項目"] || "廠商對帳明細").trim();
+        const total = Math.max(0, Number(r["金額"] || r["應付金額"] || r["總額"] || 0));
+        const paid = Math.max(0, Number(r["已付"] || 0));
+        const cur = String(r["幣別"] || "¥").trim();
+        state.procurements.unshift({ poNo, region: "大陸工廠", currency: cur, date: new Date().toISOString().slice(0,10), supplier, terms: "月結60天", name, specDetail: "供應商對帳單匯入", qty: Number(r["數量"] || 1), cost: total, total, paid, status: "已驗收入庫", note: "對帳單匯入", user: (state.currentUser && state.currentUser.username) || "SUPER" });
+        cnt++;
+      });
+      logAudit("匯入供應商對帳單", `共匯入 ${cnt} 筆應付明細`);
+      saveState(); renderAll();
+      alert(`已成功匯入 ${cnt} 筆供應商對帳單至應付帳款！`);
+    } catch (err) { alert("匯入失敗：" + err.message); }
+  };
+  reader.readAsArrayBuffer(f);
+  inp.value = "";
 }
 function openPiModal() {
   document.getElementById("piModal").style.display = "flex";
