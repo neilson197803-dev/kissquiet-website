@@ -160,8 +160,8 @@
         <button type="button" class="side-btn" data-view="cashflow">流水帳管理</button>
         <button type="button" class="side-btn" data-view="members">會員管理</button>
         <button type="button" class="side-btn" data-view="invoices">發票管理</button>
-        <button type="button" class="side-btn" data-view="wholesaleMenu">批發作業</button>
-        <button type="button" class="side-btn active" data-view="shipping">出貨作業管理</button>
+        <button type="button" class="side-btn active" data-view="wholesaleMenu">批發作業</button>
+        <button type="button" class="side-btn" data-view="shipping">出貨作業管理</button>
         <button type="button" class="side-btn" data-view="pos">門市 POS 收銀</button>
         <button type="button" class="side-btn" data-view="dailyTools">日常工具</button>
         <button type="button" class="side-btn" data-view="admin" id="navAdminBtn">系統管理</button>
@@ -539,40 +539,50 @@
     </div>
   </section>
 
-  <!-- ADD/EDIT SHIPPING MODAL -->
+  <!-- ADD/EDIT SHIPPING MODAL (1:1 Maxux Shipping Order Layout) -->
   <div id="shipModal" class="modal-bg">
-    <div class="modal-box">
-      <div class="win-titlebar"><span>新增／修改出貨單</span><button type="button" class="win-btn" onclick="closeShipModal()">✕</button></div>
-      <div class="modal-body">
-        <label>客戶通路：<select id="mChan"><option value="WSP01|蝦皮">WSP01 蝦皮</option><option value="WMO-1|MOMO購物">WMO-1 MOMO購物</option><option value="WPC06|酷澎">WPC06 酷澎</option><option value="WLT01|露天">WLT01 露天</option><option value="WPC04|PC線上">WPC04 PC線上</option><option value="W2N01|東森">W2N01 東森</option><option value="MD01|東輝">MD01 東輝</option><option value="CM01|門市">CM01 門市</option><option value="KQWEB|官網/藍新">KQWEB 官網/藍新</option></select></label>
-        <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:8px;display:grid;gap:6px;">
-          <span style="font-weight:700;color:#0a246a;">📦 快速帶入官網型號（全系列 211 項）：</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <select id="mSkuPick" style="flex:1;min-width:180px;"></select>
-            <input id="mSkuQty" type="number" min="1" value="1" style="width:64px;" />
-            <button type="button" class="win-btn" onclick="addModalSku()">➕ 加入明細</button>
+    <div class="modal-box" style="width:900px;max-width:96vw;max-height:92vh;display:flex;flex-direction:column;">
+      <div class="win-titlebar"><span>新增／修改出貨單 — 美克斯國際企業有限公司（中一刀標準格式）</span><button type="button" class="win-btn" onclick="closeShipModal()">✕</button></div>
+      <div class="modal-body" style="overflow-y:auto;gap:8px;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f8fafc;border:1px solid #94a3b8;padding:10px;">
+          <label>公司名稱 / 客戶通路：<select id="mChan"><option value="WSP01|蝦皮">WSP01 蝦皮</option><option value="WMO-1|MOMO購物">WMO-1 MOMO購物</option><option value="WPC06|酷澎">WPC06 酷澎</option><option value="WLT01|露天">WLT01 露天</option><option value="WPC04|PC線上">WPC04 PC線上</option><option value="W2N01|東森">W2N01 東森</option><option value="MD01|東輝">MD01 東輝</option><option value="CM01|門市">CM01 門市</option><option value="KQWEB|官網/藍新">KQWEB 官網/藍新</option></select></label>
+          <label>電話：<input id="mPhone" type="text" placeholder="02-xxxx-xxxx / 09xx" /></label>
+          <label>單據日期：<input id="mDate" type="date" /></label>
+          <label>統一編號：<input id="mTaxId" type="text" maxlength="8" placeholder="8 碼統編（三聯式用）" /></label>
+          <label>電子發票：<select id="mInvType"><option value="二聯式電子發票">二聯式（自動開號）</option><option value="三聯式公司發票">三聯式（自動開號）</option><option value="免開立">免開立</option></select></label>
+          <label>發票號碼：<input id="mInvNo" type="text" placeholder="留空儲存時自動生成" /></label>
+          <label>收款方式：<input id="mPayVia" type="text" value="線上付款／月結" /></label>
+          <label>運送方式：<input id="mShipVia" type="text" value="新竹物流" /></label>
+          <label>寄件單號：<input id="mTrackNo" type="text" placeholder="物流託運單號" /></label>
+          <label style="grid-column:1 / -1;">送貨地址：<input id="mAddr" type="text" placeholder="客戶送貨地址或超商門市名稱" /></label>
+        </div>
+
+        <div style="background:#eef2ff;border:1px solid #818cf8;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <b style="color:#1e3a8a;">📦 加入官網型號（211 項）：</b>
+          <select id="mSkuPick" style="flex:1;min-width:220px;padding:4px;"></select>
+          <input id="mSkuQty" type="number" min="1" value="1" style="width:64px;padding:4px;" />
+          <button type="button" class="win-btn" onclick="addModalSku()">➕ 加入明細列</button>
+          <button type="button" class="win-btn" onclick="addModalBlankRow()">＋ 空白自訂列</button>
+        </div>
+
+        <div class="grid-wrap" style="max-height:210px;border:1px solid #64748b;">
+          <table class="erp-table">
+            <thead><tr><th width="44">項次</th><th>品名規格</th><th width="64">數量</th><th width="56">單位</th><th width="82">單價</th><th width="88">金額</th><th width="110">備註</th><th width="36">刪</th></tr></thead>
+            <tbody id="mItemsTbody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:start;">
+          <label>整單備註：<input id="mNote" type="text" placeholder="自動彙整商品明細，亦可補充備註" /></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f8fafc;border:1px solid #cbd5e1;padding:8px;">
+            <label>金額總計 (含稅 NT$)：<input id="mAmt" type="number" value="0" /></label>
+            <label>已收金額 (NT$)：<input id="mPaid" type="number" value="0" /></label>
           </div>
         </div>
-        <label>稅後金額 (NT$)：<input id="mAmt" type="number" value="0" /></label>
-        <label>已收金額 (NT$)：<input id="mPaid" type="number" value="0" /></label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <label>客戶電話：<input id="mPhone" type="text" placeholder="02-xxxx-xxxx / 09xx" /></label>
-          <label>收款方式：<input id="mPayVia" type="text" placeholder="貨到付款 / 匯款 / 刷卡" value="線上付款／月結" /></label>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <label>運送方式：<input id="mShipVia" type="text" placeholder="新竹物流 / 嘉里大榮 / 超商" value="新竹物流" /></label>
-          <label>寄件單號：<input id="mTrackNo" type="text" placeholder="物流託運單號" /></label>
-        </div>
-        <label>送貨地址：<input id="mAddr" type="text" placeholder="客戶送貨地址或門市名稱" /></label>
-        <label>出貨備註 / 商品明細：<input id="mNote" type="text" placeholder="帳號 / 收件人電話 // 商品名稱*數量" /></label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <label>電子發票：<select id="mInvType"><option value="二聯式電子發票">二聯式（自動開號）</option><option value="三聯式公司發票">三聯式（自動開號）</option><option value="免開立">免開立發票</option></select></label>
-          <label>買受人統編：<input id="mTaxId" type="text" maxlength="8" placeholder="三聯式填 8 碼統編" /></label>
-        </div>
-        <label>電子發票號碼（留空儲存時自動生成）：<input id="mInvNo" type="text" placeholder="例：KQ26120001（留空自動生成）" /></label>
-        <label>出貨日期：<input id="mDate" type="date" /></label>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button type="button" class="win-btn" onclick="saveShipModal()">儲存確定</button>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+          <button type="button" class="win-btn" onclick="saveShipModal(true)">🖨️ 儲存並列印出貨單</button>
+          <button type="button" class="win-btn" onclick="saveShipModal(false)">💾 儲存確定</button>
           <button type="button" class="win-btn" onclick="closeShipModal()">取消</button>
         </div>
       </div>
@@ -749,7 +759,7 @@ async function enterErp() {
   document.getElementById("appShell").style.display = "flex";
   applyUserPerms();
   initPos();
-  renderAll();
+  openView("wholesaleMenu");
   if (state.erpToken) await pullErpCloud(true);
   if (state.token) syncD1Orders();
 }
@@ -843,6 +853,32 @@ function selectShip(no) { state.selectedShipNo = no; renderShips(); }
   document.getElementById(id).addEventListener("change", renderShips);
 });
 
+let modalItems = [];
+function renderModalItems() {
+  const tb = document.getElementById("mItemsTbody");
+  if (!tb) return;
+  tb.innerHTML = modalItems.map((it, idx) => `
+    <tr>
+      <td style="text-align:center">${idx + 1}</td>
+      <td><input type="text" value="${(it.name || "").replace(/"/g, "&quot;")}" style="width:100%" onchange="modalItems[${idx}].name=this.value;syncModalFromItems()" /></td>
+      <td><input type="number" min="1" value="${it.qty}" style="width:56px" onchange="modalItems[${idx}].qty=Math.max(1,Number(this.value||1));renderModalItems();syncModalFromItems()" /></td>
+      <td><input type="text" value="${it.unit || "PCS"}" style="width:48px" onchange="modalItems[${idx}].unit=this.value" /></td>
+      <td><input type="number" value="${it.price}" style="width:74px" onchange="modalItems[${idx}].price=Number(this.value||0);renderModalItems();syncModalFromItems()" /></td>
+      <td style="text-align:right">$${(Number(it.qty||1)*Number(it.price||0)).toLocaleString()}</td>
+      <td><input type="text" value="${(it.remark || "").replace(/"/g, "&quot;")}" style="width:100%" onchange="modalItems[${idx}].remark=this.value" /></td>
+      <td><button type="button" onclick="modalItems.splice(${idx},1);renderModalItems();syncModalFromItems()">✕</button></td>
+    </tr>`).join("");
+}
+function syncModalFromItems() {
+  if (!modalItems.length) return;
+  const total = modalItems.reduce((a, b) => a + Number(b.qty || 1) * Number(b.price || 0), 0);
+  document.getElementById("mAmt").value = total;
+  document.getElementById("mNote").value = modalItems.map((i) => `${i.name} *${i.qty}`).join(" + ");
+}
+function addModalBlankRow() {
+  modalItems.push({ name: "", qty: 1, unit: "PCS", price: 0, remark: "" });
+  renderModalItems();
+}
 function populateModalSkus() {
   const sel = document.getElementById("mSkuPick");
   if (!sel || sel.options.length) return;
@@ -854,11 +890,9 @@ function addModalSku() {
   const qty = Math.max(1, Number(document.getElementById("mSkuQty").value || 1));
   const sku = state.inv.find((i) => i.id === id);
   if (!sku) return;
-  const curAmt = Number(document.getElementById("mAmt").value || 0);
-  document.getElementById("mAmt").value = curAmt + sku.price * qty;
-  const noteEl = document.getElementById("mNote");
-  const piece = `${sku.name} *${qty}`;
-  noteEl.value = noteEl.value.trim() ? `${noteEl.value.trim()} + ${piece}` : piece;
+  modalItems.push({ name: sku.name, qty, unit: "PCS", price: sku.price, remark: "" });
+  renderModalItems();
+  syncModalFromItems();
 }
 
 function genAutoInvNo() {
@@ -868,6 +902,8 @@ function genAutoInvNo() {
 
 document.getElementById("addShipBtn").onclick = () => {
   state.editingShipNo = null;
+  modalItems = [];
+  renderModalItems();
   populateModalSkus();
   document.getElementById("mAmt").value = 0;
   document.getElementById("mPaid").value = 0;
@@ -888,6 +924,8 @@ document.getElementById("editShipBtn").onclick = () => {
   const cur = state.ships.find((s) => s.no === state.selectedShipNo);
   if (!cur) return alert("請先點選一筆出貨單");
   state.editingShipNo = cur.no;
+  modalItems = Array.isArray(cur.items) ? JSON.parse(JSON.stringify(cur.items)) : [];
+  renderModalItems();
   populateModalSkus();
   document.getElementById("mChan").value = `${cur.code}|${cur.name}`;
   document.getElementById("mAmt").value = cur.amt;
@@ -990,7 +1028,7 @@ document.getElementById("stExportBtn").onclick = () => {
 };
 
 function closeShipModal() { document.getElementById("shipModal").style.display = "none"; }
-function saveShipModal() {
+function saveShipModal(andPrint) {
   const [code, name] = document.getElementById("mChan").value.split("|");
   const amt = Number(document.getElementById("mAmt").value || 0);
   const paid = Number(document.getElementById("mPaid").value || 0);
@@ -1006,14 +1044,18 @@ function saveShipModal() {
   if (invType !== "免開立" && !invNo) invNo = genAutoInvNo();
   if (invNo && !note.includes(invNo)) note = (note ? note + " " : "") + `[發票:${invNo}]`;
   const date = document.getElementById("mDate").value || new Date().toISOString().slice(0, 10);
+  const itemsCopy = JSON.parse(JSON.stringify(modalItems));
+  let targetNo = state.editingShipNo;
   if (state.editingShipNo) {
     const cur = state.ships.find((s) => s.no === state.editingShipNo);
-    if (cur) Object.assign(cur, { code, name, amt, paid, note, date, invType, taxId, invNo, phone, payVia, shipVia, trackNo, addr });
+    if (cur) Object.assign(cur, { code, name, amt, paid, note, date, invType, taxId, invNo, phone, payVia, shipVia, trackNo, addr, items: itemsCopy });
   } else {
-    const no = date.replace(/-/g, "") + String(state.ships.length + 1).padStart(3, "0");
-    state.ships.unshift({ no, code, name, amt, paid, note, date, invType, taxId, invNo, phone, payVia, shipVia, trackNo, addr, user: (state.currentUser ? state.currentUser.username : "SUPER") });
+    targetNo = date.replace(/-/g, "") + String(state.ships.length + 1).padStart(3, "0");
+    state.ships.unshift({ no: targetNo, code, name, amt, paid, note, date, invType, taxId, invNo, phone, payVia, shipVia, trackNo, addr, items: itemsCopy, user: (state.currentUser ? state.currentUser.username : "SUPER") });
   }
+  state.selectedShipNo = targetNo;
   saveState(); closeShipModal(); renderAll();
+  if (andPrint) printMaxuxShipOrder(false);
 }
 
 // Excel CSV Export
