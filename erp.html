@@ -313,6 +313,7 @@
           <div class="pos-wrap">
             <div class="pos-left">
               <div class="pos-meta">
+                <div class="pos-meta-row"><label>門市據點</label><select id="posBranch"><option value="新北樹林總部門市">新北樹林總部門市</option><option value="台北內湖門市">台北內湖門市</option><option value="桃園中壢門市">桃園中壢門市</option><option value="台中西屯門市">台中西屯門市</option><option value="高雄左營門市">高雄左營門市</option></select></div>
                 <div class="pos-meta-row"><label>會員電話</label><input id="posPhone" placeholder="09xx-xxx-xxx" /></div>
                 <div class="pos-meta-row"><label>班別日期</label><input id="posDate" readonly /></div>
                 <div class="pos-meta-row"><label>訂單編號</label><input id="posOrderNo" readonly /></div>
@@ -653,13 +654,16 @@
         <!-- VIEW K: MEMBERS -->
         <div id="view-members" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
           <div class="filter-bar">
-            <label>姓名／公司：<input id="mbName" placeholder="客戶名稱" /></label>
-            <label>電話：<input id="mbPhone" placeholder="09xx-xxx-xxx" /></label>
-            <label>統編：<input id="mbTax" placeholder="選填" maxlength="8" /></label>
+            <label>姓名／公司：<input id="mbName" placeholder="客戶名稱" style="width:130px;" /></label>
+            <label>聯絡人：<input id="mbContact" placeholder="聯絡人" style="width:90px;" /></label>
+            <label>電話：<input id="mbPhone" placeholder="09xx-xxx-xxx" style="width:110px;" /></label>
+            <label>統編：<input id="mbTax" placeholder="選填" maxlength="8" style="width:82px;" /></label>
+            <label>交易條件：<select id="mbTerms"><option value="當月結現金">當月結現金</option><option value="月結30天" selected>月結30天</option><option value="月結45天">月結45天</option><option value="出貨後50天">出貨後50天</option><option value="月結60天">月結60天</option><option value="貨到付款">貨到付款</option><option value="線上付款">線上付款</option></select></label>
+            <label>地址：<input id="mbAddr" placeholder="送貨地址(選填)" style="min-width:150px;" /></label>
             <button type="button" class="win-btn" onclick="addMember()">➕ 新增會員／客戶</button>
           </div>
           <div class="grid-wrap">
-            <table class="erp-table"><thead><tr><th>會員編號</th><th>姓名／公司</th><th>電話</th><th>統一編號</th><th>建檔日</th></tr></thead><tbody id="membersTbody"></tbody></table>
+            <table class="erp-table"><thead><tr><th>客戶編號</th><th>姓名／公司</th><th>聯絡人</th><th>電話</th><th>統一編號</th><th>預設交易條件</th><th>地址</th><th>建檔日</th></tr></thead><tbody id="membersTbody"></tbody></table>
           </div>
         </div>
 
@@ -2386,13 +2390,18 @@ function addCashflow() {
 }
 
 function renderMembers() {
-  document.getElementById("membersTbody").innerHTML = state.members.map((m) => `<tr><td>${m.id}</td><td>${m.name}</td><td>${m.phone}</td><td>${m.tax || "-"}</td><td>${m.date}</td></tr>`).join("");
+  document.getElementById("membersTbody").innerHTML = state.members.map((m) => `<tr><td>${m.id}</td><td><b>${m.name}</b></td><td>${m.contact || "-"}</td><td>${m.phone || "-"}</td><td>${m.tax || "-"}</td><td><span style="color:#1e3a8a;font-weight:700;">${m.terms || "月結30天"}</span></td><td>${m.addr || "-"}</td><td>${m.date}</td></tr>`).join("");
 }
 function addMember() {
   const name = document.getElementById("mbName").value.trim();
   if (!name) return alert("請輸入客戶姓名或公司");
-  state.members.unshift({ id: "M" + String(state.members.length + 1).padStart(3, "0"), name, phone: document.getElementById("mbPhone").value.trim(), tax: document.getElementById("mbTax").value.trim(), date: new Date().toISOString().slice(0, 10) });
-  document.getElementById("mbName").value = ""; document.getElementById("mbPhone").value = ""; document.getElementById("mbTax").value = "";
+  const terms = document.getElementById("mbTerms").value;
+  const contact = document.getElementById("mbContact").value.trim();
+  const addr = document.getElementById("mbAddr").value.trim();
+  state.members.unshift({ id: "M" + String(state.members.length + 1).padStart(3, "0"), name, contact, phone: document.getElementById("mbPhone").value.trim(), tax: document.getElementById("mbTax").value.trim(), terms, addr, date: new Date().toISOString().slice(0, 10) });
+  document.getElementById("mbName").value = ""; document.getElementById("mbContact").value = ""; document.getElementById("mbPhone").value = ""; document.getElementById("mbTax").value = ""; document.getElementById("mbAddr").value = "";
+  const mChan = document.getElementById("mChan");
+  if (mChan) mChan.innerHTML = "";
   saveState(); renderMembers();
 }
 
