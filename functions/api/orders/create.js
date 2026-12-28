@@ -12,7 +12,10 @@ const SHIPPING_FEES = {
   hilife: 60,      // 萊爾富超商取貨 / 取貨付款
 };
 
-const VALID_PAYMENTS = new Set(["Credit", "LINEPay", "ATM", "CVS", "CVSCOM", "BankTransfer", "COD"]);
+const VALID_PAYMENTS = new Set([
+  "Credit", "ApplePay", "GooglePay", "SamsungPay", "LINEPay", "TaiwanPay",
+  "ATM", "WebATM", "CVS", "BARCODE", "CVSCOM", "BankTransfer", "COD"
+]);
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -163,7 +166,10 @@ export async function onRequestPost(context) {
   context.waitUntil(sendLineOrWebhookNotify(env, savedOrder));
 
   // 4. Optional NewebPay MPG 2.0 Signed Payload (when env secrets are configured)
-  const needsNewebPay = ["Credit", "LINEPay", "ATM", "CVS", "CVSCOM"].includes(payMethod);
+  const needsNewebPay = [
+    "Credit", "ApplePay", "GooglePay", "SamsungPay", "LINEPay", "TaiwanPay",
+    "ATM", "WebATM", "CVS", "BARCODE", "CVSCOM"
+  ].includes(payMethod);
   if (needsNewebPay && env.NEWEBPAY_MERCHANT_ID && env.NEWEBPAY_HASH_KEY && env.NEWEBPAY_HASH_IV) {
     const origin = new URL(request.url).origin;
     const isProd = env.NEWEBPAY_ENV === "production";
@@ -192,9 +198,15 @@ export async function onRequestPost(context) {
       OrderComment: `收件:${name} 電話:${phone} 配送:${shipMethod} 地址:${address}`.slice(0, 280),
     };
     if (payMethod === "Credit") tradeData.CREDIT = 1;
+    else if (payMethod === "ApplePay") tradeData.APPLEPAY = 1;
+    else if (payMethod === "GooglePay") tradeData.ANDROIDPAY = 1;
+    else if (payMethod === "SamsungPay") tradeData.SAMSUNGPAY = 1;
     else if (payMethod === "LINEPay") tradeData.LINEPAY = 1;
+    else if (payMethod === "TaiwanPay") tradeData.TAIWANPAY = 1;
     else if (payMethod === "ATM") tradeData.VACC = 1;
+    else if (payMethod === "WebATM") tradeData.WEBATM = 1;
     else if (payMethod === "CVS") tradeData.CVS = 1;
+    else if (payMethod === "BARCODE") tradeData.BARCODE = 1;
     else if (payMethod === "CVSCOM") tradeData.CVSCOM = 2; // 四大超商取貨付款
 
     const TradeInfo = await newebpayEncrypt(tradeData, env.NEWEBPAY_HASH_KEY, env.NEWEBPAY_HASH_IV);

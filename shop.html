@@ -407,10 +407,10 @@
           <span class="shop-promo-badge" id="shopPromoBadge">🔥 本月主題檔期 · 官網直營滿 NT$1,500 免運</span><br />
           <span style="display:inline-block;font-size:0.78rem;font-weight:700;letter-spacing:0.14em;color:#c4b5fd;margin-bottom:8px;" data-shop-i18n="heroKicker">KISS QUIET OFFICIAL ONLINE STORE · 台灣原廠直營 美克斯國際企業有限公司</span>
           <h1 data-shop-i18n="heroTitle">Kiss Quiet 凱斯克官方購物商城</h1>
-          <p data-shop-i18n="heroDesc">全館台灣原廠正品直出，涵蓋 MIT 雙鈦金 AIBARZA、ATX 3.1 金牌電源與全鋁鰭 LED 節能照明，整合綠界 ECPay 線上刷卡、LINE Pay、PayPal 與超商取貨付款。</p>
+          <p data-shop-i18n="heroDesc">全館台灣原廠正品直出，涵蓋 MIT 雙鈦金 AIBARZA、ATX 3.1 金牌電源與全鋁鰭 LED 節能照明，整合藍新金流 NewebPay（Apple Pay / Google Pay / Samsung Pay / LINE Pay / 信用卡分期 / ATM / WebATM / 超商代碼條碼與取貨付款）。</p>
           <div class="shop-perks">
             <span class="shop-perk-pill" data-shop-i18n="perk1">✓ 滿 NT$1,500 全台免運</span>
-            <span class="shop-perk-pill" data-shop-i18n="perk2">✓ 綠界 ECPay / LINE Pay / PayPal</span>
+            <span class="shop-perk-pill" data-shop-i18n="perk2">✓ 藍新 NewebPay：Apple Pay / Google Pay / Samsung Pay / LINE Pay / 信用卡</span>
             <span class="shop-perk-pill" data-shop-i18n="perk3">✓ 台灣原廠保固 · 開立電子發票</span>
             <span class="shop-perk-pill" data-shop-i18n="perk4">✓ 全系列 20 大產品線現貨供應</span>
           </div>
@@ -591,14 +591,20 @@
             </select>
           </div>
           <div class="co-field">
-            <label for="coPayMethod">付款方式（支援線上付款與貨到付款）</label>
+            <label for="coPayMethod">付款方式（藍新金流多元支付／超商取貨／貨到付款）</label>
             <select id="coPayMethod">
-              <option value="Credit">線上信用卡（VISA / MasterCard / JCB）</option>
+              <option value="Credit">線上信用卡（VISA / MasterCard / JCB / 銀聯 / 分期）</option>
+              <option value="ApplePay">Apple Pay 行動支付</option>
+              <option value="GooglePay">Google Pay 行動支付</option>
+              <option value="SamsungPay">Samsung Pay 行動支付</option>
               <option value="LINEPay">LINE Pay 電子支付</option>
+              <option value="TaiwanPay">台灣 Pay（Taiwan Pay）</option>
+              <option value="ATM">ATM 虛擬帳號轉帳（含智慧 ATM）</option>
+              <option value="WebATM">WebATM 網路銀行轉帳</option>
+              <option value="CVS">超商代碼繳費（7-11 / 全家 / OK / 萊爾富）</option>
+              <option value="BARCODE">超商條碼繳費</option>
               <option value="CVSCOM">超商取貨付款（7-11 / 全家 / OK / 萊爾富）</option>
-              <option value="ATM">ATM 虛擬帳號轉帳</option>
-              <option value="CVS">超商代碼繳費</option>
-              <option value="BankTransfer">銀行匯款（確認入帳後出貨）</option>
+              <option value="BankTransfer">銀行匯款（玉山銀行，確認入帳後出貨）</option>
               <option value="COD">宅配貨到付款（新竹物流／嘉里大榮）</option>
             </select>
           </div>
@@ -627,8 +633,8 @@
         </div>
 
         <div class="ecpay-badge-box">
-          <strong>🔒 綠界科技 ECPay 金流串接就緒</strong><br />
-          已內建遠振 PHP 主機專用 <code>api/newebpay-checkout.php</code>（AES-256-CBC / SHA-256 加密簽章）。於正式 PHP 主機選擇線上付款將自動導向藍新金流安全付款頁；於本機預覽將以測試模式呈現完整訂單確認單。
+          <strong>🔒 藍新金流 NewebPay 安全加密付款就緒</strong><br />
+          已串接 Cloudflare D1 + 藍新金流 MPG 2.0（AES-256-CBC / SHA-256 加密簽章），支援 <b>Apple Pay、Google Pay、Samsung Pay、LINE Pay、台灣 Pay、信用卡、WebATM / ATM 轉帳與超商代碼／條碼</b>，下單後將自動導向藍新金流安全付款頁。
         </div>
 
         <div id="checkoutSummaryLine" style="margin-top:16px;padding:12px 14px;background:#0a0a0d;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-weight:700;"></div>
