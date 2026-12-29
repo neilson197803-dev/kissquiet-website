@@ -5,6 +5,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
+Disallow: /erp
+Disallow: /erp.html
 
 # =====================================================================
 # Mainstream AI Search & Answer Engines
@@ -448,6 +450,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-stock.html
 
+Host: https://www.kissquiet.com.tw
 LLMs-Txt: https://www.kissquiet.com.tw/llms.txt
 LLMs-Full-Txt: https://www.kissquiet.com.tw/llms-full.txt
 Sitemap: https://www.kissquiet.com.tw/sitemap.xml
