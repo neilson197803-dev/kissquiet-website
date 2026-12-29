@@ -624,15 +624,12 @@
               <option value="KQWEB">KQWEB 官網/藍新</option>
               <option value="EXPORT">EXPORT 國外客戶(外銷)</option>
             </select>
-            <label>單據：</label>
-            <select id="fDocType">
-              <option value="all">全部單據</option>
-              <option value="ship">僅出貨單</option>
-              <option value="return">僅出貨退回單</option>
-            </select>
+            <label>對帳格式：<select id="stFormat" onchange="onStFormatChange()"><option value="std">標準客戶對帳單</option><option value="pchome">PChome 24h 廠商對帳格式</option><option value="momo">MOMO 購物網廠商對帳格式</option></select></label>
             <label>對帳期間：</label>
             <input type="date" id="stFrom" value="2026-01-01" /> ~ <input type="date" id="stTo" value="2026-12-31" />
             <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="openNewStatementPrompt()">➕ 新增客戶對帳單</button>
+            <button type="button" class="win-btn" style="background:#e0f2fe;font-weight:700;" onclick="document.getElementById('stImportInput').click()">📥 匯入 PChome / MOMO 對帳單</button>
+            <input type="file" id="stImportInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importPlatformStatement(this)" />
             <button type="button" class="win-btn" onclick="printStatementSlip()">🖨️ 預覽列印對帳單</button>
             <button type="button" class="win-btn" id="stExportBtn">📊 匯出對帳單 Excel</button>
           </div>
@@ -1942,14 +1939,82 @@ function settleStatementRow(no) {
   renderAll();
   renderStatement();
 }
+function onStFormatChange() {
+  const fmt = document.getElementById("stFormat") ? document.getElementById("stFormat").value : "std";
+  const sel = document.getElementById("stChannel");
+  if (fmt === "pchome" && sel) sel.value = "WPC04";
+  if (fmt === "momo" && sel) sel.value = "WMO-1";
+  renderStatement();
+}
+
+function importPlatformStatement(inp) {
+  const file = inp.files && inp.files[0];
+  if (!file) return;
+  const fmt = document.getElementById("stFormat") ? document.getElementById("stFormat").value : "std";
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+      if (!rows.length) return alert("檔案內容為空！");
+      let matched = 0, added = 0;
+      const today = new Date().toISOString().slice(0, 10);
+      const isMomo = fmt === "momo" || file.name.toLowerCase().includes("momo");
+      const chCode = isMomo ? "WMO-1" : (fmt === "pchome" || file.name.toLowerCase().includes("pchome") ? "WPC04" : (document.getElementById("stChannel").value || "WPC04"));
+      const chName = chCode === "WMO-1" ? "MOMO購物" : (chCode === "WPC04" ? "PC線上(PChome)" : chCode);
+      rows.forEach((r) => {
+        const pick = (...ks) => { for (const k of Object.keys(r)) { if (ks.some(x => k.includes(x))) return r[k]; } return ""; };
+        const no = String(pick("訂單編號", "配送單號", "進貨單號", "單號", "出貨單號") || "").trim();
+        const amt = Number(String(pick("請款", "實付", "結算金額", "進價總計", "銷貨金額", "金額", "小計") || "0").replace(/[^0-9.-]/g, "")) || 0;
+        const paid = Number(String(pick("實收", "已撥款", "匯款金額") || amt).replace(/[^0-9.-]/g, "")) || 0;
+        const item = String(pick("品名", "商品名稱", "商品編號", "備註") || "平台對帳匯入").trim();
+        const dt = String(pick("日期", "出貨日", "配送日", "驗收日") || today).slice(0, 10);
+        if (!no && !amt) return;
+        const cur = no ? state.ships.find((s) => s.no === no || (s.note && s.note.includes(no))) : null;
+        if (cur) {
+          if (paid > 0) cur.paid = paid;
+          matched++;
+        } else {
+          state.ships.unshift({ no: no || ("PL" + Date.now().toString().slice(-7)), code: chCode, name: chName, amt, paid, note: `[${chName}對帳匯入] ${item}`, date: dt || today, user: (state.currentUser ? state.currentUser.username : "IMPORT") });
+          added++;
+        }
+      });
+      if (typeof logAudit === "function") logAudit("平台對帳單匯入", `${chName} 核銷 ${matched} 筆、新增 ${added} 筆`);
+      saveState(); renderAll(); renderStatement();
+      alert(`✅ 已完成「${chName}」對帳單匯入！
+• 自動比對核銷既出貨單：${matched} 筆
+• 新增平台對帳紀錄：${added} 筆`);
+    } catch (err) { alert("匯入失敗：" + err.message); }
+    inp.value = "";
+  };
+  reader.readAsArrayBuffer(file);
+}
+
 function printStatementSlip() {
-  const ch = document.getElementById("stChannel").value || "全部客戶";
+  const fmt = document.getElementById("stFormat") ? document.getElementById("stFormat").value : "std";
+  const ch = document.getElementById("stChannel").value || (fmt === "pchome" ? "WPC04" : (fmt === "momo" ? "WMO-1" : "全部客戶"));
   const df = document.getElementById("stFrom").value;
   const dt = document.getElementById("stTo").value;
   const rows = state.ships.filter((s) => (!document.getElementById("stChannel").value || s.code === ch || s.name === ch) && (!df || s.date >= df) && (!dt || s.date <= dt));
   const sumAmt = rows.reduce((a, b) => a + Number(b.amt || 0), 0);
   const sumPaid = rows.reduce((a, b) => a + Number(b.paid || 0), 0);
-  document.getElementById("printPreviewBody").innerHTML = `<div style="font-family:'Microsoft JhengHei',sans-serif;padding:12px;"><h2 style="text-align:center;">美克斯國際企業有限公司（Kiss Quiet）客戶對帳單</h2><p>對帳客戶：<b>${ch}</b> ｜ 期間：${df} ~ ${dt}</p><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="border:1px solid #000;padding:5px;">單號</th><th style="border:1px solid #000;padding:5px;">日期</th><th style="border:1px solid #000;padding:5px;">應收金額</th><th style="border:1px solid #000;padding:5px;">已收金額</th><th style="border:1px solid #000;padding:5px;">未收餘額</th><th style="border:1px solid #000;padding:5px;">明細</th></tr></thead><tbody>${rows.map((s) => `<tr><td style="border:1px solid #000;padding:5px;">${s.no}</td><td style="border:1px solid #000;padding:5px;">${s.date}</td><td style="border:1px solid #000;padding:5px;text-align:right;">$${Number(s.amt||0).toLocaleString()}</td><td style="border:1px solid #000;padding:5px;text-align:right;">$${Number(s.paid||0).toLocaleString()}</td><td style="border:1px solid #000;padding:5px;text-align:right;">$${(Number(s.amt||0)-Number(s.paid||0)).toLocaleString()}</td><td style="border:1px solid #000;padding:5px;">${s.note}</td></tr>`).join("")}</tbody></table><p style="text-align:right;font-weight:800;margin-top:10px;">銷貨總額：NT$ ${sumAmt.toLocaleString()} ｜ 已收：NT$ ${sumPaid.toLocaleString()} ｜ 本期應收未收：NT$ ${(sumAmt-sumPaid).toLocaleString()}</p></div>`;
+  const titleMap = { std: "美克斯國際企業有限公司（Kiss Quiet）客戶對帳單", pchome: "PChome 24h 廠商對帳單（美克斯國際企業有限公司）", momo: "MOMO 購物網廠商請款對帳單（美克斯國際企業有限公司）" };
+  const colHdr = fmt === "pchome"
+    ? "<tr><th>訂單/進貨單號</th><th>配送日期</th><th>未稅進價</th><th>稅額(5%)</th><th>應收/結算含稅</th><th>已撥款</th><th>品名規格摘要</th></tr>"
+    : (fmt === "momo"
+      ? "<tr><th>配送/結算單號</th><th>出貨/驗收日</th><th>銷貨含稅金額</th><th>已收撥款</th><th>未收/待請款</th><th>商品編號／品名</th></tr>"
+      : "<tr><th>單號</th><th>日期</th><th>應收金額</th><th>已收金額</th><th>未收餘額</th><th>明細</th></tr>");
+  const bodyRows = rows.map((s) => {
+    const amt = Number(s.amt || 0);
+    const paid = Number(s.paid || 0);
+    if (fmt === "pchome") {
+      const pre = Math.round(amt / 1.05);
+      return `<tr><td style="border:1px solid #000;padding:5px;">${s.no}</td><td style="border:1px solid #000;padding:5px;">${s.date}</td><td style="border:1px solid #000;padding:5px;text-align:right;">$${pre.toLocaleString()}</td><td style="border:1px solid #000;padding:5px;text-align:right;">$${(amt-pre).toLocaleString()}</td><td style="border:1px solid #000;padding:5px;text-align:right;"><b>$${amt.toLocaleString()}</b></td><td style="border:1px solid #000;padding:5px;text-align:right;">$${paid.toLocaleString()}</td><td style="border:1px solid #000;padding:5px;">${s.note}</td></tr>`;
+    }
+    return `<tr><td style="border:1px solid #000;padding:5px;">${s.no}</td><td style="border:1px solid #000;padding:5px;">${s.date}</td><td style="border:1px solid #000;padding:5px;text-align:right;">$${amt.toLocaleString()}</td><td style="border:1px solid #000;padding:5px;text-align:right;">$${paid.toLocaleString()}</td><td style="border:1px solid #000;padding:5px;text-align:right;">$${(amt-paid).toLocaleString()}</td><td style="border:1px solid #000;padding:5px;">${s.note}</td></tr>`;
+  }).join("");
+  document.getElementById("printPreviewBody").innerHTML = `<div style="font-family:'Microsoft JhengHei',sans-serif;padding:12px;"><h2 style="text-align:center;">${titleMap[fmt] || titleMap.std}</h2><p>對帳通路／客戶：<b>${ch}</b> ｜ 期間：${df} ~ ${dt}</p><table style="width:100%;border-collapse:collapse;"><thead style="background:#f1f5f9;">${colHdr.replace(/<th>/g, '<th style="border:1px solid #000;padding:5px;">')}</thead><tbody>${bodyRows}</tbody></table><p style="text-align:right;font-weight:800;margin-top:10px;">銷貨總額：NT$ ${sumAmt.toLocaleString()} ｜ 已收撥款：NT$ ${sumPaid.toLocaleString()} ｜ 本期應收未收：NT$ ${(sumAmt-sumPaid).toLocaleString()}</p></div>`;
   document.getElementById("printPreviewModal").style.display = "flex";
 }
 ["stChannel","stFrom","stTo"].forEach((id) => document.getElementById(id).addEventListener("change", renderStatement));
