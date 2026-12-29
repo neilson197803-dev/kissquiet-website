@@ -488,6 +488,7 @@ img { max-width: 100%; display: block; }
   .hero-slide:not(:first-child) > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 86% center !important; }
   .hero-slide:not(:first-child) > div { position: absolute !important; inset: 0 !important; padding: 0 42% 16px 26px !important; display: flex !important; align-items: center !important; background: linear-gradient(90deg, rgba(0,0,0,0.84) 0%, rgba(0,0,0,0.56) 38%, rgba(0,0,0,0.06) 56%, transparent 100%) !important; }
   .hero-slide:not(:first-child) > div > div { max-width: 100% !important; }
+  #heroSlideLed > a > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
   .hero-slide > div img[alt*="80 PLUS"] { height: 24px !important; margin-bottom: 4px !important; }
   .hero-slide h2, .hero-slide [data-i18n-html^="hero"] { font-size: 0.94rem !important; line-height: 1.22 !important; white-space: normal !important; margin-bottom: 4px !important; letter-spacing: 0.02em !important; }
   .hero-slide p { font-size: 0.66rem !important; line-height: 1.35 !important; margin-bottom: 8px !important; }

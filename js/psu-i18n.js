@@ -217,44 +217,12 @@
         es: "80 PLUS® Platinum (92%+) · ATX 3.1 y PCIe 5.1 · Garantía de 10 años",
         it: "80 PLUS® Platinum (92%+) · ATX 3.1 e PCIe 5.1 · Garanzia 10 anni",
       }),
-        highlights: n({
-          en: [
-            "80 PLUS® Platinum Certified (92%+ Efficiency) · 1000W / 1200W / 1300W",
-            "Intel ATX 3.1 & Native PCIe 5.1 (12V-2x6) Direct High-Power GPU Support",
-            "3D Honeycomb Dual-Mesh High-Airflow Chassis & Smart Silent Thermal Fan",
-            "Full-Modular Embossed Flat Cables · 100% Japanese 105°C Capacitors · 10-Year Warranty",
-          ],
-          ja: [
-            "80 PLUS® Platinum 認証（最大92%以上の高変換効率）· 1000W / 1200W / 1300W",
-            "Intel ATX 3.1 ＆ ネイティブ PCIe 5.1（12V-2x6）高出力GPU直接対応",
-            "3D両面ハニカム高風量メッシュ筐体 ＆ スマート静音温度制御ファン",
-            "フルモジュラーエンボス加工フラットケーブル · 100%日本製105°Cコンデンサ · 10年保証",
-          ],
-          de: [
-            "80 PLUS® Platinum zertifiziert (92%+ Effizienz) · 1000W / 1200W / 1300W",
-            "Intel ATX 3.1 & natives PCIe 5.1 (12V-2x6) für High-Power-GPUs",
-            "3D-Waben-Doppelmesh-Gehäuse für maximalen Airflow & leiser Smart-Lüfter",
-            "Vollmodulares geprägtes Flachbandkabel · 100% japanische 105°C-Kondensatoren · 10 Jahre Garantie",
-          ],
-          fr: [
-            "Certifié 80 PLUS® Platinum (rendement 92%+) · 1000W / 1200W / 1300W",
-            "Intel ATX 3.1 & PCIe 5.1 natif (12V-2x6) pour cartes graphiques haute puissance",
-            "Châssis double grille alvéolée 3D haut débit d'air & ventilateur silencieux intelligent",
-            "Câbles plats gaufrés 100% modulaires · Condensateurs 100% japonais 105°C · Garantie 10 ans",
-          ],
-          es: [
-            "Certificado 80 PLUS® Platinum (92%+ eficiencia) · 1000W / 1200W / 1300W",
-            "Intel ATX 3.1 y PCIe 5.1 nativo (12V-2x6) para GPUs de alto consumo",
-            "Chasis de doble malla panal 3D de alto flujo de aire y ventilador silencioso inteligente",
-            "Cables planos gofrados 100% modulares · Condensadores 100% japoneses 105°C · Garantía 10 años",
-          ],
-          it: [
-            "Certificato 80 PLUS® Platinum (efficienza 92%+) · 1000W / 1200W / 1300W",
-            "Intel ATX 3.1 & PCIe 5.1 nativo (12V-2x6) per GPU ad alta potenza",
-            "Chassis a doppia rete a nido d'ape 3D ad alto flusso d'aria e ventola silenziosa smart",
-            "Cavi piatti goffrati 100% modulari · Condensatori 100% giapponesi 105°C · Garanzia 10 anni",
-          ],
-        }),
+        highlights: [
+          "80 PLUS® Platinum Certified (92%+ Efficiency) · 1000W / 1200W / 1300W",
+          "Intel ATX 3.1 & Native PCIe 5.1 (12V-2x6) Direct High-Power GPU Support",
+          "3D Honeycomb Dual-Mesh High-Airflow Chassis & Smart Silent Thermal Fan",
+          "Full-Modular Embossed Flat Cables · 100% Japanese 105°C Capacitors · 10-Year Warranty",
+        ],
         specs: [
           { label: S.eff, value: "80 PLUS® Platinum (92%+ Peak Efficiency)" },
           { label: S.watts, value: "1000W / 1200W / 1300W Full-Modular" },
@@ -361,44 +329,12 @@
         es: "80 PLUS y Cybenetics Gold · Cables Gofrados · <30mV · ATX 3.1 · Garantía de 5 años",
         it: "80 PLUS e Cybenetics Gold · Cavi Goffrati · <30mV · ATX 3.1 · Garanzia 5 anni",
       }),
-        highlights: n({
-          en: [
-            "80 PLUS® Gold & Cybenetics Gold · Single +12V High-Efficiency Rail",
-            "Intel ATX 3.1 / PCIe 5.1 Native H++ 12V-2x6 High-Power Connector",
-            "<30mV Ultra-Low Ripple · Selected Japanese 450V Main Capacitor",
-            "120mm FDB Smart Thermal Fan (<28dB) · Black & White · 5-Year Warranty (1-Year Free Replacement)",
-          ],
-          ja: [
-            "80 PLUS® Gold ＆ Cybenetics Gold ダブル認証 · 高効率シングル+12Vレーン",
-            "Intel ATX 3.1 / PCIe 5.1 ネイティブ H++ 12V-2x6 高出力コネクタ搭載",
-            "30mV未満の超低リップル · 厳選日本製450Vメインコンデンサ採用",
-            "120mm FDB スマート静音ファン（<28dB）· ブラック＆ホワイト · 5年保証（1年新品交換）",
-          ],
-          de: [
-            "80 PLUS® Gold & Cybenetics Gold · Hocheffiziente Single-+12V-Schiene",
-            "Intel ATX 3.1 / PCIe 5.1 nativer H++ 12V-2x6 Hochleistungsanschluss",
-            "<30mV extrem geringe Restwelligkeit · Ausgewählter japanischer 450V-Hauptkondensator",
-            "120mm FDB Smart-Lüfter (<28dB) · Schwarz & Weiß · 5 Jahre Garantie (1 Jahr Austausch)",
-          ],
-          fr: [
-            "80 PLUS® Gold & Cybenetics Gold · Rail unique +12V haute efficacité",
-            "Connecteur natif haute puissance Intel ATX 3.1 / PCIe 5.1 H++ 12V-2x6",
-            "Ondulation ultra-faible <30mV · Condensateur principal japonais 450V sélectionné",
-            "Ventilateur FDB 120mm intelligent (<28dB) · Noir & Blanc · Garantie 5 ans (Échange 1 an)",
-          ],
-          es: [
-            "80 PLUS® Gold & Cybenetics Gold · Raíl único +12V de alta eficiencia",
-            "Conector nativo de alta potencia Intel ATX 3.1 / PCIe 5.1 H++ 12V-2x6",
-            "Rizado ultra bajo <30mV · Condensador principal japonés de 450V seleccionado",
-            "Ventilador FDB inteligente 120mm (<28dB) · Blanco y Negro · Garantía 5 años (1 año reemplazo)",
-          ],
-          it: [
-            "80 PLUS® Gold & Cybenetics Gold · Singola linea +12V ad alta efficienza",
-            "Connettore nativo ad alta potenza Intel ATX 3.1 / PCIe 5.1 H++ 12V-2x6",
-            "Ripple ultra-basso <30mV · Condensatore principale giapponese 450V selezionato",
-            "Ventola smart FDB 120mm (<28dB) · Bianco e Nero · Garanzia 5 anni (1 anno sostituzione)",
-          ],
-        }),
+        highlights: [
+          "80 PLUS® Gold & Cybenetics Gold · Single +12V High-Efficiency Rail",
+          "Intel ATX 3.1 / PCIe 5.1 Native H++ 12V-2x6 High-Power Connector",
+          "<30mV Ultra-Low Ripple · Selected Japanese 450V Main Capacitor",
+          "120mm FDB Smart Thermal Fan (<28dB) · Black & White · 5-Year Warranty (1-Year Free Replacement)",
+        ],
         specs: [
           { label: S.watts, value: "650W / 750W / 850W" },
           { label: S.cableArch, value: "Embossed Flat Cables (Black & White Editions)" },
@@ -438,44 +374,12 @@
         es: "80 PLUS® Bronze · Condensadores 100% Japoneses · FDB 120mm · Garantía de 5 años",
         it: "80 PLUS® Bronze · Condensatori 100% Giapponesi · FDB 120mm · Garanzia 5 anni",
       }),
-        highlights: n({
-          en: [
-            "80 PLUS® Bronze Certified · EU ErP Lot 6 Standby < 0.5W",
-            "100% Japanese Electrolytic Capacitors for Low Ripple & Longevity",
-            "120mm FDB Smart Active Temperature Control Silent Fan",
-            "OVP / OPP / SCP / OCP / UVP / OTP / NLP / SIP 8-Way Protection · 5-Year Warranty",
-          ],
-          ja: [
-            "80 PLUS® Bronze 認証取得 · EU ErP Lot 6 待機電力 < 0.5W",
-            "100%日本製電解コンデンサ採用による低リップル・長寿命設計",
-            "120mm FDB スマート温度制御静音ファン搭載",
-            "OVP / OPP / SCP / OCP / UVP / OTP / NLP / SIP 8重保護回路 · 5年メーカー保証",
-          ],
-          de: [
-            "80 PLUS® Bronze zertifiziert · EU ErP Lot 6 Standby < 0,5W",
-            "100% japanische Elektrolytkondensatoren für geringe Restwelligkeit & Langlebigkeit",
-            "120mm FDB Smart-Lüfter mit aktiver Temperaturregelung",
-            "OVP / OPP / SCP / OCP / UVP / OTP / NLP / SIP 8-fach-Schutz · 5 Jahre Garantie",
-          ],
-          fr: [
-            "Certifié 80 PLUS® Bronze · Veille EU ErP Lot 6 < 0,5W",
-            "Condensateurs électrolytiques 100% japonais pour faible ondulation et longévité",
-            "Ventilateur silencieux FDB 120mm à contrôle thermique actif intelligent",
-            "8 protections (OVP / OPP / SCP / OCP / UVP / OTP / NLP / SIP) · Garantie 5 ans",
-          ],
-          es: [
-            "Certificado 80 PLUS® Bronze · Consumo en espera EU ErP Lot 6 < 0.5W",
-            "Condensadores electrolíticos 100% japoneses para bajo rizado y larga vida útil",
-            "Ventilador silencioso FDB de 120mm con control térmico activo inteligente",
-            "8 protecciones (OVP / OPP / SCP / OCP / UVP / OTP / NLP / SIP) · Garantía de 5 años",
-          ],
-          it: [
-            "Certificato 80 PLUS® Bronze · Standby EU ErP Lot 6 < 0,5W",
-            "Condensatori elettrolitici 100% giapponesi per basso ripple e lunga durata",
-            "Ventola silenziosa FDB da 120mm con controllo termico attivo intelligente",
-            "8 protezioni (OVP / OPP / SCP / OCP / UVP / OTP / NLP / SIP) · Garanzia 5 anni",
-          ],
-        }),
+        highlights: [
+          "80 PLUS® Bronze Certified · EU ErP Lot 6 Standby < 0.5W",
+          "100% Japanese Electrolytic Capacitors for Low Ripple & Longevity",
+          "120mm FDB Smart Active Temperature Control Silent Fan",
+          "OVP / OPP / SCP / OCP / UVP / OTP / NLP / SIP 8-Way Protection · 5-Year Warranty",
+        ],
         specs: [
           { label: S.watts, value: "550W / 650W / 750W" },
           { label: S.std, value: "80 PLUS® Bronze · CE / FCC / RoHS / BSMI R38256 · ErP Lot 6" },
@@ -505,38 +409,11 @@
           es: "500W / 600W · Condensadores Japoneses · 6 Protecciones · Garantía 3 Años (1 Año Reemplazo)",
           it: "500W / 600W · Condensatori Giapponesi · 6 Protezioni · Garanzia 3 Anni (1 Anno Sostituzione)",
         }),
-        highlights: n({
-          en: [
-            "500W / 600W Mainstream PC Build Choice · Exclusive Japanese Electrolytic Capacitors",
-            "120mm Smart Thermal-Control Silent FDB Fan · EU ErP Lot 6 2013 (<0.5W Standby)",
-            "6-Way Protection (OVP / OPP / OCP / UVP / OTP / SCP) · 3-Year Warranty (1-Year Free Replacement)",
-          ],
-          ja: [
-            "500W / 600W スタンダード自作PCの定番 · 日本製電解コンデンサ採用",
-            "120mm スマート温度制御静音FDBファン · EU ErP Lot 6 2013（待機電力 <0.5W）",
-            "6重保護回路（OVP / OPP / OCP / UVP / OTP / SCP）· 3年保証（1年新品交換）",
-          ],
-          de: [
-            "500W / 600W Mainstream-PC-Wahl · Exklusive japanische Elektrolytkondensatoren",
-            "120mm leiser FDB-Lüfter mit smarter Temperaturregelung · EU ErP Lot 6 (<0,5W Standby)",
-            "6-fach-Schutz (OVP / OPP / OCP / UVP / OTP / SCP) · 3 Jahre Garantie (1 Jahr Austausch)",
-          ],
-          fr: [
-            "500W / 600W choix PC grand public · Condensateurs électrolytiques japonais exclusifs",
-            "Ventilateur FDB silencieux 120mm à contrôle thermique · EU ErP Lot 6 (<0,5W en veille)",
-            "6 protections (OVP / OPP / OCP / UVP / OTP / SCP) · Garantie 3 ans (Échange 1 an)",
-          ],
-          es: [
-            "500W / 600W ideal para PC estándar · Condensadores electrolíticos japoneses exclusivos",
-            "Ventilador FDB silencioso 120mm con control térmico · EU ErP Lot 6 (<0.5W en espera)",
-            "6 protecciones (OVP / OPP / OCP / UVP / OTP / SCP) · Garantía 3 años (1 año reemplazo)",
-          ],
-          it: [
-            "500W / 600W scelta ideale per PC mainstream · Condensatori elettrolitici giapponesi",
-            "Ventola silenziosa FDB 120mm con controllo termico · EU ErP Lot 6 (<0,5W standby)",
-            "6 protezioni (OVP / OPP / OCP / UVP / OTP / SCP) · Garanzia 3 anni (1 anno sostituzione)",
-          ],
-        }),
+        highlights: [
+          "500W / 600W Mainstream PC Build Choice · Exclusive Japanese Electrolytic Capacitors",
+          "120mm Smart Thermal-Control Silent FDB Fan · EU ErP Lot 6 2013 (<0.5W Standby)",
+          "6-Way Protection (OVP / OPP / OCP / UVP / OTP / SCP) · 3-Year Warranty (1-Year Free Replacement)",
+        ],
         specs: [
           { label: S.series, value: "ELITE II 500W / 600W" },
           { label: S.cap, value: "Japanese Electrolytic Capacitors" },

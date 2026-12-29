@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <!-- Google tag (gtag.js) -->
@@ -359,9 +359,8 @@
         const title = document.getElementById("pdpTitle")?.textContent?.trim();
         const sub = document.getElementById("pdpSubtitle")?.textContent?.trim() || "";
         const img = document.getElementById("pdpMainImg")?.src || "https://www.kissquiet.com.tw/assets/composites/rog-silent-g3-dual.jpg";
-        const isLed = pid.startsWith("led-");
         const priceTxt = document.getElementById("pdpLivePrice")?.textContent || "";
-        const priceNum = Number(priceTxt.replace(/[^\d]/g, "")) || (isLed ? 219 : 1890);
+        const priceNum = Number(priceTxt.replace(/[^\d]/g, "")) || undefined;
         if (!title) return;
         const prodObj = {
           "@type": "Product",
@@ -369,39 +368,19 @@
           description: sub || title,
           image: img,
           sku: pid.toUpperCase(),
-          mpn: pid.toUpperCase(),
-          url: window.location.href,
           brand: { "@type": "Brand", name: "Kiss Quiet 凱斯克" },
-          manufacturer: { "@type": "Organization", name: "Maxux Technology Co., Ltd." },
-          offers: {
+          manufacturer: { "@type": "Organization", name: "Maxux Technology Co., Ltd." }
+        };
+        if (priceNum) {
+          prodObj.offers = {
             "@type": "Offer",
             priceCurrency: "TWD",
             price: String(priceNum),
-            priceValidUntil: "2027-12-31",
             availability: "https://schema.org/InStock",
-            itemCondition: "https://schema.org/NewCondition",
-            url: window.location.href,
-            seller: { "@type": "Organization", name: "Kiss Quiet 凱斯克台灣官方商城" },
-            shippingDetails: {
-              "@type": "OfferShippingDetails",
-              shippingRate: { "@type": "MonetaryAmount", value: "0", "currency": "TWD" },
-              shippingDestination: { "@type": "DefinedRegion", addressCountry: "TW" },
-              deliveryTime: {
-                "@type": "ShippingDeliveryTime",
-                handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
-                transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" }
-              }
-            },
-            hasMerchantReturnPolicy: {
-              "@type": "MerchantReturnPolicy",
-              applicableCountry: "TW",
-              returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-              merchantReturnDays: 7,
-              returnMethod: "https://schema.org/ReturnByMail",
-              returnFees: "https://schema.org/FreeReturn"
-            }
-          }
-        };
+            url: window.location.href
+          };
+        }
+        const isLed = pid.startsWith("led-");
         const catUrl = isLed ? "https://www.kissquiet.com.tw/kissquiet-led.html" : "https://www.kissquiet.com.tw/kissquiet-psu.html";
         const catName = isLed ? "LED 節能照明" : "電源供應器 PSU";
         const schema = {

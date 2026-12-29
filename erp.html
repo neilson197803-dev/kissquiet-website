@@ -185,6 +185,7 @@
           <div class="toolbar">
             <button type="button" class="tb-btn" id="addShipBtn">➕<span>新增</span></button>
             <button type="button" class="tb-btn" id="editShipBtn">✏️<span>修改</span></button>
+            <button type="button" class="tb-btn" id="returnShipBtn" onclick="createSalesReturn()">↩️<span>出貨退回</span></button>
             <button type="button" class="tb-btn" id="delShipBtn">🗑️<span>刪除</span></button>
             <button type="button" class="tb-btn" id="printShipBtn">🖨️<span>列印出貨單</span></button>
             <button type="button" class="tb-btn" id="printOverlayBtn">📄<span>中一刀套印</span></button>
@@ -210,6 +211,13 @@
               <option value="MD01">MD01 東輝</option>
               <option value="CM01">CM01 門市</option>
               <option value="KQWEB">KQWEB 官網/藍新</option>
+              <option value="EXPORT">EXPORT 國外客戶(外銷)</option>
+            </select>
+            <label>單據：</label>
+            <select id="fDocType">
+              <option value="all">全部單據</option>
+              <option value="ship">僅出貨單</option>
+              <option value="return">僅出貨退回單</option>
             </select>
             <label>出貨日期：</label>
             <input type="date" id="fDateFrom" value="2026-12-01" /> ~ <input type="date" id="fDateTo" value="2026-12-31" />
@@ -242,10 +250,10 @@
               <button class="menu-item-btn" onclick="openView('members')">客戶資料</button>
               <button class="menu-item-btn" onclick="openView('procurement');switchProcTab('rfq')">報價作業（供應商報價單）</button>
               <button class="menu-item-btn" onclick="openView('shipping')">出貨作業</button>
-              <button class="menu-item-btn" onclick="openView('shipping')">出貨退回作業</button>
+              <button class="menu-item-btn" onclick="openView('shipping');document.getElementById('fDocType').value='return';renderShips();">出貨退回作業</button>
               <button class="menu-item-btn" onclick="openView('statement')">應收帳款作業</button>
-              <button class="menu-item-btn" onclick="openView('shipping')">歷次出貨查詢</button>
-              <button class="menu-item-btn" onclick="openView('shipping')">歷次出貨退回查詢</button>
+              <button class="menu-item-btn" onclick="openView('shipping');document.getElementById('fDocType').value='ship';renderShips();">歷次出貨查詢</button>
+              <button class="menu-item-btn" onclick="openView('shipping');document.getElementById('fDocType').value='return';renderShips();">歷次出貨退回查詢</button>
               <button class="menu-item-btn" onclick="openView('cashflow')">應收票據</button>
               <button class="menu-item-btn" onclick="openView('cashflow')">應收票據託收作業</button>
               <button class="menu-item-btn" onclick="openView('cashflow')">應收票據兌現作業</button>
@@ -415,6 +423,7 @@
             </select>
             <input id="newSkuPrice" type="number" min="0" placeholder="建議售價" style="width:80px;" />
             <input id="newSkuCost" type="number" min="0" placeholder="成本價" style="width:75px;" />
+            <input id="newSkuModel" type="text" placeholder="型號 (選填)" style="width:110px;" />
             <select id="newSkuWarr">
               <option value="10">10年保固</option>
               <option value="7">7年保固</option>
@@ -431,7 +440,7 @@
           </div>
           <div class="grid-wrap">
             <table class="erp-table">
-              <thead><tr><th>類別</th><th>商品名稱 / 規格</th><th>詳細規格 / BOM</th><th>成本價</th><th>預設保固</th><th>目前庫存</th><th>安全庫存</th><th>條碼</th><th>進貨 / 刪</th></tr></thead>
+              <thead><tr><th>類別</th><th>型號</th><th>商品名稱 / 規格</th><th>詳細規格 / BOM</th><th>成本價</th><th>預設保固</th><th>目前庫存</th><th>安全庫存</th><th>條碼</th><th>進貨 / 刪</th></tr></thead>
               <tbody id="invTbody"></tbody>
             </table>
           </div>
@@ -613,6 +622,13 @@
               <option value="MD01">MD01 東輝</option>
               <option value="CM01">CM01 門市</option>
               <option value="KQWEB">KQWEB 官網/藍新</option>
+              <option value="EXPORT">EXPORT 國外客戶(外銷)</option>
+            </select>
+            <label>單據：</label>
+            <select id="fDocType">
+              <option value="all">全部單據</option>
+              <option value="ship">僅出貨單</option>
+              <option value="return">僅出貨退回單</option>
             </select>
             <label>對帳期間：</label>
             <input type="date" id="stFrom" value="2026-01-01" /> ~ <input type="date" id="stTo" value="2026-12-31" />
@@ -864,11 +880,11 @@
           <label>公司名稱或客戶名稱：<select id="mChan" onchange="document.getElementById('mChanCustom').style.display=this.value==='CUSTOM'?'block':'none'"></select><input id="mChanCustom" type="text" placeholder="請輸入門市散客／新公司名稱" style="display:none;margin-top:4px;" /></label>
           <label>聯絡人 / 客戶姓名：<input id="mContact" type="text" placeholder="聯絡人或門市客人姓名" /><input id="mPhone" type="text" placeholder="聯絡電話 02-xxxx / 09xx" style="margin-top:4px;" /></label>
           <label>單據日期：<input id="mDate" type="date" /></label>
-          <label>統一編號：<input id="mTaxId" type="text" maxlength="8" placeholder="8 碼統編（三聯式用）" /></label>
+          <label>統一編號：<input id="mTaxId" type="text" maxlength="24" placeholder="8 碼統編（國外客戶可留空或填稅號）" /></label>
           <label>電子發票：<select id="mInvType" onchange="onInvTypeChange()"><option value="二聯式電子發票">二聯式（自動開號）</option><option value="三聯式公司發票">三聯式（自動開號）</option><option value="免開立">免開立</option></select></label>
           <label>發票號碼：<input id="mInvNo" type="text" placeholder="留空儲存時自動生成" /></label>
-          <label>收款方式：<select id="mPayVia" onchange="document.getElementById('mPayViaCustom').style.display=this.value==='CUSTOM'?'block':'none'"><option value="線上付款（藍新金流）">線上付款（藍新金流）</option><option value="當月結現金">當月結現金</option><option value="月結 30 天">月結 30 天</option><option value="月結 45 天">月結 45 天</option><option value="出貨 50 天">出貨 50 天</option><option value="月結 60 天">月結 60 天</option><option value="貨到付款">貨到付款</option><option value="超商取貨付款">超商取貨付款</option><option value="銀行匯款（玉山銀行）">銀行匯款（玉山銀行）</option><option value="現金收款（門市）">現金收款（門市）</option><option value="信用卡一次／分期（藍新）">信用卡一次／分期（藍新）</option><option value="Apple Pay">Apple Pay</option><option value="Google Pay">Google Pay</option><option value="Samsung Pay">Samsung Pay</option><option value="LINE Pay">LINE Pay</option><option value="台灣 Pay">台灣 Pay</option><option value="ATM 轉帳 / 智慧 ATM">ATM 轉帳 / 智慧 ATM</option><option value="WebATM">WebATM</option><option value="超商代碼 / 條碼繳費">超商代碼 / 條碼繳費</option><option value="支付寶 / 微信支付">支付寶 / 微信支付</option><option value="平台代收（蝦皮/MOMO/酷澎）">平台代收（蝦皮/MOMO/酷澎）</option><option value="CUSTOM">✏️ 自訂付款條件（手動輸入）</option></select><input id="mPayViaCustom" type="text" placeholder="請手動輸入自訂付款條件..." style="display:none;margin-top:4px;" /></label>
-          <label>運送方式：<select id="mShipVia"><option value="蝦皮店到店">蝦皮店到店</option><option value="蝦皮隔日配">蝦皮隔日配</option><option value="新竹物流">新竹物流宅配</option><option value="嘉里大榮">嘉里大榮貨運</option><option value="黑貓宅急便">黑貓宅急便</option><option value="7-ELEVEN">7-ELEVEN 超商</option><option value="全家 FamilyMart">全家 FamilyMart</option><option value="萊爾富 / OK">萊爾富 / OK 超商</option><option value="門市自取">門市自取（樹林總部）</option><option value="專車配送">專車配送</option></select></label>
+          <label>收款方式：<select id="mPayVia" onchange="document.getElementById('mPayViaCustom').style.display=this.value==='CUSTOM'?'block':'none'"><option value="線上付款（藍新金流）">線上付款（藍新金流）</option><option value="當月結現金">當月結現金</option><option value="月結 30 天">月結 30 天</option><option value="月結 45 天">月結 45 天</option><option value="出貨 50 天">出貨 50 天</option><option value="月結 60 天">月結 60 天</option><option value="貨到付款">貨到付款</option><option value="超商取貨付款">超商取貨付款</option><option value="銀行匯款（玉山銀行）">銀行匯款（玉山銀行）</option><option value="現金收款（門市）">現金收款（門市）</option><option value="信用卡一次／分期（藍新）">信用卡一次／分期（藍新）</option><option value="Apple Pay">Apple Pay</option><option value="Google Pay">Google Pay</option><option value="Samsung Pay">Samsung Pay</option><option value="LINE Pay">LINE Pay</option><option value="台灣 Pay">台灣 Pay</option><option value="ATM 轉帳 / 智慧 ATM">ATM 轉帳 / 智慧 ATM</option><option value="WebATM">WebATM</option><option value="超商代碼 / 條碼繳費">超商代碼 / 條碼繳費</option><option value="支付寶 / 微信支付">支付寶 / 微信支付</option><option value="T/T 電匯 (USD/外幣)">T/T 電匯 (USD/外幣)</option><option value="平台代收（蝦皮/MOMO/酷澎）">平台代收（蝦皮/MOMO/酷澎）</option><option value="CUSTOM">✏️ 自訂付款條件（手動輸入）</option></select><input id="mPayViaCustom" type="text" placeholder="請手動輸入自訂付款條件..." style="display:none;margin-top:4px;" /></label>
+          <label>運送方式：<select id="mShipVia"><option value="蝦皮店到店">蝦皮店到店</option><option value="蝦皮隔日配">蝦皮隔日配</option><option value="新竹物流">新竹物流宅配</option><option value="嘉里大榮">嘉里大榮貨運</option><option value="黑貓宅急便">黑貓宅急便</option><option value="7-ELEVEN">7-ELEVEN 超商</option><option value="全家 FamilyMart">全家 FamilyMart</option><option value="萊爾富 / OK">萊爾富 / OK 超商</option><option value="門市自取">門市自取（樹林總部）</option><option value="專車配送">專車配送</option><option value="DHL / FedEx / UPS 國際快遞">DHL / FedEx / UPS 國際快遞</option><option value="海運 / 空運出口 (FOB/CIF)">海運 / 空運出口 (FOB/CIF)</option></select></label>
           <label>寄件單號：<input id="mTrackNo" type="text" placeholder="物流託運單號" /></label>
           <label style="grid-column:1 / -1;">送貨地址：<input id="mAddr" type="text" placeholder="客戶送貨地址或超商門市名稱" /></label>
         </div>
@@ -882,6 +898,8 @@
           <input id="mSkuQty" type="number" min="1" value="" placeholder="數量" style="width:58px;padding:4px;" />
           <button type="button" class="win-btn" onclick="addModalSku()">➕ 帶入這項產品</button>
           <button type="button" class="win-btn" onclick="addModalBlankRow()">＋ 空白自訂列</button>
+          <button type="button" class="win-btn" onclick="addModalFee('運費')">＋ 運費</button>
+          <button type="button" class="win-btn" onclick="addModalFee('門市檢測維修費')">＋ 門市檢測維修費</button>
         </div>
 
         <div class="grid-wrap" style="max-height:210px;border:1px solid #64748b;">
@@ -894,7 +912,7 @@
         <div style="display:grid;grid-template-columns:1.1fr 1.2fr;gap:10px;align-items:start;">
           <label>整單備註：<input id="mNote" type="text" placeholder="自動彙整商品明細，亦可補充備註" /></label>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#f8fafc;border:1px solid #cbd5e1;padding:8px;">
-            <label>稅別：<select id="mTaxMode" onchange="syncModalFromItems()"><option value="含稅">應稅(含稅5%)</option><option value="未稅">未稅外加5%</option><option value="免稅">免稅／不計稅(0%)</option></select></label>
+            <label>稅別：<select id="mTaxMode" onchange="syncModalFromItems()"><option value="含稅">應稅(含稅5%)</option><option value="未稅">未稅外加5%</option><option value="免稅">免稅／不計稅(0%)</option><option value="零稅率外銷">零稅率（外銷出口 0%）</option></select></label>
             <label>金額總計 (NT$)：<input id="mAmt" type="number" value="0" /></label>
             <label>已收金額 (NT$)：<input id="mPaid" type="number" value="0" /></label>
           </div>
@@ -909,28 +927,53 @@
     </div>
   </div>
 
-  <!-- PROFORMA INVOICE (PI) MODAL -->
+  <!-- PROFORMA INVOICE (PI) MODAL (Matched to Maxux GL-1902 A4 Format + CI/Packing List) -->
   <div id="piModal" class="modal-bg" style="z-index:9400;">
-    <div class="modal-box" style="width:780px;max-width:96vw;">
-      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
-      <div class="modal-body">
-        <div class="form-grid">
-          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
-          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
+    <div class="modal-box" style="width:920px;max-width:97vw;max-height:92vh;display:flex;flex-direction:column;">
+      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單／Commercial Invoice &amp; Packing List)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
+      <div class="modal-body" style="overflow-y:auto;gap:8px;">
+        <div class="form-grid" style="grid-template-columns:repeat(3,1fr);">
+          <label>訂單 / PI 號碼（依客戶自動產出，可手改）：<input id="piOrderNo" placeholder="輸入客戶名稱自動產生字頭..." oninput="this.dataset.manual='1'" /></label>
+          <label>訂購日期：<input id="piDate" type="date" /></label>
+          <label>統一編號 / Tax ID（支援英文/留空）：<input id="piTaxId" maxlength="32" placeholder="8碼統編、VAT/EIN英文稅號或留空" /></label>
+          <label>買方公司／客戶名稱（中/英文皆可）：<input id="piCust" placeholder="例如：夢工坊資訊有限公司 / ABC Tech Inc." oninput="autoGenPiNo()" /></label>
+          <label>買方公司地址：<input id="piAddr" placeholder="買方公司地址 / Buyer Address" /></label>
+          <label>買方倉庫地址：<input id="piWhAddr" placeholder="同上 / 買方指定倉庫收貨地址" /></label>
+          <label>電話 / 傳真：<input id="piContact" placeholder="電話 / 傳真" /></label>
+          <label>聯絡人：<input id="piAttn" placeholder="聯絡人姓名" /></label>
           <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
-          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
-          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
-          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
-          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
-          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
+          <label>幣別：<select id="piCur" onchange="updatePiTotalPreview()"><option value="NT$">NT$</option><option value="USD $">USD $</option><option value="RMB ¥">RMB ¥</option></select></label>
+          <label>付款條件（可手改）：<input id="piTerms" value="30%訂金, 70%當月結現金" placeholder="30%訂金, 70%當月結現金 / FOB Taiwan / T/T" /></label>
+          <label>交貨與併櫃說明：<input id="piNote" value="貨物併整櫃回台送客戶指定倉庫；交期：併我司貨櫃" /></label>
+          <label style="grid-column:1 / -1;">合約條款明細（專屬區塊列印於 A4 PI 下方，支援多行）：<textarea id="piTermsFull" rows="4" style="width:100%;font-size:12px;">1. 付款條件：30%訂金，70%當月結現金（或依雙方約定 T/T / FOB / CIF 條件辦理）。
+2. 保固條款：依商品原廠保固年限辦理（250W以上電源 14 個月換新、24 個月保修；誤判直接歸還，收送運費一人一趟）。
+3. 收到 PI 後如有問題，請於兩日內通知，並回簽訂單，以免影響到交期。tks!
+4. 貨物交付方式：依買方指定倉庫／併整櫃或國際快遞交付。
+5. 交期：依雙方確認排程交付。</textarea></label>
         </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
-          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
+        <div style="background:#eef2ff;border:1px solid #818cf8;padding:6px 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <b style="color:#1e3a8a;">📦 PI 商品明細（支援多行規格 W/...）：</b>
+          <select id="piSkuPick" style="flex:1;min-width:200px;padding:4px;"></select>
+          <button type="button" class="win-btn" onclick="addPiItemFromSku()">➕ 帶入庫存品項</button>
+          <button type="button" class="win-btn" onclick="addPiBlankItem()">＋ 新增自訂列</button>
+          <button type="button" class="win-btn" onclick="document.getElementById('piImportInput').click()">📥 匯入 Excel/CSV PI</button>
+          <input type="file" id="piImportInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importPiExcel(this)" />
         </div>
-        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
-        <div class="grid-wrap" style="max-height:200px;">
-          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
+        <div id="piItemsWrap" class="grid-wrap" style="max-height:190px;border:1px solid #64748b;">
+          <table class="erp-table">
+            <thead><tr><th width="36">項次</th><th width="140">品名</th><th>規格（可多行輸入 W/...）</th><th width="64">數量</th><th width="82">未稅單價</th><th width="64">箱數</th><th width="72">毛重kg</th><th width="32">刪</th></tr></thead>
+            <tbody id="piItemsTbody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord('pi')">💾 儲存並預覽 A4 Proforma Invoice</button>
+          <button type="button" class="win-btn" style="background:#e0f2fe;font-weight:700;" onclick="savePiRecord('cipl')">📦 儲存並預覽 A4 Commercial Invoice &amp; Packing</button>
+          <button type="button" class="win-btn" onclick="savePiRecord('none')">💾 僅儲存 PI</button>
+          <span id="piTotalPreview" style="margin-left:auto;font-weight:800;color:#0a246a;"></span>
+        </div>
+        <h4 style="margin:8px 0 4px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
+        <div class="grid-wrap" style="max-height:150px;">
+          <table><thead><tr><th>訂單 / PI 號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
         </div>
       </div>
     </div>
@@ -950,28 +993,53 @@
     </div>
   </div>
 
-  <!-- PROFORMA INVOICE (PI) MODAL -->
+  <!-- PROFORMA INVOICE (PI) MODAL (Matched to Maxux GL-1902 A4 Format + CI/Packing List) -->
   <div id="piModal" class="modal-bg" style="z-index:9400;">
-    <div class="modal-box" style="width:780px;max-width:96vw;">
-      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
-      <div class="modal-body">
-        <div class="form-grid">
-          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
-          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
+    <div class="modal-box" style="width:920px;max-width:97vw;max-height:92vh;display:flex;flex-direction:column;">
+      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單／Commercial Invoice &amp; Packing List)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
+      <div class="modal-body" style="overflow-y:auto;gap:8px;">
+        <div class="form-grid" style="grid-template-columns:repeat(3,1fr);">
+          <label>訂單 / PI 號碼（依客戶自動產出，可手改）：<input id="piOrderNo" placeholder="輸入客戶名稱自動產生字頭..." oninput="this.dataset.manual='1'" /></label>
+          <label>訂購日期：<input id="piDate" type="date" /></label>
+          <label>統一編號 / Tax ID（支援英文/留空）：<input id="piTaxId" maxlength="32" placeholder="8碼統編、VAT/EIN英文稅號或留空" /></label>
+          <label>買方公司／客戶名稱（中/英文皆可）：<input id="piCust" placeholder="例如：夢工坊資訊有限公司 / ABC Tech Inc." oninput="autoGenPiNo()" /></label>
+          <label>買方公司地址：<input id="piAddr" placeholder="買方公司地址 / Buyer Address" /></label>
+          <label>買方倉庫地址：<input id="piWhAddr" placeholder="同上 / 買方指定倉庫收貨地址" /></label>
+          <label>電話 / 傳真：<input id="piContact" placeholder="電話 / 傳真" /></label>
+          <label>聯絡人：<input id="piAttn" placeholder="聯絡人姓名" /></label>
           <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
-          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
-          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
-          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
-          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
-          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
+          <label>幣別：<select id="piCur" onchange="updatePiTotalPreview()"><option value="NT$">NT$</option><option value="USD $">USD $</option><option value="RMB ¥">RMB ¥</option></select></label>
+          <label>付款條件（可手改）：<input id="piTerms" value="30%訂金, 70%當月結現金" placeholder="30%訂金, 70%當月結現金 / FOB Taiwan / T/T" /></label>
+          <label>交貨與併櫃說明：<input id="piNote" value="貨物併整櫃回台送客戶指定倉庫；交期：併我司貨櫃" /></label>
+          <label style="grid-column:1 / -1;">合約條款明細（專屬區塊列印於 A4 PI 下方，支援多行）：<textarea id="piTermsFull" rows="4" style="width:100%;font-size:12px;">1. 付款條件：30%訂金，70%當月結現金（或依雙方約定 T/T / FOB / CIF 條件辦理）。
+2. 保固條款：依商品原廠保固年限辦理（250W以上電源 14 個月換新、24 個月保修；誤判直接歸還，收送運費一人一趟）。
+3. 收到 PI 後如有問題，請於兩日內通知，並回簽訂單，以免影響到交期。tks!
+4. 貨物交付方式：依買方指定倉庫／併整櫃或國際快遞交付。
+5. 交期：依雙方確認排程交付。</textarea></label>
         </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
-          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
+        <div style="background:#eef2ff;border:1px solid #818cf8;padding:6px 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <b style="color:#1e3a8a;">📦 PI 商品明細（支援多行規格 W/...）：</b>
+          <select id="piSkuPick" style="flex:1;min-width:200px;padding:4px;"></select>
+          <button type="button" class="win-btn" onclick="addPiItemFromSku()">➕ 帶入庫存品項</button>
+          <button type="button" class="win-btn" onclick="addPiBlankItem()">＋ 新增自訂列</button>
+          <button type="button" class="win-btn" onclick="document.getElementById('piImportInput').click()">📥 匯入 Excel/CSV PI</button>
+          <input type="file" id="piImportInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importPiExcel(this)" />
         </div>
-        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
-        <div class="grid-wrap" style="max-height:200px;">
-          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
+        <div id="piItemsWrap" class="grid-wrap" style="max-height:190px;border:1px solid #64748b;">
+          <table class="erp-table">
+            <thead><tr><th width="36">項次</th><th width="140">品名</th><th>規格（可多行輸入 W/...）</th><th width="64">數量</th><th width="82">未稅單價</th><th width="64">箱數</th><th width="72">毛重kg</th><th width="32">刪</th></tr></thead>
+            <tbody id="piItemsTbody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord('pi')">💾 儲存並預覽 A4 Proforma Invoice</button>
+          <button type="button" class="win-btn" style="background:#e0f2fe;font-weight:700;" onclick="savePiRecord('cipl')">📦 儲存並預覽 A4 Commercial Invoice &amp; Packing</button>
+          <button type="button" class="win-btn" onclick="savePiRecord('none')">💾 僅儲存 PI</button>
+          <span id="piTotalPreview" style="margin-left:auto;font-weight:800;color:#0a246a;"></span>
+        </div>
+        <h4 style="margin:8px 0 4px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
+        <div class="grid-wrap" style="max-height:150px;">
+          <table><thead><tr><th>訂單 / PI 號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
         </div>
       </div>
     </div>
@@ -1306,11 +1374,15 @@ function openView(name, skipPush) {
 // Shipping Table
 function getFilteredShips() {
   const ch = document.getElementById("fChannel").value;
+  const dtType = document.getElementById("fDocType") ? document.getElementById("fDocType").value : "all";
   const df = document.getElementById("fDateFrom").value;
   const dt = document.getElementById("fDateTo").value;
   const kw = document.getElementById("fSearch").value.trim().toLowerCase();
   const pd = document.getElementById("fPaid").value;
   return state.ships.filter((s) => {
+    const isRet = String(s.no || "").startsWith("RET-") || s.docType === "return";
+    if (dtType === "ship" && isRet) return false;
+    if (dtType === "return" && !isRet) return false;
     if (ch && s.code !== ch) return false;
     if (df && s.date < df) return false;
     if (dt && s.date > dt) return false;
@@ -1346,9 +1418,9 @@ function renderShips() {
 
 function selectShip(no) { state.selectedShipNo = no; renderShips(); }
 
-["fChannel","fDateFrom","fDateTo","fSearch","fPaid"].forEach((id) => {
-  document.getElementById(id).addEventListener("input", renderShips);
-  document.getElementById(id).addEventListener("change", renderShips);
+["fChannel","fDocType","fDateFrom","fDateTo","fSearch","fPaid"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) { el.addEventListener("input", renderShips); el.addEventListener("change", renderShips); }
 });
 
 let modalItems = [];
@@ -1399,7 +1471,7 @@ function populateModalSkus() {
   if (chSel) {
     const baseOpts = [
       "WSP01|蝦皮","WMO-1|MOMO購物","WPC06|酷澎","WLT01|露天",
-      "WPC04|PC線上","W2N01|東森","MD01|東輝","CM01|門市","KQWEB|官網/藍新"
+      "WPC04|PC線上","W2N01|東森","MD01|東輝","CM01|門市","KQWEB|官網/藍新","EXPORT|國外客戶（外銷／免統編）"
     ];
     const memOpts = (state.members || []).map((m) => `${m.id}|${m.name}`);
     const seen = new Set();
@@ -1528,48 +1600,7 @@ function renderWarranty() {
 function printSingleLabel(bc, name, yrs) {
   const w = window.open("", "_blank", "width=420,height=280");
   const qr = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent("https://www.kissquiet.com.tw/erp?sn=" + bc)}`;
-  w.document.write(`<html><body style="font-family:sans-serif;padding:14px;border:2px solid #000;width:320px;margin:auto;"><div style="display:flex;gap:12px;align-items:center;"><img src="${qr}" width="96" height="96"/><div><div style="font-weight:800;font-size:14px;">Kiss Quiet 凱斯克</div><div style="font-size:12px;margin:4px 0;">${name}</div><div style="font-family:monospace;font-size:13px;font-weight:700;">${bc}</div><div style="font-size:11px;color:#1b5299;">原廠保固 ${yrs} 年（出貨日起算）</div></div></div>  <!-- PROFORMA INVOICE (PI) MODAL -->
-  <div id="piModal" class="modal-bg" style="z-index:9400;">
-    <div class="modal-box" style="width:780px;max-width:96vw;">
-      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
-      <div class="modal-body">
-        <div class="form-grid">
-          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
-          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
-          <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
-          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
-          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
-          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
-          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
-          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
-          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
-        </div>
-        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
-        <div class="grid-wrap" style="max-height:200px;">
-          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- IN-PAGE PRINT PREVIEW MODAL (Never blocked by popup blocker) -->
-  <div id="printPreviewModal" class="modal-bg" style="z-index:9500;">
-    <div class="modal-box" style="width:940px;max-width:96vw;max-height:92vh;display:flex;flex-direction:column;background:#fff;">
-      <div class="win-titlebar noprint">
-        <span>🖨️ 出貨單預覽（美克斯中一刀標準格式）</span>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="win-btn" onclick="printPreviewArea()">🖨️ 立即列印</button>
-          <button type="button" class="win-btn" onclick="document.getElementById('printPreviewModal').style.display='none'">✕ 關閉</button>
-        </div>
-      </div>
-      <div id="printPreviewBody" style="padding:16px;overflow-y:auto;background:#fff;color:#111;"></div>
-    </div>
-  </div>
-
-<script>setTimeout(()=>window.print(),400);<\/script></body></html>`);
+  w.document.write(`<html><body style="font-family:sans-serif;padding:14px;border:2px solid #000;width:320px;margin:auto;"><div style="display:flex;gap:12px;align-items:center;"><img src="${qr}" width="96" height="96"/><div><div style="font-weight:800;font-size:14px;">Kiss Quiet 凱斯克</div><div style="font-size:12px;margin:4px 0;">${name}</div><div style="font-family:monospace;font-size:13px;font-weight:700;">${bc}</div><div style="font-size:11px;color:#1b5299;">原廠保固 ${yrs === 0.5 ? "半年" : yrs + " 年"}（出貨日起算）</div></div></div><script>setTimeout(()=>window.print(),400);<\/script></body></html>`);
   w.document.close();
 }
 
@@ -1577,28 +1608,53 @@ function printBarcodeLabels() {
   const list = state.inv.slice(0, 12);
   const w = window.open("", "_blank", "width=820,height=640");
   const cards = list.map((i) => `<div style="border:1px solid #000;padding:8px;display:flex;gap:8px;align-items:center;"><img src="https://api.qrserver.com/v1/create-qr-code/?size=70x70&data=${encodeURIComponent("https://www.kissquiet.com.tw/erp?sn=" + (i.barcode || i.id))}" width="64" height="64"/><div><b style="font-size:11px;">${i.name.slice(0,22)}</b><br/><code style="font-size:11px;">${i.barcode || i.id}</code><br/><span style="font-size:10px;">保固 ${i.warrantyYears || 3} 年</span></div></div>`).join("");
-  w.document.write(`<html><body style="font-family:sans-serif;"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${cards}</div>  <!-- PROFORMA INVOICE (PI) MODAL -->
+  w.document.write(`<html><body style="font-family:sans-serif;"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${cards}</div>  <!-- PROFORMA INVOICE (PI) MODAL (Matched to Maxux GL-1902 A4 Format + CI/Packing List) -->
   <div id="piModal" class="modal-bg" style="z-index:9400;">
-    <div class="modal-box" style="width:780px;max-width:96vw;">
-      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
-      <div class="modal-body">
-        <div class="form-grid">
-          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
-          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
+    <div class="modal-box" style="width:920px;max-width:97vw;max-height:92vh;display:flex;flex-direction:column;">
+      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單／Commercial Invoice &amp; Packing List)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
+      <div class="modal-body" style="overflow-y:auto;gap:8px;">
+        <div class="form-grid" style="grid-template-columns:repeat(3,1fr);">
+          <label>訂單 / PI 號碼（依客戶自動產出，可手改）：<input id="piOrderNo" placeholder="輸入客戶名稱自動產生字頭..." oninput="this.dataset.manual='1'" /></label>
+          <label>訂購日期：<input id="piDate" type="date" /></label>
+          <label>統一編號 / Tax ID（支援英文/留空）：<input id="piTaxId" maxlength="32" placeholder="8碼統編、VAT/EIN英文稅號或留空" /></label>
+          <label>買方公司／客戶名稱（中/英文皆可）：<input id="piCust" placeholder="例如：夢工坊資訊有限公司 / ABC Tech Inc." oninput="autoGenPiNo()" /></label>
+          <label>買方公司地址：<input id="piAddr" placeholder="買方公司地址 / Buyer Address" /></label>
+          <label>買方倉庫地址：<input id="piWhAddr" placeholder="同上 / 買方指定倉庫收貨地址" /></label>
+          <label>電話 / 傳真：<input id="piContact" placeholder="電話 / 傳真" /></label>
+          <label>聯絡人：<input id="piAttn" placeholder="聯絡人姓名" /></label>
           <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
-          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
-          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
-          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
-          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
-          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
+          <label>幣別：<select id="piCur" onchange="updatePiTotalPreview()"><option value="NT$">NT$</option><option value="USD $">USD $</option><option value="RMB ¥">RMB ¥</option></select></label>
+          <label>付款條件（可手改）：<input id="piTerms" value="30%訂金, 70%當月結現金" placeholder="30%訂金, 70%當月結現金 / FOB Taiwan / T/T" /></label>
+          <label>交貨與併櫃說明：<input id="piNote" value="貨物併整櫃回台送客戶指定倉庫；交期：併我司貨櫃" /></label>
+          <label style="grid-column:1 / -1;">合約條款明細（專屬區塊列印於 A4 PI 下方，支援多行）：<textarea id="piTermsFull" rows="4" style="width:100%;font-size:12px;">1. 付款條件：30%訂金，70%當月結現金（或依雙方約定 T/T / FOB / CIF 條件辦理）。
+2. 保固條款：依商品原廠保固年限辦理（250W以上電源 14 個月換新、24 個月保修；誤判直接歸還，收送運費一人一趟）。
+3. 收到 PI 後如有問題，請於兩日內通知，並回簽訂單，以免影響到交期。tks!
+4. 貨物交付方式：依買方指定倉庫／併整櫃或國際快遞交付。
+5. 交期：依雙方確認排程交付。</textarea></label>
         </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
-          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
+        <div style="background:#eef2ff;border:1px solid #818cf8;padding:6px 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <b style="color:#1e3a8a;">📦 PI 商品明細（支援多行規格 W/...）：</b>
+          <select id="piSkuPick" style="flex:1;min-width:200px;padding:4px;"></select>
+          <button type="button" class="win-btn" onclick="addPiItemFromSku()">➕ 帶入庫存品項</button>
+          <button type="button" class="win-btn" onclick="addPiBlankItem()">＋ 新增自訂列</button>
+          <button type="button" class="win-btn" onclick="document.getElementById('piImportInput').click()">📥 匯入 Excel/CSV PI</button>
+          <input type="file" id="piImportInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importPiExcel(this)" />
         </div>
-        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
-        <div class="grid-wrap" style="max-height:200px;">
-          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
+        <div id="piItemsWrap" class="grid-wrap" style="max-height:190px;border:1px solid #64748b;">
+          <table class="erp-table">
+            <thead><tr><th width="36">項次</th><th width="140">品名</th><th>規格（可多行輸入 W/...）</th><th width="64">數量</th><th width="82">未稅單價</th><th width="64">箱數</th><th width="72">毛重kg</th><th width="32">刪</th></tr></thead>
+            <tbody id="piItemsTbody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord('pi')">💾 儲存並預覽 A4 Proforma Invoice</button>
+          <button type="button" class="win-btn" style="background:#e0f2fe;font-weight:700;" onclick="savePiRecord('cipl')">📦 儲存並預覽 A4 Commercial Invoice &amp; Packing</button>
+          <button type="button" class="win-btn" onclick="savePiRecord('none')">💾 僅儲存 PI</button>
+          <span id="piTotalPreview" style="margin-left:auto;font-weight:800;color:#0a246a;"></span>
+        </div>
+        <h4 style="margin:8px 0 4px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
+        <div class="grid-wrap" style="max-height:150px;">
+          <table><thead><tr><th>訂單 / PI 號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
         </div>
       </div>
     </div>
@@ -1788,7 +1844,7 @@ function printMaxuxShipOrder(overlayOnly) {
     }
   }
   const css = `<style>@page{size:215mm 140mm;margin:8mm 10mm;}.mx-slip{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;font-size:12.5px;color:#111;background:#fff;}.mx-hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin-bottom:6px;}.mx-hdr .co{font-size:11.5px;line-height:1.45;}.mx-hdr .co b{font-size:13.5px;}.mx-hdr h1{margin:0;font-size:22px;letter-spacing:8px;border-bottom:2px solid #000;padding-bottom:2px;}.mx-hdr .tel{text-align:right;font-size:12px;font-weight:700;}.mx-meta{width:100%;border-collapse:collapse;border:1.5px solid #000;}.mx-meta td{padding:4px 8px;font-size:12px;line-height:1.4;}.mx-items{width:100%;border-collapse:collapse;border-left:1.5px solid #000;border-right:1.5px solid #000;}.mx-items th{border:1px solid #000;border-top:none;padding:5px 6px;background:#f8fafc;font-size:12px;letter-spacing:1px;}.mx-items td{border-left:1px solid #000;border-right:1px solid #000;border-bottom:1px solid #d1d5db;padding:4px 6px;height:22px;font-size:12px;}.c{text-align:center;}.r{text-align:right;}.mx-foot{width:100%;border-collapse:collapse;border:1.5px solid #000;border-top:1px solid #000;}.mx-foot td{border:1px solid #000;padding:5px 8px;font-size:12px;}.mx-signs{width:100%;border-collapse:collapse;margin-top:14px;}.mx-signs td{width:25%;border:1px solid #000;padding:6px 8px 26px;font-size:13px;font-weight:700;vertical-align:top;}${overlayOnly ? ".mx-hdr,.mx-items th,.lbl{visibility:hidden;}.mx-meta,.mx-items,.mx-foot,.mx-items th,.mx-items td,.mx-foot td{border-color:transparent!important;background:transparent!important;}" : ""}</style>`;
-  document.getElementById("printPreviewBody").innerHTML = `${css}<div class="mx-slip"><div class="mx-hdr"><div class="co"><b>美克斯國際企業有限公司</b><br/>新北市樹林區佳園路三段550號1樓</div><h1>出 貨 單</h1><div class="tel">TEL: 02-89701310</div></div><table class="mx-meta"><tr><td width="38%"><span class="lbl">公司名稱：</span><b>${cur.name}</b> (${cur.code})</td><td width="30%"><span class="lbl">電話：</span>${cur.phone || ""}</td><td width="32%"><span class="lbl">單據日期：</span>${cur.date}</td></tr><tr><td><span class="lbl">統一編號：</span>${cur.taxId || ""}</td><td><span class="lbl">發票：</span>${cur.invNo || ""}</td><td><span class="lbl">單據號碼：</span>${cur.no}</td></tr><tr><td><span class="lbl">收款方式：</span>${cur.payVia || "線上付款（藍新金流）"}</td><td></td><td><span class="lbl">運送方式：</span>${cur.shipVia || "蝦皮店到店"}</td></tr><tr><td colspan="2"><span class="lbl">送貨地址：</span>${cur.addr || ""}</td><td><span class="lbl">寄件單號：</span>${cur.trackNo || ""}</td></tr></table><table class="mx-items"><thead><tr><th width="6%">項次</th><th width="42%">品 名 規 格</th><th width="8%">數量</th><th width="7%">單位</th><th width="11%">單價</th><th width="12%">金額</th><th width="14%">備註</th></tr></thead><tbody>${rowsHtml}</tbody></table><table class="mx-foot"><tr><td width="6%" rowspan="3" class="c lbl">備<br/>註</td><td width="60%" rowspan="3" style="vertical-align:top;">${cur.note || ""}</td><td width="16%" class="lbl">金額合計：</td><td width="18%" class="r">${pre.toLocaleString()}</td></tr><tr><td class="lbl">稅　　金：</td><td class="r">${tax.toLocaleString()}</td></tr><tr><td class="lbl">金額總計：</td><td class="r"><b>NT$ ${amt.toLocaleString()}</b></td></tr></table><table class="mx-signs"><tr><td>審核：</td><td>會計：</td><td>經辦：${cur.user || "SUPER"}</td><td>簽收：</td></tr></table></div>`;
+  document.getElementById("printPreviewBody").innerHTML = `${css}<div class="mx-slip"><div class="mx-hdr"><div class="co"><b>美克斯國際企業有限公司</b><br/>新北市樹林區佳園路三段550號1樓</div><h1>${String(cur.no||"").startsWith("RET-") ? "出 貨 退 回 單" : "出 貨 單"}</h1><div class="tel">TEL: 02-89701310</div></div><table class="mx-meta"><tr><td width="38%"><span class="lbl">公司名稱：</span><b>${cur.name}</b> (${cur.code})</td><td width="30%"><span class="lbl">電話：</span>${cur.phone || ""}</td><td width="32%"><span class="lbl">單據日期：</span>${cur.date}</td></tr><tr><td><span class="lbl">統一編號：</span>${cur.taxId || "免填"}</td><td><span class="lbl">發票：</span>${cur.invNo || ""}</td><td><span class="lbl">單據號碼：</span>${cur.no}</td></tr><tr><td><span class="lbl">收款方式：</span>${cur.payVia || "線上付款（藍新金流）"}</td><td></td><td><span class="lbl">運送方式：</span>${cur.shipVia || "蝦皮店到店"}</td></tr><tr><td colspan="2"><span class="lbl">送貨地址：</span>${cur.addr || ""}</td><td><span class="lbl">寄件單號：</span>${cur.trackNo || ""}</td></tr></table><table class="mx-items"><thead><tr><th width="6%">項次</th><th width="42%">品 名 規 格</th><th width="8%">數量</th><th width="7%">單位</th><th width="11%">單價</th><th width="12%">金額</th><th width="14%">備註</th></tr></thead><tbody>${rowsHtml}</tbody></table><table class="mx-foot"><tr><td width="6%" rowspan="3" class="c lbl">備<br/>註</td><td width="60%" rowspan="3" style="vertical-align:top;"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div>${cur.note || ""}</div><div style="display:flex;align-items:center;gap:6px;border:1px solid #06c755;border-radius:4px;padding:3px 6px;background:#f0fdf4;flex-shrink:0;"><img src="assets/official/kissquiet-line-qr.jpg?v=1" style="width:44px;height:44px;object-fit:contain;" /><div style="font-size:10.5px;line-height:1.3;"><b style="color:#059669;">官方 LINE 客服</b><br/>掃碼查詢保固／售後</div></div></div></td><td width="16%" class="lbl">金額合計：</td><td width="18%" class="r">${pre.toLocaleString()}</td></tr><tr><td class="lbl">稅　　金：</td><td class="r">${tax.toLocaleString()}</td></tr><tr><td class="lbl">金額總計：</td><td class="r"><b>NT$ ${amt.toLocaleString()}</b></td></tr></table><table class="mx-signs"><tr><td>審核：</td><td>會計：</td><td>經辦：${cur.user || "SUPER"}</td><td>簽收：</td></tr></table></div>`;
   document.getElementById("printPreviewModal").style.display = "flex";
 }
 document.getElementById("openStmtBtn").onclick = () => openView("statement");
@@ -1800,48 +1856,7 @@ document.getElementById("printInvBtn").onclick = () => {
   const w = window.open("", "_blank", "width=420,height=600");
   const amt = Number(cur.amt || 0);
   const pre = Math.round(amt / 1.05);
-  w.document.write(`<html><head><title>電子發票證明聯 ${invNo}</title><style>body{font-family:sans-serif;padding:20px;max-width:340px;margin:auto;border:1px solid #000;}h2,h3{text-align:center;margin:4px 0;}hr{border:none;border-top:1px dashed #000;margin:10px 0;}</style></head><body><h2>Kiss Quiet 凱斯克</h2><h3>美克斯國際企業有限公司</h3><p style="text-align:center;font-size:12px;">統編：請確認公司統編｜電子發票證明聯</p><hr/><p><b>發票號碼：</b>${invNo}</p><p><b>開立日期：</b>${cur.date}</p><p><b>單據編號：</b>${cur.no}</p><p><b>買受人／通路：</b>${cur.name} (${cur.code})</p>${cur.taxId ? `<p><b>買受人統編：</b>${cur.taxId}</p>` : ""}<hr/><p><b>品項明細：</b><br/>${cur.note}</p><hr/><p>未稅金額：NT$ ${pre.toLocaleString()}</p><p>營業稅 (5%)：NT$ ${(amt - pre).toLocaleString()}</p><p style="font-size:18px;"><b>總計：NT$ ${amt.toLocaleString()}</b></p>  <!-- PROFORMA INVOICE (PI) MODAL -->
-  <div id="piModal" class="modal-bg" style="z-index:9400;">
-    <div class="modal-box" style="width:780px;max-width:96vw;">
-      <div class="win-titlebar"><span>📄 Proforma Invoice (PI 形式發票／簽回轉訂單)</span><button type="button" class="win-btn" onclick="document.getElementById('piModal').style.display='none'">✕</button></div>
-      <div class="modal-body">
-        <div class="form-grid">
-          <label>客戶名稱：<input id="piCust" placeholder="買方公司／客戶名稱" /></label>
-          <label>聯絡人 / 電話：<input id="piContact" placeholder="聯絡人 / 電話" /></label>
-          <label>Email：<input id="piEmail" placeholder="buyer@company.com" /></label>
-          <label>交易條件：<select id="piTerms"><option value="FOB Taiwan">FOB Taiwan</option><option value="CIF">CIF</option><option value="EXW">EXW</option><option value="T/T 30% Deposit">T/T 30% Deposit</option><option value="月結30天">月結30天</option></select></label>
-          <label>幣別：<select id="piCur"><option value="USD $">USD $</option><option value="NT$">NT$</option><option value="RMB ¥">RMB ¥</option></select></label>
-          <label>品名與數量：<input id="piItems" placeholder="例：AIBARZA 1616W *10, SILENT G3 850W *20" /></label>
-          <label>總金額：<input id="piAmt" type="number" min="0" value="0" /></label>
-          <label>備註：<input id="piNote" placeholder="交期 / 匯款資訊" /></label>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button type="button" class="win-btn" style="background:#dcfce7;font-weight:700;" onclick="savePiRecord(true)">💾 儲存並預覽列印 PI</button>
-          <button type="button" class="win-btn" onclick="savePiRecord(false)">💾 僅儲存 PI</button>
-        </div>
-        <h4 style="margin:12px 0 6px;color:#0a246a;">📋 已開立 PI 清單（客人簽回後可一鍵轉正式訂單／出貨單）</h4>
-        <div class="grid-wrap" style="max-height:200px;">
-          <table><thead><tr><th>PI 單號</th><th>日期</th><th>客戶</th><th>品項摘要</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="piTbody"></tbody></table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- IN-PAGE PRINT PREVIEW MODAL (Never blocked by popup blocker) -->
-  <div id="printPreviewModal" class="modal-bg" style="z-index:9500;">
-    <div class="modal-box" style="width:940px;max-width:96vw;max-height:92vh;display:flex;flex-direction:column;background:#fff;">
-      <div class="win-titlebar noprint">
-        <span>🖨️ 出貨單預覽（美克斯中一刀標準格式）</span>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="win-btn" onclick="printPreviewArea()">🖨️ 立即列印</button>
-          <button type="button" class="win-btn" onclick="document.getElementById('printPreviewModal').style.display='none'">✕ 關閉</button>
-        </div>
-      </div>
-      <div id="printPreviewBody" style="padding:16px;overflow-y:auto;background:#fff;color:#111;"></div>
-    </div>
-  </div>
-
-<script>window.print();<\/script></body></html>`);
+  w.document.write(`<html><head><title>電子發票證明聯 ${invNo}</title><style>body{font-family:sans-serif;padding:20px;max-width:340px;margin:auto;border:1px solid #000;}h2,h3{text-align:center;margin:4px 0;}hr{border:none;border-top:1px dashed #000;margin:10px 0;}</style></head><body><h2>Kiss Quiet 凱斯克</h2><h3>美克斯國際企業有限公司</h3><p style="text-align:center;font-size:12px;">統編：請確認公司統編｜電子發票證明聯</p><hr/><p><b>發票號碼：</b>${invNo}</p><p><b>開立日期：</b>${cur.date}</p><p><b>單據編號：</b>${cur.no}</p><p><b>買受人／通路：</b>${cur.name} (${cur.code})</p>${cur.taxId ? `<p><b>買受人統編：</b>${cur.taxId}</p>` : ""}<hr/><p><b>品項明細：</b><br/>${cur.note}</p><hr/><p>未稅金額：NT$ ${pre.toLocaleString()}</p><p>營業稅 (5%)：NT$ ${(amt - pre).toLocaleString()}</p><p style="font-size:18px;"><b>總計：NT$ ${amt.toLocaleString()}</b></p><script>window.print();<\/script></body></html>`);
   w.document.close();
 };
 
@@ -1939,6 +1954,47 @@ document.getElementById("stExportBtn").onclick = () => {
   downloadCsv("KissQuiet_客戶對帳單_" + new Date().toISOString().slice(0, 10) + ".csv",
     ["出貨單號", "出貨日期", "客戶編號", "客戶簡稱", "電子發票號碼", "稅後金額", "已收金額", "未收餘額", "商品明細"], rows);
 };
+
+function addModalFee(label) {
+  modalItems.push({ name: label, qty: 1, unit: "式", price: "", barcode: "", warrantyYears: 0, remark: "免保固" });
+  renderModalItems();
+  syncModalFromItems();
+}
+
+function createSalesReturn() {
+  const cur = state.ships.find((s) => s.no === state.selectedShipNo);
+  if (!cur) return alert("請先在下方列表點選一筆要辦理「出貨退回」的出貨單！");
+  if (String(cur.no || "").startsWith("RET-")) return alert("該筆單據已經是出貨退回單！");
+  if (!confirm(`確定將出貨單 ${cur.no}（${cur.name}，金額 NT$ ${Number(cur.amt || 0).toLocaleString()}）辦理「出貨退回」嗎？
+
+系統將自動：
+1. 產生 RET- 退回單
+2. 將退回商品數量自動加回庫存
+3. 自動產生沖銷會計傳票`)) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const retNo = "RET-" + cur.no;
+  const amt = -Math.abs(Number(cur.amt || 0));
+  const paid = -Math.abs(Number(cur.paid || 0));
+  const itemsCopy = JSON.parse(JSON.stringify(cur.items || []));
+  itemsCopy.forEach((it) => {
+    const q = Math.max(0, Number(it.qty || 1));
+    const sku = state.inv.find((x) => x.name === it.name || (it.barcode && (x.barcode === it.barcode || x.factoryBarcode === it.barcode)));
+    if (sku && q > 0) sku.stock = Number(sku.stock || 0) + q;
+  });
+  state.ships.unshift({
+    no: retNo, docType: "return", code: cur.code, name: cur.name, amt, paid,
+    note: `[出貨退回 原單:${cur.no}] ` + (cur.note || ""), date: today,
+    invType: "免開立", taxMode: cur.taxMode || "含稅", taxId: cur.taxId || "", invNo: "",
+    contact: cur.contact || "", phone: cur.phone || "", payVia: cur.payVia || "",
+    shipVia: cur.shipVia || "", trackNo: "", addr: cur.addr || "", items: itemsCopy,
+    user: (state.currentUser ? state.currentUser.username : "SUPER")
+  });
+  autoCreateVoucher("轉帳傳票", "4112 銷貨退回", Math.abs(paid) > 0 ? "1113 銀行存款" : "1141 應收帳款", Math.abs(amt), today, `出貨退回 ${retNo} (${cur.name})`, cur.taxMode || "含稅", retNo);
+  if (typeof logAudit === "function") logAudit("出貨退回", `單號 ${retNo} 退回庫存並沖銷帳款 NT$ ${Math.abs(amt).toLocaleString()}`);
+  state.selectedShipNo = retNo;
+  saveState(); renderAll();
+  alert(`✅ 已完成出貨退回（${retNo}），庫存已加回並已自動產生沖銷傳票！`);
+}
 
 function closeShipModal() { document.getElementById("shipModal").style.display = "none"; }
 function saveShipModal(andPrint) {
@@ -2273,7 +2329,7 @@ document.getElementById("posCheckoutBtn").onclick = () => {
 // Inventory & Reports
 function renderInventory() {
   const kw = document.getElementById("invSearch").value.trim().toLowerCase();
-  const rows = state.inv.filter((i) => (!state.invLowOnly || i.stock < i.safeStock) && (!kw || (i.cat + " " + i.name + " " + (i.barcode || "")).toLowerCase().includes(kw)));
+  const rows = state.inv.filter((i) => (!state.invLowOnly || i.stock < i.safeStock) && (!kw || (i.cat + " " + (i.model || i.id || "") + " " + i.name + " " + (i.barcode || "")).toLowerCase().includes(kw)));
   document.getElementById("invTbody").innerHTML = rows.map((i) => {
     const sid = i.id.replace(/'/g, "\'");
     const wy = Number(i.warrantyYears !== undefined ? i.warrantyYears : 3);
@@ -2281,7 +2337,8 @@ function renderInventory() {
     return `
     <tr>
       <td>${i.cat}</td>
-      <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:360px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','name',this.value)" /></td>
+      <td><input type="text" value="${(i.model || i.id || "").replace(/"/g, "&quot;")}" placeholder="型號/料號..." style="width:120px;font-family:monospace;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','model',this.value)" /></td>
+      <td><input type="text" value="${(i.name || "").replace(/"/g, "&quot;")}" style="width:100%;min-width:340px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','name',this.value)" /></td>
       <td><input type="text" value="${(i.specDetail || "").replace(/"/g, "&quot;")}" placeholder="電壓/尺寸/線材/廠別..." style="width:100%;min-width:140px;padding:3px 5px;border:1px solid #cbd5e1;" onchange="updateInvSku('${sid}','specDetail',this.value)" /></td>
       <td><select style="padding:2px;" onchange="updateInvSku('${sid}','costCurrency',this.value)"><option value="¥" ${(i.costCurrency||"¥")==="¥"?"selected":""}>¥</option><option value="NT$" ${i.costCurrency==="NT$"?"selected":""}>NT$</option><option value="US$" ${i.costCurrency==="US$"?"selected":""}>US$</option></select><input type="number" min="0" value="${cp}" style="width:70px;padding:3px 4px;text-align:right;border:1px solid #cbd5e1;color:#9a3412;" onchange="updateInvSku('${sid}','costPrice',this.value)" /></td>
       <td><select style="padding:3px;" onchange="updateInvSku('${sid}','warrantyYears',this.value)"><option value="10" ${wy===10?"selected":""}>10 年</option><option value="7" ${wy===7?"selected":""}>7 年</option><option value="5" ${wy===5?"selected":""}>5 年</option><option value="3" ${wy===3?"selected":""}>3 年</option><option value="2" ${wy===2?"selected":""}>2 年</option><option value="1" ${wy===1?"selected":""}>1 年</option><option value="0.5" ${wy===0.5?"selected":""}>半年</option><option value="0" ${wy===0?"selected":""}>免保固</option></select></td>
@@ -2303,6 +2360,8 @@ function updateInvSku(id, field, val) {
     const v = String(val || "").trim();
     if (!v) return renderInventory();
     sku.name = v;
+  } else if (field === "model") {
+    sku.model = String(val || "").trim();
   } else if (field === "specDetail") {
     sku.specDetail = String(val || "").trim();
   } else if (field === "costCurrency") {
@@ -2390,6 +2449,7 @@ function addNewInventorySku() {
   const newItem = {
     id: "CUSTOM_" + Date.now(),
     pid: "custom-" + Date.now(),
+    model: (document.getElementById("newSkuModel") ? document.getElementById("newSkuModel").value.trim() : ""),
     name: finalName,
     cat,
     price,
@@ -2792,24 +2852,156 @@ function importSupplierAp(inp) {
   reader.readAsArrayBuffer(f);
   inp.value = "";
 }
+let piDraftItems = [];
 function openPiModal() {
   document.getElementById("piModal").style.display = "flex";
+  const dt = document.getElementById("piDate");
+  if (dt && !dt.value) dt.value = new Date().toISOString().slice(0, 10);
+  const sel = document.getElementById("piSkuPick");
+  if (sel && !sel.options.length) sel.innerHTML = state.inv.map((i) => `<option value="${i.id}">${i.name}</option>`).join("");
+  if (!piDraftItems.length) piDraftItems.push({ name: "", spec: "", qty: 1, price: 0, ctns: 1, gw: 10 });
+  renderPiDraftItems();
   renderPiList();
+}
+function renderPiDraftItems() {
+  const tb = document.getElementById("piItemsTbody");
+  if (!tb) return;
+  tb.innerHTML = piDraftItems.map((it, idx) => `<tr>
+    <td style="text-align:center">${idx + 1}</td>
+    <td><input type="text" value="${(it.name||"").replace(/"/g,"&quot;")}" style="width:100%" onchange="piDraftItems[${idx}].name=this.value" /></td>
+    <td><textarea rows="2" style="width:100%;font-size:11.5px;" placeholder="W/ 規格明細..." onchange="piDraftItems[${idx}].spec=this.value">${it.spec||""}</textarea></td>
+    <td><input type="number" min="1" value="${it.qty||1}" style="width:58px" onchange="piDraftItems[${idx}].qty=Math.max(1,Number(this.value||1));updatePiTotalPreview()" /></td>
+    <td><input type="number" min="0" value="${it.price||0}" style="width:74px" onchange="piDraftItems[${idx}].price=Number(this.value||0);updatePiTotalPreview()" /></td>
+    <td><input type="number" min="0" value="${it.ctns||1}" style="width:54px" onchange="piDraftItems[${idx}].ctns=Number(this.value||1)" /></td>
+    <td><input type="number" min="0" step="0.1" value="${it.gw||10}" style="width:60px" onchange="piDraftItems[${idx}].gw=Number(this.value||0)" /></td>
+    <td><button type="button" onclick="piDraftItems.splice(${idx},1);renderPiDraftItems()">✕</button></td>
+  </tr>`).join("");
+  updatePiTotalPreview();
+}
+function updatePiTotalPreview() {
+  const q = piDraftItems.reduce((a, b) => a + Number(b.qty || 0), 0);
+  const amt = piDraftItems.reduce((a, b) => a + Number(b.qty || 0) * Number(b.price || 0), 0);
+  const cur = document.getElementById("piCur") ? document.getElementById("piCur").value : "NT$";
+  const el = document.getElementById("piTotalPreview");
+  if (el) el.textContent = `合計數量：${q.toLocaleString()} ｜ 總金額：${cur}${amt.toLocaleString()}`;
+}
+function addPiItemFromSku() {
+  const id = document.getElementById("piSkuPick").value;
+  const sku = state.inv.find((i) => i.id === id);
+  if (!sku) return;
+  if (piDraftItems.length === 1 && !piDraftItems[0].name) piDraftItems = [];
+  piDraftItems.push({ name: sku.name, spec: sku.specDetail || "", qty: 100, price: 0, ctns: 5, gw: 50 });
+  renderPiDraftItems();
+}
+function autoGenPiNo() {
+  const ordEl = document.getElementById("piOrderNo");
+  if (!ordEl || ordEl.dataset.manual === "1") return;
+  const cust = (document.getElementById("piCust").value || "").trim();
+  if (!cust) { ordEl.value = ""; return; }
+  const known = { "夢工坊": "MGF", "廣海": "GH", "凱斯克": "KQ", "美克斯": "MX", "欣亞": "XY", "東輝": "MD" };
+  let prefix = "";
+  for (const [k, v] of Object.entries(known)) { if (cust.includes(k)) { prefix = v; break; } }
+  if (!prefix) {
+    const eng = cust.replace(/[^A-Za-z]/g, "").toUpperCase();
+    prefix = eng.length >= 2 ? eng.slice(0, 3) : "KQ";
+  }
+  const ym = (document.getElementById("piDate").value || new Date().toISOString().slice(0, 10)).slice(2, 7).replace("-", "");
+  const seq = String((state.proformas || []).length + 1).padStart(2, "0");
+  ordEl.value = `${prefix}-${ym}${seq}`;
+}
+
+function addPiBlankItem() {
+  piDraftItems.push({ name: "", spec: "", qty: 1, price: 0, ctns: 1, gw: 10 });
+  renderPiDraftItems();
+  const wrap = document.getElementById("piItemsWrap");
+  if (wrap) wrap.scrollTop = wrap.scrollHeight;
+  const lastInp = document.querySelector("#piItemsTbody tr:last-child input");
+  if (lastInp) lastInp.focus();
+}
+
+function importPiExcel(inp) {
+  const file = inp.files && inp.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+      const parsed = [];
+      let headerIdx = -1;
+      for (let i = 0; i < rows.length; i++) {
+        const line = rows[i].map(c => String(c || "").trim()).join("|");
+        if (line.includes("品名") && (line.includes("數量") || line.includes("規格"))) { headerIdx = i; break; }
+        if (line.includes("客戶名稱:")) document.getElementById("piCust").value = line.split("客戶名稱:")[1].split("|")[0].trim();
+        if (line.includes("訂單號碼:")) { const o = line.split("訂單號碼:")[1].split("|")[0].trim(); if (o) { document.getElementById("piOrderNo").value = o; document.getElementById("piOrderNo").dataset.manual = "1"; } }
+        if (line.includes("統一編號:")) document.getElementById("piTaxId").value = line.split("統一編號:")[1].split("|")[0].trim();
+      }
+      if (headerIdx >= 0) {
+        const hdr = rows[headerIdx].map(c => String(c || "").trim());
+        const iName = hdr.findIndex(h => h.includes("品名"));
+        const iSpec = hdr.findIndex(h => h.includes("規格"));
+        const iQty = hdr.findIndex(h => h.includes("數量"));
+        const iPrice = hdr.findIndex(h => h.includes("單價"));
+        for (let r = headerIdx + 1; r < rows.length; r++) {
+          const row = rows[r];
+          const nm = String(row[iName] || "").trim();
+          if (!nm || nm.toLowerCase() === "total") break;
+          const sp = iSpec >= 0 ? String(row[iSpec] || "").trim() : "";
+          const q = iQty >= 0 ? Number(String(row[iQty] || "1").replace(/[^0-9.]/g, "")) || 1 : 1;
+          const p = iPrice >= 0 ? Number(String(row[iPrice] || "0").replace(/[^0-9.]/g, "")) || 0 : 0;
+          parsed.push({ name: nm, spec: sp, qty: q, price: p, ctns: 1, gw: 10 });
+        }
+      }
+      if (parsed.length) {
+        piDraftItems = parsed;
+        renderPiDraftItems();
+        alert(`✅ 已成功匯入 ${parsed.length} 筆 PI 明細！`);
+      } else {
+        alert("⚠️ 未偵測到標準「品名／規格／數量」表頭，請檢查檔案格式。");
+      }
+    } catch (err) { alert("匯入失敗：" + err.message); }
+    inp.value = "";
+  };
+  reader.readAsArrayBuffer(file);
 }
 function renderPiList() {
   const tb = document.getElementById("piTbody");
   if (!tb) return;
-  tb.innerHTML = (state.proformas || []).map((pi, idx) => `<tr><td>${pi.piNo}</td><td>${pi.date}</td><td>${pi.cust}</td><td>${pi.items}</td><td style="text-align:right">${pi.cur} ${Number(pi.amt||0).toLocaleString()}</td><td>${pi.status || "待簽回"}</td><td>${pi.status !== "已轉訂單" ? `<button type="button" class="win-btn" onclick="convertPiToOrder(${idx})">✅ 簽回轉訂單</button>` : "✅"} <button type="button" class="win-btn" onclick="printPiDoc(${idx})">🖨️</button></td></tr>`).join("") || '<tr><td colspan="7" style="text-align:center;color:#64748b;">尚無 PI 形式發票</td></tr>';
+  tb.innerHTML = (state.proformas || []).map((pi, idx) => `<tr><td>${pi.piNo}</td><td>${pi.date}</td><td>${pi.cust}</td><td>${pi.items}</td><td style="text-align:right">${pi.cur} ${Number(pi.amt||0).toLocaleString()}</td><td>${pi.status || "待簽回"}</td><td>${pi.status !== "已轉訂單" ? `<button type="button" class="win-btn" onclick="convertPiToOrder(${idx})">✅ 簽回轉訂單</button>` : "✅"} <button type="button" class="win-btn" onclick="printPiDoc(${idx},'pi')">🖨️ PI</button> <button type="button" class="win-btn" onclick="printPiDoc(${idx},'cipl')">📦 CI/Packing</button></td></tr>`).join("") || '<tr><td colspan="7" style="text-align:center;color:#64748b;">尚無 PI 形式發票</td></tr>';
 }
-function savePiRecord(andPrint) {
+function savePiRecord(mode) {
   const cust = document.getElementById("piCust").value.trim();
   if (!cust) return alert("請輸入客戶名稱！");
-  const piNo = "PI" + Date.now().toString().slice(-8);
-  const rec = { piNo, date: new Date().toISOString().slice(0,10), cust, contact: document.getElementById("piContact").value.trim(), email: document.getElementById("piEmail").value.trim(), terms: document.getElementById("piTerms").value, cur: document.getElementById("piCur").value, items: document.getElementById("piItems").value.trim(), amt: Number(document.getElementById("piAmt").value || 0), note: document.getElementById("piNote").value.trim(), status: "待簽回" };
+  const piNo = (document.getElementById("piOrderNo").value.trim()) || ("KQ-" + Date.now().toString().slice(-6));
+  const cleanRows = piDraftItems.filter((r) => r.name || r.spec);
+  const amt = cleanRows.reduce((a, b) => a + Number(b.qty || 0) * Number(b.price || 0), 0);
+  const totalQty = cleanRows.reduce((a, b) => a + Number(b.qty || 0), 0);
+  const summary = cleanRows.map((r) => `${r.name} *${r.qty}`).join(", ");
+  const rec = {
+    piNo,
+    date: document.getElementById("piDate").value || new Date().toISOString().slice(0, 10),
+    taxId: document.getElementById("piTaxId").value.trim(),
+    cust,
+    addr: document.getElementById("piAddr").value.trim(),
+    whAddr: document.getElementById("piWhAddr").value.trim() || "同上",
+    contact: document.getElementById("piContact").value.trim(),
+    attn: document.getElementById("piAttn").value.trim(),
+    email: document.getElementById("piEmail").value.trim(),
+    terms: document.getElementById("piTerms").value.trim(),
+    cur: document.getElementById("piCur").value,
+    items: summary,
+    rows: JSON.parse(JSON.stringify(cleanRows)),
+    totalQty,
+    amt,
+    note: document.getElementById("piNote").value.trim(),
+    termsFull: (document.getElementById("piTermsFull") ? document.getElementById("piTermsFull").value.trim() : ""),
+    status: "待簽回"
+  };
   state.proformas.unshift(rec);
   logAudit("開立 PI 形式發票", `${piNo} // ${cust} // ${rec.cur}${rec.amt}`);
   saveState(); renderPiList();
-  if (andPrint) printPiDoc(0);
+  if (mode === "pi" || mode === "cipl") printPiDoc(0, mode);
 }
 function convertPiToOrder(idx) {
   const pi = state.proformas[idx];
@@ -2817,15 +3009,29 @@ function convertPiToOrder(idx) {
   pi.status = "已轉訂單";
   const no = "ORD" + Date.now().toString().slice(-8);
   const user = (state.currentUser && state.currentUser.username) || "SUPER";
-  state.ships.unshift({ no, code: pi.cust, name: pi.cust, amt: pi.amt, paid: 0, note: `[PI簽回轉訂單 ${pi.piNo}] ${pi.items} (${pi.terms})`, date: new Date().toISOString().slice(0,10), user, payTerms: pi.terms });
+  state.ships.unshift({ no, code: pi.taxId ? "CM01" : "EXPORT", name: pi.cust, amt: pi.amt, paid: 0, note: `[PI簽回轉訂單 ${pi.piNo}] ${pi.items} (${pi.terms})`, date: new Date().toISOString().slice(0,10), user, taxId: pi.taxId || "", addr: pi.addr || "", contact: pi.attn || "", phone: pi.contact || "", items: (pi.rows||[]).map(r=>({name:r.name,qty:r.qty,unit:"個",price:r.price,barcode:"",warrantyYears:2,remark:r.spec||""})) });
   logAudit("PI 簽回轉正式訂單", `${pi.piNo} → 出貨單 ${no} (${pi.cust})`);
   saveState(); renderPiList(); renderAll();
-  alert(`已將形式發票 ${pi.piNo} 轉為正式訂單 ${no}！`);
+  alert(`✅ 已將形式發票 ${pi.piNo} 轉為正式訂單 ${no}！`);
 }
-function printPiDoc(idx) {
+function printPiDoc(idx, docMode) {
   const pi = state.proformas[idx];
   if (!pi) return;
-  document.getElementById("printPreviewBody").innerHTML = `<div style="font-family:'Microsoft JhengHei',sans-serif;padding:14px;"><h2 style="text-align:center;">PROFORMA INVOICE (形式發票 / PI)</h2><p style="text-align:center;margin:0 0 12px;">美克斯國際企業有限公司 MAXUX / Kiss Quiet 凱斯克</p><p><b>PI No.:</b> ${pi.piNo} ｜ <b>Date:</b> ${pi.date} ｜ <b>Terms:</b> ${pi.terms}</p><p><b>Buyer / 客戶:</b> ${pi.cust} ｜ <b>Contact:</b> ${pi.contact || "-"} ｜ <b>Email:</b> ${pi.email || "-"}</p><table style="width:100%;border-collapse:collapse;margin:10px 0;"><thead><tr><th style="border:1px solid #000;padding:6px;">Description / 品名規格</th><th style="border:1px solid #000;padding:6px;">Total Amount</th></tr></thead><tbody><tr><td style="border:1px solid #000;padding:8px;">${pi.items || "-"}</td><td style="border:1px solid #000;padding:8px;text-align:right;font-weight:800;">${pi.cur} ${Number(pi.amt||0).toLocaleString()}</td></tr></tbody></table><p><b>Note / 備註:</b> ${pi.note || "-"}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px;font-weight:700;"><div style="border-top:1px solid #000;padding-top:6px;">Seller Signature (美克斯/Kiss Quiet)</div><div style="border-top:1px solid #000;padding-top:6px;">Buyer Confirmed &amp; Signed Back (客戶簽回)</div></div></div>`;
+  const rows = Array.isArray(pi.rows) && pi.rows.length ? pi.rows : [{ name: pi.items || "-", spec: "", qty: pi.totalQty || 1, price: pi.amt || 0, ctns: 1, gw: 10 }];
+  const cur = pi.cur || "NT$";
+  const totalQty = rows.reduce((a, b) => a + Number(b.qty || 0), 0);
+  const totalAmt = rows.reduce((a, b) => a + Number(b.qty || 0) * Number(b.price || 0), 0);
+  const totalCtns = rows.reduce((a, b) => a + Number(b.ctns || 1), 0);
+  const totalGw = rows.reduce((a, b) => a + Number(b.gw || 0), 0);
+  const a4Css = `<style>@page{size:A4 portrait;margin:12mm 14mm;}.a4-pi{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;font-size:12px;color:#111;max-width:760px;margin:auto;}.a4-hdr{text-align:center;line-height:1.45;margin-bottom:8px;}.a4-hdr h2{margin:0;font-size:19px;letter-spacing:1px;}.a4-title{font-size:21px;font-weight:800;margin:8px 0 10px;text-align:center;text-decoration:underline;}.a4-info{width:100%;border-collapse:collapse;margin-bottom:8px;}.a4-info td{padding:2px 4px;font-size:12px;}.a4-tbl{width:100%;border-collapse:collapse;margin-bottom:8px;}.a4-tbl th{background:#c0c0c0;border:1px solid #000;padding:5px 6px;font-size:12px;}.a4-tbl td{border:1px solid #000;padding:5px 6px;vertical-align:top;font-size:12px;}.a4-terms{font-size:11.5px;line-height:1.55;margin:8px 0 12px;}.a4-sign{width:100%;border-collapse:collapse;margin-top:26px;}.a4-sign td{width:50%;padding:6px 14px;vertical-align:bottom;font-weight:700;}</style>`;
+  if (docMode === "cipl") {
+    const ciRows = rows.map((r, i) => `<tr><td style="text-align:center">${i+1}</td><td><b>${r.name}</b><br/><span style="font-size:11px;white-space:pre-line;">${r.spec||""}</span></td><td style="text-align:right">${Number(r.qty||0).toLocaleString()}</td><td style="text-align:right">${cur}${Number(r.price||0).toLocaleString()}</td><td style="text-align:right">${cur}${(Number(r.qty||0)*Number(r.price||0)).toLocaleString()}</td><td style="text-align:center">${r.ctns||1} CTNS</td><td style="text-align:right">${Number(r.gw||0).toFixed(1)} kg</td></tr>`).join("");
+    document.getElementById("printPreviewBody").innerHTML = `${a4Css}<div class="a4-pi"><div class="a4-hdr"><h2>MAXUX TECHNOLOGY CO., LTD. 美克斯國際企業有限公司</h2><div>新北市樹林區佳園路三段550號 ｜ EMAIL: neilson@maxux-tech.com ｜ Tel: +886-2-89701320</div><div class="a4-title">COMMERCIAL INVOICE &amp; PACKING LIST</div></div><table class="a4-info"><tr><td><b>Invoice / Order No.:</b> ${pi.piNo}</td><td><b>Date:</b> ${pi.date}</td></tr><tr><td><b>Consignee / Buyer:</b> ${pi.cust}</td><td><b>Tax ID / Reg:</b> ${pi.taxId || "N/A (Export)"}</td></tr><tr><td><b>Address:</b> ${pi.addr || "-"}</td><td><b>Attn / Tel:</b> ${pi.attn || ""} ${pi.contact || ""}</td></tr><tr><td colspan="2"><b>Trade / Payment Terms:</b> ${pi.terms || "FOB"}</td></tr></table><table class="a4-tbl"><thead><tr><th>Item</th><th>Description &amp; Specifications</th><th>Qty (PCS)</th><th>Unit Price</th><th>Amount</th><th>Cartons</th><th>Gross Wt.</th></tr></thead><tbody>${ciRows}<tr style="font-weight:800;background:#f8fafc;"><td colspan="2" style="text-align:right">TOTAL</td><td style="text-align:right">${totalQty.toLocaleString()} PCS</td><td></td><td style="text-align:right">${cur}${totalAmt.toLocaleString()}</td><td style="text-align:center">${totalCtns} CTNS</td><td style="text-align:right">${totalGw.toFixed(1)} kg</td></tr></tbody></table><p style="font-size:11.5px;"><b>Shipping Marks &amp; Note:</b> ${pi.note || "-"}</p><table class="a4-sign"><tr><td><div style="border-top:1px solid #000;padding-top:6px;">Authorized Signature (MAXUX / Kiss Quiet)</div></td><td><div style="border-top:1px solid #000;padding-top:6px;">Buyer / Consignee Confirmation (${pi.cust})</div></td></tr></table></div>`;
+  } else {
+    const piRows = rows.map((r, i) => `<tr><td style="text-align:center">${i+1}</td><td><b>${r.name}</b></td><td style="white-space:pre-line;font-size:11.5px;">${r.spec||""}</td><td style="text-align:right">${Number(r.qty||0).toLocaleString()}</td><td style="text-align:right">${cur}${Number(r.price||0).toLocaleString()}</td><td style="text-align:right">${cur}${(Number(r.qty||0)*Number(r.price||0)).toLocaleString()}</td></tr>`).join("");
+    const termsHtml = (pi.termsFull ? pi.termsFull.replace(/\n/g, "<br/>") : `1. 付款條件：${pi.terms || "30%訂金, 70%當月結現金"}<br/>2. 保固條款：依雙方約定原廠保固年限辦理（誤判直接歸還，收送運費一人一趟）。<br/>3. 收到 PI 後如有問題，請於兩日內通知，並回簽訂單，以免影響到交期. tks!<br/>4. ${pi.note || "貨物併整櫃回台送客戶指定倉庫"}`);
+    document.getElementById("printPreviewBody").innerHTML = `${a4Css}<div class="a4-pi"><div class="a4-hdr"><h2>美克斯國際企業有限公司</h2><div>新北市樹林區佳園路三段550號</div><div>EMAIL: neilson@maxux-tech.com</div><div>Tel: +886-2-89701320, Fax: +886-2-2680-9157</div><div class="a4-title">Proforma Invoice</div></div><table class="a4-info"><tr><td width="55%"><b>訂單號碼：</b>${pi.piNo}</td><td><b>訂購日期：</b>${pi.date}</td></tr><tr><td><b>統一編號 / Tax ID：</b>${pi.taxId || "國外客戶免填"}</td><td><b>買方客戶名稱：</b>${pi.cust}</td></tr><tr><td><b>買方地址：</b>${pi.addr || "-"}</td><td><b>買方倉庫地址：</b>${pi.whAddr || "同上"}</td></tr><tr><td><b>電話 / 傳真：</b>${pi.contact || "-"}</td><td><b>聯絡人：</b>${pi.attn || "-"}</td></tr></table><table class="a4-tbl"><thead><tr><th width="42">項次</th><th width="110">品名</th><th>規格</th><th width="62">數量</th><th width="88">未稅單價/${cur}</th><th width="92">小計</th></tr></thead><tbody>${piRows}<tr style="font-weight:800;"><td colspan="3" style="text-align:right;">Total　數量：</td><td style="text-align:right;">${totalQty.toLocaleString()}</td><td style="text-align:right;">總金額：</td><td style="text-align:right;">${cur}${totalAmt.toLocaleString()}</td></tr></tbody></table><div class="a4-terms" style="border:1.5px solid #000;padding:8px 10px;background:#fafafa;"><div style="font-weight:800;margin-bottom:4px;text-decoration:underline;">【合約與交易條款 / Terms &amp; Conditions】</div>${termsHtml}</div><table class="a4-sign"><tr><td><div style="height:46px;"></div><div style="border-top:1px solid #000;padding-top:6px;">美克斯國際企業有限公司（公司大章）</div></td><td><div style="margin-bottom:4px;">客戶確認欄：</div><div style="height:36px;"></div><div style="border-top:1px solid #000;padding-top:6px;">${pi.cust}（簽回即訂單成立）</div></td></tr></table></div>`;
+  }
   document.getElementById("printPreviewModal").style.display = "flex";
 }
 function restockSku(id) { const s = state.inv.find((i) => i.id === id); if (s) { s.stock += 10; saveState(); renderAll(); } }

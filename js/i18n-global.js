@@ -3,7 +3,7 @@
   const EXACT_UI = {
     // Nav & Edition Pills
     "官方商城": { en: "Official Online Store", ja: "公式オンラインストア", de: "Offizieller Online-Shop", fr: "Boutique en ligne", es: "Tienda Online Oficial", it: "Negozio Online Ufficiale" },
-    "Cooler Master 版": { en: "Classic Edition", ja: "クラシック版", de: "Classic Edition", fr: "Édition Classic", es: "Edición Clásica", it: "Edizione Classic" },
+    "經典版": { en: "Classic Edition", ja: "クラシック版", de: "Classic Edition", fr: "Édition Classic", es: "Edición Clásica", it: "Edizione Classic" },
     "電競旗艦版": { en: "Gaming Edition", ja: "ゲーミング版", de: "Gaming Edition", fr: "Édition Gaming", es: "Edición Gaming", it: "Edizione Gaming" },
     "線上商城": { en: "Online Store", ja: "オンラインストア", de: "Online-Shop", fr: "Boutique en ligne", es: "Tienda Online", it: "Negozio Online" },
     // LED Subcategory Tabs
@@ -909,14 +909,6 @@
       const code = validLangs.includes(lang) ? lang : "en";
       ledHeroImg.src = `assets/official/banner-led-eco-life-${code}.jpg?v=5`;
     }
-    document.querySelectorAll("img").forEach((im) => {
-      const s = im.getAttribute("src") || "";
-      if (/banner-led-lineup-(zh|en|ja|de|fr|es|it)\.jpg/.test(s)) {
-        const validLangs = ["zh", "en", "ja", "de", "fr", "es", "it"];
-        const code = validLangs.includes(lang) ? lang : "en";
-        im.src = `assets/composites/banner-led-lineup-${code}.jpg?v=3`;
-      }
-    });
 
     // Localized 7-language ELITE II card/hero image across index, rog, psu, rog-psu
     const eliteHeroMap = {
