@@ -532,6 +532,35 @@ img { max-width: 100%; display: block; }
   .rog-series-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; } .rog-filter-grid, .rog-dense-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 }
 
+/* Footer Company Contact Alignment (Desktop inline + Mobile clean stacked rows) */
+.kq-footer-company-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  line-height: 1.65;
+}
+.kq-fc-name {
+  font-weight: 700;
+  color: #ffffff;
+}
+.kq-fc-item a {
+  color: inherit;
+  text-decoration: none;
+}
+.kq-fc-item a:hover {
+  color: #38bdf8;
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .kq-footer-company-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 0 !important;
+  }
+}
+
 /* Synced Dark-Luxury Multilingual PDP Banners */
 .kq-lux-hero {
   position: relative;

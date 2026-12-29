@@ -850,14 +850,14 @@
     }
 
     // ROG Footer: company contact info, locale badge, legal line, newsletter input
-    const rogCompanyLine = {
-      zh: "Kiss Quiet 凱斯克 · 23854 新北市樹林區佳園路三段550號 · Tel: +886-2-8970-1320 / 1310 · Email: sales@kissquiet.com.tw",
-      en: "Kiss Quiet · No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taiwan · Tel: +886-2-8970-1320 / 1310 · Email: sales@kissquiet.com.tw",
-      ja: "Kiss Quiet（台湾本社：新北市樹林区佳園路三段550号）· Tel: +886-2-8970-1320 / 1310 · Email: sales@kissquiet.com.tw",
-      de: "Kiss Quiet · No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taiwan · Tel: +886-2-8970-1320 / 1310 · Email: sales@kissquiet.com.tw",
-      fr: "Kiss Quiet · No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taïwan · Tél: +886-2-8970-1320 / 1310 · Email: sales@kissquiet.com.tw",
-      es: "Kiss Quiet · No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taiwán · Tel: +886-2-8970-1320 / 1310 · Email: sales@kissquiet.com.tw",
-      it: "Kiss Quiet · No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taiwan · Tel: +886-2-8970-1320 / 1310 · Email: sales@kissquiet.com.tw"
+    const rogCompanyData = {
+      zh: { name: "Kiss Quiet 凱斯克", addr: "23854 新北市樹林區佳園路三段550號", telLabel: "Tel", tel: "+886-2-8970-1320 / 1310", email: "sales@kissquiet.com.tw" },
+      en: { name: "Kiss Quiet", addr: "No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taiwan", telLabel: "Tel", tel: "+886-2-8970-1320 / 1310", email: "sales@kissquiet.com.tw" },
+      ja: { name: "Kiss Quiet", addr: "台湾本社：新北市樹林区佳園路三段550号", telLabel: "Tel", tel: "+886-2-8970-1320 / 1310", email: "sales@kissquiet.com.tw" },
+      de: { name: "Kiss Quiet", addr: "No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taiwan", telLabel: "Tel", tel: "+886-2-8970-1320 / 1310", email: "sales@kissquiet.com.tw" },
+      fr: { name: "Kiss Quiet", addr: "No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taïwan", telLabel: "Tél", tel: "+886-2-8970-1320 / 1310", email: "sales@kissquiet.com.tw" },
+      es: { name: "Kiss Quiet", addr: "No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taiwán", telLabel: "Tel", tel: "+886-2-8970-1320 / 1310", email: "sales@kissquiet.com.tw" },
+      it: { name: "Kiss Quiet", addr: "No. 550, Sec. 3, Jiayuan Rd., Shulin Dist., New Taipei City 23854, Taiwan", telLabel: "Tel", tel: "+886-2-8970-1320 / 1310", email: "sales@kissquiet.com.tw" }
     };
     const localeBadge = {
       zh: "Taiwan / 繁體中文",
@@ -887,12 +887,19 @@
       it: "Inserisci indirizzo email"
     };
     document.querySelectorAll(".rog-footer div, .rog-footer span").forEach((el) => {
-      if (el.children.length > 0) return;
+      if (el.children.length > 0 && !el.dataset.kqIsCompanyLine) return;
       const txt = el.textContent.trim();
       if (!el.dataset.kqOrigZh) el.dataset.kqOrigZh = txt;
       const orig = el.dataset.kqOrigZh;
-      if (orig.includes("Kiss Quiet 凱斯克") && orig.includes("佳園路")) {
-        el.textContent = rogCompanyLine[lang] || rogCompanyLine.en;
+      if (el.dataset.kqIsCompanyLine || (orig.includes("Kiss Quiet 凱斯克") && orig.includes("佳園路"))) {
+        el.dataset.kqIsCompanyLine = "1";
+        el.classList.add("kq-footer-company-line");
+        const d = rogCompanyData[lang] || rogCompanyData.en;
+        el.innerHTML =
+          `<span class="kq-fc-item kq-fc-name">${d.name}</span>` +
+          `<span class="kq-fc-item kq-fc-addr">${d.addr}</span>` +
+          `<span class="kq-fc-item kq-fc-tel"><a href="tel:+886289701320">${d.telLabel}: ${d.tel}</a></span>` +
+          `<span class="kq-fc-item kq-fc-email"><a href="mailto:${d.email}">Email: ${d.email}</a></span>`;
       } else if (orig === "Taiwan / 繁體中文") {
         el.textContent = localeBadge[lang] || localeBadge.en;
       } else if (orig.includes("使用條款") && orig.includes("Kiss Quiet")) {
