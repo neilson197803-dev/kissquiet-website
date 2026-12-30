@@ -3151,12 +3151,11 @@ const PRODUCTS = [
     rank: 15.8,
     subtitle: { zh: "IP67 矽膠全管防水 雙排 2835 LED 軟燈條（白光 6000K · 110V 專用）", en: "IP67 Waterproof Double-Row 2835 LED Strip (6000K Cool White, 110V)" },
     name: "LED IP67 防水雙排軟燈條（白光 6000K · 含 110V 插頭）",
-    imageDark: "assets/official/shop/strip-white.jpg?v=4",
-    imageWhite: "assets/official/shop/strip-white.jpg?v=4",
-    imageRog: "assets/official/shop/strip-white.jpg?v=4",
+    imageDark: "assets/official/shop/strip-white.jpg?v=6",
+    imageWhite: "assets/official/shop/strip-white.jpg?v=6",
+    imageRog: "assets/official/shop/strip-white.jpg?v=6",
     gallery: [
-      "assets/official/shop/strip-white.jpg?v=4",
-      "assets/official/shop/strip-scene.jpg?v=2",
+      "assets/official/shop/strip-white.jpg?v=6",
       "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     highlights: [
@@ -3165,7 +3164,7 @@ const PRODUCTS = [
       "AC 110V 專用設計，含台灣標準 2 孔整流轉接線插頭，隨插即亮（提供 1米 / 5米 / 10米）"
     ],
     pdpBanners: [
-      "assets/official/shop/strip-white-detail.jpg?v=4",
+      "assets/official/shop/strip-white.jpg?v=6",
       "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     specs: [
@@ -3180,12 +3179,11 @@ const PRODUCTS = [
     rank: 15.81,
     subtitle: { zh: "IP67 矽膠全管防水 雙排 2835 LED 軟燈條（暖黃光 3000K · 110V 專用）", en: "IP67 Waterproof Double-Row 2835 LED Strip (3000K Warm White, 110V)" },
     name: "LED IP67 防水雙排軟燈條（暖黃光 3000K · 含 110V 插頭）",
-    imageDark: "assets/official/shop/strip-warm.jpg?v=4",
-    imageWhite: "assets/official/shop/strip-warm.jpg?v=4",
-    imageRog: "assets/official/shop/strip-warm.jpg?v=4",
+    imageDark: "assets/official/shop/strip-warm.jpg?v=6",
+    imageWhite: "assets/official/shop/strip-warm.jpg?v=6",
+    imageRog: "assets/official/shop/strip-warm.jpg?v=6",
     gallery: [
-      "assets/official/shop/strip-warm.jpg?v=4",
-      "assets/official/led-strip-whitebg.jpg?v=3",
+      "assets/official/shop/strip-warm.jpg?v=6",
       "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     highlights: [
@@ -3194,7 +3192,7 @@ const PRODUCTS = [
       "AC 110V 專用設計，含台灣標準 2 孔整流轉接線插頭，隨插即亮（提供 1米 / 5米 / 10米）"
     ],
     pdpBanners: [
-      "assets/official/shop/strip-warm-detail.jpg?v=4",
+      "assets/official/shop/strip-warm.jpg?v=6",
       "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     specs: [
@@ -3209,12 +3207,11 @@ const PRODUCTS = [
     rank: 15.82,
     subtitle: { zh: "IP67 矽膠全管防水 雙排 2835 LED 軟燈條（冰藍光 · 110V 專用）", en: "IP67 Waterproof Double-Row 2835 LED Strip (Ice Blue, 110V)" },
     name: "LED IP67 防水雙排軟燈條（冰藍光 · 含 110V 插頭）",
-    imageDark: "assets/official/shop/strip-blue.jpg?v=4",
-    imageWhite: "assets/official/shop/strip-blue.jpg?v=4",
-    imageRog: "assets/official/shop/strip-blue.jpg?v=4",
+    imageDark: "assets/official/shop/strip-blue.jpg?v=6",
+    imageWhite: "assets/official/shop/strip-blue.jpg?v=6",
+    imageRog: "assets/official/shop/strip-blue.jpg?v=6",
     gallery: [
-      "assets/official/shop/strip-blue.jpg?v=4",
-      "assets/official/shop/strip-scene.jpg?v=2",
+      "assets/official/shop/strip-blue.jpg?v=6",
       "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     highlights: [
@@ -3223,7 +3220,7 @@ const PRODUCTS = [
       "AC 110V 專用設計，含台灣標準 2 孔整流轉接線插頭，隨插即亮（提供 1米 / 5米 / 10米）"
     ],
     pdpBanners: [
-      "assets/official/shop/strip-blue-detail.jpg?v=4",
+      "assets/official/shop/strip-blue.jpg?v=6",
       "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     specs: [
@@ -3238,13 +3235,12 @@ const PRODUCTS = [
     rank: 15.83,
     subtitle: { zh: "IP67 防水 綠紅藍 RGB 三色變光 3芯 5050 LED 軟燈條（110V 專用）", en: "IP67 Waterproof RGB 3-Color 5050 LED Strip with 8-Mode Controller (110V)" },
     name: "RGB 三色變光 LED 防水軟燈條（3芯 5050 · 含 8 段控制線插頭）",
-    imageDark: "assets/official/shop/strip-rgb.jpg?v=5",
-    imageWhite: "assets/official/shop/strip-rgb.jpg?v=5",
-    imageRog: "assets/official/shop/strip-rgb.jpg?v=5",
+    imageDark: "assets/official/shop/strip-rgb.jpg?v=6",
+    imageWhite: "assets/official/shop/strip-rgb.jpg?v=6",
+    imageRog: "assets/official/shop/strip-rgb.jpg?v=6",
     gallery: [
-      "assets/official/shop/strip-rgb.jpg?v=5",
+      "assets/official/shop/strip-rgb.jpg?v=6",
       "assets/official/shop/strip-controller-8mode.jpg?v=2",
-      "assets/official/shop/strip-scene.jpg?v=2",
     ],
     highlights: [
       "綠紅藍 3 色變光 3 芯 5050 高亮 RGB 燈珠，色彩飽滿鮮豔",
@@ -3252,7 +3248,7 @@ const PRODUCTS = [
       "矽膠全管包覆 IP67 戶外防水等級，AC 110V 即插即用（提供 1米 / 5米 / 10米）"
     ],
     pdpBanners: [
-      "assets/official/shop/strip-rgb.jpg?v=5",
+      "assets/official/shop/strip-rgb.jpg?v=6",
       "assets/official/shop/strip-controller-8mode.jpg?v=2",
     ],
     specs: [
