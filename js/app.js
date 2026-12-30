@@ -3574,8 +3574,13 @@ function applyLanguage() {
   };
   if (typeof window.kqSyncShowroomI18n === "function") window.kqSyncShowroomI18n();
   const heroLedImg = document.getElementById("heroLedImg");
-  if (heroLedImg && !heroLedImg.src.includes("banner-led-lineup-hd.jpg")) {
-    heroLedImg.src = "assets/composites/banner-led-lineup-hd.jpg?v=1";
+  if (heroLedImg) {
+    const validLed = ["zh", "en", "ja", "de", "fr", "es", "it"];
+    const ledCode = validLed.includes(currentLang) ? currentLang : "en";
+    const targetSrc = `assets/composites/banner-led-lineup-${ledCode}.jpg?v=12`;
+    if (!heroLedImg.src.includes(`banner-led-lineup-${ledCode}.jpg?v=12`)) {
+      heroLedImg.src = targetSrc;
+    }
   }
   const fDict = FOOTER_I18N[currentLang] || FOOTER_I18N.en;
   document.querySelectorAll("footer h4, footer a, .footer-legal span, header a, .ed-pill, [data-i18n='navWarranty']").forEach((el) => {
@@ -6282,7 +6287,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const code = valid.includes(lang) ? lang : "en";
       card.setAttribute("data-mode", "all");
       overlay.style.display = "none";
-      img.src = `assets/composites/banner-led-inner-${code}.jpg?v=1`;
+      img.src = `assets/official/banner-led-eco-life-${code}.jpg?v=6`;
       img.alt = t.allLabel;
       if (bc) bc.textContent = t.allLabel;
     } else {
