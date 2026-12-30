@@ -172,7 +172,7 @@ export async function onRequestPost(context) {
   ].includes(payMethod);
   if (needsNewebPay && env.NEWEBPAY_MERCHANT_ID && env.NEWEBPAY_HASH_KEY && env.NEWEBPAY_HASH_IV) {
     const origin = new URL(request.url).origin;
-    const isProd = env.NEWEBPAY_ENV === "production";
+    const isProd = String(env.NEWEBPAY_ENV || env["NEWEBPAY ENV"] || "").trim().toLowerCase() === "production";
     const actionUrl = isProd
       ? "https://core.newebpay.com/MPG/mpg_gateway"
       : "https://ccore.newebpay.com/MPG/mpg_gateway";
@@ -192,9 +192,9 @@ export async function onRequestPost(context) {
       ItemDesc: itemDesc,
       Email: email,
       LoginType: 0,
-      ReturnURL: `${origin}/shop.html?paid=1&order=${encodeURIComponent(orderNo)}`,
+      ReturnURL: `${origin}/api/newebpay/return?order=${encodeURIComponent(orderNo)}`,
       NotifyURL: `${origin}/api/newebpay/notify`,
-      ClientBackURL: `${origin}/shop.html`,
+      ClientBackURL: `${origin}/shop`,
       OrderComment: `收件:${name} 電話:${phone} 配送:${shipMethod} 地址:${address}`.slice(0, 280),
     };
     if (payMethod === "Credit") tradeData.CREDIT = 1;

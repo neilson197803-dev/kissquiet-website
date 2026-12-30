@@ -1755,6 +1755,28 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const shopQs = new URLSearchParams(window.location.search);
+  const paidFlag = shopQs.get("paid");
+  const paidOrder = shopQs.get("order") || "";
+  if (paidFlag === "1" || paidFlag === "0") {
+    if (paidFlag === "1") {
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+    const banner = document.createElement("div");
+    banner.style.cssText = paidFlag === "1"
+      ? "position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:9999;max-width:560px;width:92%;padding:16px 20px;border-radius:14px;background:linear-gradient(135deg,#064e3b,#065f46);border:1px solid #34d399;color:#ecfdf5;box-shadow:0 18px 44px rgba(0,0,0,0.55);font-size:0.95rem;line-height:1.55;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;"
+      : "position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:9999;max-width:560px;width:92%;padding:16px 20px;border-radius:14px;background:linear-gradient(135deg,#7f1d1d,#991b1b);border:1px solid #f87171;color:#fef2f2;box-shadow:0 18px 44px rgba(0,0,0,0.55);font-size:0.95rem;line-height:1.55;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;";
+    const safeOrd = paidOrder.replace(/[<>&"']/g, "");
+    banner.innerHTML = paidFlag === "1"
+      ? `<div><strong style="font-size:1.05rem;">✓ 藍新金流付款完成！感謝您的訂購</strong><br />${safeOrd ? `訂單編號：<code style="background:rgba(0,0,0,0.28);padding:2px 6px;border-radius:4px;">${safeOrd}</code><br />` : ""}我們已收到您的訂單，將儘速為您安排原廠直出！</div><button type="button" aria-label="關閉" style="background:none;border:none;color:#fff;font-size:1.25rem;cursor:pointer;line-height:1;">✕</button>`
+      : `<div><strong style="font-size:1.05rem;">付款尚未完成</strong><br />${safeOrd ? `訂單編號：<code>${safeOrd}</code>，` : ""}您的購物車商品已完整保留，可重新選擇付款方式結帳。</div><button type="button" aria-label="關閉" style="background:none;border:none;color:#fff;font-size:1.25rem;cursor:pointer;line-height:1;">✕</button>`;
+    banner.querySelector("button")?.addEventListener("click", () => banner.remove());
+    document.body.appendChild(banner);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, "", "/shop");
+    }
+  }
   if (shopQs.get("checkout") === "1") {
     const sid = shopQs.get("sid");
     if (sid) {
