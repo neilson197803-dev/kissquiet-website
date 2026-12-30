@@ -688,6 +688,50 @@
 
   window.kqGetLedLocalized = function (id, lang) {
     if (!lang || lang === "zh") return null;
+    if (id === "led-strip" || id === "led-strip-warm" || id === "led-strip-blue" || id === "led-strip-rgb" || id === "led-strip-controller" || id === "led-strip-adapter") {
+      const stripMap = {
+        "led-strip": {
+          name: n({ en: "IP67 Waterproof Double-Row LED Strip (6000K Cool White · 110V)", ja: "IP67 防水 二重配列 2835 LEDテープライト（昼光色 6000K・110V）", de: "IP67 Wasserdichter LED-Streifen (6000K Kaltweiß · 110V)", fr: "Ruban LED Étanche IP67 (6000K Blanc Froid · 110V)", es: "Tira LED Impermeable IP67 (6000K Blanco Frío · 110V)", it: "Striscia LED Impermeabile IP67 (6000K Bianco Freddo · 110V)" }),
+          subtitle: "IP67 Waterproof · 180 LEDs/m Double-Row 2835 · PF > 0.99 · AC 110V",
+          highlights: ["Double-Row 180 LEDs/m 2835 (1300 lm/m · PF > 0.99)", "Full Silicone IP67 Waterproof · 6000K Cool White", "Includes AC 110V Plug Adapter Cable (1m / 5m / 10m)"]
+        },
+        "led-strip-warm": {
+          name: n({ en: "IP67 Waterproof Double-Row LED Strip (3000K Warm White · 110V)", ja: "IP67 防水 二重配列 2835 LEDテープライト（電球色 3000K・110V）", de: "IP67 Wasserdichter LED-Streifen (3000K Warmweiß · 110V)", fr: "Ruban LED Étanche IP67 (3000K Blanc Chaud · 110V)", es: "Tira LED Impermeable IP67 (3000K Blanco Cálido · 110V)", it: "Striscia LED Impermeabile IP67 (3000K Bianco Caldo · 110V)" }),
+          subtitle: "IP67 Waterproof · 180 LEDs/m Double-Row 2835 · PF > 0.99 · AC 110V",
+          highlights: ["3000K Warm White · Double-Row 180 LEDs/m 2835 (PF > 0.99)", "Full Silicone IP67 Waterproof for Cove & Home Lighting", "Includes AC 110V Plug Adapter Cable (1m / 5m / 10m)"]
+        },
+        "led-strip-blue": {
+          name: n({ en: "IP67 Waterproof Double-Row LED Strip (Ice Blue · 110V)", ja: "IP67 防水 二重配列 2835 LEDテープライト（アイスブルー・110V）", de: "IP67 Wasserdichter LED-Streifen (Eisblau · 110V)", fr: "Ruban LED Étanche IP67 (Bleu Glace · 110V)", es: "Tira LED Impermeable IP67 (Azul Hielo · 110V)", it: "Striscia LED Impermeabile IP67 (Blu Ghiaccio · 110V)" }),
+          subtitle: "IP67 Waterproof · 180 LEDs/m Double-Row 2835 · Ice Blue · AC 110V",
+          highlights: ["Vivid Ice Blue Double-Row 180 LEDs/m 2835 (PF > 0.99)", "Full Silicone IP67 Waterproof for Signage & Gaming Setups", "Includes AC 110V Plug Adapter Cable (1m / 5m / 10m)"]
+        },
+        "led-strip-rgb": {
+          name: n({ en: "IP67 Waterproof RGB 3-Color LED Strip (5050 · 8-Mode Controller · 110V)", ja: "IP67 防水 RGB 3色発光 LEDテープライト（5050・8パターン制御ケーブル付）", de: "IP67 Wasserdichter RGB LED-Streifen (5050 · 8-Modi Controller · 110V)", fr: "Ruban LED Étanche IP67 RGB 3 Couleurs (5050 · Contrôleur 8 Modes · 110V)", es: "Tira LED Impermeable IP67 RGB 3 Colores (5050 · Controlador 8 Modos · 110V)", it: "Striscia LED Impermeabile IP67 RGB 3 Colori (5050 · Controller 8 Modalità · 110V)" }),
+          subtitle: "IP67 Waterproof · 3-Core 5050 RGB · 8 Lighting Modes · AC 110V",
+          highlights: ["Green / Red / Blue 3-Core 5050 RGB LEDs", "Includes 8-Mode Controller Adapter Cable (1-Click Mode Switch)", "Full Silicone IP67 Waterproof · AC 110V (1m / 5m / 10m)"]
+        },
+        "led-strip-controller": {
+          name: n({ en: "8-Mode RGB LED Strip Controller Cable (AC 110V)", ja: "RGB LEDテープライト専用 8パターン制御ケーブル（AC 110V）", de: "8-Modi RGB LED-Streifen Controller-Kabel (AC 110V)", fr: "Câble Contrôleur 8 Modes pour Ruban LED RGB (AC 110V)", es: "Cable Controlador 8 Modos para Tira LED RGB (AC 110V)", it: "Cavo Controller 8 Modalità per Striscia LED RGB (AC 110V)" }),
+          subtitle: "For RGB 3-Color LED Strip · 8 Modes · AC 110V",
+          highlights: ["Dedicated Plug-and-Play Controller for RGB LED Strip", "8 Modes: Steady, Slow Fade, Wave, Chasing, Flash, Combo", "AC 110V 2-Pin Plug with Waterproof Connector"]
+        },
+        "led-strip-adapter": {
+          name: n({ en: "110V Power Adapter Cable for Single-Color LED Strip", ja: "単色LEDテープライト専用 110V 電源アダプターケーブル", de: "110V Netzadapter-Kabel für einfarbige LED-Streifen", fr: "Câble Adaptateur 110V pour Ruban LED Monochrome", es: "Cable Adaptador 110V para Tira LED Monocolor", it: "Cavo Adattatore 110V per Striscia LED Monocolore" }),
+          subtitle: "For Cool White / Warm White / Ice Blue LED Strip · AC 110V",
+          highlights: ["Compatible with Single-Color 2835 Double-Row LED Strips", "Built-in Rectifier & Flame-Retardant Safety Housing", "AC 110V 2-Pin Plug · Quick-Connect Waterproof Interface"]
+        }
+      };
+      const sm = stripMap[id];
+      return {
+        name: sm.name,
+        subtitle: sm.subtitle,
+        highlights: sm.highlights,
+        specs: [
+          { label: S.volt, value: "AC 110V (60Hz)" },
+          { label: S.cert, value: "IP67 Waterproof · 6-Month Replacement Warranty" }
+        ]
+      };
+    }
     return buildLedLocalized(id, lang);
   };
 

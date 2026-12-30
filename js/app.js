@@ -3164,6 +3164,7 @@ const PRODUCTS = [
       "AC 110V 專用設計，含台灣標準 2 孔整流轉接線插頭，隨插即亮（提供 1米 / 5米 / 10米）"
     ],
     pdpBanners: [
+      "assets/official/shop/strip-white-promo.jpg?v=1",
       "assets/official/shop/strip-white.jpg?v=6",
       "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
@@ -3220,6 +3221,7 @@ const PRODUCTS = [
       "AC 110V 專用設計，含台灣標準 2 孔整流轉接線插頭，隨插即亮（提供 1米 / 5米 / 10米）"
     ],
     pdpBanners: [
+      "assets/official/shop/strip-blue-promo.jpg?v=1",
       "assets/official/shop/strip-blue.jpg?v=6",
       "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
@@ -3248,6 +3250,7 @@ const PRODUCTS = [
       "矽膠全管包覆 IP67 戶外防水等級，AC 110V 即插即用（提供 1米 / 5米 / 10米）"
     ],
     pdpBanners: [
+      "assets/official/shop/strip-rgb-promo.jpg?v=1",
       "assets/official/shop/strip-rgb.jpg?v=6",
       "assets/official/shop/strip-controller-8mode.jpg?v=2",
     ],
@@ -5171,8 +5174,8 @@ function renderProductDetailPage() {
       }
       bannersEl.classList.add("raw-mode");
       const fromShop = new URLSearchParams(window.location.search).get("from") === "shop";
-      let filteredBanners = (currentLang !== "zh" && p.id === "led-ceiling")
-        ? banners.filter((src) => !src.includes("remote-manual.jpg"))
+      let filteredBanners = (currentLang !== "zh" && p.category === "led")
+        ? banners.filter((src) => !/\/pdp\/|-promo\.jpg|-detail\.jpg|remote-manual\.jpg/i.test(src))
         : [...banners];
       if (fromShop && currentLang === "zh" && p.shopExtraBanner) {
         filteredBanners.push(p.shopExtraBanner);
