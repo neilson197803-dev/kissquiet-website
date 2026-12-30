@@ -6287,7 +6287,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const code = valid.includes(lang) ? lang : "en";
       card.setAttribute("data-mode", "all");
       overlay.style.display = "none";
-      img.src = `assets/official/banner-led-eco-life-${code}.jpg?v=6`;
+      img.src = `assets/composites/banner-led-inner-${code}.jpg?v=12`;
       img.alt = t.allLabel;
       if (bc) bc.textContent = t.allLabel;
     } else {
