@@ -3147,47 +3147,131 @@ const PRODUCTS = [
   },
   {
     id: "led-strip",
-    shopOnly: true,
     category: "led",
     rank: 15.8,
-    subtitle: { zh: "IP67 矽膠全管防水 雙排 2835 / RGB 三色變光 LED 軟燈條（110V 專用）", en: "IP67 Waterproof Double-Row 2835 / RGB 3-Color LED Strip (110V)" },
-    name: "LED IP67 防水雙排軟燈條（白光 / 黃光 / 藍光 / RGB 三色變光）",
-    imageDark: "assets/official/shop/strip-white.jpg?v=2",
-    imageWhite: "assets/official/shop/strip-white.jpg?v=2",
-    imageRog: "assets/official/shop/strip-white.jpg?v=2",
+    subtitle: { zh: "IP67 矽膠全管防水 雙排 2835 LED 軟燈條（白光 6000K · 110V 專用）", en: "IP67 Waterproof Double-Row 2835 LED Strip (6000K Cool White, 110V)" },
+    name: "LED IP67 防水雙排軟燈條（白光 6000K · 含 110V 插頭）",
+    imageDark: "assets/official/shop/strip-white.jpg?v=4",
+    imageWhite: "assets/official/shop/strip-white.jpg?v=4",
+    imageRog: "assets/official/shop/strip-white.jpg?v=4",
     gallery: [
-      "assets/official/shop/strip-white.jpg?v=2",
-      "assets/official/shop/strip-warm.jpg?v=2",
-      "assets/official/shop/strip-blue.jpg?v=2",
-      "assets/official/shop/strip-rgb.jpg?v=4",
+      "assets/official/shop/strip-white.jpg?v=4",
+      "assets/official/shop/strip-scene.jpg?v=2",
+      "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     highlights: [
-      "雙排 180 珠/米 爆亮 2835 燈珠（PF > 0.99），亮度倍增不暗沉",
-      "矽膠全管包覆 IP67 防水等級，適用吊頂間接照明、精品展示櫃、廚房櫥櫃、電競空間與特色牆面",
-      "110V 專用設計，完整提供白光、黃光、藍光與綠紅藍 RGB 三色變光款"
+      "雙排 180 珠/米 爆亮 2835 燈珠（1300 lm/m · PF > 0.99），亮度倍增不暗沉",
+      "矽膠全管包覆 IP67 防水等級，適用吊頂間接照明、精品展示櫃、廚房櫥櫃與戶外招牌",
+      "AC 110V 專用設計，含台灣標準 2 孔整流轉接線插頭，隨插即亮（提供 1米 / 5米 / 10米）"
     ],
     pdpBanners: [
-      "assets/official/shop/strip-white-detail.jpg?v=3",
-      "assets/official/shop/strip-adapter-110v.jpg?v=1",
+      "assets/official/shop/strip-white-detail.jpg?v=4",
+      "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     specs: [
-      { label: "燈珠與規格", value: "爆亮雙排 2835（180珠/米 · PF > 0.99）／ RGB 3芯 5050" },
-      { label: "光色選擇", value: "白光 6000K / 暖黃光 3000K / 冰藍光 / 綠紅藍 RGB 三色變光" },
+      { label: "燈珠與規格", value: "爆亮雙排 2835（180珠/米 · 1300 lm/m · PF > 0.99）" },
+      { label: "光色與長度", value: "白光 6000K（1米 / 5米 / 10米含 110V 轉接線插頭）" },
+      { label: "電壓與防護", value: "AC 110V 限定 · IP67 全管防水 · 台灣原廠保固（半年換新）" },
+    ],
+  },
+  {
+    id: "led-strip-warm",
+    category: "led",
+    rank: 15.81,
+    subtitle: { zh: "IP67 矽膠全管防水 雙排 2835 LED 軟燈條（暖黃光 3000K · 110V 專用）", en: "IP67 Waterproof Double-Row 2835 LED Strip (3000K Warm White, 110V)" },
+    name: "LED IP67 防水雙排軟燈條（暖黃光 3000K · 含 110V 插頭）",
+    imageDark: "assets/official/shop/strip-warm.jpg?v=4",
+    imageWhite: "assets/official/shop/strip-warm.jpg?v=4",
+    imageRog: "assets/official/shop/strip-warm.jpg?v=4",
+    gallery: [
+      "assets/official/shop/strip-warm.jpg?v=4",
+      "assets/official/led-strip-whitebg.jpg?v=3",
+      "assets/official/shop/strip-adapter-110v.jpg?v=2",
+    ],
+    highlights: [
+      "溫馨 3000K 暖黃光 · 雙排 180 珠/米 爆亮 2835 燈珠（PF > 0.99）",
+      "矽膠全管包覆 IP67 防水等級，營造飯店級間接照明、玄關層板與居家溫潤氛圍",
+      "AC 110V 專用設計，含台灣標準 2 孔整流轉接線插頭，隨插即亮（提供 1米 / 5米 / 10米）"
+    ],
+    pdpBanners: [
+      "assets/official/shop/strip-warm-detail.jpg?v=4",
+      "assets/official/shop/strip-adapter-110v.jpg?v=2",
+    ],
+    specs: [
+      { label: "燈珠與規格", value: "爆亮雙排 2835（180珠/米 · PF > 0.99）" },
+      { label: "光色與長度", value: "暖黃光 3000K（1米 / 5米 / 10米含 110V 轉接線插頭）" },
+      { label: "電壓與防護", value: "AC 110V 限定 · IP67 全管防水 · 台灣原廠保固（半年換新）" },
+    ],
+  },
+  {
+    id: "led-strip-blue",
+    category: "led",
+    rank: 15.82,
+    subtitle: { zh: "IP67 矽膠全管防水 雙排 2835 LED 軟燈條（冰藍光 · 110V 專用）", en: "IP67 Waterproof Double-Row 2835 LED Strip (Ice Blue, 110V)" },
+    name: "LED IP67 防水雙排軟燈條（冰藍光 · 含 110V 插頭）",
+    imageDark: "assets/official/shop/strip-blue.jpg?v=4",
+    imageWhite: "assets/official/shop/strip-blue.jpg?v=4",
+    imageRog: "assets/official/shop/strip-blue.jpg?v=4",
+    gallery: [
+      "assets/official/shop/strip-blue.jpg?v=4",
+      "assets/official/shop/strip-scene.jpg?v=2",
+      "assets/official/shop/strip-adapter-110v.jpg?v=2",
+    ],
+    highlights: [
+      "醒目氛圍冰藍光 · 雙排 180 珠/米 爆亮 2835 燈珠，招牌、車庫、電競空間首選",
+      "矽膠全管包覆 IP67 防水等級，戶外雨淋日曬依然穩定發光",
+      "AC 110V 專用設計，含台灣標準 2 孔整流轉接線插頭，隨插即亮（提供 1米 / 5米 / 10米）"
+    ],
+    pdpBanners: [
+      "assets/official/shop/strip-blue-detail.jpg?v=4",
+      "assets/official/shop/strip-adapter-110v.jpg?v=2",
+    ],
+    specs: [
+      { label: "燈珠與規格", value: "爆亮雙排 2835（180珠/米 · PF > 0.99）" },
+      { label: "光色與長度", value: "冰藍光（1米 / 5米 / 10米含 110V 轉接線插頭）" },
+      { label: "電壓與防護", value: "AC 110V 限定 · IP67 全管防水 · 台灣原廠保固（半年換新）" },
+    ],
+  },
+  {
+    id: "led-strip-rgb",
+    category: "led",
+    rank: 15.83,
+    subtitle: { zh: "IP67 防水 綠紅藍 RGB 三色變光 3芯 5050 LED 軟燈條（110V 專用）", en: "IP67 Waterproof RGB 3-Color 5050 LED Strip with 8-Mode Controller (110V)" },
+    name: "RGB 三色變光 LED 防水軟燈條（3芯 5050 · 含 8 段控制線插頭）",
+    imageDark: "assets/official/shop/strip-rgb.jpg?v=5",
+    imageWhite: "assets/official/shop/strip-rgb.jpg?v=5",
+    imageRog: "assets/official/shop/strip-rgb.jpg?v=5",
+    gallery: [
+      "assets/official/shop/strip-rgb.jpg?v=5",
+      "assets/official/shop/strip-controller-8mode.jpg?v=2",
+      "assets/official/shop/strip-scene.jpg?v=2",
+    ],
+    highlights: [
+      "綠紅藍 3 色變光 3 芯 5050 高亮 RGB 燈珠，色彩飽滿鮮豔",
+      "標配 8 段變化控制轉接線：常亮、慢閃、波浪、亮滅、閃爍、連續、組合、快閃一鍵切換",
+      "矽膠全管包覆 IP67 戶外防水等級，AC 110V 即插即用（提供 1米 / 5米 / 10米）"
+    ],
+    pdpBanners: [
+      "assets/official/shop/strip-rgb.jpg?v=5",
+      "assets/official/shop/strip-controller-8mode.jpg?v=2",
+    ],
+    specs: [
+      { label: "燈珠與規格", value: "RGB 3芯 5050 高亮燈珠（綠／紅／藍三色變光）" },
+      { label: "控制與長度", value: "內含 8 段變化控制轉接線插頭（1米 / 5米 / 10米）" },
       { label: "電壓與防護", value: "AC 110V 限定 · IP67 全管防水 · 台灣原廠保固（半年換新）" },
     ],
   },
   {
     id: "led-strip-controller",
-    shopOnly: true,
     category: "led",
     rank: 15.85,
     subtitle: { zh: "RGB 三色變光 LED 軟燈條專用 · 8 種炫彩模式一鍵切換（AC 110V）", en: "8-Mode Controller Adapter Cable for RGB 3-Color LED Strip (110V)" },
     name: "8 段變化 控制轉接線（RGB 三色 LED 軟燈條專用）",
-    imageDark: "assets/official/shop/strip-controller-8mode.jpg?v=1",
-    imageWhite: "assets/official/shop/strip-controller-8mode.jpg?v=1",
-    imageRog: "assets/official/shop/strip-controller-8mode.jpg?v=1",
+    imageDark: "assets/official/shop/strip-controller-8mode.jpg?v=2",
+    imageWhite: "assets/official/shop/strip-controller-8mode.jpg?v=2",
+    imageRog: "assets/official/shop/strip-controller-8mode.jpg?v=2",
     gallery: [
-      "assets/official/shop/strip-controller-8mode.jpg?v=1",
+      "assets/official/shop/strip-controller-8mode.jpg?v=2",
     ],
     highlights: [
       "專為 Kiss Quiet RGB 三色變光 LED 防水軟燈條設計，即插即用",
@@ -3195,8 +3279,8 @@ const PRODUCTS = [
       "台灣標準 2 孔插頭 · 專用對接防水插頭 · 安全絕緣外殼耐用可靠"
     ],
     pdpBanners: [
-      "assets/official/shop/strip-controller-8mode.jpg?v=1",
-      "assets/official/shop/strip-rgb.jpg?v=4",
+      "assets/official/shop/strip-controller-8mode.jpg?v=2",
+      "assets/official/shop/strip-rgb.jpg?v=5",
     ],
     specs: [
       { label: "適用產品", value: "RGB 三色變光 LED 防水軟燈條專用（單獨加購價 NT$160）" },
@@ -3206,16 +3290,15 @@ const PRODUCTS = [
   },
   {
     id: "led-strip-adapter",
-    shopOnly: true,
     category: "led",
     rank: 15.86,
     subtitle: { zh: "單色 LED 防水軟燈條專用 110V 整流轉接線（白光 / 黃光 / 藍光通用）", en: "110V Power Adapter Cable for Single-Color LED Strip (White / Warm / Blue)" },
     name: "LED 燈條轉接線 110V（單色軟燈條專用）",
-    imageDark: "assets/official/shop/strip-adapter-110v.jpg?v=1",
-    imageWhite: "assets/official/shop/strip-adapter-110v.jpg?v=1",
-    imageRog: "assets/official/shop/strip-adapter-110v.jpg?v=1",
+    imageDark: "assets/official/shop/strip-adapter-110v.jpg?v=2",
+    imageWhite: "assets/official/shop/strip-adapter-110v.jpg?v=2",
+    imageRog: "assets/official/shop/strip-adapter-110v.jpg?v=2",
     gallery: [
-      "assets/official/shop/strip-adapter-110v.jpg?v=1",
+      "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     highlights: [
       "專為 Kiss Quiet 單色（白光 / 黃光 / 藍光）2835 雙排 LED 防水軟燈條設計",
@@ -3223,7 +3306,7 @@ const PRODUCTS = [
       "台灣標準 2 孔插頭＋專用快速對接插頭，隨插即用（單購價 NT$60）"
     ],
     pdpBanners: [
-      "assets/official/shop/strip-adapter-110v.jpg?v=1",
+      "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
     specs: [
       { label: "適用產品", value: "白光 / 黃光 / 藍光 單色 LED 軟燈條專用（單獨加購價 NT$60）" },
@@ -3981,6 +4064,7 @@ function getLedSubcat(id) {
   if (id === "led-tube-t5" || id.startsWith("led-tube-t5-")) return "t5";
   if (id === "led-track" || id.startsWith("led-track-")) return "track";
   if (id === "led-spot" || id.startsWith("led-spot-")) return "mr16";
+  if (id.startsWith("led-strip")) return "strip";
   return "project";
 }
 

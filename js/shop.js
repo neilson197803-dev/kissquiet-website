@@ -806,7 +806,7 @@ const SHOP_PRODUCTS = [
     ]
   },
   {
-    id: "led-strip-warm", specId: "led-strip", cat: "led", subcat: "led-strip",
+    id: "led-strip-warm", specId: "led-strip-warm", cat: "led", subcat: "led-strip",
     tag: "IP67 防水雙排 · 黃光", warranty: "台灣原廠保固（半年換新）",
     name: "LED 防水軟燈條 爆亮雙排黃光 2835 110V限定（含轉接線插頭）",
     desc: "溫馨 3000K 暖黃光 · 爆亮雙排 2835 燈珠 · 矽膠全管 IP67 防水 · 含 110V 轉接線插頭。",
@@ -819,7 +819,7 @@ const SHOP_PRODUCTS = [
     ]
   },
   {
-    id: "led-strip-blue", specId: "led-strip", cat: "led", subcat: "led-strip",
+    id: "led-strip-blue", specId: "led-strip-blue", cat: "led", subcat: "led-strip",
     tag: "IP67 防水雙排 · 藍光", warranty: "台灣原廠保固（半年換新）",
     name: "LED 防水軟燈條 爆亮雙排藍光 2835 110V限定（含轉接線插頭）",
     desc: "醒目氛圍藍光 · 招牌／間接照明專用 · 爆亮雙排 2835 · 矽膠全管 IP67 防水 · 含 110V 插頭。",
@@ -842,7 +842,7 @@ const SHOP_PRODUCTS = [
     ]
   },
   {
-    id: "led-strip-rgb", specId: "led-strip", cat: "led", subcat: "led-strip",
+    id: "led-strip-rgb", specId: "led-strip-rgb", cat: "led", subcat: "led-strip",
     tag: "IP67 防水 · 3色變光", warranty: "台灣原廠保固（半年換新）",
     name: "綠紅藍 3 色變光 3芯 5050 110V專用 LED 防水軟燈條（含控制線插頭）",
     desc: "綠紅藍 3 色變光 3 芯 5050 RGB 氛圍燈條 · 矽膠全管 IP67 戶外防水 · 含 110V 控制線插頭。",
