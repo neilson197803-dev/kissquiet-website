@@ -3225,6 +3225,12 @@ const PRODUCTS = [
       "assets/official/shop/strip-blue.jpg?v=6",
       "assets/official/shop/strip-adapter-110v.jpg?v=2",
     ],
+    pdpBannersEn: ["assets/official/shop/strip-blue-promo-en.jpg?v=1", "assets/official/shop/strip-blue.jpg?v=6", "assets/official/shop/strip-adapter-110v.jpg?v=2"],
+    pdpBannersJa: ["assets/official/shop/strip-blue-promo-ja.jpg?v=1", "assets/official/shop/strip-blue.jpg?v=6", "assets/official/shop/strip-adapter-110v.jpg?v=2"],
+    pdpBannersDe: ["assets/official/shop/strip-blue-promo-de.jpg?v=1", "assets/official/shop/strip-blue.jpg?v=6", "assets/official/shop/strip-adapter-110v.jpg?v=2"],
+    pdpBannersFr: ["assets/official/shop/strip-blue-promo-fr.jpg?v=1", "assets/official/shop/strip-blue.jpg?v=6", "assets/official/shop/strip-adapter-110v.jpg?v=2"],
+    pdpBannersEs: ["assets/official/shop/strip-blue-promo-es.jpg?v=1", "assets/official/shop/strip-blue.jpg?v=6", "assets/official/shop/strip-adapter-110v.jpg?v=2"],
+    pdpBannersIt: ["assets/official/shop/strip-blue-promo-it.jpg?v=1", "assets/official/shop/strip-blue.jpg?v=6", "assets/official/shop/strip-adapter-110v.jpg?v=2"],
     specs: [
       { label: "燈珠與規格", value: "爆亮雙排 2835（180珠/米 · PF > 0.99）" },
       { label: "光色與長度", value: "冰藍光（1米 / 5米 / 10米含 110V 轉接線插頭）" },
@@ -3262,6 +3268,7 @@ const PRODUCTS = [
   },
   {
     id: "led-strip-controller",
+    shopOnly: true,
     category: "led",
     rank: 15.85,
     subtitle: { zh: "RGB 三色變光 LED 軟燈條專用 · 8 種炫彩模式一鍵切換（AC 110V）", en: "8-Mode Controller Adapter Cable for RGB 3-Color LED Strip (110V)" },
@@ -3289,6 +3296,7 @@ const PRODUCTS = [
   },
   {
     id: "led-strip-adapter",
+    shopOnly: true,
     category: "led",
     rank: 15.86,
     subtitle: { zh: "單色 LED 防水軟燈條專用 110V 整流轉接線（白光 / 黃光 / 藍光通用）", en: "110V Power Adapter Cable for Single-Color LED Strip (White / Warm / Blue)" },
@@ -5174,9 +5182,13 @@ function renderProductDetailPage() {
       }
       bannersEl.classList.add("raw-mode");
       const fromShop = new URLSearchParams(window.location.search).get("from") === "shop";
-      let filteredBanners = (currentLang !== "zh" && p.category === "led")
-        ? banners.filter((src) => !/\/pdp\/|-promo\.jpg|-detail\.jpg|remote-manual\.jpg/i.test(src))
-        : [...banners];
+      const langBannerMap = { en: p.pdpBannersEn, ja: p.pdpBannersJa, de: p.pdpBannersDe, fr: p.pdpBannersFr, es: p.pdpBannersEs, it: p.pdpBannersIt };
+      const locOverride = (currentLang !== "zh" && langBannerMap[currentLang] && langBannerMap[currentLang].length) ? langBannerMap[currentLang] : null;
+      let filteredBanners = locOverride
+        ? [...locOverride]
+        : ((currentLang !== "zh" && p.category === "led")
+            ? banners.filter((src) => !/\/pdp\/|-promo\.jpg|-detail\.jpg|remote-manual\.jpg/i.test(src))
+            : [...banners]);
       if (fromShop && currentLang === "zh" && p.shopExtraBanner) {
         filteredBanners.push(p.shopExtraBanner);
       }

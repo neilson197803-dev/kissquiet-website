@@ -683,11 +683,6 @@
         ],
       };
     }
-    return null;
-  }
-
-  window.kqGetLedLocalized = function (id, lang) {
-    if (!lang || lang === "zh") return null;
     if (id === "led-strip" || id === "led-strip-warm" || id === "led-strip-blue" || id === "led-strip-rgb" || id === "led-strip-controller" || id === "led-strip-adapter") {
       const stripMap = {
         "led-strip": {
@@ -732,6 +727,11 @@
         ]
       };
     }
+    return null;
+  }
+
+  window.kqGetLedLocalized = function (id, lang) {
+    if (!lang || lang === "zh") return null;
     return buildLedLocalized(id, lang);
   };
 
