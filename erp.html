@@ -819,13 +819,57 @@ G.W: 依實際 KGS</textarea></label>
           </div>
         </div>
 
-        <!-- VIEW L: INVOICES -->
+        <!-- VIEW L: INVOICES (FREE MOF BATCH & TAXABLE/EXEMPT SPLIT) -->
         <div id="view-invoices" class="view-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
-          <div class="filter-bar">
-            <span style="font-weight:700;color:#0a246a;">🧾 電子發票管理（自動同步出貨單開立紀錄，點右側可補印證明聯）</span>
+          <div class="filter-bar" style="background:#eff6ff;border-bottom:1px solid #93c5fd;gap:8px;flex-wrap:wrap;">
+            <b style="color:#0a246a;">🧾 財政部免費電子發票字軌管理：</b>
+            <label>期別 <input id="invTrackPeriod" type="text" placeholder="115年11-12月" style="width:96px;" /></label>
+            <label>字軌 <input id="invTrackPrefix" type="text" maxlength="2" placeholder="AB" style="width:42px;text-transform:uppercase;text-align:center;" /></label>
+            <label>起號 <input id="invTrackStart" type="text" maxlength="8" placeholder="00000001" style="width:76px;" /></label>
+            <label>迄號 <input id="invTrackEnd" type="text" maxlength="8" placeholder="00000500" style="width:76px;" /></label>
+            <label>下一個號碼 <input id="invTrackNext" type="text" maxlength="8" placeholder="00000001" style="width:76px;font-weight:700;color:#0369a1;" /></label>
+            <button type="button" class="win-btn" onclick="saveInvTrack()">💾 儲存字軌</button>
+            <button type="button" class="win-btn primary" onclick="batchAssignInvNumbers()">⚡ 批次配號（僅需開發票）</button>
+            <button type="button" class="win-btn" style="background:#059669;color:#fff;border-color:#047857;" onclick="exportMofInvCsv()">📤 匯出財政部批次 CSV</button>
+            <button type="button" class="win-btn" style="background:#0284c7;color:#fff;border-color:#0369a1;" onclick="exportMofInvXml()">📄 匯出財政部 MIG XML</button>
+            <button type="button" class="win-btn" style="background:#7c3aed;color:#fff;border-color:#6d28d9;" onclick="export401TaxCsv()">📊 匯出 401 報稅明細</button>
+          </div>
+          <div class="filter-bar" style="background:#f8fafc;border-bottom:1px solid #cbd5e1;gap:10px;flex-wrap:wrap;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <label><b>開票篩選：</b>
+                <select id="invFilterMode" onchange="renderInvoices()" style="font-weight:700;">
+                  <option value="need">🧾 需開發票（含待配號・已開立）</option>
+                  <option value="pending">⏳ 需開發票・待配號</option>
+                  <option value="issued">✅ 已配號・已開立</option>
+                  <option value="exempt">🚫 免開發票（不開立清單）</option>
+                  <option value="void">❌ 已作廢／折讓</option>
+                  <option value="all">📋 全部出貨單（含免開立）</option>
+                </select>
+              </label>
+              <label>月份：<input id="invFilterMonth" type="month" onchange="renderInvoices()" style="width:130px;" /></label>
+              <label>搜尋：<input id="invSearch" type="search" placeholder="單號 / 發票 / 客戶 / 統編..." oninput="renderInvoices()" style="width:165px;" /></label>
+            </div>
+            <div id="invSummaryBadges" style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;"></div>
           </div>
           <div class="grid-wrap">
-            <table class="erp-table"><thead><tr><th>發票號碼</th><th>開立日期</th><th>單據編號</th><th>買受人</th><th>統編</th><th>發票類型</th><th>稅後金額</th><th>列印</th></tr></thead><tbody id="invoicesTbody"></tbody></table>
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th style="width:78px;">狀態</th>
+                  <th style="width:110px;">發票號碼</th>
+                  <th style="width:88px;">開立日期</th>
+                  <th style="width:110px;">單據編號</th>
+                  <th>買受人</th>
+                  <th style="width:82px;">統編</th>
+                  <th style="width:148px;">發票類型（可直接切換）</th>
+                  <th style="width:84px;text-align:right;">未稅金額</th>
+                  <th style="width:68px;text-align:right;">稅額</th>
+                  <th style="width:90px;text-align:right;">含稅總計</th>
+                  <th style="width:185px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="invoicesTbody"></tbody>
+            </table>
           </div>
         </div>
 
@@ -1188,6 +1232,7 @@ let state = {
   hrAttend: JSON.parse(localStorage.getItem("kq_erp_hr_att") || "[]"),
   auditLogs: JSON.parse(localStorage.getItem("kq_erp_audit") || "[]"),
   proformas: JSON.parse(localStorage.getItem("kq_erp_pi") || "[]"),
+  invTrack: JSON.parse(localStorage.getItem("kq_erp_inv_track") || '{"period":"115年11-12月","prefix":"AB","start":"00000001","end":"00000500","next":"00000001"}'),
   token: localStorage.getItem("kq_erp_token") || "",
   erpToken: localStorage.getItem("kq_erp_auth_token") || "",
   currentUser: JSON.parse(localStorage.getItem("kq_erp_user") || "null"),
@@ -1215,6 +1260,7 @@ function saveState() {
   localStorage.setItem("kq_erp_hr_att", JSON.stringify(state.hrAttend));
   localStorage.setItem("kq_erp_audit", JSON.stringify((state.auditLogs || []).slice(0, 300)));
   localStorage.setItem("kq_erp_pi", JSON.stringify(state.proformas || []));
+  localStorage.setItem("kq_erp_inv_track", JSON.stringify(state.invTrack || {}));
   if (state.erpToken) {
     clearTimeout(pushTimer);
     pushTimer = setTimeout(() => pushErpCloud(true), 600);
@@ -4281,8 +4327,331 @@ function addMember() {
   saveState(); renderMembers();
 }
 
+function getInvTrackCfg() {
+  if (!state.invTrack || typeof state.invTrack !== "object") {
+    state.invTrack = { period: "115年11-12月", prefix: "AB", start: "00000001", end: "00000500", next: "00000001" };
+  }
+  return state.invTrack;
+}
+
+function hydrateInvTrackInputs() {
+  const t = getInvTrackCfg();
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v || ""; };
+  setVal("invTrackPeriod", t.period);
+  setVal("invTrackPrefix", t.prefix);
+  setVal("invTrackStart", t.start);
+  setVal("invTrackEnd", t.end);
+  setVal("invTrackNext", t.next);
+}
+
+function saveInvTrack() {
+  const period = (document.getElementById("invTrackPeriod").value || "").trim() || "115年11-12月";
+  const prefix = (document.getElementById("invTrackPrefix").value || "").trim().toUpperCase().replace(/[^A-Z]/g, "").slice(0, 2);
+  const start = (document.getElementById("invTrackStart").value || "").replace(/\D/g, "").padStart(8, "0").slice(-8);
+  const end = (document.getElementById("invTrackEnd").value || "").replace(/\D/g, "").padStart(8, "0").slice(-8);
+  const nextRaw = (document.getElementById("invTrackNext").value || start).replace(/\D/g, "").padStart(8, "0").slice(-8);
+  if (prefix.length !== 2) return alert("請輸入 2 碼英文字軌（例如 AB）");
+  if (Number(start) > Number(end)) return alert("起號不可大於迄號");
+  state.invTrack = { period, prefix, start, end, next: nextRaw };
+  saveState();
+  hydrateInvTrackInputs();
+  logAudit("更新電子發票字軌", `${period} ${prefix}${start}~${end} (下一號 ${nextRaw})`);
+  alert(`已儲存字軌設定：${period}｜${prefix}-${start} ～ ${prefix}-${end}（下一個號碼：${prefix}-${nextRaw}）`);
+}
+
+function allocateNextInvNo() {
+  const t = getInvTrackCfg();
+  const cur = Number(t.next || t.start || 1);
+  const maxN = Number(t.end || 99999999);
+  if (cur > maxN) return null;
+  const invNo = (t.prefix || "AB") + String(cur).padStart(8, "0");
+  t.next = String(cur + 1).padStart(8, "0");
+  return invNo;
+}
+
+function isShipExemptInv(s) {
+  return (s.invType || "") === "免開立" || (s.invType || "") === "不開發票";
+}
+
+function setShipInvType(shipNo, newType) {
+  const s = state.ships.find((x) => x.no === shipNo);
+  if (!s) return;
+  if (newType === "免開立" && s.invNo && !confirm(`單據 ${shipNo} 已配有發票號碼 ${s.invNo}，確定改為「免開立（不開發票）」並清除該號碼？`)) {
+    renderInvoices();
+    return;
+  }
+  s.invType = newType;
+  if (newType === "免開立") {
+    s.invNo = "";
+    s.invStatus = "免開立";
+  } else if (s.invStatus === "免開立") {
+    s.invStatus = s.invNo ? "已開立" : "待配號";
+  }
+  saveState();
+  logAudit("切換發票開立設定", `${shipNo} -> ${newType}`);
+  renderInvoices();
+}
+
+function assignSingleInvNo(shipNo) {
+  const s = state.ships.find((x) => x.no === shipNo);
+  if (!s) return;
+  if (isShipExemptInv(s)) return alert("此單據設定為「免開立（不開發票）」，請先將發票類型切換為二聯式或三聯式再配號。");
+  if (s.invStatus === "已作廢") return alert("已作廢單據不可配號。");
+  if (s.invNo) return alert(`此單據已有發票號碼：${s.invNo}`);
+  const no = allocateNextInvNo();
+  if (!no) return alert("目前字軌已用罄，請先更新財政部新期別字軌起迄號碼！");
+  s.invNo = no;
+  s.invStatus = "已開立";
+  saveState();
+  hydrateInvTrackInputs();
+  logAudit("單筆配發發票號碼", `${shipNo} -> ${no}`);
+  renderInvoices();
+}
+
+function batchAssignInvNumbers() {
+  const month = (document.getElementById("invFilterMonth")?.value || "").trim();
+  const targets = state.ships.filter((s) => {
+    if (isShipExemptInv(s) || s.invStatus === "已作廢" || s.invNo) return false;
+    if (Number(s.amt || 0) <= 0) return false;
+    if (month && !(s.date || "").startsWith(month)) return false;
+    return true;
+  });
+  if (!targets.length) return alert("目前篩選條件下沒有「需開發票且尚未配號」的單據（免開發票單據已自動略過）。");
+  if (!confirm(`即將為 ${targets.length} 筆「需開發票」單據自動配發字軌號碼（已自動排除免開立單據），是否繼續？`)) return;
+  let assigned = 0;
+  for (const s of targets) {
+    const no = allocateNextInvNo();
+    if (!no) { alert(`字軌已用罄！已成功配發 ${assigned} 筆，請更新字軌後繼續。`); break; }
+    s.invNo = no;
+    s.invStatus = "已開立";
+    assigned++;
+  }
+  saveState();
+  hydrateInvTrackInputs();
+  logAudit("批次配發電子發票字軌", `共 ${assigned} 筆`);
+  renderInvoices();
+  alert(`✅ 已完成 ${assigned} 筆需開發票單據自動配號！（免開發票單據已全數保留排除）`);
+}
+
+function toggleInvVoid(shipNo) {
+  const s = state.ships.find((x) => x.no === shipNo);
+  if (!s) return;
+  if (s.invStatus === "已作廢") {
+    s.invStatus = s.invNo ? "已開立" : (isShipExemptInv(s) ? "免開立" : "待配號");
+    logAudit("恢復電子發票狀態", `${shipNo} ${s.invNo || ""}`);
+  } else {
+    const reason = prompt(`請輸入作廢／折讓原因（單據 ${shipNo} / ${s.invNo || "未配號"}）：`, "客戶退貨／重開發票");
+    if (reason === null) return;
+    s.invStatus = "已作廢";
+    s.invVoidReason = reason;
+    logAudit("作廢電子發票", `${shipNo} ${s.invNo || ""} // ${reason}`);
+  }
+  saveState();
+  renderInvoices();
+}
+
+function getFilteredTaxableInvoices() {
+  const month = (document.getElementById("invFilterMonth")?.value || "").trim();
+  return state.ships.filter((s) => {
+    if (isShipExemptInv(s) || s.invStatus === "已作廢") return false;
+    if (Number(s.amt || 0) <= 0) return false;
+    if (month && !(s.date || "").startsWith(month)) return false;
+    return true;
+  });
+}
+
+function exportMofInvCsv() {
+  const rows = getFilteredTaxableInvoices();
+  if (!rows.length) return alert("目前篩選期間內沒有可匯出的「需開發票」單據（免開發票與已作廢單據已自動排除）。");
+  const header = ["發票號碼","開立日期","買受人名稱","買受人統一編號","發票類型","課稅別","銷售額(未稅)","稅額","總計(含稅)","單據編號","品名摘要","備註"];
+  const lines = [header.join(",")];
+  rows.forEach((s) => {
+    const amt = Math.round(Number(s.amt || 0));
+    const pre = s.taxMode === "免稅" ? amt : Math.round(amt / 1.05);
+    const tax = amt - pre;
+    const itemDesc = (s.items || []).map((i) => `${i.name}x${i.qty}`).join(" / ") || "商品一批";
+    const cols = [
+      s.invNo || "",
+      (s.date || "").replace(/-/g, "/"),
+      s.name || "一般消費者",
+      s.taxId || "0000000000",
+      s.invType || (s.taxId ? "三聯式電子發票" : "二聯式電子發票"),
+      s.taxMode === "免稅" ? "3-免稅" : "1-應稅",
+      pre, tax, amt, s.no || "", itemDesc, s.note || ""
+    ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",");
+    lines.push(cols);
+  });
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `財政部電子發票批次開立_${document.getElementById("invFilterMonth")?.value || new Date().toISOString().slice(0, 7)}.csv`;
+  a.click();
+  logAudit("匯出財政部批次開立 CSV", `共 ${rows.length} 筆`);
+}
+
+function exportMofInvXml() {
+  const rows = getFilteredTaxableInvoices().filter((s) => s.invNo);
+  if (!rows.length) return alert("匯出財政部 MIG 4.0 XML 需要已配號的發票！請先點擊「⚡ 批次配號（僅需開發票）」。");
+  const escXml = (v) => String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const invoicesXml = rows.map((s) => {
+    const amt = Math.round(Number(s.amt || 0));
+    const pre = s.taxMode === "免稅" ? amt : Math.round(amt / 1.05);
+    const tax = amt - pre;
+    const rand = String(Math.floor(1000 + Math.random() * 9000));
+    const itemsXml = (s.items && s.items.length ? s.items : [{ name: "電子產品一批", qty: 1, price: amt }]).map((it, idx) => `
+      <ProductItem>
+        <Description>${escXml(it.name || "商品")}</Description>
+        <Quantity>${Number(it.qty || 1)}</Quantity>
+        <UnitPrice>${Number(it.price || 0)}</UnitPrice>
+        <Amount>${Math.round(Number(it.qty || 1) * Number(it.price || 0))}</Amount>
+        <SequenceNumber>${String(idx + 1).padStart(3, "0")}</SequenceNumber>
+      </ProductItem>`).join("");
+    return `  <Invoice xmlns="urn:GEINV:eInvoiceMessage:C0401:4.0">
+    <Main>
+      <InvoiceNumber>${escXml(s.invNo)}</InvoiceNumber>
+      <InvoiceDate>${escXml((s.date || "").replace(/-/g, ""))}</InvoiceDate>
+      <InvoiceTime>12:00:00</InvoiceTime>
+      <Seller>
+        <Identifier>53944162</Identifier>
+        <Name>美克斯國際企業有限公司</Name>
+        <Address>新北市樹林區南園里佳園路三段550號</Address>
+      </Seller>
+      <Buyer>
+        <Identifier>${escXml(s.taxId || "0000000000")}</Identifier>
+        <Name>${escXml(s.name || "一般消費者")}</Name>
+      </Buyer>
+      <InvoiceType>07</InvoiceType>
+      <DonateMark>0</DonateMark>
+      <PrintMark>${s.taxId ? "Y" : "N"}</PrintMark>
+      <RandomNumber>${rand}</RandomNumber>
+    </Main>
+    <Details>${itemsXml}
+    </Details>
+    <Amount>
+      <SalesAmount>${pre}</SalesAmount>
+      <FreeTaxSalesAmount>${s.taxMode === "免稅" ? amt : 0}</FreeTaxSalesAmount>
+      <ZeroTaxSalesAmount>0</ZeroTaxSalesAmount>
+      <TaxType>${s.taxMode === "免稅" ? "3" : "1"}</TaxType>
+      <TaxRate>0.05</TaxRate>
+      <TaxAmount>${tax}</TaxAmount>
+      <TotalAmount>${amt}</TotalAmount>
+    </Amount>
+  </Invoice>`;
+  }).join("\n");
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<InvoicesExport generatedAt="${new Date().toISOString()}" count="${rows.length}">\n${invoicesXml}\n</InvoicesExport>`;
+  const blob = new Blob([xml], { type: "application/xml;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `MOF_MIG40_C0401_${document.getElementById("invFilterMonth")?.value || new Date().toISOString().slice(0, 7)}.xml`;
+  a.click();
+  logAudit("匯出財政部 MIG 4.0 XML", `共 ${rows.length} 筆`);
+}
+
+function export401TaxCsv() {
+  const rows = getFilteredTaxableInvoices();
+  if (!rows.length) return alert("目前篩選期間內沒有應稅開票單據可匯出 401 報稅明細。");
+  let sumPre = 0, sumTax = 0, sumTot = 0;
+  const lines = [["序號","開立日期","發票號碼","聯式","買受人","統一編號","銷售額(未稅)","銷項稅額(5%)","含稅總計","單據編號"].join(",")];
+  rows.forEach((s, i) => {
+    const amt = Math.round(Number(s.amt || 0));
+    const pre = s.taxMode === "免稅" ? amt : Math.round(amt / 1.05);
+    const tax = amt - pre;
+    sumPre += pre; sumTax += tax; sumTot += amt;
+    lines.push([i + 1, s.date || "", s.invNo || "(待配號)", s.invType || (s.taxId ? "三聯式電子發票" : "二聯式電子發票"), s.name || "", s.taxId || "", pre, tax, amt, s.no || ""].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
+  });
+  lines.push(["合計","","","","","",sumPre,sumTax,sumTot,`共 ${rows.length} 筆（已排除免開發票與作廢）`].map((v) => `"${v}"`).join(","));
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `401營業稅銷項明細_${document.getElementById("invFilterMonth")?.value || new Date().toISOString().slice(0, 7)}.csv`;
+  a.click();
+  logAudit("匯出 401 營業稅申報明細", `共 ${rows.length} 筆 // 含稅 $${sumTot}`);
+}
+
 function renderInvoices() {
-  document.getElementById("invoicesTbody").innerHTML = state.ships.filter((s) => s.invNo || s.invType !== "免開立").map((s) => `<tr><td>${s.invNo || "(待補號)"}</td><td>${s.date}</td><td>${s.no}</td><td>${s.name}</td><td>${s.taxId || "-"}</td><td>${s.invType || "二聯式電子發票"}</td><td style="text-align:right">$${Number(s.amt || 0).toLocaleString()}</td><td><button class="win-btn" onclick="state.selectedShipNo='${s.no}';document.getElementById('printInvBtn').click()">🖨️ 預覽／列印</button></td></tr>`).join("");
+  hydrateInvTrackInputs();
+  const mode = document.getElementById("invFilterMode")?.value || "need";
+  const month = (document.getElementById("invFilterMonth")?.value || "").trim();
+  const kw = (document.getElementById("invSearch")?.value || "").trim().toLowerCase();
+
+  let needCnt = 0, needAmt = 0, pendCnt = 0, exCnt = 0, exAmt = 0, voidCnt = 0;
+  const scoped = state.ships.filter((s) => !month || (s.date || "").startsWith(month));
+  scoped.forEach((s) => {
+    const a = Number(s.amt || 0);
+    if (s.invStatus === "已作廢") { voidCnt++; return; }
+    if (isShipExemptInv(s)) { exCnt++; exAmt += a; }
+    else { needCnt++; needAmt += a; if (!s.invNo) pendCnt++; }
+  });
+
+  const badgeEl = document.getElementById("invSummaryBadges");
+  if (badgeEl) {
+    badgeEl.innerHTML = `
+      <span style="padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af;">🧾 需開發票：${needCnt} 筆（$${Math.round(needAmt).toLocaleString()}）</span>
+      <span style="padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;">⏳ 待配號：${pendCnt} 筆</span>
+      <span style="padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#475569;">🚫 免開發票：${exCnt} 筆（$${Math.round(exAmt).toLocaleString()}）</span>
+      <span style="padding:3px 9px;border-radius:999px;background:#fee2e2;color:#991b1b;">❌ 作廢：${voidCnt} 筆</span>
+    `;
+  }
+
+  const rows = scoped.filter((s) => {
+    const exempt = isShipExemptInv(s);
+    const isVoid = s.invStatus === "已作廢";
+    if (mode === "need" && (exempt || isVoid)) return false;
+    if (mode === "pending" && (exempt || isVoid || s.invNo)) return false;
+    if (mode === "issued" && (exempt || isVoid || !s.invNo)) return false;
+    if (mode === "exempt" && !exempt) return false;
+    if (mode === "void" && !isVoid) return false;
+    if (kw) {
+      const hay = `${s.invNo || ""} ${s.no || ""} ${s.name || ""} ${s.taxId || ""} ${s.invType || ""}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById("invoicesTbody");
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:#64748b;padding:24px;">目前篩選條件下尚無符合的單據紀錄</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map((s) => {
+    const exempt = isShipExemptInv(s);
+    const isVoid = s.invStatus === "已作廢";
+    const amt = Math.round(Number(s.amt || 0));
+    const pre = s.taxMode === "免稅" ? amt : Math.round(amt / 1.05);
+    const tax = amt - pre;
+    const curType = exempt ? "免開立" : (s.invType || (s.taxId ? "三聯式電子發票" : "二聯式電子發票"));
+    const badge = isVoid
+      ? '<span style="background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-weight:700;">已作廢</span>'
+      : exempt
+        ? '<span style="background:#e2e8f0;color:#475569;padding:2px 6px;border-radius:4px;font-weight:700;">免開發票</span>'
+        : s.invNo
+          ? '<span style="background:#dcfce7;color:#166534;padding:2px 6px;border-radius:4px;font-weight:700;">已配號</span>'
+          : '<span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-weight:700;">待配號</span>';
+    return `<tr style="${isVoid ? "opacity:0.6;text-decoration:line-through;" : (exempt ? "background:#f8fafc;color:#64748b;" : "")}">
+      <td>${badge}</td>
+      <td style="font-family:monospace;font-weight:700;color:${s.invNo ? "#0a246a" : "#94a3b8"};">${exempt ? "—（不開立）" : (s.invNo || "(待配號)")}</td>
+      <td>${s.date || ""}</td>
+      <td>${s.no || ""}</td>
+      <td>${s.name || ""}</td>
+      <td>${s.taxId || "-"}</td>
+      <td>
+        <select onchange="setShipInvType('${s.no}', this.value)" style="font-size:12px;padding:2px 4px;width:138px;">
+          <option value="二聯式電子發票" ${curType === "二聯式電子發票" ? "selected" : ""}>二聯式電子發票</option>
+          <option value="三聯式電子發票" ${curType === "三聯式電子發票" ? "selected" : ""}>三聯式電子發票</option>
+          <option value="免開立" ${curType === "免開立" ? "selected" : ""}>🚫 免開立（不開發票）</option>
+        </select>
+      </td>
+      <td style="text-align:right;">$${pre.toLocaleString()}</td>
+      <td style="text-align:right;">$${tax.toLocaleString()}</td>
+      <td style="text-align:right;font-weight:700;">$${amt.toLocaleString()}</td>
+      <td style="white-space:nowrap;">
+        ${!exempt && !isVoid && !s.invNo ? `<button class="win-btn" onclick="assignSingleInvNo('${s.no}')" style="padding:2px 6px;">🏷️ 配號</button>` : ""}
+        ${!exempt ? `<button class="win-btn" onclick="state.selectedShipNo='${s.no}';document.getElementById('printInvBtn').click()" style="padding:2px 6px;">🖨️ 預覽</button>` : ""}
+        ${!exempt ? `<button class="win-btn" onclick="toggleInvVoid('${s.no}')" style="padding:2px 6px;color:${isVoid ? "#059669" : "#dc2626"};">${isVoid ? "↩️ 恢復" : "❌ 作廢"}</button>` : ""}
+      </td>
+    </tr>`;
+  }).join("");
 }
 
 function backupErpJson() {
