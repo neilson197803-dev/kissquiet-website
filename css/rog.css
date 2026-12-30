@@ -1228,7 +1228,7 @@ img { max-width: 100%; display: block; }
   object-position: center 54%;
 }
 
-/* ASUS ROG Cyber Running Edge Laser-Glow Hover Effect */
+/* ASUS ROG Cyber Running Edge Laser-Glow Hover Effect (matches rog.asus.com/tw/) */
 @property --kq-rog-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -1243,7 +1243,16 @@ img { max-width: 100%; display: block; }
 .rog-main-col .psu-cat-hero-card {
   position: relative;
   isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.rog-article-card img,
+.rog-main-col .product-card .card-media img {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rog-article-card:hover img,
+.rog-main-col .product-card:hover .card-media img {
+  transform: scale(1.05);
 }
 .rog-article-card::before,
 .rog-main-col .product-card::before,
@@ -1251,20 +1260,22 @@ img { max-width: 100%; display: block; }
 .rog-main-col .psu-cat-hero-card::before {
   content: "";
   position: absolute;
-  inset: -1.5px;
-  padding: 2px;
+  inset: 0;
+  padding: 2.5px;
   border-radius: inherit;
   background: conic-gradient(
     from var(--kq-rog-angle),
-    transparent 0deg,
-    rgba(255, 0, 51, 0.08) 45deg,
-    #ff0033 105deg,
-    #ff5577 135deg,
-    #38bdf8 175deg,
-    rgba(56, 189, 248, 0.08) 220deg,
-    transparent 275deg,
-    rgba(255, 0, 51, 0.85) 330deg,
-    transparent 360deg
+    rgba(56, 189, 248, 0.05) 0deg,
+    #2563eb 55deg,
+    #38bdf8 95deg,
+    #ffffff 118deg,
+    #38bdf8 140deg,
+    rgba(56, 189, 248, 0.06) 185deg,
+    rgba(255, 0, 51, 0.06) 235deg,
+    #ff0033 285deg,
+    #ffffff 308deg,
+    #ff0033 330deg,
+    rgba(56, 189, 248, 0.05) 360deg
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -1272,7 +1283,27 @@ img { max-width: 100%; display: block; }
   opacity: 0;
   pointer-events: none;
   z-index: 9;
-  transition: opacity 0.26s ease;
+  transition: opacity 0.22s ease;
+}
+.rog-article-card::after,
+.rog-main-col .product-card::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--kq-rog-angle),
+    transparent 0deg,
+    rgba(56, 189, 248, 0.55) 115deg,
+    transparent 175deg,
+    rgba(255, 0, 51, 0.45) 305deg,
+    transparent 360deg
+  );
+  filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.25s ease;
 }
 .rog-article-card:hover::before,
 .rog-article-card:focus-visible::before,
@@ -1281,17 +1312,24 @@ img { max-width: 100%; display: block; }
 .rog-main-col .led-cat-hero-card:hover::before,
 .rog-main-col .psu-cat-hero-card:hover::before {
   opacity: 1;
-  animation: kqRogEdgeSweep 2.4s linear infinite;
+  animation: kqRogEdgeSweep 2.1s linear infinite;
+}
+.rog-article-card:hover::after,
+.rog-article-card:focus-visible::after,
+.rog-main-col .product-card:hover::after,
+.rog-main-col .product-card:focus-visible::after {
+  opacity: 0.9;
+  animation: kqRogEdgeSweep 2.1s linear infinite;
 }
 .rog-article-card:hover,
 .rog-main-col .product-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 0 24px rgba(255, 0, 51, 0.34), 0 0 42px rgba(56, 189, 248, 0.16), 0 18px 36px rgba(0, 0, 0, 0.72) !important;
-  border-color: rgba(255, 0, 51, 0.72) !important;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.42), 0 0 38px rgba(255, 0, 51, 0.26), 0 18px 36px rgba(0, 0, 0, 0.78) !important;
+  border-color: rgba(56, 189, 248, 0.75) !important;
 }
 .rog-main-col .led-cat-hero-card:hover,
 .rog-main-col .psu-cat-hero-card:hover {
-  box-shadow: 0 0 26px rgba(255, 0, 51, 0.30), 0 0 44px rgba(56, 189, 248, 0.16), 0 18px 46px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.36), 0 0 42px rgba(255, 0, 51, 0.22), 0 18px 46px rgba(0, 0, 0, 0.75);
 }
 .rog-main-col .psu-cat-hero-overlay,
 .rog-main-col .led-cat-hero-overlay {
