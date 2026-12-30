@@ -1515,6 +1515,11 @@ img { max-width: 100%; display: block; }
   flex: 0 0 calc((100% - 54px) / 4);
   scroll-snap-align: start;
 }
+.rog-series-card img.rog-led-card-img {
+  background: #ffffff;
+  object-fit: contain;
+  padding: 12px;
+}
 .rog-explore-arrow {
   position: absolute;
   top: 44%;
