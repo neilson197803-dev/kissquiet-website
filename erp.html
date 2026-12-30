@@ -592,7 +592,8 @@ G.W: 依實際 KGS</textarea></label>
           <div id="procPane-ap" class="proc-pane" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
             <div id="apSummary" style="background:#fff;border-bottom:1px solid #94a3b8;padding:8px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;">
               <span id="apSummaryText"></span>
-              <span>
+              <span style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="win-btn" style="background:#fee2e2;color:#991b1b;font-weight:700;" onclick="clearAllApRecords()">🧹 一鍵清空全部應付帳款</button>
                 <button type="button" class="win-btn" onclick="document.getElementById('importApInput').click()">📥 匯入供應商對帳單 (Excel/CSV)</button>
                 <input type="file" id="importApInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importSupplierAp(this)" />
               </span>
@@ -3123,7 +3124,7 @@ function renderProcurement() {
   }
   const apTb = document.getElementById("apTbody");
   if (apTb) {
-    const activePos = (state.procurements || []).map((p, idx) => ({ ...p, _idx: idx })).filter((p) => p.status !== "已退貨");
+    const activePos = (state.procurements || []).map((p, idx) => ({ ...p, _idx: idx })).filter((p) => p.status !== "已退貨" && !p.apCleared);
     const totalAp = activePos.reduce((a, p) => a + Number(p.total || 0), 0);
     const totalPaid = activePos.reduce((a, p) => a + Number(p.paid || 0), 0);
     const apSum = document.getElementById("apSummaryText") || document.getElementById("apSummary");
@@ -3137,7 +3138,7 @@ function renderProcurement() {
         <td style="text-align:right">$${paid.toLocaleString()}</td>
         <td style="text-align:right;font-weight:700;color:${rem > 0 ? "#dc2626" : "#15803d"};">$${rem.toLocaleString()}</td>
         <td>${rem === 0 ? "✅ 已結清" : "⏳ 待付款"}</td>
-        <td>${rem > 0 ? `<button type="button" class="win-btn" onclick="payApPo(${p._idx})">💰 沖帳付款</button>` : "—"}</td>
+        <td>${rem > 0 ? `<button type="button" class="win-btn" onclick="payApPo(${p._idx})">💰 沖帳付款</button> ` : ""}<button type="button" class="win-btn" style="background:#fee2e2;color:#991b1b;" onclick="deleteApPo(${p._idx})">🗑️ 刪除</button></td>
       </tr>`;
     }).join("") || '<tr><td colspan="10" style="text-align:center;color:#64748b;">尚無應付帳款</td></tr>';
   }
@@ -3560,6 +3561,29 @@ function payApPo(idx) {
   state.cashflow.unshift({ date: today, type: "支出", amt: pay, note: `應付帳款沖帳 ${p.poNo} (${p.supplier})`, user });
   state.vouchers.unshift({ vno: "VAP" + Date.now().toString().slice(-5), date: today, type: "支出傳票", debit: "2141 應付帳款", credit: "1113 銀行存款", pre: pay, tax: 0, amt: pay, memo: `應付沖帳 ${p.poNo} // ${p.supplier}`, user });
   saveState(); renderAll();
+}
+function deleteApPo(idx) {
+  const p = state.procurements[idx];
+  if (!p) return;
+  if (!confirm(`確定刪除此筆應付帳款紀錄（${p.poNo} · ${p.supplier}）？`)) return;
+  p.paid = Number(p.total || 0);
+  p.apCleared = true;
+  saveState();
+  renderProcurement();
+  renderAll();
+}
+function clearAllApRecords() {
+  const list = (state.procurements || []).filter((p) => p.status !== "已退貨" && !p.apCleared);
+  if (!list.length) return alert("目前應付帳款已全數清空！");
+  if (!confirm(`確定一鍵清空並歸零全部 ${list.length} 筆應付帳款紀錄嗎？`)) return;
+  list.forEach((p) => {
+    p.paid = Number(p.total || 0);
+    p.apCleared = true;
+  });
+  saveState();
+  renderProcurement();
+  renderAll();
+  alert("已清空全部應付帳款紀錄，未付餘額已歸零！");
 }
 function addSupplierQuote() {
   const supplier = document.getElementById("rfqSup").value.trim() || "廣州博銳電子科技有限公司";
