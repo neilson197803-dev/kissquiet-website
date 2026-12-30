@@ -5182,8 +5182,8 @@ function renderProductDetailPage() {
       }
       bannersEl.classList.add("raw-mode");
       const fromShop = new URLSearchParams(window.location.search).get("from") === "shop";
-      const langBannerMap = { en: p.pdpBannersEn, ja: p.pdpBannersJa, de: p.pdpBannersDe, fr: p.pdpBannersFr, es: p.pdpBannersEs, it: p.pdpBannersIt };
-      const locOverride = (currentLang !== "zh" && langBannerMap[currentLang] && langBannerMap[currentLang].length) ? langBannerMap[currentLang] : null;
+      const stripLangBannerMap = { en: p.pdpBannersEn, ja: p.pdpBannersJa, de: p.pdpBannersDe, fr: p.pdpBannersFr, es: p.pdpBannersEs, it: p.pdpBannersIt };
+      const locOverride = (currentLang !== "zh" && stripLangBannerMap[currentLang] && stripLangBannerMap[currentLang].length) ? stripLangBannerMap[currentLang] : null;
       let filteredBanners = locOverride
         ? [...locOverride]
         : ((currentLang !== "zh" && p.category === "led")
