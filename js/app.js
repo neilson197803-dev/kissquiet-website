@@ -3575,12 +3575,10 @@ function applyLanguage() {
   if (typeof window.kqSyncShowroomI18n === "function") window.kqSyncShowroomI18n();
   const heroLedImg = document.getElementById("heroLedImg");
   if (heroLedImg) {
-    const validLed = ["zh", "en", "ja", "de", "fr", "es", "it"];
-    const ledCode = validLed.includes(currentLang) ? currentLang : "en";
-    const targetSrc = `assets/composites/banner-led-lineup-${ledCode}.jpg?v=12`;
-    if (!heroLedImg.src.includes(`banner-led-lineup-${ledCode}.jpg?v=12`)) {
-      heroLedImg.src = targetSrc;
+    if (!heroLedImg.src.includes("banner-led-scene-clean.jpg?v=2")) {
+      heroLedImg.src = "assets/composites/banner-led-scene-clean.jpg?v=2";
     }
+    if (typeof window.kqSyncLedVectorHero === "function") window.kqSyncLedVectorHero();
   }
   const fDict = FOOTER_I18N[currentLang] || FOOTER_I18N.en;
   document.querySelectorAll("footer h4, footer a, .footer-legal span, header a, .ed-pill, [data-i18n='navWarranty']").forEach((el) => {
@@ -6287,10 +6285,32 @@ document.addEventListener("DOMContentLoaded", () => {
       const code = valid.includes(lang) ? lang : "en";
       card.setAttribute("data-mode", "all");
       overlay.style.display = "none";
-      img.src = `assets/composites/banner-led-inner-${code}.jpg?v=12`;
+      const innerCopyMap = {
+        zh: { h1: "LED 節能照明全系列", sub: "每一道光，都是最佳亮度。", cats: "燈泡・崁燈・吸頂燈・LED 燈管・軌道燈・IP66 投光燈" },
+        en: { h1: "Complete Energy-Saving LED Lineup", sub: "Every light, crafted for ideal brilliance.", cats: "Bulbs · Downlights · Ceiling Lights · LED Tubes · Track Lighting · IP66 Floodlights" },
+        ja: { h1: "LED省エネ照明フルラインナップ", sub: "すべての光を、最適な輝きに。", cats: "電球・ダウンライト・シーリングライト・直管LED・ダクトレール照明・IP66 投光器" },
+        de: { h1: "Komplettes Energiespar-LED-Sortiment", sub: "Jedes Licht in perfekter Brillanz.", cats: "Lampen · Downlights · Deckenleuchten · LED-Röhren · Schienenleuchten · IP66-Fluter" },
+        fr: { h1: "Gamme Complète d'Éclairage LED", sub: "Chaque lumière à son éclat optimal.", cats: "Ampoules · Spots encastrés · Plafonniers · Tubes LED · Éclairage sur rail · Projecteurs IP66" },
+        es: { h1: "Gama Completa de Iluminación LED", sub: "Cada luz, en su brillo óptimo.", cats: "Bombillas · Downlights · Plafones · Tubos LED · Focos de Carril · Proyectores IP66" },
+        it: { h1: "Gamma Completa di Illuminazione LED", sub: "Ogni luce alla sua brillantezza ideale.", cats: "Lampadine · Faretti · Plafoniere · Tubi LED · Illuminazione a binario · Proiettori IP66" }
+      };
+      const ic = innerCopyMap[code] || innerCopyMap.en;
+      const innerCopyWrap = document.getElementById("ledInnerHeroCopy");
+      if (innerCopyWrap) {
+        innerCopyWrap.style.display = "flex";
+        const tEl = document.getElementById("ledInnerTitle");
+        const sEl = document.getElementById("ledInnerSub");
+        const cEl = document.getElementById("ledInnerCats");
+        if (tEl) tEl.textContent = ic.h1;
+        if (sEl) sEl.textContent = ic.sub;
+        if (cEl) cEl.textContent = ic.cats;
+      }
+      img.src = "assets/composites/banner-led-scene-clean.jpg?v=2";
       img.alt = t.allLabel;
       if (bc) bc.textContent = t.allLabel;
     } else {
+      const innerCopyWrap = document.getElementById("ledInnerHeroCopy");
+      if (innerCopyWrap) innerCopyWrap.style.display = "none";
       const cfg = LED_SUBCAT_BANNERS[sub];
       const copy = cfg[lang] || (lang === "zh" ? cfg.zh : cfg.en);
       const localizedTitle = lang === "zh" ? cfg.zh.title : (t.cats[sub] || cfg.en.title);

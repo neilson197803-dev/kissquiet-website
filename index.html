@@ -69,7 +69,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="assets/official/banner-aibarza.jpg?v=57" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@200;300;400;500;600;700&family=Noto+Sans+TC:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/rog.css?v=39" />
+  <link rel="stylesheet" href="css/rog.css?v=41" />
 <style id="rogNavDropCss">
 .rog-nav-drop{position:relative;}
 .rog-nav-drop-menu{display:none;position:absolute;top:100%;left:0;min-width:190px;padding:8px;background:#0e0f14;border:1px solid rgba(255,255,255,0.16);border-radius:10px;box-shadow:0 16px 36px rgba(0,0,0,0.7);z-index:1200;flex-direction:column;gap:4px;}
@@ -177,23 +177,42 @@
         </div>
 
         <div class="hero-slide" id="heroSlideLed">
-          <a href="kissquiet-led.html" style="display:block;width:100%;height:100%;">
-            <img id="heroLedImg" src="assets/composites/banner-led-lineup-zh.jpg?v=12" alt="Kiss Quiet LED 節能照明全系列" loading="lazy" decoding="async" />
-          </a>
+          <img id="heroLedImg" src="assets/composites/banner-led-scene-clean.jpg?v=2" alt="Kiss Quiet LED 節能照明全系列" loading="lazy" decoding="async" />
+          <div class="kq-led-hero-copy">
+            <h2 id="heroLedTitle">LED 節能照明全系列</h2>
+            <p id="heroLedSub" class="kq-led-hero-sub">每一道光，都是最佳亮度。</p>
+            <div class="kq-led-hero-rule"></div>
+            <p id="heroLedCats" class="kq-led-hero-cats">燈泡・崁燈・吸頂燈・LED 燈管・軌道燈・IP66 投光燈</p>
+            <a href="kissquiet-led.html" id="heroLedCta" class="kq-led-cta-pill">探索 LED 照明系列 →</a>
+          </div>
           <script>
             (function(){
-              var LED_BANNER_LANG = { "zh": "zh", "zh-cn": "zh", "en": "en", "ja": "ja", "de": "de", "fr": "fr", "es": "es", "it": "it" };
-              function syncLedHero(){
+              var LED_COPY = {
+                zh: { h1: "LED 節能照明全系列", sub: "每一道光，都是最佳亮度。", cats: "燈泡・崁燈・吸頂燈・LED 燈管・軌道燈・IP66 投光燈", cta: "探索 LED 照明系列 →" },
+                en: { h1: "Complete Energy-Saving LED Lineup", sub: "Every light, crafted for ideal brilliance.", cats: "Bulbs · Downlights · Ceiling Lights · LED Tubes · Track Lighting · IP66 Floodlights", cta: "Explore LED Series →" },
+                ja: { h1: "LED省エネ照明フルラインナップ", sub: "すべての光を、最適な輝きに。", cats: "電球・ダウンライト・シーリングライト・直管LED・ダクトレール照明・IP66 投光器", cta: "LED照明シリーズを見る →" },
+                de: { h1: "Komplettes Energiespar-LED-Sortiment", sub: "Jedes Licht in perfekter Brillanz.", cats: "Lampen · Downlights · Deckenleuchten · LED-Röhren · Schienenleuchten · IP66-Fluter", cta: "LED-Serie entdecken →" },
+                fr: { h1: "Gamme Complète d'Éclairage LED", sub: "Chaque lumière à son éclat optimal.", cats: "Ampoules · Spots encastrés · Plafonniers · Tubes LED · Éclairage sur rail · Projecteurs IP66", cta: "Découvrir la gamme LED →" },
+                es: { h1: "Gama Completa de Iluminación LED", sub: "Cada luz, en su brillo óptimo.", cats: "Bombillas · Downlights · Plafones · Tubos LED · Focos de Carril · Proyectores IP66", cta: "Ver la serie LED →" },
+                it: { h1: "Gamma Completa di Illuminazione LED", sub: "Ogni luce alla sua brillantezza ideale.", cats: "Lampadine · Faretti · Plafoniere · Tubi LED · Illuminazione a binario · Proiettori IP66", cta: "Scopri la serie LED →" }
+              };
+              window.kqSyncLedVectorHero = function(){
                 var qp = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
                 var raw = (qp || localStorage.getItem("kq_lang") || document.documentElement.lang || "zh").toLowerCase();
-                var code = (raw === "zh-cn" || raw === "zh-hans") ? "zh-cn" : raw.slice(0,2);
-                var imgKey = LED_BANNER_LANG[code] || "en";
-                var img = document.getElementById("heroLedImg");
-                if (img) img.src = "assets/composites/banner-led-lineup-" + imgKey + ".jpg?v=12";
-              }
-              syncLedHero();
-              document.addEventListener("DOMContentLoaded", syncLedHero);
-              document.getElementById("langSelect")?.addEventListener("change", function(){ setTimeout(syncLedHero, 20); });
+                var code = (raw === "zh-cn" || raw === "zh-hans") ? "zh" : raw.slice(0, 2);
+                var c = LED_COPY[code] || LED_COPY.en;
+                var h1 = document.getElementById("heroLedTitle");
+                var sub = document.getElementById("heroLedSub");
+                var cats = document.getElementById("heroLedCats");
+                var cta = document.getElementById("heroLedCta");
+                if (h1) h1.textContent = c.h1;
+                if (sub) sub.textContent = c.sub;
+                if (cats) cats.textContent = c.cats;
+                if (cta) cta.textContent = c.cta;
+              };
+              window.kqSyncLedVectorHero();
+              document.addEventListener("DOMContentLoaded", window.kqSyncLedVectorHero);
+              document.getElementById("langSelect")?.addEventListener("change", function(){ setTimeout(window.kqSyncLedVectorHero, 20); });
             })();
           </script>
         </div>
@@ -217,7 +236,9 @@
         <h2>探索我們的產品</h2>
         <a href="psu.html#calculator" class="btn-rog-grad">裝機瓦數試算</a>
 
-        <div class="rog-series-strip">
+        <div class="rog-explore-carousel-wrap">
+          <button type="button" class="rog-explore-arrow prev" id="explorePrevBtn" aria-label="上一頁">‹</button>
+          <div class="rog-series-strip" id="rogSeriesStrip">
           <a href="kissquiet-product.html?id=aibarza-1616" class="rog-series-card">
             <img src="assets/composites/rog-aibarza-lg.jpg?v=3" alt="AIBARZA 1616W" />
             <div class="rog-series-body">
@@ -272,10 +293,61 @@
             </div>
           </a>
         </div>
-
-        <div class="rog-slanted-ticks" aria-hidden="true">
-          <span class="slanted-tick active"></span><span class="slanted-tick"></span><span class="slanted-tick"></span><span class="slanted-tick"></span>
+          <button type="button" class="rog-explore-arrow next" id="exploreNextBtn" aria-label="下一頁">›</button>
         </div>
+
+        <div class="rog-slanted-ticks" id="rogSeriesTicks" aria-label="產品輪播分頁">
+          <button type="button" class="slanted-tick active" data-tick="0" aria-label="Page 1"></button>
+          <button type="button" class="slanted-tick" data-tick="1" aria-label="Page 2"></button>
+          <button type="button" class="slanted-tick" data-tick="2" aria-label="Page 3"></button>
+        </div>
+        <script>
+          (function(){
+            var strip = document.getElementById("rogSeriesStrip");
+            var prev = document.getElementById("explorePrevBtn");
+            var next = document.getElementById("exploreNextBtn");
+            var ticks = Array.from(document.querySelectorAll("#rogSeriesTicks .slanted-tick"));
+            if (!strip || !prev || !next) return;
+            function stepSize(){ return Math.max(260, strip.clientWidth * 0.76); }
+            function syncTicks(){
+              var maxScroll = Math.max(1, strip.scrollWidth - strip.clientWidth);
+              var ratio = strip.scrollLeft / maxScroll;
+              var idx = ratio < 0.25 ? 0 : (ratio > 0.75 ? 2 : 1);
+              ticks.forEach(function(t, i){ t.classList.toggle("active", i === idx); });
+            }
+            prev.addEventListener("click", function(){
+              if (strip.scrollLeft <= 10) strip.scrollTo({ left: strip.scrollWidth, behavior: "smooth" });
+              else strip.scrollBy({ left: -stepSize(), behavior: "smooth" });
+            });
+            next.addEventListener("click", function(){
+              if (strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 10) strip.scrollTo({ left: 0, behavior: "smooth" });
+              else strip.scrollBy({ left: stepSize(), behavior: "smooth" });
+            });
+            ticks.forEach(function(t, i){
+              t.addEventListener("click", function(){
+                var maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
+                strip.scrollTo({ left: (maxScroll / 2) * i, behavior: "smooth" });
+              });
+            });
+            strip.addEventListener("scroll", syncTicks, { passive: true });
+            var autoTimer = null;
+            function startAuto(){
+              stopAuto();
+              autoTimer = setInterval(function(){
+                if (strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 10) strip.scrollTo({ left: 0, behavior: "smooth" });
+                else strip.scrollBy({ left: stepSize(), behavior: "smooth" });
+              }, 3800);
+            }
+            function stopAuto(){ if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+            var wrap = strip.closest(".rog-explore-carousel-wrap");
+            if (wrap) {
+              wrap.addEventListener("mouseenter", stopAuto);
+              wrap.addEventListener("mouseleave", startAuto);
+              wrap.addEventListener("touchstart", stopAuto, { passive: true });
+            }
+            startAuto();
+          })();
+        </script>
       </div>
     </section>
 
@@ -339,7 +411,7 @@
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:20px;">
-          <a id="kqNewsCard4" href="led-guide-2027.html" style="display:flex;flex-direction:column;justify-content:space-between;background:#12141e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform 0.2s,border-color 0.2s;" onmouseover="this.style.borderColor='#4ade80';this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='none';">
+          <a id="kqNewsCard4" href="led-guide-2027.html" style="display:flex;flex-direction:column;justify-content:space-between;background:#12141e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;text-decoration:none;">
             <div>
               <img src="assets/composites/news-classroom-panel.jpg?v=1" alt="LED 專業照明規劃與選購指南" loading="lazy" style="width:100%;height:168px;object-fit:cover;display:block;" />
               <div style="padding:18px 20px 10px;">
@@ -350,7 +422,7 @@
             </div>
             <span id="kqNewsM4" style="padding:0 20px 18px;font-size:0.85rem;font-weight:700;color:#4ade80;">閱讀技術指南 →</span>
           </a>
-          <a id="kqNewsCard1" href="2027-psu-under-2000.html" style="display:flex;flex-direction:column;justify-content:space-between;background:#12141e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform 0.2s,border-color 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='none';">
+          <a id="kqNewsCard1" href="2027-psu-under-2000.html" style="display:flex;flex-direction:column;justify-content:space-between;background:#12141e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;text-decoration:none;">
             <div>
               <img src="assets/composites/silent-gx3-build-black.jpg?v=1" alt="兩千元以下 ATX 3.1 金牌電源推薦" loading="lazy" style="width:100%;height:168px;object-fit:cover;display:block;" />
               <div style="padding:18px 20px 10px;">
@@ -361,7 +433,7 @@
             </div>
             <span id="kqNewsM1" style="padding:0 20px 18px;font-size:0.85rem;font-weight:700;color:#38bdf8;">閱讀報導 →</span>
           </a>
-          <a id="kqNewsCard2" href="2027-psu-under-3000.html" style="display:flex;flex-direction:column;justify-content:space-between;background:#12141e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform 0.2s,border-color 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='none';">
+          <a id="kqNewsCard2" href="2027-psu-under-3000.html" style="display:flex;flex-direction:column;justify-content:space-between;background:#12141e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;text-decoration:none;">
             <div>
               <img src="assets/composites/silent-g3-cyberpunk.jpg?v=2" alt="三千元以下 750W 850W 電源推薦" loading="lazy" style="width:100%;height:168px;object-fit:cover;display:block;" />
               <div style="padding:18px 20px 10px;">
@@ -372,7 +444,7 @@
             </div>
             <span id="kqNewsM2" style="padding:0 20px 18px;font-size:0.85rem;font-weight:700;color:#38bdf8;">閱讀報導 →</span>
           </a>
-          <a id="kqNewsCard3" href="psu-guide-2027.html" style="display:flex;flex-direction:column;justify-content:space-between;background:#12141e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform 0.2s,border-color 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='none';">
+          <a id="kqNewsCard3" href="psu-guide-2027.html" style="display:flex;flex-direction:column;justify-content:space-between;background:#12141e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;text-decoration:none;">
             <div>
               <img src="assets/composites/news-aibarza-2027-award.jpg?v=4" alt="電源供應器全級距選購總覽" loading="lazy" style="width:100%;height:168px;object-fit:cover;display:block;" />
               <div style="padding:18px 20px 10px;">
@@ -454,6 +526,6 @@
     </div>
   </footer>
 
-  <script src="js/i18n-global.js?v=108"></script><script src="js/led-i18n.js?v=27"></script><script src="js/psu-i18n.js?v=13"></script><script src="js/app.js?v=478"></script>
+  <script src="js/i18n-global.js?v=108"></script><script src="js/led-i18n.js?v=27"></script><script src="js/psu-i18n.js?v=13"></script><script src="js/app.js?v=480"></script>
 </body>
 </html>
