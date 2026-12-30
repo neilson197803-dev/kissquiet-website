@@ -218,7 +218,7 @@ const PAGE_META = {
     },
     ja: {
       title: "販売拠点・台湾樹林フラッグシップ店舗 | 德國Kiss Quiet凱斯克總部",
-      desc: "台湾直営ショールーム「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號、TEL: +886-2-8970-1320）にてLED照明とATX 3.1電源を展示販売。Shopee, PChome 24h, momo, Coupang, , Amazonでも購入可能。",
+      desc: "台湾直営ショールーム「德國Kiss Quiet凱斯克總部」（23854 新北市樹林區南園里佳園路三段550號、TEL: +886-2-8970-1320）にてLED照明とATX 3.1電源を展示販売。Shopee, PChome 24h, momo, Coupang, Amazonでも購入可能。",
       kw: "德國Kiss Quiet凱斯克總部, 23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320, 台湾 LED照明 ショールーム, Kiss Quiet 販売店, 正規代理店"
     },
     de: {

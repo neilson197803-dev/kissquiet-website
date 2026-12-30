@@ -110,8 +110,11 @@ export async function onRequestPost(context) {
   const me = await verifySessionToken(auth, db, secret);
   if (!me) return json({ ok: false, error: "登入逾時或無權限，請重新登入" }, 401);
 
+  const SYNC_KEYS = ["ships", "inv", "members", "vouchers", "procurements", "suppliers", "proformas", "hrEmployees", "hrAttend"];
+
   if (action === "pull") {
-    const rows = await db.prepare("SELECT k, v, updated_at FROM erp_kv WHERE k IN ('ships', 'inv')").all();
+    const placeholders = SYNC_KEYS.map(() => "?").join(", ");
+    const rows = await db.prepare(`SELECT k, v, updated_at FROM erp_kv WHERE k IN (${placeholders})`).bind(...SYNC_KEYS).all();
     const out = {};
     (rows.results || []).forEach((r) => {
       try { out[r.k] = JSON.parse(r.v); } catch {}
@@ -121,17 +124,13 @@ export async function onRequestPost(context) {
 
   if (action === "push") {
     const stmts = [];
-    if (Array.isArray(body.ships)) {
-      stmts.push(
-        db.prepare("INSERT INTO erp_kv (k, v, updated_by, updated_at) VALUES ('ships', ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(k) DO UPDATE SET v=excluded.v, updated_by=excluded.updated_by, updated_at=CURRENT_TIMESTAMP")
-          .bind(JSON.stringify(body.ships), me.username)
-      );
-    }
-    if (Array.isArray(body.inv)) {
-      stmts.push(
-        db.prepare("INSERT INTO erp_kv (k, v, updated_by, updated_at) VALUES ('inv', ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(k) DO UPDATE SET v=excluded.v, updated_by=excluded.updated_by, updated_at=CURRENT_TIMESTAMP")
-          .bind(JSON.stringify(body.inv), me.username)
-      );
+    for (const k of SYNC_KEYS) {
+      if (Array.isArray(body[k])) {
+        stmts.push(
+          db.prepare("INSERT INTO erp_kv (k, v, updated_by, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(k) DO UPDATE SET v=excluded.v, updated_by=excluded.updated_by, updated_at=CURRENT_TIMESTAMP")
+            .bind(k, JSON.stringify(body[k]), me.username)
+        );
+      }
     }
     if (stmts.length) await db.batch(stmts);
     const usersRes = await db.prepare("SELECT username, role, perms, updated_at FROM erp_users ORDER BY role ASC, username ASC").all();
