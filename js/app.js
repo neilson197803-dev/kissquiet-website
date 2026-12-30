@@ -3165,8 +3165,9 @@ const PRODUCTS = [
     ],
     pdpBanners: [
       "assets/official/shop/strip-white-promo.jpg?v=1",
-      "assets/official/shop/strip-white.jpg?v=6",
-      "assets/official/shop/strip-adapter-110v.jpg?v=2",
+      "assets/official/shop/strip-feature-2835.jpg?v=1",
+      "assets/official/shop/strip-feature-scenes.jpg?v=1",
+      "assets/official/shop/strip-adapter-110v.jpg?v=3",
     ],
     specs: [
       { label: "燈珠與規格", value: "爆亮雙排 2835（180珠/米 · 1300 lm/m · PF > 0.99）" },
@@ -3194,7 +3195,9 @@ const PRODUCTS = [
     ],
     pdpBanners: [
       "assets/official/shop/strip-warm.jpg?v=6",
-      "assets/official/shop/strip-adapter-110v.jpg?v=2",
+      "assets/official/shop/strip-feature-2835.jpg?v=1",
+      "assets/official/shop/strip-feature-scenes.jpg?v=1",
+      "assets/official/shop/strip-adapter-110v.jpg?v=3",
     ],
     specs: [
       { label: "燈珠與規格", value: "爆亮雙排 2835（180珠/米 · PF > 0.99）" },
@@ -3222,8 +3225,10 @@ const PRODUCTS = [
     ],
     pdpBanners: [
       "assets/official/shop/strip-blue-promo.jpg?v=1",
-      "assets/official/shop/strip-blue.jpg?v=6",
-      "assets/official/shop/strip-adapter-110v.jpg?v=2",
+      "assets/official/shop/strip-feature-2835.jpg?v=1",
+      "assets/official/shop/strip-feature-scenes.jpg?v=1",
+      "assets/official/shop/strip-blue-chart.jpg?v=1",
+      "assets/official/shop/strip-adapter-110v.jpg?v=3",
     ],
     pdpBannersEn: ["assets/official/shop/strip-blue-promo-en.jpg?v=1", "assets/official/shop/strip-blue.jpg?v=6", "assets/official/shop/strip-adapter-110v.jpg?v=2"],
     pdpBannersJa: ["assets/official/shop/strip-blue-promo-ja.jpg?v=1", "assets/official/shop/strip-blue.jpg?v=6", "assets/official/shop/strip-adapter-110v.jpg?v=2"],
