@@ -725,6 +725,48 @@ const GLOBAL_LANG_TEMPLATES = {
     wtbDesc: "Visit our Taiwan Flagship LED & PSU Store — 德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320), or shop at Shopee PH, Lazada PH, DynaQuest, PCHub, Amazon, Newegg.",
     aboutTitle: "About 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — Taiwan R&D & Flagship Showroom",
     aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) is Kiss Quiet's Taiwan R&D headquarters and flagship LED lighting & ATX 3.1 PSU showroom."
+  },
+  "zh-HK": {
+    psuTitle: "ATX 3.1 / PCIe 5.1 電腦火牛系列 (80 PLUS 鈦金 / 白金 / 金牌) | Kiss Quiet 凱斯克",
+    psuDesc: "Kiss Quiet 凱斯克台灣原廠研發：AIBARZA 1616W、ARES 1300W、SILENT G3、SILENT GX3、MEGA-B II 壓紋線全模組火牛，80 PLUS & Cybenetics 雙認證，高達 10 年保固。腦場砌機、海景房純白火牛首選。",
+    psuKw: "火牛推薦, 電腦火牛, ATX 3.1 火牛, PCIe 5.1, 12V-2x6, 壓紋線, 模組火牛, RTX 5090 火牛, 80 PLUS 金牌火牛, 靜音火牛, 海景房純白火牛, 腦場砌機, 香港黃金電腦商場, 飛馬電腦, 悠二, ASUS ROG, Corsair, Seasonic, FSP, Super Flower 替代首選, Kiss Quiet 凱斯克",
+    ledTitle: "全鋁散熱 LED 燈膽、筒燈、軌道燈 & IP66 投射燈 | Kiss Quiet 凱斯克",
+    ledDesc: "Kiss Quiet 凱斯克台灣研發：COOLTECH 全鋁散熱 LED 燈膽、T8/T5 光管、防眩筒燈及美國普瑞 Bridgelux IP66 防水射燈（無頻閃 Ra>=85，BSMI R51384）。",
+    ledKw: "LED 燈膽, 全鋁散熱燈膽, LED 光管, LED 筒燈, LED 射燈, IP66 防水投射燈, 無頻閃護眼燈, Kiss Quiet 凱斯克",
+    shopTitle: "Kiss Quiet 凱斯克官方網店 — 電腦火牛 & LED 節能照明",
+    shopDesc: "選購 Kiss Quiet 正品 ATX 3.1 電腦火牛及 LED 照明燈飾，享高達 10 年原廠保固。",
+    wtbTitle: "購買渠道及台灣旗艦陳列室 | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) 台灣旗艦門市及官網、Amazon、Newegg 授權銷售。",
+    aboutTitle: "關於 德國Kiss Quiet凱斯克總部 (Maxux Technology Co., Ltd.) — 台灣研發總部",
+    aboutDesc: "德國Kiss Quiet凱斯克總部 (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) 為台灣原廠 ATX 3.1 火牛與 LED 照明旗艦陳列室。"
+  },
+  pt: {
+    psuTitle: "Fontes ATX 3.1 / PCIe 5.1 (80 PLUS Titanium / Platinum / Gold) | Kiss Quiet",
+    psuDesc: "Kiss Quiet Taiwan R&D: Fontes modulares AIBARZA 1616W, ARES 1300W, SILENT G3, SILENT GX3, MEGA-B II com cabos gofrados 16AWG (Embossed Cable) e até 10 anos de garantia. Ideal para RTX 5090 e PC Gamer.",
+    psuKw: "fonte ATX 3.1, PCIe 5.1, 12V-2x6, fonte modular 850W 1000W, fonte RTX 5090, cabos gofrados, Embossed Cable, 80 PLUS Titanium Platinum Gold, fonte silenciosa PC gamer, ASUS ROG, Corsair, Seasonic, FSP, Cooler Master alternativa, Kiss Quiet",
+    ledTitle: "Lâmpadas LED em Alumínio, Painéis e Refletores IP66 Bridgelux | Kiss Quiet",
+    ledDesc: "Kiss Quiet Taiwan R&D: Lâmpadas LED COOLTECH com dissipação em alumínio, tubos T8/T5, spots embutidos e refletores IP66 Bridgelux sem cintilação (Ra>=85).",
+    ledKw: "lâmpada LED alumínio, refletor LED IP66, tubo LED T8 T5, spot LED embutido, Bridgelux, Kiss Quiet",
+    shopTitle: "Loja Oficial Kiss Quiet — Fontes ATX 3.1 & Iluminação LED",
+    shopDesc: "Compre fontes de alimentação ATX 3.1 e iluminação LED originais Kiss Quiet com até 10 anos de garantia.",
+    wtbTitle: "Onde Comprar & Showroom Oficial Taiwan | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "Visite nosso Showroom em Taiwan (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) ou compre via Amazon, Newegg e loja oficial.",
+    aboutTitle: "Sobre a Kiss Quiet / Maxux Technology Co., Ltd. — P&D Taiwan",
+    aboutDesc: "Maxux Technology / Kiss Quiet (Taiwan): fabricante desde 1987 de fontes ATX 3.1 de alta eficiência e iluminação LED."
+  },
+  ar: {
+    psuTitle: "مزودات طاقة ATX 3.1 / PCIe 5.1 (80 PLUS تيتانيوم / بلاتينيوم / ذهبي) | Kiss Quiet",
+    psuDesc: "تصميم وتصنيع تايواني من Kiss Quiet: مزودات طاقة AIBARZA 1616W وARES 1300W وSILENT G3 بكابلات مرنة 16AWG وضمان حتى 10 سنوات، متوافقة مع كروت RTX 5090 ومحطات العمل AI.",
+    psuKw: "مزود طاقة ATX 3.1, مزود طاقة كمبيوتر, PCIe 5.1, 12V-2x6, باور سبلاي RTX 5090, باور سبلاي معياري 850W 1000W, كابلات 16AWG, 80 PLUS ذهبي تيتانيوم, بديل Seasonic Corsair ASUS ROG, Kiss Quiet",
+    ledTitle: "مصابيح LED بألومنيوم كامل وكشافات Bridgelux مقاومة للماء IP66 | Kiss Quiet",
+    ledDesc: "Kiss Quiet تايوان: لمبات LED بتبريد ألومنيوم كامل COOLTECH، أنابيب T8/T5، سبوت لايت وكشافات IP66 خالية من الوميض (Ra>=85).",
+    ledKw: "لمبة LED ألومنيوم, كشاف LED IP66, أنبوب LED T8, إضاءة LED بدون وميض, Bridgelux, Kiss Quiet",
+    shopTitle: "المتجر الرسمي Kiss Quiet — مزودات الطاقة وإضاءة LED",
+    shopDesc: "تسوق مزودات طاقة ATX 3.1 الأصلية وإضاءة LED من Kiss Quiet بضمان مصنعي يصل إلى 10 سنوات.",
+    wtbTitle: "أماكن الشراء ومعرض تايوان الرئيسي | 德國Kiss Quiet凱斯克總部",
+    wtbDesc: "زيارة معرضنا الرئيسي في تايوان (23854 新北市樹林區南園里佳園路三段550號, +886-2-8970-1320) أو الشراء عبر Amazon وNewegg.",
+    aboutTitle: "عن Kiss Quiet / Maxux Technology Co., Ltd. — مركز البحث والتطوير في تايوان",
+    aboutDesc: "Maxux Technology / Kiss Quiet (تايوان): شركة مصنعة منذ 1987 لمزودات الطاقة الاحترافية ATX 3.1 وإضاءة LED."
   }
 };
 
@@ -871,7 +913,7 @@ export async function onRequest(context) {
   const ct = res.headers.get("content-type") || "";
   if (!ct.includes("text/html")) return res;
 
-  const ALL_EXTRA_HREFLANGS = ["en", "ja", "de", "fr", "es", "it", "ru", "ko", "vi", "th", "id", "ms", "tl"];
+  const ALL_EXTRA_HREFLANGS = ["zh-HK", "en", "ja", "de", "fr", "es", "it", "pt", "ru", "ko", "vi", "th", "id", "ms", "tl", "ar"];
   const cleanPathname = url.pathname.replace(/\.html$/, "") || "/";
   const basePath = url.origin + cleanPathname;
   const escapeAttr = (v) => String(v || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
